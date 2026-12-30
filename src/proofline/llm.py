@@ -36,7 +36,9 @@ class Reply:
 class Provider(Protocol):
     name: str
 
-    def complete(self, system: str, user: str, schema: dict[str, Any], seed: int) -> Reply: ...
+    def complete(self, system: str, user: str, schema: dict[str, Any] | None, seed: int, tools: list[dict[str, Any]] | None = None) -> Reply:
+        """With `tools`, the reply text is JSON: {"calls": [{"tool", "args"}], "text": "..."}."""
+        ...
 
 
 def prompt(name: str) -> str:
@@ -72,14 +74,24 @@ class Ollama:
     def name(self) -> str:
         return f"ollama/{self.model}"
 
-    def complete(self, system: str, user: str, schema: dict[str, Any], seed: int) -> Reply:
+    def complete(self, system: str, user: str, schema: dict[str, Any] | None, seed: int, tools: list[dict[str, Any]] | None = None) -> Reply:
         started = time.perf_counter()
-        data = _post(f"{self.host}/api/chat", {
-            "model": self.model, "stream": False, "think": False, "format": schema, "keep_alive": "30m",
+        body = {
+            "model": self.model, "stream": False, "think": False, "keep_alive": "30m",
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "options": {"temperature": self.temperature, "seed": seed, "num_predict": self.max_tokens, "num_ctx": 4096},
-        }, {}, self.timeout)
-        return Reply(data["message"]["content"], (time.perf_counter() - started) * 1000,
+            "options": {"temperature": self.temperature, "seed": seed, "num_predict": self.max_tokens, "num_ctx": 8192 if tools else 4096},
+        }
+        if schema is not None:
+            body["format"] = schema
+        if tools:
+            body["tools"] = [{"type": "function", "function": tool} for tool in tools]
+        data = _post(f"{self.host}/api/chat", body, {}, self.timeout)
+        message = data["message"]
+        text = message.get("content", "")
+        if tools:
+            calls = [{"tool": c["function"]["name"], "args": c["function"].get("arguments") or {}} for c in message.get("tool_calls") or []]
+            text = json.dumps({"calls": calls, "text": text})
+        return Reply(text, (time.perf_counter() - started) * 1000,
                      {"prompt": data.get("prompt_eval_count", 0), "completion": data.get("eval_count", 0)})
 
 
@@ -96,16 +108,28 @@ class OpenAICompatible:
     def name(self) -> str:
         return f"openai-compatible/{self.model}"
 
-    def complete(self, system: str, user: str, schema: dict[str, Any], seed: int) -> Reply:
+    def complete(self, system: str, user: str, schema: dict[str, Any] | None, seed: int, tools: list[dict[str, Any]] | None = None) -> Reply:
         started = time.perf_counter()
         key = os.environ.get("PROOFLINE_API_KEY", "")
-        data = _post(f"{self.base_url.rstrip('/')}/chat/completions", {
+        body: dict[str, Any] = {
             "model": self.model, "temperature": self.temperature, "seed": seed, "max_tokens": self.max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "response_format": {"type": "json_schema", "json_schema": {"name": "reply", "schema": schema, "strict": True}},
-        }, {"Authorization": f"Bearer {key}"} if key else {}, self.timeout)
-        usage = data.get("usage") or {}
-        return Reply(data["choices"][0]["message"]["content"], (time.perf_counter() - started) * 1000,
+        }
+        if schema is not None:
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "reply", "schema": schema, "strict": True}}
+        if tools:
+            body["tools"] = [{"type": "function", "function": tool} for tool in tools]
+        data = _post(f"{self.base_url.rstrip('/')}/chat/completions", body, {"Authorization": f"Bearer {key}"} if key else {}, self.timeout)
+        usage, message = data.get("usage") or {}, data["choices"][0]["message"]
+        text = message.get("content") or ""
+        if tools:
+            try:
+                calls = [{"tool": c["function"]["name"], "args": json.loads(c["function"].get("arguments") or "{}")}
+                         for c in message.get("tool_calls") or []]
+            except json.JSONDecodeError as error:
+                raise ModelError(f"Tool arguments are not JSON: {error}") from error
+            text = json.dumps({"calls": calls, "text": text})
+        return Reply(text, (time.perf_counter() - started) * 1000,
                      {"prompt": usage.get("prompt_tokens", 0), "completion": usage.get("completion_tokens", 0)})
 
 
@@ -125,18 +149,19 @@ class Session:
             self._db = sqlite3.connect(self.store, check_same_thread=False)
             self._db.execute("create table if not exists replies (key text primary key, body text not null)")
 
-    def _key(self, system: str, user: str, schema: dict[str, Any], seed: int) -> str:
-        config = {k: v for k, v in vars(self.provider).items() if k not in ("timeout", "host")}
-        return hashlib.sha256(json.dumps([self.provider.name, config, system, user, schema, seed], sort_keys=True).encode()).hexdigest()
+    def _key(self, *request: Any) -> str:
+        config = {k: v for k, v in vars(self.provider).items() if k not in ("timeout", "host") and isinstance(v, (str, int, float))}
+        return hashlib.sha256(json.dumps([self.provider.name, config, *request], sort_keys=True).encode()).hexdigest()
 
-    def complete(self, system: str, user: str, schema: dict[str, Any], seed: int = 1) -> Reply:
-        key = self._key(system, user, schema, seed)
+    def complete(self, system: str, user: str, schema: dict[str, Any] | None = None, seed: int = 1,
+                 tools: list[dict[str, Any]] | None = None) -> Reply:
+        key = self._key(system, user, schema, seed, *([tools] if tools else []))
         if self.replay and self._db and (row := self._db.execute("select body from replies where key = ?", (key,)).fetchone()):
             return Reply(**{**json.loads(row[0]), "replayed": True})
         if self.calls >= self.max_calls:
             raise BudgetExceeded(f"The limit of {self.max_calls} model calls was reached.")
         self.calls += 1
-        reply = self.provider.complete(system, user, schema, seed)
+        reply = self.provider.complete(system, user, schema, seed, tools)
         if self._db:
             self._db.execute("insert or replace into replies values (?, ?)", (key, json.dumps(
                 {"text": reply.text, "latency_ms": reply.latency_ms, "usage": reply.usage})))

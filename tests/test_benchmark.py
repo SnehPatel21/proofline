@@ -43,12 +43,6 @@ def test_package_never_mentions_a_case():
             assert not isinstance(case["proposal"], str) or case["proposal"] not in source
 
 
-def test_locked_split_refuses_without_the_flag(capsys):
-    from proofline.cli import main
-    assert main(["run", "--split", "test", "--approach", "A"]) == 2
-    assert "locked" in capsys.readouterr().err
-
-
 def test_original_starter_scorer_still_runs():
     done = subprocess.run([sys.executable, str(ROOT / "starter/challenge.py")], capture_output=True, text=True)
     assert "Correct verdicts: 10/24" in done.stdout

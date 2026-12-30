@@ -1,0 +1,122 @@
+"""Scores the Keel adapter: which tool, which arguments, and whether the final sentence is true.
+
+    proofline keel --trials 3 --out runs/keel.json
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from typing import Any
+
+from .approaches import SemanticJudge
+from .domains.keel_agent import (
+    MockPlant,
+    Plan,
+    PlantFacts,
+    bind,
+    describe,
+    model_plan,
+    score_plan,
+    score_v1,
+    sentence_is_true,
+    true_answer,
+)
+from .domains.keel_tools import KEEL_REVISION, validate
+from .engine import verify
+from .llm import ModelError, Session, prompt, prompt_id
+from .model import SUPPORTED
+from .runner import ROOT, git
+from .stats import percentile, rate
+
+COMPONENTS = ("tool", "schema", "asset", "parameter", "time", "other", "clarified", "ready")
+
+
+def load(name: str) -> dict[str, Any]:
+    return json.loads((ROOT / "evals/keel" / name).read_text("utf-8-sig"))
+
+
+def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """None marks a component the case does not test. It is left out, and `of` shows how many were counted."""
+    out = {name: rate(sum(r["score"][name] is True for r in rows), sum(r["score"][name] is not None for r in rows)) for name in COMPONENTS}
+    calls = [r for r in rows if r["score"]["tool"] is not None]
+    out["ready_when_answerable"] = rate(sum(bool(r["score"]["ready"]) for r in calls), len(calls))
+    out["wrong_calls_sent"] = rate(sum(r["call"] is not None and not r["score"]["ready"] for r in rows), len(rows))
+    return out
+
+
+def evaluate(session: Session, trials: int = 1, progress: bool = True) -> dict[str, Any]:
+    v2, v1, mock = load("tool-selection-v2.json"), load("tool-selection-v1.json"), load("mock-plant.json")
+    facts, plant = PlantFacts.load(v2["plant"]), MockPlant(mock["readings"])
+    systems: dict[str, list[dict[str, Any]]] = {"model": [], "bound": []}
+    first: dict[str, list[dict[str, Any]]] = {"model": [], "bound": []}
+    latency, old_scores, answers = [], [], []
+    for trial in range(1, trials + 1):
+        for case in v2["cases"]:
+            alone, spent = _ask(session, case["question"], facts, trial)
+            latency.append(spent)
+            for name, plan in (("model", alone), ("bound", bind(case["question"], facts, alone.call))):
+                row = {"id": case["id"], "group": case["group"], "change": case["change"], "question": case["question"], "trial": trial,
+                       "expected": {k: case[k] for k in ("tool", "args", "clarify") if k in case}, "call": plan.call, "ask": plan.ask, "why": plan.why,
+                       "changes": plan.changes, "unverified": plan.unverified, "error": plan.error, "score": score_plan(case, plan)}
+                systems[name].append(row)
+                if trial == 1:
+                    first[name].append(row)
+        pairs = [_ask(session, c["question"], facts, trial)[0] for c in v1["cases"]]
+        old_scores.append({"model": score_v1(v1["cases"], pairs),
+                           "bound": score_v1(v1["cases"], [bind(c["question"], facts, p.call) for c, p in zip(v1["cases"], pairs, strict=True)])})
+        answers += [_answer(session, item, plant, facts, trial) for item in mock["answers"]]
+        if progress:
+            print(f"  Keel trial {trial} of {trials} done", flush=True)
+    written = [a for a in answers if not a["error"]]
+    false = [a for a in written if not a["true"]]
+    true = [a for a in written if a["true"]]
+    return {
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "commit": git("rev-parse", "HEAD"), "keel_revision": KEEL_REVISION,
+        "model": session.provider.name, "prompts": [prompt_id("keel-call-v1"), prompt_id("keel-answer-v1")], "trials": trials,
+        "plant": v2["plant"], "cases": len(v2["cases"]),
+        "v2": {name: summarise(rows) for name, rows in first.items()},
+        "v2_all_trials": {name: summarise(rows) for name, rows in systems.items()},
+        "v2_unstable_cases": _unstable(systems["model"]),
+        "v1": old_scores[0], "v1_trials": old_scores,
+        "latency_ms": {"p50": percentile(latency, 0.5), "p95": percentile(latency, 0.95)},
+        "rows": first, "answers": answers,
+        "answer_summary": {"sentences": len(answers), "no_sentence": len(answers) - len(written), "distinct_questions": len(mock["answers"]), "false_sentences": len(false),
+                           "false_caught": rate(sum(a["verdict"] != SUPPORTED for a in false), len(false)),
+                           "true_kept": rate(sum(a["verdict"] == SUPPORTED for a in true), len(true))},
+    }
+
+
+def _ask(session: Session, question: str, facts: PlantFacts, seed: int) -> tuple[Plan, float]:
+    try:
+        plan, reply = model_plan(session, question, facts, seed)
+        if plan.call and not isinstance(plan.call["args"], dict):
+            return Plan(None, error="Arguments are not an object"), reply.latency_ms
+        return plan, reply.latency_ms
+    except (ModelError, KeyError, json.JSONDecodeError) as error:
+        return Plan(None, error=str(error)), 0.0
+
+
+def _unstable(rows: list[dict[str, Any]]) -> list[str]:
+    seen: dict[str, set[str]] = {}
+    for r in rows:
+        seen.setdefault(r["id"], set()).add(json.dumps(r["call"], sort_keys=True))
+    return sorted(k for k, v in seen.items() if len(v) > 1)
+
+
+def _answer(session: Session, item: dict[str, Any], plant: MockPlant, facts: PlantFacts, seed: int) -> dict[str, Any]:
+    """The call is known to be right here, so any failure belongs to the sentence."""
+    assert validate(item["call"]["tool"], item["call"]["args"]).ok
+    rows = plant.execute(item["call"])
+    result, unit = describe(rows), rows[0]["unit"]
+    truth = true_answer(item["question"], rows)
+    base = {"question": item["question"], "call": item["call"], "result": result, "truth": truth, "unit": unit, "trial": seed}
+    try:
+        reply = session.complete(prompt("keel-answer-v1"), f"REQUEST\n{item['question']}\n\nTOOL RESULT\n{result}", None, seed)
+    except ModelError as error:
+        return {**base, "sentence": "", "true": False, "verdict": "insufficient", "claims": [], "error": str(error)}
+    sentence = " ".join(reply.text.split())
+    clock = f"Clock: {facts.site.plant.clock.isoformat()}. Readings older than one hour are stale."
+    decision = verify({"domain": "keel", "proposal": sentence, "evidence": {"e1": result, "e2": clock}, "citations": ["e1", "e2"]},
+                      SemanticJudge(session, seed))
+    return {**base, "sentence": sentence, "true": sentence_is_true(sentence, truth, unit), "verdict": decision.verdict, "error": None,
+            "claims": [{"text": c.text, "verdict": c.verdict, "reason_code": c.reason_code, "explanation": c.explanation} for c in decision.claims]}

@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from playwright.sync_api import Page
 
 RECORDED = ("starter/form.html?mode=replace", "sandbox/forms/silent-reset.html", "sandbox/forms/dependent.html",
-            "sandbox/forms/reversed.html", "sandbox/forms/python-tenure.html")
+            "sandbox/forms/reversed.html", "sandbox/forms/professional-python.html")
 NAIVE = "starter/form.html?mode=replace"
 
 
