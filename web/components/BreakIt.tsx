@@ -126,7 +126,7 @@ export function BreakIt({ presets, saved, record }: { presets: Preset[]; saved: 
                 {hasApi ? <button type="button" className="button primary" disabled={full?.state === "asking"} onClick={askFull}>{full?.state === "asking" ? "Reading …" : "Ask the full system"}</button> : null}
                 <button type="button" className="button" onClick={share}>{copied ? "Link copied" : "Copy a link to this"}</button>
                 <a className="button" href={issue(attempt, decision)} target="_blank" rel="noreferrer">Report a wrong verdict</a>
-                <span className="note">Checked in this browser in {ms < 1 ? "under 1" : Math.round(ms)} ms. Nothing you type is sent anywhere until you share it.</span>
+                <span className="note">Checked in this browser in {ms < 1 ? "under 1" : Math.round(ms)} ms. Nothing you type leaves this page until you share it{hasApi ? " or ask the full system" : ""}.</span>
               </div>
               {full?.state === "failed" ? <p className="note">The full system could not answer: {full.why}</p> : null}
               {full?.state === "done" ? <p>The full system says: <Verdict value={full.decision.error ? "invalid" : full.decision.verdict} /></p> : null}
