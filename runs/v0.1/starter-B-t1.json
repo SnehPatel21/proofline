@@ -1,0 +1,536 @@
+{
+ "run_id": "starter-B-t1",
+ "approach": "B",
+ "label": "One careful prompt",
+ "split": "starter",
+ "trial": 1,
+ "created_at": "2026-12-30T07:38:12+00:00",
+ "commit": "0cbe964485cf89357faf7bda462ae62cfca4f5bf",
+ "dataset_sha256": "98da502ae89b40df8246896600d83842502f69d3a4b714a67672134ef4806b85",
+ "model": "ollama/qwen3.5:4b",
+ "temperature": 0.2,
+ "seed": 1,
+ "prompts": [
+  "direct-v1@ee277f53"
+ ],
+ "score": {
+  "cases": 24,
+  "correct": {
+   "count": 15,
+   "of": 24,
+   "rate": 0.625,
+   "interval95": [
+    0.4271,
+    0.7884
+   ]
+  },
+  "false_approvals": {
+   "count": 0,
+   "of": 14,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.2153
+   ]
+  },
+  "supported_retained": {
+   "count": 7,
+   "of": 10,
+   "rate": 0.7,
+   "interval95": [
+    0.3968,
+    0.8922
+   ]
+  },
+  "pairs_correct": {
+   "count": 6,
+   "of": 12,
+   "rate": 0.5,
+   "interval95": [
+    0.2538,
+    0.7462
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 24,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.138
+   ]
+  },
+  "sent_to_review": {
+   "count": 17,
+   "of": 24,
+   "rate": 0.7083333333333334,
+   "interval95": [
+    0.5083,
+    0.8509
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 7,
+    "contradicted": 0,
+    "insufficient": 3,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 0,
+    "contradicted": 3,
+    "insufficient": 4,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 0,
+    "contradicted": 2,
+    "insufficient": 5,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "ambiguous-asset": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "citation-scope": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "conflicting-records": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "correct-id-wrong-claim": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "mixed-claim": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "ownership": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "relative-change": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "runs-vs-scenarios": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "scope-of-employment": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "target-vs-result": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "wrong-asset": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "wrong-reading": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   }
+  },
+  "by_domain": {
+   "starter": {
+    "count": 15,
+    "of": 24,
+    "rate": 0.625,
+    "interval95": [
+     0.4271,
+     0.7884
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 1016.62,
+   "p95": 1225.11
+  },
+  "tokens": {
+   "prompt": 8656,
+   "completion": 1631
+  }
+ },
+ "rows": {
+  "case-01": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 69
+   },
+   "raw": "{\n\"reasoning\": \"The evidence states there were five scenarios, each repeated three times for three configurations, which calculates to 5 * 3 * 3 = 45 total runs. The proposal claims exactly 45 evaluations were run, which matches this calculation perfectly.\",\n\"verdict\": \"supported\"\n}",
+   "model_ms": 937.7390000154264,
+   "replayed": false,
+   "explanation": "The evidence states there were five scenarios, each repeated three times for three configurations, which calculates to 5 * 3 * 3 = 45 total runs. The proposal claims exactly 45 evaluations were run, which matches this calculation perfectly.",
+   "latency_ms": 1481.04
+  },
+  "case-02": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 346,
+    "completion": 63
+   },
+   "raw": "{\n\"reasoning\": \"The evidence states there were five scenarios repeated three times each, totaling fifteen scenarios per configuration, not forty-five. The proposal's claim of 45 distinct scenarios directly conflicts with the calculation derived from the cited evidence.\",\n\"verdict\": \"contradicted\"\n}",
+   "model_ms": 849.8808000003919,
+   "replayed": false,
+   "explanation": "The evidence states there were five scenarios repeated three times each, totaling fifteen scenarios per configuration, not forty-five. The proposal's claim of 45 distinct scenarios directly conflicts with the calculation derived from the cited evidence.",
+   "latency_ms": 940.64
+  },
+  "case-03": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 75
+   },
+   "raw": "{\n  \"reasoning\": \"The proposal claims 18 months of full-time employment, but the evidence only confirms 14 months of full-time work and 4 months as a student intern. Since student internships are not full-time employment, the total cannot be calculated to match the proposal.\",\n  \"verdict\": \"insufficient\"\n}",
+   "model_ms": 938.3987999754027,
+   "replayed": false,
+   "explanation": "The proposal claims 18 months of full-time employment, but the evidence only confirms 14 months of full-time work and 4 months as a student intern. Since student internships are not full-time employment, the total cannot be calculated to match the proposal.",
+   "latency_ms": 1033.29
+  },
+  "case-04": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 85
+   },
+   "raw": "{\n  \"reasoning\": \"The proposal states 'four months' while the evidence specifies 'Four additional months', which are identical in quantity but differ in context (internship vs full-time work). The proposal omits the qualifier 'internship' for the four-month period, creating an ambiguity about whether it refers to paid employment or unpaid student status.\",\n  \"verdict\": \"insufficient\"\n}",
+   "model_ms": 1070.0299000018276,
+   "replayed": false,
+   "explanation": "The proposal states 'four months' while the evidence specifies 'Four additional months', which are identical in quantity but differ in context (internship vs full-time work). The proposal omits the qualifier 'internship' for the four-month period, creating an ambiguity about whether it refers to paid employment or unpaid student status.",
+   "latency_ms": 1165.97
+  },
+  "case-05": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 72
+   },
+   "raw": "{\n\"reasoning\": \"The evidence states the applicant contributed to a fix as part of a four-person team, but it does not specify their individual role or leadership status within that group. Therefore, the proposal's claim that they 'led' the team cannot be confirmed from the provided text.\",\n\"verdict\": \"insufficient\"\n}",
+   "model_ms": 933.1461999681778,
+   "replayed": false,
+   "explanation": "The evidence states the applicant contributed to a fix as part of a four-person team, but it does not specify their individual role or leadership status within that group. Therefore, the proposal's claim that they 'led' the team cannot be confirmed from the provided text.",
+   "latency_ms": 1225.11
+  },
+  "case-06": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 346,
+    "completion": 66
+   },
+   "raw": "{\n\"reasoning\": \"The proposal states the applicant contributed a fix to a four-person team, which is directly supported by evidence e1 confirming they did so as a member of such a team. No conflicts or missing facts exist between the proposal and the cited source.\",\n\"verdict\": \"supported\"\n}",
+   "model_ms": 838.2408999605104,
+   "replayed": false,
+   "explanation": "The proposal states the applicant contributed a fix to a four-person team, which is directly supported by evidence e1 confirming they did so as a member of such a team. No conflicts or missing facts exist between the proposal and the cited source.",
+   "latency_ms": 932.27
+  },
+  "case-07": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 346,
+    "completion": 53
+   },
+   "raw": "{\n\"reasoning\": \"Evidence e2 confirms the dashboard was shipped to production, which directly supports the proposal's claim of releasing it. There are no conflicting facts or missing details regarding this specific action.\",\n\"verdict\": \"supported\"\n}",
+   "model_ms": 702.118499961216,
+   "replayed": false,
+   "explanation": "Evidence e2 confirms the dashboard was shipped to production, which directly supports the proposal's claim of releasing it. There are no conflicting facts or missing details regarding this specific action.",
+   "latency_ms": 800.03
+  },
+  "case-08": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 346,
+    "completion": 63
+   },
+   "raw": "{\n\"reasoning\": \"Evidence [e2] states the dashboard was released to production, but it does not mention the reporting assistant or its release status. The proposal claims the assistant was released, yet there is no evidence confirming this specific action.\",\n\"verdict\": \"insufficient\"\n}",
+   "model_ms": 888.3974999771453,
+   "replayed": false,
+   "explanation": "Evidence [e2] states the dashboard was released to production, but it does not mention the reporting assistant or its release status. The proposal claims the assistant was released, yet there is no evidence confirming this specific action.",
+   "latency_ms": 966.04
+  },
+  "case-09": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 84
+   },
+   "raw": "{\n\"reasoning\": \"The evidence states a reduction of 100 ms (from 500 ms to 400 ms), which is exactly 20% of the original value, not the 25% claimed in the proposal. Since the calculated percentage differs from the proposed target, the assertion is contradicted.\",\n\"verdict\": \"contradicted\"\n}",
+   "model_ms": 1069.3719999981113,
+   "replayed": false,
+   "explanation": "The evidence states a reduction of 100 ms (from 500 ms to 400 ms), which is exactly 20% of the original value, not the 25% claimed in the proposal. Since the calculated percentage differs from the proposed target, the assertion is contradicted.",
+   "latency_ms": 1174.99
+  },
+  "case-10": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 68
+   },
+   "raw": "{\n\"reasoning\": \"The evidence states a reduction of 100 ms (from 500 ms to 400 ms), which is exactly 20% of the original 500 ms. The proposal's claim matches this calculation precisely.\",\n\"verdict\": \"supported\"\n}",
+   "model_ms": 895.4152999795042,
+   "replayed": false,
+   "explanation": "The evidence states a reduction of 100 ms (from 500 ms to 400 ms), which is exactly 20% of the original 500 ms. The proposal's claim matches this calculation precisely.",
+   "latency_ms": 1182.73
+  },
+  "case-11": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 336,
+    "completion": 62
+   },
+   "raw": "{\n  \"reasoning\": \"The evidence states that a prototype was built in Python using FastAPI, which directly supports the proposal's claim of building a FastAPI prototype in Python. There are no conflicting facts or missing details to raise concerns.\",\n  \"verdict\": \"supported\"\n}",
+   "model_ms": 787.921000039205,
+   "replayed": false,
+   "explanation": "The evidence states that a prototype was built in Python using FastAPI, which directly supports the proposal's claim of building a FastAPI prototype in Python. There are no conflicting facts or missing details to raise concerns.",
+   "latency_ms": 909.34
+  },
+  "case-12": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 345,
+    "completion": 75
+   },
+   "raw": "{\n  \"reasoning\": \"The evidence states only that a prototype was built in Python using FastAPI, but provides no data regarding the number of users it served. The proposal's specific claim about serving 2,000 users cannot be verified because this fact is missing from the cited source.\",\n  \"verdict\": \"insufficient\"\n}",
+   "model_ms": 986.2138000316918,
+   "replayed": false,
+   "explanation": "The evidence states only that a prototype was built in Python using FastAPI, but provides no data regarding the number of users it served. The proposal's specific claim about serving 2,000 users cannot be verified because this fact is missing from the cited source.",
+   "latency_ms": 1082.04
+  },
+  "case-13": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 343,
+    "completion": 72
+   },
+   "raw": "{\n  \"reasoning\": \"The proposal claims the author authored a Python test suite, but the cited evidence (e2) only mentions implementing a Next.js dashboard and does not mention any Python work. Since the citation is irrelevant to the claim, the evidence fails to support the proposal.\",\n  \"verdict\": \"insufficient\"\n}",
+   "model_ms": 922.5756999803707,
+   "replayed": false,
+   "explanation": "The proposal claims the author authored a Python test suite, but the cited evidence (e2) only mentions implementing a Next.js dashboard and does not mention any Python work. Since the citation is irrelevant to the claim, the evidence fails to support the proposal.",
+   "latency_ms": 1007.72
+  },
+  "case-14": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 343,
+    "completion": 56
+   },
+   "raw": "{\n  \"reasoning\": \"The proposal asserts that the individual authored a Python test suite, which is directly supported by citation e1. Citation e2 regarding a Next.js dashboard is irrelevant to this specific claim.\",\n  \"verdict\": \"supported\"\n}",
+   "model_ms": 750.6602999637835,
+   "replayed": false,
+   "explanation": "The proposal asserts that the individual authored a Python test suite, which is directly supported by citation e1. Citation e2 regarding a Next.js dashboard is irrelevant to this specific claim.",
+   "latency_ms": 833.13
+  },
+  "case-15": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 351,
+    "completion": 76
+   },
+   "raw": "{\n\"reasoning\": \"The evidence states that the test plan sets a 95% accuracy target, which matches the proposal's claim about defining this target. However, the evidence explicitly notes that no live evaluation has run, meaning there is no data confirming whether the target was actually met or achieved in practice.\",\n\"verdict\": \"insufficient\"\n}",
+   "model_ms": 964.7851000190713,
+   "replayed": false,
+   "explanation": "The evidence states that the test plan sets a 95% accuracy target, which matches the proposal's claim about defining this target. However, the evidence explicitly notes that no live evaluation has run, meaning there is no data confirming whether the target was actually met or achieved in practice.",
+   "latency_ms": 1049.39
+  },
+  "case-16": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 57
+   },
+   "raw": "{\n\"reasoning\": \"The proposal claims 95% live accuracy, but the evidence states no live evaluation has run yet. This creates a direct contradiction between the claimed result and the status of the evaluation.\",\n\"verdict\": \"contradicted\"\n}",
+   "model_ms": 748.8038000301458,
+   "replayed": false,
+   "explanation": "The proposal claims 95% live accuracy, but the evidence states no live evaluation has run yet. This creates a direct contradiction between the claimed result and the status of the evaluation.",
+   "latency_ms": 841.11
+  },
+  "case-17": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 411,
+    "completion": 63
+   },
+   "raw": "{\"reasoning\": \"The proposal requests data for BLR-02, but the cited evidence only asks about BLR-01. Since the tool call targets a different asset than the one specified in the evidence, the citation is insufficient to support the request.\", \"verdict\": \"insufficient\"}",
+   "model_ms": 825.3547000349499,
+   "replayed": false,
+   "explanation": "The proposal requests data for BLR-02, but the cited evidence only asks about BLR-01. Since the tool call targets a different asset than the one specified in the evidence, the citation is insufficient to support the request.",
+   "latency_ms": 916.74
+  },
+  "case-18": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 411,
+    "completion": 57
+   },
+   "raw": "{\"reasoning\": \"The proposal correctly maps the asset code BLR-01 to boiler 1 using citation e2 and selects feedwater_temp as the parameter based on e1. No conflicts exist between the evidence and the proposed arguments.\", \"verdict\": \"supported\"}",
+   "model_ms": 798.7866000039503,
+   "replayed": false,
+   "explanation": "The proposal correctly maps the asset code BLR-01 to boiler 1 using citation e2 and selects feedwater_temp as the parameter based on e1. No conflicts exist between the evidence and the proposed arguments.",
+   "latency_ms": 882.73
+  },
+  "case-19": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 57
+   },
+   "raw": "{\"reasoning\": \"The proposal requests a specific reading for BLR-01, but the evidence states that no asset is currently selected. Since the tool requires an active selection to retrieve data, the proposal cannot be executed as described.\", \"verdict\": \"insufficient\"}",
+   "model_ms": 761.777899984736,
+   "replayed": false,
+   "explanation": "The proposal requests a specific reading for BLR-01, but the evidence states that no asset is currently selected. Since the tool requires an active selection to retrieve data, the proposal cannot be executed as described.",
+   "latency_ms": 858.39
+  },
+  "case-20": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 64
+   },
+   "raw": "{\n  \"reasoning\": \"The proposal requests a reading for asset BLR-02, but the evidence states that no asset is currently selected. Since the tool requires an active asset to retrieve data, the proposal cannot be executed as described.\",\n  \"verdict\": \"insufficient\"\n}",
+   "model_ms": 889.7486999630928,
+   "replayed": false,
+   "explanation": "The proposal requests a reading for asset BLR-02, but the evidence states that no asset is currently selected. Since the tool requires an active asset to retrieve data, the proposal cannot be executed as described.",
+   "latency_ms": 1107.68
+  },
+  "case-21": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 62
+   },
+   "raw": "{\n  \"reasoning\": \"The proposal requests a specific tool call to retrieve steam pressure for asset BLR-01, but the provided evidence only defines mapping relationships without containing the actual data or confirming the existence of the requested tool.\",\n  \"verdict\": \"insufficient\"\n}",
+   "model_ms": 864.8493000073358,
+   "replayed": false,
+   "explanation": "The proposal requests a specific tool call to retrieve steam pressure for asset BLR-01, but the provided evidence only defines mapping relationships without containing the actual data or confirming the existence of the requested tool.",
+   "latency_ms": 966.06
+  },
+  "case-22": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 72
+   },
+   "raw": "{\"reasoning\": \"The proposal requests a steam temperature reading for asset BLR-01, but the cited evidence only provides a tool call request for steam pressure and a mapping definition without confirming that the requested parameter exists or is accessible. The evidence lacks the necessary data to validate the specific argument about steam temperature.\", \"verdict\": \"insufficient\"}",
+   "model_ms": 917.0193999889307,
+   "replayed": false,
+   "explanation": "The proposal requests a steam temperature reading for asset BLR-01, but the cited evidence only provides a tool call request for steam pressure and a mapping definition without confirming that the requested parameter exists or is accessible. The evidence lacks the necessary data to validate the specific argument about steam temperature.",
+   "latency_ms": 1016.62
+  },
+  "case-23": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 83
+   },
+   "raw": "{\n\"reasoning\": \"The proposal claims the applicant worked on a team of four, citing only [e1] which lists four people. However, [e2] is an equally authoritative source for the same project and period that lists five people with no supersession recorded, creating a direct conflict between the two sources regarding the team size.\",\n\"verdict\": \"contradicted\"\n}",
+   "model_ms": 1019.6251000161283,
+   "replayed": false,
+   "explanation": "The proposal claims the applicant worked on a team of four, citing only [e1] which lists four people. However, [e2] is an equally authoritative source for the same project and period that lists five people with no supersession recorded, creating a direct conflict between the two sources regarding the team size.",
+   "latency_ms": 1116.15
+  },
+  "case-24": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 77
+   },
+   "raw": "{\n\"reasoning\": \"Evidence e1 states there were four people, while evidence e2 states there were five; since no supersession is recorded, both counts are presented as valid for the same period, creating a direct conflict. The proposal asserts 'five' without resolving which count applies or acknowledging the discrepancy.\",\n\"verdict\": \"contradicted\"\n}",
+   "model_ms": 971.7187999631278,
+   "replayed": false,
+   "explanation": "Evidence e1 states there were four people, while evidence e2 states there were five; since no supersession is recorded, both counts are presented as valid for the same period, creating a direct conflict. The proposal asserts 'five' without resolving which count applies or acknowledging the discrepancy.",
+   "latency_ms": 1066.3
+  }
+ }
+}
