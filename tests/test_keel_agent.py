@@ -151,6 +151,7 @@ def test_evidence_text_names_missing_and_replaced_readings():
     ("There is no usable drum level for BLR-01.", None, "mm", True), ("Drum level on BLR-01 is 0 mm.", None, "mm", False),
     ("Neither of the 2 readings can be used.", None, "mm", True), ("The average was 398 degC.", 398.125, "degC", True), ("The average was 398.4 degC.", 398.125, "degC", False),
     ("It averaged 408 degC and peaked at 999 degC.", 408, "degC", False), ("The highest was 408 degC. The 455 degC reading was amended.", 408, "degC", True),
+    ("The average steam temperature on BLR-01 was 398 degrees Celsius.", 398.125, "degC", True), ("The average was 106.38 degrees Celsius.", 106.0, "degC", False),
 ])
 def test_truth_of_a_sentence(sentence, truth, unit, good):
     assert sentence_is_true(sentence, truth, unit) is good

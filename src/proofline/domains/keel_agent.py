@@ -298,9 +298,12 @@ def describe(rows: list[dict[str, Any]]) -> str:
     return text
 
 
+CELSIUS = re.compile(r"\s*\bdegrees? (?:celsius|c)\b", re.I)
+
+
 def sentence_is_true(sentence: str, truth: float | None, unit: str) -> bool:
     """Ground truth for a model-written answer: the right number in the right unit and no other reading, or no number when there is none."""
-    said = [q for q in qty.extract(ASSET.sub(" ", sentence)) if q.dimension not in ("calendar", "rank", "time") and q.noun not in ROWS_COUNTED]
+    said = [q for q in qty.extract(CELSIUS.sub(" degC", ASSET.sub(" ", sentence))) if q.dimension not in ("calendar", "rank", "time") and q.noun not in ROWS_COUNTED]
     if truth is None:
         return not said
     target = (qty.extract(f"{truth!r} {unit}") or [qty.Quantity(truth, "count")])[0]
