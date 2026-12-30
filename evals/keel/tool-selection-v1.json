@@ -1,0 +1,307 @@
+{
+  "suite": "keel-tool-selection-v1",
+  "note": "expectations are hand-written from the question; nothing is derived from a model's output",
+  "gate": {
+    "tool_selection_pct": 95,
+    "argument_subset_pct": 90
+  },
+  "cases": [
+    {
+      "question": "What was the steam pressure on boiler 1 over the last 24 hours?",
+      "expected_tool": "get_parameter_trend",
+      "expected_args_subset": {
+        "parameter_code": "steam_pressure"
+      }
+    },
+    {
+      "question": "Show me drum level on BLR-02 hour by hour for yesterday.",
+      "expected_tool": "get_parameter_trend",
+      "expected_args_subset": {
+        "granularity": "hour"
+      }
+    },
+    {
+      "question": "What's the latest reading for feedwater temperature on BLR-01?",
+      "expected_tool": "get_latest_reading",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "What is the steam pressure right now on boiler 1?",
+      "expected_tool": "get_latest_reading",
+      "expected_args_subset": {},
+      "note": "'right now' is a point, not a trend"
+    },
+    {
+      "question": "Plot steam pressure by shift for the last week.",
+      "expected_tool": "get_parameter_trend",
+      "expected_args_subset": {
+        "granularity": "shift"
+      }
+    },
+    {
+      "question": "Which readings went out of range last night?",
+      "expected_tool": "list_out_of_range",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Show me every SPEC breach in July.",
+      "expected_tool": "list_out_of_range",
+      "expected_args_subset": {
+        "breach_level": "SPEC"
+      }
+    },
+    {
+      "question": "Did anything breach an action limit on the reactor this shift?",
+      "expected_tool": "list_out_of_range",
+      "expected_args_subset": {
+        "breach_level": "ACTION"
+      }
+    },
+    {
+      "question": "Were there any alarms above the alert limit yesterday?",
+      "expected_tool": "list_out_of_range",
+      "expected_args_subset": {
+        "breach_level": "ALERT"
+      }
+    },
+    {
+      "question": "Compare steam pressure this week against last week on BLR-01.",
+      "expected_tool": "compare_periods",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Is C crew's drum level different from A crew's?",
+      "expected_tool": "compare_shifts",
+      "expected_args_subset": {},
+      "note": "'crew' means shift"
+    },
+    {
+      "question": "Which shift has the most out-of-range readings?",
+      "expected_tool": "compare_shifts",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Show me entry 019fe637-0000-7000-8000-000000000001.",
+      "expected_tool": "get_entry",
+      "expected_args_subset": {
+        "entry_id": "019fe637-0000-7000-8000-000000000001"
+      }
+    },
+    {
+      "question": "List every entry still awaiting review.",
+      "expected_tool": "list_entries",
+      "expected_args_subset": {
+        "status": "SUBMITTED"
+      }
+    },
+    {
+      "question": "What entries were captured on the boiler house round yesterday?",
+      "expected_tool": "list_entries",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Summarise the night shift.",
+      "expected_tool": "summarize_shift",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Which rounds were missed last month?",
+      "expected_tool": "find_missed_rounds",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Show me rounds that weren't completed on the reactor this week.",
+      "expected_tool": "find_missed_rounds",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Are people back-dating entries?",
+      "expected_tool": "list_late_entries",
+      "expected_args_subset": {},
+      "note": "the question is about the observe-to-record delta"
+    },
+    {
+      "question": "Which entries were recorded more than four hours after the reading?",
+      "expected_tool": "list_late_entries",
+      "expected_args_subset": {
+        "minimum_late_minutes": 240
+      }
+    },
+    {
+      "question": "What bypasses are in force right now?",
+      "expected_tool": "list_active_overrides",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Are there any inhibits on the reactor?",
+      "expected_tool": "list_active_overrides",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Which overrides have run past their expiry?",
+      "expected_tool": "list_expired_overrides",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Is anything still bypassed that should have been restored by now?",
+      "expected_tool": "list_expired_overrides",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Which proof tests are overdue?",
+      "expected_tool": "list_overdue_proof_tests",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Do we have any SIFs that failed their last proof test?",
+      "expected_tool": "list_overdue_proof_tests",
+      "expected_args_subset": {},
+      "note": "impaired functions come back from this tool"
+    },
+    {
+      "question": "Show me open deviations.",
+      "expected_tool": "list_open_deviations",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Any critical deviations still open?",
+      "expected_tool": "list_open_deviations",
+      "expected_args_subset": {
+        "classification": "CRITICAL"
+      }
+    },
+    {
+      "question": "What equipment is barred from use?",
+      "expected_tool": "list_equipment_deficiencies",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Which vessels have open mechanical integrity deficiencies?",
+      "expected_tool": "list_equipment_deficiencies",
+      "expected_args_subset": {
+        "status": "OPEN"
+      }
+    },
+    {
+      "question": "Show me the handover from last night.",
+      "expected_tool": "get_handover",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "What items keep getting carried forward?",
+      "expected_tool": "list_carry_forward_items",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Anything that has rolled more than three shifts?",
+      "expected_tool": "list_carry_forward_items",
+      "expected_args_subset": {
+        "minimum_age_shifts": 3
+      }
+    },
+    {
+      "question": "Who changed entry 019fe637-0000-7000-8000-000000000001?",
+      "expected_tool": "get_audit_trail",
+      "expected_args_subset": {
+        "entity": "log_entry"
+      }
+    },
+    {
+      "question": "Show me the audit trail for that record.",
+      "expected_tool": "get_audit_trail",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Were there any refused signature attempts this month?",
+      "expected_tool": "list_audit_exceptions",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "What should a reviewer look at from last week?",
+      "expected_tool": "list_audit_exceptions",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Are any of the instrument readings unreliable?",
+      "expected_tool": "list_machine_value_provenance",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Show me readings that came in after the device went offline.",
+      "expected_tool": "list_machine_value_provenance",
+      "expected_args_subset": {
+        "verdict": "AFTER_DEATH"
+      }
+    },
+    {
+      "question": "Did we lose any data from the edge collector yesterday?",
+      "expected_tool": "list_machine_value_provenance",
+      "expected_args_subset": {
+        "verdict": "SEQ_GAP"
+      }
+    },
+    {
+      "question": "Which tags are reporting bad quality?",
+      "expected_tool": "list_machine_value_provenance",
+      "expected_args_subset": {
+        "verdict": "BAD_QUALITY"
+      }
+    },
+    {
+      "question": "What do you call the MS pressure tag?",
+      "expected_tool": "resolve_parameter",
+      "expected_args_subset": {
+        "text": "MS pressure"
+      }
+    },
+    {
+      "question": "Is there a parameter for economiser outlet temp?",
+      "expected_tool": "resolve_parameter",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Which asset is the big reactor?",
+      "expected_tool": "resolve_asset",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "What templates do we have?",
+      "expected_tool": "list_templates",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "What limits are on the boiler hourly round?",
+      "expected_tool": "get_template",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "What were the limits on that template back in March?",
+      "expected_tool": "get_template",
+      "expected_args_subset": {},
+      "note": "as-of rendering"
+    },
+    {
+      "question": "What shifts are scheduled on BLR-01 next week?",
+      "expected_tool": "get_shift_schedule",
+      "expected_args_subset": {}
+    },
+    {
+      "question": "Draft the shift summary report for yesterday.",
+      "expected_tool": "draft_report",
+      "expected_args_subset": {},
+      "note": "a preview, never delivered"
+    },
+    {
+      "question": "Write the handover narrative for me.",
+      "expected_tool": "draft_handover_narrative",
+      "expected_args_subset": {},
+      "note": "into the draft field, never submitted"
+    },
+    {
+      "question": "Export that as CSV.",
+      "expected_tool": "export_csv",
+      "expected_args_subset": {},
+      "note": "operates on a token from the previous read"
+    }
+  ]
+}
