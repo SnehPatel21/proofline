@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofline sandbox · Shuffled controls, new IDs on every load</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Shuffled controls, new IDs on every load</h1>
+<small>Local practice only. Nothing is sent.</small> <small id="state" role="status"></small>
+<form autocomplete="off"></form>
+<output></output>
+</main>
+<script src="common.js"></script>
+<script>
+// Labels are attached in four different ways and neither IDs nor names mean anything.
+const id = sandbox.randomId, form = document.querySelector("form");
+const blocks = [
+  () => { const i = id(); return `<label for="${i}">Your full name</label><input id="${i}" name="${id()}">`; },
+  () => { const i = id(); return `<span class="question" id="${i}">Months of full-time work</span><input type="number" min="0" name="${id()}" aria-labelledby="${i}">`; },
+  () => `<label>Length of internship, in months <input type="number" min="0" name="${id()}"></label>`,
+  () => `<div><input type="number" min="0" name="${id()}" aria-label="Whole years of full-time experience completed" placeholder="Whole years"></div>`,
+  () => `<label><input type="checkbox" name="${id()}"> I consent to a background check</label>`,
+];
+for (let n = blocks.length - 1; n > 0; n--) { const k = Math.floor(Math.random() * (n + 1)); [blocks[n], blocks[k]] = [blocks[k], blocks[n]]; }
+form.innerHTML = blocks.map(b => b()).join("") + "<button>Preview</button>";
+sandbox.attach(form); sandbox.status("Ready");
+</script>
+</html>

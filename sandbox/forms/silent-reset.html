@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofline sandbox · Silent resets</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Silent resets</h1>
+<small>Local practice only. Nothing is sent.</small> <small id="state" role="status"></small>
+<form autocomplete="off">
+<label for="n">Full name</label><input id="n" name="name">
+<label for="m">Full-time experience in months</label><input id="m" name="months" type="number" min="0">
+<label for="y">Completed years of full-time experience</label><input id="y" name="years" type="number" min="0">
+<button>Preview</button>
+</form>
+<output></output>
+</main>
+<script src="common.js"></script>
+<script>
+// No status text at all. Filling the years wipes the months once, and the first full set of values is thrown away.
+const form = document.querySelector("form");
+let wiped = false, rebuilt = false;
+form.addEventListener("input", event => {
+  if (event.target.name === "years" && !wiped) { wiped = true; form.elements.months.value = ""; }
+  const full = [...form.querySelectorAll("input")].every(i => i.value);
+  if (full && wiped && !rebuilt) { rebuilt = true; queueMicrotask(() => { form.innerHTML = form.innerHTML; }); }
+});
+sandbox.attach(form);
+</script>
+</html>

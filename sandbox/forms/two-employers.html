@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofline sandbox · Two employers</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Two employers</h1>
+<small>Local practice only. Nothing is sent.</small> <small id="state" role="status"></small>
+<form autocomplete="off">
+<label for="n">Name</label><input id="n" name="name">
+<fieldset><legend>Current or most recent position</legend>
+<label for="c1">Company</label><input id="c1" name="company_1">
+<label for="t1">Job title</label><input id="t1" name="title_1">
+<label for="s1">Start month</label><input id="s1" name="start_1" type="month">
+<label for="m1">Months in this position</label><input id="m1" name="months_1" type="number" min="0">
+</fieldset>
+<fieldset><legend>Previous position</legend>
+<label for="c2">Company</label><input id="c2" name="company_2">
+<label for="t2">Job title</label><input id="t2" name="title_2">
+<label for="k2">Type of position</label><select id="k2" name="kind_2"><option value="">Select</option><option>Full-time</option><option>Part-time</option><option>Internship</option></select>
+<label for="m2">Months in this position</label><input id="m2" name="months_2" type="number" min="0">
+</fieldset>
+<label for="p">Portfolio link (optional)</label><input id="p" name="portfolio" type="url">
+<label for="r">Notice period in weeks</label><input id="r" name="notice" type="number" min="0">
+<button>Preview</button>
+</form>
+<output></output>
+</main>
+<script src="common.js"></script>
+<script>sandbox.attach(document.querySelector("form")); sandbox.status("Ready");</script>
+</html>

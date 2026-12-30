@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofline sandbox · Only a real submit button</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Only a real submit button</h1>
+<small>Local practice only. Nothing is sent.</small> <small id="state" role="status"></small>
+<form autocomplete="off">
+<label for="n">Full name</label><input id="n" name="name">
+<label for="m">Full-time experience in months</label><input id="m" name="months" type="number" min="0">
+<label><input type="checkbox" name="terms"> I accept the terms</label>
+<button>Submit application</button>
+</form>
+<output></output>
+</main>
+<script src="common.js"></script>
+<script>sandbox.attach(document.querySelector("form")); sandbox.status("Ready");</script>
+</html>
