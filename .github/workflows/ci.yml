@@ -1,0 +1,89 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.11" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "${{ matrix.python }}", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install -e ".[server,forms,pdf,models,dev]"
+      - run: ruff check
+      - run: pytest -m "not browser"
+
+  # No language model runs here. The published results were made on a graphics card, and this checks that they still
+  # belong to this code, that the case files are the ones that were labelled, and that no false claim is newly approved.
+  results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install -e .
+      - run: python benchmark/build.py --check
+      - run: python benchmark/external.py --check
+      - run: proofline report --check
+      - run: proofline gate
+
+  browsers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: pyproject.toml }
+      - uses: actions/setup-node@v7
+        with: { node-version: "24", cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: pip install -e ".[server,forms,dev]"
+      - run: playwright install --with-deps chromium firefox
+      - run: npm ci
+        working-directory: web
+      - run: npm run typecheck
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: pytest -m browser
+
+  # The tool calls are checked by a Python port of a C# validator. Both answer to the same recorded verdicts.
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { repository: SnehPatel21/keel, ref: 98592e1d5561cae4c4d1e3d0e6770b8fc5b87687, path: .keel }
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: "10.0.x" }
+      - run: dotnet test tests/keel-dotnet
+      - run: python tools/keel-fixture/record.py --check
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t proofline .
+      - run: docker run -d --name proofline -p 127.0.0.1:8000:8000 proofline
+      - run: curl --retry 30 --retry-delay 1 --retry-all-errors -fsS http://127.0.0.1:8000/health
+      - name: The site, a check and the refusal of a false claim
+        run: |
+          curl -fsS http://127.0.0.1:8000/break/ | grep -q "<html"
+          curl -fsS http://127.0.0.1:8000/verify -H "content-type: application/json" \
+            -d '{"proposal": "Cut load time by 60%.", "evidence": {"notes": "Cut load time from 5 seconds to 3 seconds."}}' | grep -q '"verdict":"contradicted"'
+      - if: failure()
+        run: docker logs proofline

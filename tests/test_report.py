@@ -1,0 +1,70 @@
+import json
+
+import pytest
+
+from proofline import report
+from proofline.stats import score
+
+ANSWERS = [{"id": f"c{i}", "family": f"resume/f{i // 2}", "phenomenon": "count", "verdict": v} for i, v in enumerate(["supported", "contradicted", "supported", "insufficient"])]
+
+
+@pytest.fixture
+def publish(tmp_path, monkeypatch):
+    """Writes a run file with the verdicts given for the four cases above."""
+    monkeypatch.setattr(report, "ROOT", tmp_path)
+
+    def write(version, split, approach, *verdicts, trial=1, ms=1500, tokens=100):
+        rows = {a["id"]: {"verdict": v, "error": None if v != "failed" else "timeout", "latency_ms": ms, "usage": {"prompt": tokens, "completion": 0}, "claims": []} for a, v in zip(ANSWERS, verdicts, strict=True)}
+        for row in rows.values():
+            row["verdict"] = "insufficient" if row["error"] else row["verdict"]
+        path = tmp_path / f"runs/{version}/{split}-{approach}-t{trial}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"split": split, "approach": approach, "commit": "abcdef1234", "models": ["ollama/some-model"], "score": score(ANSWERS, rows), "rows": rows}), "utf-8")
+    return write
+
+
+def test_the_tables_hold_the_counts_of_the_run_files(publish):
+    publish("v0.2", "probe2", "C", "supported", "contradicted", "insufficient", "contradicted")
+    publish("v0.2", "probe2", "B", "supported", "supported", "supported", "failed")
+    text = report.compose()
+    [ours] = [line for line in text.splitlines() if line.startswith("| **Proofline v0.2** ")]
+    assert ours.strip("| ").split(" | ")[1:] == ["2/4", "0/2 (0% to 66%)", "1/2 (9% to 91%)", "1/2", "0/4", "1.5 s / 1.5 s", "10,000"]
+    assert "refused 2 false claims here, and for 1 of them" in text
+    [prompt] = [line for line in text.splitlines() if line.startswith("| One careful prompt |") and "95%" not in line and " s / " in line]
+    assert [prompt.split(" | ")[i] for i in (1, 5)] == ["2/4", "1/4"]       # the failed answer is wrong, though its placeholder says "insufficient"
+    assert "commit `abcdef1`" in text and "`ollama/some-model`" in text
+
+
+def test_a_target_is_met_only_when_every_fresh_set_meets_it(publish):
+    publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", "insufficient")
+    assert "| True claims kept: 90% | 2/2 (fresh pairs, second set) | yes |" in report.targets()
+    publish("v0.2", "vitaminc", "C", "insufficient", "contradicted", "supported", "insufficient")
+    row = next(line for line in report.targets().splitlines() if line.startswith("| True claims kept"))
+    assert row.endswith("| partly |") and "1/2 (claims by other people)" in row
+
+
+def test_what_nobody_measured_says_so(publish):
+    text = report.compose()
+    assert text.count("N/A") >= 6 and "0 checked by a second person | **no**" in text
+    assert text.count("Not run.") == 3
+    assert "100%" not in text
+
+
+def test_an_older_baseline_stands_in_only_where_nothing_changed(publish):
+    publish("v0.1", "probe", "B", "supported", "contradicted", "supported", "insufficient")
+    publish("v0.1", "probe", "C", "supported", "contradicted", "supported", "insufficient")
+    assert report.run("v0.2", "probe", "B") and not report.run("v0.2", "probe", "C")
+
+
+def test_repeats_show_every_count_and_how_many_cases_moved(publish):
+    for trial, last in enumerate(("insufficient", "supported", "insufficient"), 1):
+        publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", last, trial=trial)
+    assert "| 4, 3, 4 | 0, 1, 0 | 1 |" in report.stability()
+
+
+def test_only_the_marked_part_of_the_readme_is_replaced(publish):
+    readme = f"# Title\n{report.START}\nold\n{report.END}\nThe rest \\1 stays.\n"
+    once = report.with_results(readme)
+    assert "old" not in once and once.startswith("# Title\n") and once.endswith("The rest \\1 stays.\n") and report.with_results(once) == once
+    with pytest.raises(ValueError, match="needs the lines"):
+        report.with_results("# Title\n")
