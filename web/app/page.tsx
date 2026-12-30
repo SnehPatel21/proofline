@@ -1,0 +1,71 @@
+import Link from "next/link";
+import { GuessFirst } from "@/components/GuessFirst";
+import { Results, type Board, type Line } from "@/components/Results";
+import { Scroll } from "@/components/Scroll";
+import { allCases, allRuns, currentRow, run, SPLITS } from "@/lib/data";
+import type { Run } from "@/lib/types";
+import { phenomenon } from "@/lib/words";
+
+/** Chosen because each one fooled at least one of the systems compared here. */
+const FRONT_PAGE = ["resume/dashboard-and-backend", "resume/runs-vs-scenarios", "resume/caching-by-to", "resume/estimate-not-actual", "resume/grant-with-lea"];
+
+const SYSTEMS: { version: string; approach: string; name: string; main?: boolean }[] = [
+  { version: "v0.2", approach: "C", name: "Proofline v0.2", main: true },
+  { version: "v0.1", approach: "C", name: "Proofline v0.1" },
+  { version: "v0.2", approach: "C-reader-only", name: "Grounding model alone" },
+  { version: "v0.2", approach: "C-rules-only", name: "Typed checks alone" },
+  { version: "v0.2", approach: "C-general-reader", name: "Proofline with a general 4B model" },
+  { version: "v0.2", approach: "B", name: "One careful prompt" },
+  { version: "v0.2", approach: "A", name: "Citation exists" },
+];
+
+function line(first: Run, name: string, main?: boolean): Line {
+  const repeats = allRuns().filter((r) => r.version === first.version && r.split === first.split && r.approach === first.approach);
+  const s = first.score;
+  return {
+    key: `${first.version}-${first.approach}`, name, main, correct: s.correct, unsafe: s.false_approvals, kept: s.supported_retained, pairs: s.pairs_correct, invalid: s.invalid_responses,
+    p50: s.latency_ms.p50, p95: s.latency_ms.p95, tokens: s.tokens.prompt + s.tokens.completion, cases: s.cases, trials: repeats.length,
+    stable: repeats.length > 1 ? repeats.map((r) => r.score.correct.count).join(", ") : "one run",
+  };
+}
+
+export default function Home() {
+  const boards: Board[] = SPLITS.map(({ key, name, note }) => ({
+    key, name, note,
+    lines: SYSTEMS.flatMap((s) => {
+      const found = run(s.version, key, s.approach) ?? run("v0.1", key, s.approach);
+      return found && (found.version === s.version || ["A", "B"].includes(s.approach)) ? [line(found, s.name, s.main)] : [];
+    }),
+  })).filter((b) => b.lines.length > 1);
+  const guesses = FRONT_PAGE.flatMap((family) => {
+    const item = [...allCases().values()].filter((c) => c.family === family).sort((a, b) => a.id.localeCompare(b.id))[0];
+    const found = item && currentRow(item.id);
+    return found ? [{ item, row: found.row, pair: item.pair ? allCases().get(item.pair) : undefined }] : [];
+  });
+  const current = run("v0.2", boards[0]!.key, "C") ?? run("v0.1", boards[0]!.key, "C")!;
+  const kinds = Object.entries(current.score.by_phenomenon).sort((a, b) => (a[1].rate ?? 0) - (b[1].rate ?? 0) || b[1].of - a[1].of);
+  return (
+    <div className="stack-lg">
+      <section className="stack">
+        <h1>Can an AI prove that everything it says is true?</h1>
+        <p className="lede">Proofline checks each claim and each tool call against its sources. It approves only what it can point to. Try it yourself before you see what it said.</p>
+      </section>
+      <section className="panel" aria-label="Guess before the machine does"><GuessFirst items={guesses} /></section>
+      <section className="stack">
+        <h2>How well does it work?</h2>
+        <Results boards={boards} />
+        <p className="note">Everything runs on one desktop graphics card with open models, so 100 checks cost nothing in fees. <Link href="/compare/">Compare any two runs case by case</Link>, or read <Link href="/failures/">what went wrong and why</Link>.</p>
+      </section>
+      <section className="stack">
+        <h2>Which kinds of mistake does it catch?</h2>
+        <Scroll label="Results by kind of mistake">
+          <table>
+            <caption>Proofline {current.version}, {boards[0]!.name.toLowerCase()}. The weakest kinds come first.</caption>
+            <thead><tr><th scope="col">Kind</th><th scope="col" className="num">Right verdict</th><th scope="col" className="num">Share</th></tr></thead>
+            <tbody>{kinds.map(([kind, r]) => <tr key={kind}><td>{phenomenon(kind)}</td><td className="num">{r.count}/{r.of}</td><td className="num">{Math.round((r.rate ?? 0) * 100)}%</td></tr>)}</tbody>
+          </table>
+        </Scroll>
+      </section>
+    </div>
+  );
+}

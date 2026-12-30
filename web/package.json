@@ -1,0 +1,28 @@
+{
+  "name": "proofline-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-engine": "node scripts/prepare.mjs",
+    "dev": "npm run prepare-engine && next dev",
+    "build": "npm run prepare-engine && next build && node scripts/finish.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-serif": "^6.0.1",
+    "next": "^16.5.3",
+    "pyodide": "^314.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "typescript": "^7.1.2"
+  }
+}
