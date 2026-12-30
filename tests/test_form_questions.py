@@ -1,8 +1,10 @@
-"""Understanding a field, without a browser."""
+"""Understanding a field, and what goes into a trace, without a browser."""
 import json
+from pathlib import PurePosixPath, PureWindowsPath
 
 import pytest
 
+from proofline.forms.evaluate import without_folder
 from proofline.forms.profile import Profile
 from proofline.forms.questions import ASK, FILL, LEAVE, PROTECTED, Field, understand
 from proofline.runner import ROOT
@@ -80,3 +82,13 @@ def test_a_fact_without_a_genuine_quote_is_refused():
     data["employment"][0]["quote"] = "worked full-time for ten years"
     with pytest.raises(ValueError, match="Not in letter"):
         Profile.from_dict(data)
+
+
+@pytest.mark.parametrize(("root", "address", "path", "left"), [
+    (PureWindowsPath("D:/my files/proofline"), "file:///D:/my%20files/proofline/starter/form.html", r"D:\\my files\\proofline\\tests", r".\\tests"),
+    (PurePosixPath("/home/me/proofline"), "file:///home/me/proofline/starter/form.html", "/home/me/proofline/tests", "./tests"),
+])
+def test_the_folder_is_cut_from_addresses_and_from_paths(root, address, path, left):
+    body = json.dumps({"url": "ADDRESS", "file": "PATH"}).replace("ADDRESS", address).replace("PATH", path)
+    cut = without_folder(body.encode(), root).decode()
+    assert json.loads(cut) == {"url": "file:///proofline/starter/form.html", "file": json.loads(f'"{left}"')}

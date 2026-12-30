@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse
 import json
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePath
 from typing import TYPE_CHECKING, Any
 
 from ..runner import ROOT, provenance
@@ -47,18 +47,22 @@ def frames(page: Page, folder: Path | None, name: str) -> tuple[list[str], Any]:
     return taken, take
 
 
+def without_folder(body: bytes, root: PurePath) -> bytes:
+    """Addresses first. On Linux an address contains the plain path, and replacing that one first would leave a broken address."""
+    for path, short in ((root.as_uri(), "file:///proofline"), (json.dumps(str(root))[1:-1], ".")):
+        body = body.replace(path.encode(), short.encode())
+    return body
+
+
 def save_trace(context: Any, target: Path) -> None:
     """Playwright writes full paths into a trace, and those say how somebody names their folders. Only the part inside the project stays."""
     target.parent.mkdir(parents=True, exist_ok=True)
     context.tracing.stop(path=target)
-    private = [(json.dumps(str(ROOT))[1:-1].encode(), b"."), (ROOT.as_uri().encode(), b"file:///proofline")]
     with zipfile.ZipFile(target) as written:
         entries = [(name, written.read(name)) for name in written.namelist()]
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as cleaned:
         for name, body in entries:
-            for path, short in private:
-                body = body.replace(path, short)
-            cleaned.writestr(name, body)
+            cleaned.writestr(name, without_folder(body, ROOT))
 
 
 def score_form(expected: dict[str, str | None], report: dict[str, Any]) -> dict[str, Any]:
