@@ -3,6 +3,7 @@ import json
 from fakes import broken, session
 from proofline.engine import verify
 from proofline.rewrite import ACCEPT, ASK, REPAIRED, Rewriter, additions, show_sources, specifics_gained
+from proofline.rewrite_eval import evaluate, shown
 
 EVIDENCE = {
     "e1": "Built a stock counter in Python for the college lab. It tracks 120 items and is used by 6 students.",
@@ -71,6 +72,13 @@ def test_copying_the_line_or_inventing_details_earns_nothing():
     assert specifics_gained(LINE, LINE, decide(LINE)) == 0
     lie = "Built a stock counter in Python that tracks 900 items."
     assert specifics_gained(LINE, lie, decide(lie)) == 0
+
+
+def test_direct_style_is_judged_on_what_it_would_show():
+    result = evaluate(session(model([TRUE, FALSE], fixed=TRUE)), progress=False)
+    direct = result["rows"]["direct"][0]
+    assert shown("direct", direct["versions"][1], direct["original"]) == FALSE
+    assert result["usefulness"] is None and result["summary"]["direct"]["versions"] == 24
 
 
 def test_result_is_plain_json():

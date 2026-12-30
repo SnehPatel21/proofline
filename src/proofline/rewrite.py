@@ -93,8 +93,8 @@ def specifics_gained(original: str, text: str, decision: Decision) -> int:
 
 
 class Rewriter:
-    def __init__(self, session: Session, seed: int = 1, style: str = "rewrite-v1", check: bool = True) -> None:
-        self.session, self.seed, self.style, self.check = session, seed, style, check
+    def __init__(self, session: Session, seed: int = 1, style: str = "rewrite-v1", repairs: bool = True) -> None:
+        self.session, self.seed, self.style, self.repairs = session, seed, style, repairs
 
     def verify(self, text: str, evidence: dict[str, str], citations: list[str]) -> Decision:
         return verify({"proposal": text, "evidence": evidence, "citations": citations, "domain": "resume"}, SemanticJudge(self.session, self.seed))
@@ -123,7 +123,9 @@ class Rewriter:
         problems = [asdict(c) for c in decision.claims if c.verdict != SUPPORTED]
         status, first = ACCEPT, None
         if decision.verdict != SUPPORTED:
-            first, status = text, ASK
+            status = ASK
+        if status == ASK and self.repairs:
+            first = text
             try:
                 fixed = self.repair(text, decision, evidence, cited)
                 second = self.verify(fixed, evidence, cited)

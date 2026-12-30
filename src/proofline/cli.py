@@ -1,4 +1,4 @@
-"""proofline run | diff | keel | check | serve | export"""
+"""proofline check | run | diff | keel | rewrite | serve"""
 from __future__ import annotations
 
 import argparse
@@ -88,10 +88,26 @@ def cmd_keel(args: argparse.Namespace) -> int:
               f" {old['cases_without_expected_arguments']} cases have none to check")
     s = result["answer_summary"]
     print(f"\nSentences about results: {s['false_sentences']} of {s['sentences']} were false. Caught {show_rate(s['false_caught'])}. True ones kept {show_rate(s['true_kept'])}")
-    if args.out:
-        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
+    write_json(args.out, result)
     return 0
+
+
+def cmd_rewrite(args: argparse.Namespace) -> int:
+    from .rewrite_eval import evaluate
+    result = evaluate(Session(make_provider(args.model, args.base_url), max_calls=args.max_calls, replay=not args.fresh), args.seed)
+    for style, s in result["summary"].items():
+        print(f"\n{style}: {s['versions']} versions of {result['lines']} lines, {s['errors']} errors")
+        for key in ("passed_first_check", "repaired", "asked", "changed_the_line"):
+            print(f"  {key.replace('_', ' '):24} {show_rate(s[key])}")
+        print(f"  verified details added   {s['verified_details_added']}")
+    write_json(args.out, result)
+    return 0
+
+
+def write_json(target: str | None, result: dict[str, Any]) -> None:
+    if target:
+        Path(target).parent.mkdir(parents=True, exist_ok=True)
+        Path(target).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
 
 
 def cmd_serve(args: argparse.Namespace) -> int:
@@ -143,6 +159,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out")
     model_flags(p)
     p.set_defaults(run=cmd_keel)
+
+    p = commands.add_parser("rewrite", help="compare direct rewriting with the checked pipeline")
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--max-calls", type=int, default=400)
+    p.add_argument("--fresh", action="store_true")
+    p.add_argument("--out")
+    model_flags(p)
+    p.set_defaults(run=cmd_rewrite)
 
     p = commands.add_parser("serve", help="start the HTTP interface")
     p.add_argument("--host", default="127.0.0.1")
