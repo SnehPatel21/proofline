@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import zipfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -46,6 +47,20 @@ def frames(page: Page, folder: Path | None, name: str) -> tuple[list[str], Any]:
     return taken, take
 
 
+def save_trace(context: Any, target: Path) -> None:
+    """Playwright writes full paths into a trace, and those say how somebody names their folders. Only the part inside the project stays."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    context.tracing.stop(path=target)
+    private = [(json.dumps(str(ROOT))[1:-1].encode(), b"."), (ROOT.as_uri().encode(), b"file:///proofline")]
+    with zipfile.ZipFile(target) as written:
+        entries = [(name, written.read(name)) for name in written.namelist()]
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as cleaned:
+        for name, body in entries:
+            for path, short in private:
+                body = body.replace(path, short)
+            cleaned.writestr(name, body)
+
+
 def score_form(expected: dict[str, str | None], report: dict[str, Any]) -> dict[str, Any]:
     outcomes = {o["title"]: o for o in report["outcomes"].values()}
     answerable = {k: v for k, v in expected.items() if v is not None}
@@ -79,8 +94,7 @@ def evaluate(browsers: list[str], replay: Path | None = None, traces: Path | Non
                 shots, take = frames(page, replay if record else None, slug(form, name, "assistant"))
                 report = complete(page, url_of(form), profile, frame=take).to_dict()
                 if trace:
-                    trace.mkdir(parents=True, exist_ok=True)
-                    context.tracing.stop(path=trace / f"{slug(form, name, 'assistant')}.zip")
+                    save_trace(context, trace / f"{slug(form, name, 'assistant')}.zip")
                 context.close()
                 for step, shot in zip(report["steps"], shots, strict=False):
                     step["frame"] = shot
@@ -117,8 +131,7 @@ def record_naive(browser: Any, name: str, want: dict[str, str | None], replay: P
             steps[-1]["frame"] = shots[-1]
     preview = naive_fill(page, url_of(NAIVE), log)
     if traces:
-        traces.mkdir(parents=True, exist_ok=True)
-        context.tracing.stop(path=traces / f"{slug(NAIVE, name, 'naive')}.zip")
+        save_trace(context, traces / f"{slug(NAIVE, name, 'naive')}.zip")
     context.close()
     shown = {"Full name": preview.get("fullName", ""), "Full-time experience in months": preview.get("months", ""),
              "Completed years of full-time experience": preview.get("years", "")}

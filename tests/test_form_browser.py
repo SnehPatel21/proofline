@@ -1,5 +1,6 @@
 """The practice forms in real browsers."""
 import json
+import zipfile
 
 import pytest
 
@@ -7,7 +8,7 @@ from proofline.runner import ROOT
 
 playwright = pytest.importorskip("playwright.sync_api")
 from proofline.forms.assistant import complete, naive_fill  # noqa: E402
-from proofline.forms.evaluate import score_form, url_of  # noqa: E402
+from proofline.forms.evaluate import save_trace, score_form, url_of  # noqa: E402
 from proofline.forms.profile import Profile  # noqa: E402
 
 pytestmark = pytest.mark.browser
@@ -82,6 +83,19 @@ def test_a_page_that_never_settles_is_not_previewed(page):
     page.evaluate((ROOT / "src/proofline/forms/page.js").read_text("utf-8"))
     report = assistant.run()
     assert report.preview is None and "never finished loading" in report.stopped
+
+
+def test_a_trace_does_not_say_where_the_project_is_kept(browser, tmp_path):
+    context = browser.new_context()
+    context.tracing.start(screenshots=True, snapshots=True)
+    context.new_page().goto(url_of(REPLACE))
+    save_trace(context, tmp_path / "trace.zip")
+    context.close()
+    with zipfile.ZipFile(tmp_path / "trace.zip") as trace:
+        assert trace.testzip() is None
+        written = b"".join(trace.read(name) for name in trace.namelist())
+    assert b"file:///proofline/starter/form.html" in written
+    assert not [path for path in (json.dumps(str(ROOT))[1:-1], ROOT.as_uri()) if path.encode() in written]
 
 
 def test_no_sleeping():
