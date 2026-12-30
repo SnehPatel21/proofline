@@ -78,7 +78,7 @@ def results(split: str, systems: list[tuple[str, str, str]]) -> str:
             s = r["score"]
             tokens = sum(s["tokens"].values())
             rows.append([name, cell(s["correct"]), cell(s["false_approvals"], True), cell(s["supported_retained"], True), cell(s["pairs_correct"]), cell(s["sent_to_review"]), cell(s["invalid_responses"]),
-                         f"{seconds(s['latency_ms']['p50'])} / {seconds(s['latency_ms']['p95'])}", f"{tokens / s['cases'] * 100:,.0f}"])
+                         f"{seconds(s['latency_ms']['p50'])} / {seconds(s['latency_ms']['p95'])}", f"{int(tokens / s['cases'] * 100 + 0.5):,}"])
     return table(["System", "Right verdict", "False claims approved (95% interval)", "True claims kept (95% interval)", "Both halves of a pair", "Not approved", "No usable answer", "Median / 95th percentile", "Tokens per 100 checks"], rows)
 
 
@@ -104,18 +104,22 @@ def head_to_head(one: list[bool], other: list[bool]) -> dict[str, Any]:
     return {"only_first": first, "only_second": second, "chance": min(1.0, 2 * sum(comb(n, j) for j in range(min(first, second) + 1)) / 2 ** n)}
 
 
+def duel(split: str, approach: str, only: str | None = None) -> dict[str, Any] | None:
+    """Proofline against another system on one set, or on its claims with one label."""
+    ours, other, labels = run(CURRENT, split, "C"), run(CURRENT, split, approach), ROOT / f"benchmark/answers.{split}.jsonl"
+    if not ours or not other or not labels.exists():
+        return None
+    cases = [a for a in read_jsonl(labels) if only in (None, a["verdict"])]
+    return head_to_head(*([r["rows"][a["id"]]["verdict"] == a["verdict"] and not r["rows"][a["id"]].get("error") for a in cases] for r in (ours, other)))
+
+
 def case_by_case(split: str) -> str:
     """Is a lead more than luck? All systems saw the same cases, so two of them can be compared where only one was right."""
-    ours, labels = run(CURRENT, split, "C"), ROOT / f"benchmark/answers.{split}.jsonl"
-    if not ours or not labels.exists():
-        return ""
-    answers, rows = read_jsonl(labels), []
+    rows = []
     for approach, name in (("C-reader-only", READER), ("B", PROMPT)):
-        if not (other := run(CURRENT, split, approach)):
-            continue
-        for which, cases in (("all", answers), ("true", [a for a in answers if a["verdict"] == SUPPORTED])):
-            found = head_to_head(*([r["rows"][a["id"]]["verdict"] == a["verdict"] and not r["rows"][a["id"]].get("error") for a in cases] for r in (ours, other)))
-            rows.append([name, which, str(found["only_first"]), str(found["only_second"]), "< 1%" if found["chance"] < 0.01 else f"{found['chance']:.0%}"])
+        for which, only in (("all", None), ("true", SUPPORTED)):
+            if found := duel(split, approach, only):
+                rows.append([name, which, str(found["only_first"]), str(found["only_second"]), "< 1%" if found["chance"] < 0.01 else f"{found['chance']:.0%}"])
     return table(["Proofline v0.2 against", "Claims", "Only Proofline right", "Only the other right", "Chance"], rows, 2) if rows else ""
 
 

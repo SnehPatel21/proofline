@@ -24,10 +24,11 @@ sets that no version had seen. Other people wrote and labelled the second:
 <!-- results: written by `proofline report` -->
 |  | Fresh pairs, second set: right verdict | false approved | true kept | Claims by other people: right verdict | false approved | true kept |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proofline v0.2** | N/A | N/A | N/A | N/A | N/A | N/A |
-| Proofline v0.1 | N/A | N/A | N/A | N/A | N/A | N/A |
-| One careful prompt | N/A | N/A | N/A | N/A | N/A | N/A |
-| Citation exists | N/A | N/A | N/A | N/A | N/A | N/A |
+| **Proofline v0.2** | 66/80 | 2/41 | 34/39 | 160/200 | 8/100 | 84/100 |
+| Grounding model alone (8B) | 62/80 | 5/41 | 30/39 | 163/200 | 7/100 | 85/100 |
+| Proofline v0.1 | 48/80 | 12/41 | 27/39 | N/A | N/A | N/A |
+| One careful prompt (4B model) | 62/80 | 1/41 | 27/39 | 147/200 | 10/100 | 71/100 |
+| Citation exists | 39/80 | 41/41 | 39/39 | 100/200 | 100/100 | 100/100 |
 <!-- /results -->
 
 N/A: version 0.1 knew only résumé lines and plant tools.
@@ -36,8 +37,8 @@ N/A: version 0.1 knew only résumé lines and plant tools.
 - **It keeps more true claims than the single prompt.** On the larger set that is more than luck. Its lead in right
   verdicts may still be luck.
 - **Most of the gain comes from the grounding model, and little from the checks around it.** On claims by other people
-  the model does as well alone. On the pairs the checks and the extra questions stopped 3 of its 5 false approvals, and
-  80 cases are too few to be sure of that.
+  the model does as well alone. On the pairs there were 2 false approvals with the checks and extra questions and 5
+  without, and 80 cases are too few to be sure of that.
 - **It misses its own targets**: both halves right in 85% of the pairs, 90% of true claims kept, and no false approval.
 
 The [benchmark report](docs/REPORT.md) has the intervals, the repeats, the timings and what each part contributes. The

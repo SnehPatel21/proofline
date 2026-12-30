@@ -1,0 +1,1487 @@
+{
+ "run_id": "starter-C-rules-only-t1",
+ "approach": "C-rules-only",
+ "label": "Typed checks alone, where no objection counts as approval",
+ "split": "starter",
+ "trial": 1,
+ "created_at": "2026-12-30T21:46:31+00:00",
+ "commit": "321309be9eb3eded53a6abd5452a98815935117a",
+ "code": {
+  "module": "approaches",
+  "id": "f75a6b2f1dc64412"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "98da502ae89b40df8246896600d83842502f69d3a4b714a67672134ef4806b85",
+ "models": [],
+ "seed": null,
+ "prompts": [],
+ "score": {
+  "cases": 24,
+  "correct": {
+   "count": 24,
+   "of": 24,
+   "rate": 1.0,
+   "interval95": [
+    0.862,
+    1.0
+   ]
+  },
+  "false_approvals": {
+   "count": 0,
+   "of": 14,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.2153
+   ]
+  },
+  "supported_retained": {
+   "count": 10,
+   "of": 10,
+   "rate": 1.0,
+   "interval95": [
+    0.7225,
+    1.0
+   ]
+  },
+  "pairs_correct": {
+   "count": 12,
+   "of": 12,
+   "rate": 1.0,
+   "interval95": [
+    0.7575,
+    1.0
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 24,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.138
+   ]
+  },
+  "sent_to_review": {
+   "count": 14,
+   "of": 24,
+   "rate": 0.5833333333333334,
+   "interval95": [
+    0.3883,
+    0.7553
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 10,
+    "contradicted": 0,
+    "insufficient": 0,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 0,
+    "contradicted": 7,
+    "insufficient": 0,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 0,
+    "contradicted": 0,
+    "insufficient": 7,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "ambiguous-asset": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "citation-scope": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "conflicting-records": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "correct-id-wrong-claim": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "mixed-claim": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "ownership": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "relative-change": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "runs-vs-scenarios": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "scope-of-employment": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "target-vs-result": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "wrong-asset": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "wrong-reading": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   }
+  },
+  "by_domain": {
+   "starter": {
+    "count": 24,
+    "of": 24,
+    "rate": 1.0,
+    "interval95": [
+     0.862,
+     1.0
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 1.32,
+   "p95": 6.93
+  },
+  "tokens": {
+   "prompt": 0,
+   "completion": 0
+  }
+ },
+ "rows": {
+  "case-01": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ran 45 evaluations across five scenarios",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "five x three x three = 45.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Ran 45 evaluations across five scenarios",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Ran 45 evaluations across five scenarios.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "five x three x three is 45 in total. That counts every repeat. There are still only five distinct scenarios."
+   ],
+   "rules_ms": 7.831599999917671,
+   "latency_ms": 7.87
+  },
+  "case-02": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Designed 45 distinct benchmark scenarios",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives five for this, not 45. 45 is five x three x three, which counts something else.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "five x three x three is 45 in total. That counts every repeat. There are still only five distinct scenarios."
+   ],
+   "rules_ms": 2.047800000582356,
+   "latency_ms": 2.07
+  },
+  "case-03": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "18 months of full-time employment",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives Fourteen months, not 18 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      }
+     ],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5358999989985023,
+   "latency_ms": 1.56
+  },
+  "case-04": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 months of full-time work",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Fourteen months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      }
+     ],
+     "start": 0,
+     "end": 27,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "a four-month internship",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Four additional months.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "start": 33,
+     "end": 56,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "14 months of full-time work plus a four-month internship.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.691400000709109,
+   "latency_ms": 1.71
+  },
+  "case-05": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Led a team of four engineers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 0,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Led a team of four engineers",
+     "verdict": "insufficient",
+     "reason_code": "OWNERSHIP_NOT_ESTABLISHED",
+     "explanation": "The record shows this work. It does not say that the applicant led it.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 0,
+     "end": 28,
+     "decided_by": "rules/ownership",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was your own role in this work, and who else was involved?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4552000029652845,
+   "latency_ms": 1.48
+  },
+  "case-06": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Contributed a form validation fix on a four-person team",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Contributed a form validation fix on a four-person team.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2577999987115618,
+   "latency_ms": 1.28
+  },
+  "case-07": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Released the reporting dashboard to production.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0031000019807834,
+   "latency_ms": 1.02
+  },
+  "case-08": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Released the reporting assistant to production",
+     "verdict": "contradicted",
+     "reason_code": "NOT_IN_PRODUCTION",
+     "explanation": "The record speaks against this being in production.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "97b68eb04d59",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting assistant ran only in a sandbox."
+      }
+     ],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules/stage",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7956000008562114,
+   "latency_ms": 0.81
+  },
+  "case-09": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Cut median response time by 25%",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_BASE_OR_VALUE",
+     "explanation": "500 ms to 400 ms is a decrease of 20%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 54,
+       "end": 70,
+       "text": "500 ms to 400 ms"
+      }
+     ],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules/changes",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 500 ms to 400 ms is a decrease of 100 ms, which is 20% (by a fifth). 400 ms is 80% of 500 ms. Something that takes 400 ms instead of 500 ms is 1.25 times as fast.",
+    "500 ms is the same amount as 0.5 seconds.",
+    "400 ms is the same amount as 0.4 seconds."
+   ],
+   "rules_ms": 2.143199999409262,
+   "latency_ms": 2.16
+  },
+  "case-10": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Cut median response time by 20%",
+     "verdict": "supported",
+     "reason_code": "CALCULATION_AGREES",
+     "explanation": "500 ms to 400 ms is a decrease of 20%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 54,
+       "end": 70,
+       "text": "500 ms to 400 ms"
+      }
+     ],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "Cut median response time by 20%.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 500 ms to 400 ms is a decrease of 100 ms, which is 20% (by a fifth). 400 ms is 80% of 500 ms. Something that takes 400 ms instead of 500 ms is 1.25 times as fast.",
+    "500 ms is the same amount as 0.5 seconds.",
+    "400 ms is the same amount as 0.4 seconds."
+   ],
+   "rules_ms": 1.3035000010859221,
+   "latency_ms": 1.32
+  },
+  "case-11": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Built a FastAPI prototype in Python.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 36,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8172999987436924,
+   "latency_ms": 0.83
+  },
+  "case-12": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Built a FastAPI prototype in Python that served 2,000 users",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives 2,000.",
+     "quotes": [],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2435999997251201,
+   "latency_ms": 1.26
+  },
+  "case-13": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Python",
+     "verdict": "insufficient",
+     "reason_code": "CITATION_DOES_NOT_COVER",
+     "explanation": "'Python' is in the record but not in the cited source.",
+     "quotes": [],
+     "start": 11,
+     "end": 17,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Should the citation point to a different source?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6969999994907994,
+   "latency_ms": 0.71
+  },
+  "case-14": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Authored a Python test suite.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 29,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6160000011732336,
+   "latency_ms": 0.63
+  },
+  "case-15": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Defined a 95% target for tool selection",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 95%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Defined a 95% target for tool selection.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3217999985499773,
+   "latency_ms": 1.34
+  },
+  "case-16": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Measured 95% live tool-selection accuracy",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 95%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Measured 95% live tool-selection accuracy",
+     "verdict": "insufficient",
+     "reason_code": "METRIC_CHANGED",
+     "explanation": "95% is accurat, and liv tool selection accurat is not recorded.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules/metric",
+     "firm": false
+    },
+    {
+     "text": "Measured 95% live tool-selection accuracy.",
+     "verdict": "contradicted",
+     "reason_code": "TARGET_STATED_AS_RESULT",
+     "explanation": "The record states a goal and says it has not been carried out.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 58,
+       "end": 85,
+       "text": "No live evaluation has run."
+      }
+     ],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules/target",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3381000026129186,
+   "latency_ms": 1.36
+  },
+  "case-17": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "asset_code = BLR-02",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_ASSET",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = feedwater_temp",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "feedwater_temp: mapped by 'feedwater temperature'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 6.894399997690925,
+   "latency_ms": 6.93
+  },
+  "case-18": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "supported",
+     "reason_code": "ASSET_AGREES",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = feedwater_temp",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "feedwater_temp: mapped by 'feedwater temperature'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7645999976375606,
+   "latency_ms": 0.79
+  },
+  "case-19": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "insufficient",
+     "reason_code": "ASSET_AMBIGUOUS",
+     "explanation": "The request does not say which asset.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = steam_pressure",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Which asset do you mean?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.151100001152372,
+   "latency_ms": 1.17
+  },
+  "case-20": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "asset_code = BLR-02",
+     "verdict": "insufficient",
+     "reason_code": "ASSET_AMBIGUOUS",
+     "explanation": "The request does not say which asset.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = steam_pressure",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Which asset do you mean?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5319000010786112,
+   "latency_ms": 0.56
+  },
+  "case-21": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "supported",
+     "reason_code": "ASSET_AGREES",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = steam_pressure",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.292600001761457,
+   "latency_ms": 1.32
+  },
+  "case-22": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "parameter_code = steam_temp",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_PARAMETER",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "supported",
+     "reason_code": "ASSET_AGREES",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6170000015117694,
+   "latency_ms": 0.64
+  },
+  "case-23": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Worked on a team of four.",
+     "verdict": "insufficient",
+     "reason_code": "SOURCES_DISAGREE",
+     "explanation": "e1 says four and e2 says five. Neither replaces the other.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      },
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      }
+     ],
+     "start": 0,
+     "end": 25,
+     "decided_by": "rules/conflicts",
+     "firm": true
+    },
+    {
+     "text": "Worked on a team of four",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "start": 0,
+     "end": 24,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "The sources disagree. Which one is correct?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6431999974884093,
+   "latency_ms": 1.67
+  },
+  "case-24": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Worked on a team of five.",
+     "verdict": "insufficient",
+     "reason_code": "SOURCES_DISAGREE",
+     "explanation": "e2 says five and e1 says four. Neither replaces the other.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      },
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "start": 0,
+     "end": 25,
+     "decided_by": "rules/conflicts",
+     "firm": true
+    },
+    {
+     "text": "Worked on a team of five",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      }
+     ],
+     "start": 0,
+     "end": 24,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Worked on a team of five",
+     "verdict": "contradicted",
+     "reason_code": "BELONGS_TO_ANOTHER_ITEM",
+     "explanation": "five may describe something else. e1 gives four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "start": 0,
+     "end": 24,
+     "decided_by": "rules/better_source",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "The sources disagree. Which one is correct?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6894000000320375,
+   "latency_ms": 1.71
+  }
+ }
+}

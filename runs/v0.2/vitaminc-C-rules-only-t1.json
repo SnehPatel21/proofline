@@ -1,0 +1,7014 @@
+{
+ "run_id": "vitaminc-C-rules-only-t1",
+ "approach": "C-rules-only",
+ "label": "Typed checks alone, where no objection counts as approval",
+ "split": "vitaminc",
+ "trial": 1,
+ "created_at": "2026-12-30T21:30:26+00:00",
+ "commit": "321309be9eb3eded53a6abd5452a98815935117a",
+ "code": {
+  "module": "approaches",
+  "id": "f75a6b2f1dc64412"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "33b8dfa95e8c7836c67bb88ff020d347b096769c3e655f9111b1127caf2aef54",
+ "models": [],
+ "seed": null,
+ "prompts": [],
+ "score": {
+  "cases": 200,
+  "correct": {
+   "count": 114,
+   "of": 200,
+   "rate": 0.57,
+   "interval95": [
+    0.5007,
+    0.6367
+   ]
+  },
+  "false_approvals": {
+   "count": 68,
+   "of": 100,
+   "rate": 0.68,
+   "interval95": [
+    0.5834,
+    0.7633
+   ]
+  },
+  "supported_retained": {
+   "count": 94,
+   "of": 100,
+   "rate": 0.94,
+   "interval95": [
+    0.8752,
+    0.9722
+   ]
+  },
+  "pairs_correct": {
+   "count": 18,
+   "of": 100,
+   "rate": 0.18,
+   "interval95": [
+    0.117,
+    0.2667
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 200,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0188
+   ]
+  },
+  "sent_to_review": {
+   "count": 38,
+   "of": 200,
+   "rate": 0.19,
+   "interval95": [
+    0.1417,
+    0.25
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 94,
+    "contradicted": 3,
+    "insufficient": 3,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 34,
+    "contradicted": 15,
+    "insufficient": 9,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 34,
+    "contradicted": 3,
+    "insufficient": 5,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "the edit changed a figure": {
+    "count": 66,
+    "of": 106,
+    "rate": 0.6226415094339622,
+    "interval95": [
+     0.5276,
+     0.7091
+    ]
+   },
+   "the edit changed words": {
+    "count": 48,
+    "of": 94,
+    "rate": 0.5106382978723404,
+    "interval95": [
+     0.4112,
+     0.6093
+    ]
+   }
+  },
+  "by_domain": {
+   "general": {
+    "count": 114,
+    "of": 200,
+    "rate": 0.57,
+    "interval95": [
+     0.5007,
+     0.6367
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 1.25,
+   "p95": 3.16
+  },
+  "tokens": {
+   "prompt": 0,
+   "completion": 0
+  }
+ },
+ "rows": {
+  "v-0279734ddb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "determined by more than 18 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 100.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "180de989c3cb",
+       "start": 49,
+       "end": 169,
+       "text": "\" On Metacritic, the film has a score of 71 out of 100, based on 17 reviews, indicating \" generally favorable reviews \"."
+      }
+     ],
+     "start": 52,
+     "end": 86,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Brigsby Bear scored less than 70/100 on Metacritic, determined by more than 18 reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 87,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "71 of 100 is 71%.",
+    "100 is more than 18.",
+    "17 is not more than 18."
+   ],
+   "rules_ms": 6.1544000018329825,
+   "latency_ms": 6.19
+  },
+  "v-02891feb58": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The House That Jack Built has earned less than $2 million worldwide",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c35545698c5a",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $1,756,485 in other territories, for a worldwide total of $2,015,502."
+      }
+     ],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The House That Jack Built has earned less than $2 million worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$259,017 is less than $2 million.",
+    "$1,756,485 is less than $2 million.",
+    "$2,015,502 is not less than $2 million."
+   ],
+   "rules_ms": 2.2739999985788018,
+   "latency_ms": 2.3
+  },
+  "v-04aed8e5f3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ram Pothineni was born before 1950.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5808999994769692,
+   "latency_ms": 0.59
+  },
+  "v-04c0aaee75": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "As per the 2012 revision of UN's World Population Prospects, Demographics of Eritrea were below 5.75 million before 2011.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 121,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 3.27 million to 5.75 million is an increase of 2,480,000, which is 75.84%. 5.75 million is 175.8% of 3.27 million. 5.75 million is 1.758 times 3.27 million."
+   ],
+   "rules_ms": 4.459900002984796,
+   "latency_ms": 4.47
+  },
+  "v-05d38c89c8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The movie The Haunting of Sharon Tate got mostly bad reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8526000019628555,
+   "latency_ms": 0.87
+  },
+  "v-07ca24a9c7": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Northshore School District confirmed that it would cancel school for two weeks due to the 2020 coronavirus pandemic in the State of Washington",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives two weeks.",
+     "quotes": [],
+     "start": 0,
+     "end": 142,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.503800001955824,
+   "latency_ms": 1.52
+  },
+  "v-081e0ac47a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Death of Superman received either ambiguous or flattering reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6762999983038753,
+   "latency_ms": 0.69
+  },
+  "v-09fd7ef23e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Cleveland Browns signed Tramon Williams in 2015.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5936999987170566,
+   "latency_ms": 0.61
+  },
+  "v-0ad18b9c39": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Northshore School District confirmed that it would cancel school for two weeks due to the 2020 coronavirus pandemic in the State of Washington",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two weeks.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8371f525bd16",
+       "start": 84,
+       "end": 190,
+       "text": "The suburban Northshore School District announced that it was suspending classes for as long as two weeks."
+      }
+     ],
+     "start": 0,
+     "end": 142,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Northshore School District confirmed that it would cancel school for two weeks due to the 2020 coronavirus pandemic in the State of Washington.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 143,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.581399999849964,
+   "latency_ms": 1.6
+  },
+  "v-0bf599c467": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Morocco has an emergency fund called Fonds spécial pour la gestion de la pandémie du Coronavirus (Covid-19).",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 108,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1655000016617123,
+   "latency_ms": 1.18
+  },
+  "v-0d33104500": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Cleveland Browns signed Tramon Williams in 2015.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3564000000769738,
+   "latency_ms": 1.37
+  },
+  "v-0df9de74c1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In the movie Collateral Beauty, what seems therapeutic brings unexpected results.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0895000013988465,
+   "latency_ms": 1.1
+  },
+  "v-0ec133c5a9": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Augustin is less than 1.81 meters tall",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 1.81 meters.",
+     "quotes": [],
+     "start": 5,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.1106999995245133,
+   "latency_ms": 3.12
+  },
+  "v-0f09088fe4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "How to Train Your Dragon: The Hidden World grossed under $56 million on its debut",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $55 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ba3a73d2dcad",
+       "start": 79,
+       "end": 148,
+       "text": "It went on to debut to $55 million finishing first at the box office."
+      }
+     ],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "How to Train Your Dragon: The Hidden World grossed under $56 million on its debut.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$55 million is less than $56 million."
+   ],
+   "rules_ms": 1.4652999998361338,
+   "latency_ms": 1.48
+  },
+  "v-0f28bc5b55": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Later, Adrian Mutu played for Cesena and French club Ajaccio for a season before going back to Romania in 2014 with Petrolul Ploiești.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 134,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0948000017378945,
+   "latency_ms": 1.11
+  },
+  "v-10f1c6965d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Suspiria (2018) is one of the remakes starring Scream Queen Moretz.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.0268999978725333,
+   "latency_ms": 2.04
+  },
+  "v-124b02a204": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Less than 530 people recovered from coronavirus in Uzbekistan before April 24, 2020.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 84,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9363999999768566,
+   "latency_ms": 1.95
+  },
+  "v-1421f03204": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Soggade Chinni Nayana is being remade as Matte Hutti Baa, Inti Prema.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8320999986608513,
+   "latency_ms": 0.84
+  },
+  "v-151f8a355c": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Less than 15 of the 26 players that entered the 500 home run club were right-handed batters",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 27 for this, not 26.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "21c4dbd5e322",
+       "start": 54,
+       "end": 152,
+       "text": "Of these 27 players, 15 were right-handed batters, 10 were left-handed, and 2 were switch hitters."
+      }
+     ],
+     "start": 0,
+     "end": 91,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "Less than 15 of the 26 players that entered the 500 home run club were right-handed batters",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 500.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "21c4dbd5e322",
+       "start": 0,
+       "end": 53,
+       "text": "This passage is from the article “500 home run club”."
+      }
+     ],
+     "start": 0,
+     "end": 91,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.570600001490675,
+   "latency_ms": 2.59
+  },
+  "v-1816596522": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Bayern Munich has won the Bundesliga fewer than 27 times.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "26 times is less than 27 times."
+   ],
+   "rules_ms": 0.9021000005304813,
+   "latency_ms": 0.92
+  },
+  "v-1833993d2b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "sold more than 15 million copies",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 22 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2ac7cb309019",
+       "start": 44,
+       "end": 167,
+       "text": "As of 2000, the album has been certified 10� Platinum (Diamond) by the RIAA, and has sold over 22 million copies worldwide."
+      }
+     ],
+     "start": 53,
+     "end": 85,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "FanMail was certified more than 8 times Platinum and sold more than 15 million copies.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 86,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.612399999430636,
+   "latency_ms": 1.63
+  },
+  "v-1e7bf15e22": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Details whether Bob Bryar is dating remain unconfirmed",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5435999992187135,
+   "latency_ms": 0.56
+  },
+  "v-1f63a6c3b2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "\" Sweet Dream \" is the title of a song by Jang Na-ra.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 53,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6242999990936369,
+   "latency_ms": 1.64
+  },
+  "v-20a9366129": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The first songs Benny Blanco believes influenced his work were \" The World Is Yours \" and \" I Swear \".",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 102,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4405000001715962,
+   "latency_ms": 1.45
+  },
+  "v-2161f76889": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The band Killswitch Engage has released less than two DVDs/Blu-Ray",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states one.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0ed54454b33b",
+       "start": 54,
+       "end": 108,
+       "text": "The band has released seven studio albums and one DVD."
+      }
+     ],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The band Killswitch Engage has released less than two DVDs/Blu-Ray.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "one is less than two."
+   ],
+   "rules_ms": 1.2814000001526438,
+   "latency_ms": 1.3
+  },
+  "v-22e480c151": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "The album Confessions on a Dance Floor had sales of more than 6.8 million worldwide",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 6.8 million.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.583499997650506,
+   "latency_ms": 1.6
+  },
+  "v-22f8d61df7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "As per the 2012 revision of UN's World Population Prospects, Demographics of Eritrea were below 5.75 million before 2011.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 121,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 3.27 million to 5.74 million is an increase of 2,470,000, which is 75.54%. 5.74 million is 175.5% of 3.27 million. 5.74 million is 1.755 times 3.27 million."
+   ],
+   "rules_ms": 3.1025999996927567,
+   "latency_ms": 3.12
+  },
+  "v-2337069962": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "General Electric has a less than 62% risk-sharing stake in the GEnx program",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 60%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "dc39b17b01b0",
+       "start": 58,
+       "end": 124,
+       "text": "General Electric has a 60% risk-sharing stake in the GEnx program."
+      }
+     ],
+     "start": 0,
+     "end": 75,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "General Electric has a less than 62% risk-sharing stake in the GEnx program.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "60% is less than 62%."
+   ],
+   "rules_ms": 1.1436999993748032,
+   "latency_ms": 1.16
+  },
+  "v-25ce18dd4c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Hobo with a Shotgun has been rated restricted.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8054999998421408,
+   "latency_ms": 0.82
+  },
+  "v-26406a3192": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "The Boxtrolls (film) earned over $51.6 million overseas",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives $51.1 million, not more than $51.6 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4a626364b61b",
+       "start": 50,
+       "end": 134,
+       "text": "It is Laika's highest grossing film overseas, surpassing ParaNorman's $51.1 million."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$51.1 million is not more than $51.6 million."
+   ],
+   "rules_ms": 1.180999999633059,
+   "latency_ms": 1.2
+  },
+  "v-27303d3826": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Death of Superman received either ambiguous or flattering reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6697999997413717,
+   "latency_ms": 0.68
+  },
+  "v-28f4d74eb2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In the movie Collateral Beauty, what seems therapeutic brings unexpected results.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6909999974595848,
+   "latency_ms": 0.7
+  },
+  "v-291d0d5222": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The recording of \" Led Zeppelin IV \" took place between December 1970 and March 1971.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 85,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5098000003490597,
+   "latency_ms": 1.52
+  },
+  "v-29bb71f566": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "The film Savage Grace was chosen to compete at the 2007 Cannes Film Festival",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives 2007.",
+     "quotes": [],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.131699998950353,
+   "latency_ms": 1.14
+  },
+  "v-2a2c8066f4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jew was Bob Ross ' half-brother.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5797000012535136,
+   "latency_ms": 0.59
+  },
+  "v-2c3cbf766a": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "How to Train Your Dragon: The Hidden World grossed under $56 million on its debut",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives $57 million, not less than $56 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "09e8b4162f87",
+       "start": 79,
+       "end": 148,
+       "text": "It went on to debut to $57 million finishing first at the box office."
+      }
+     ],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$57 million is not less than $56 million."
+   ],
+   "rules_ms": 1.4602000010199845,
+   "latency_ms": 1.48
+  },
+  "v-2d620cef0f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In Barely Lethal, Roger is in the car with his dad.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6719000011798926,
+   "latency_ms": 0.68
+  },
+  "v-2e14d06e05": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ezequiel Ivan Lavezzi plays for C.D. Guadalajara.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9718000001157634,
+   "latency_ms": 0.98
+  },
+  "v-300e101574": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Light Between Oceans has a rating of more than 60% based on more than 38 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 62%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "367b2a61702e",
+       "start": 68,
+       "end": 203,
+       "text": "On review aggregation website Rotten Tomatoes, the film an approval rating of 62%, based on 39 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 20,
+     "end": 104,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The Light Between Oceans has a rating of more than 60% based on more than 38 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 39.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "367b2a61702e",
+       "start": 68,
+       "end": 203,
+       "text": "On review aggregation website Rotten Tomatoes, the film an approval rating of 62%, based on 39 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 20,
+     "end": 104,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "On Rotten Tomatoes, The Light Between Oceans has a rating of more than 60% based on more than 38 reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 105,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "62% is more than 60%.",
+    "39 is more than 38."
+   ],
+   "rules_ms": 3.120199999102624,
+   "latency_ms": 3.15
+  },
+  "v-3020c57ac0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Cinderella and Aurora in Ralph Breaks the Internet are voiced by Jennifer Hale and Kate Higgins respectively.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 109,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.14350000169361,
+   "latency_ms": 2.16
+  },
+  "v-32d4473fbf": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Another Earth, the film, was well-received by critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.734100002067862,
+   "latency_ms": 1.75
+  },
+  "v-32dea8aab1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Soggade Chinni Nayana is being remade as Matte Hutti Baa, Inti Prema.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4449999980570283,
+   "latency_ms": 1.46
+  },
+  "v-338e783485": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "There are over three side effects to the drug 2C-B",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than three.",
+     "quotes": [],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4620000001741573,
+   "latency_ms": 1.48
+  },
+  "v-33958042cb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The name Kareem Abdul-Jabbar means \" the noble one, servant of the Almighty. ”",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.018400002270937,
+   "latency_ms": 2.03
+  },
+  "v-33ec7d54a8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Nathan Willett plays the keyboard in Cold War Kids.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0159999983443413,
+   "latency_ms": 1.03
+  },
+  "v-36b800c12b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Based on fewer than 115 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 114.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4919dbdd6599",
+       "start": 49,
+       "end": 387,
+       "text": "\" It currently holds a 75% \" \" Certified Fresh \" \" rating on Rotten Tomatoes based on 114 reviews with the consensus stating: \" \" It's built out of familiar parts, but no matter how formulaic Premium Rush's storyline might seem, it's elevated by high-octane action and enjoyable performances from Joseph Gordon-Levitt and Michael Shannon."
+      }
+     ],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Premium Rush scored 75%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 75%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4919dbdd6599",
+       "start": 49,
+       "end": 387,
+       "text": "\" It currently holds a 75% \" \" Certified Fresh \" \" rating on Rotten Tomatoes based on 114 reviews with the consensus stating: \" \" It's built out of familiar parts, but no matter how formulaic Premium Rush's storyline might seem, it's elevated by high-octane action and enjoyable performances from Joseph Gordon-Levitt and Michael Shannon."
+      }
+     ],
+     "start": 33,
+     "end": 56,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Based on fewer than 115 reviews, Premium Rush scored 75%.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "114 is less than 115."
+   ],
+   "rules_ms": 2.8007000000798143,
+   "latency_ms": 2.82
+  },
+  "v-374c2b15a2": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Happy Death Day ’ s approval rating on Rotten Tomatoes is 70% based on more than 107 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 70%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2678b2c8676e",
+       "start": 52,
+       "end": 190,
+       "text": "On review aggregator website Rotten Tomatoes, the film has an approval rating of 70% based on 107 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 0,
+     "end": 92,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Happy Death Day ’ s approval rating on Rotten Tomatoes is 70% based on more than 107 reviews",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 107 for this, not more than 107.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2678b2c8676e",
+       "start": 52,
+       "end": 190,
+       "text": "On review aggregator website Rotten Tomatoes, the film has an approval rating of 70% based on 107 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 0,
+     "end": 92,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "107 is not more than 107."
+   ],
+   "rules_ms": 2.2046000012778677,
+   "latency_ms": 2.23
+  },
+  "v-377376a884": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Boxtrolls (film) earned over $51.6 million overseas",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "$51.1M + $51.6M = 102,700,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5661be48a7bc",
+       "start": 50,
+       "end": 185,
+       "text": "The Boxtrolls has become Laika's highest grossing film overseas, surpassing ParaNorman's $51.1M overseas tally, when it reached $51.6M."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The Boxtrolls (film) earned over $51.6 million overseas.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$51.1M + $51.6M is $102,700,000 together, if nothing is counted twice.",
+    "$51.1M is not more than $51.6 million.",
+    "$51.6M is not more than $51.6 million."
+   ],
+   "rules_ms": 2.3957999983394984,
+   "latency_ms": 2.41
+  },
+  "v-3961f4ac8f": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Stressed Out sold more than 2.4 million copies",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 2.4 million for this, not more than 2.4 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e33cc560af2b",
+       "start": 49,
+       "end": 111,
+       "text": "As of December 2016, it has sold 2.4 million copies in the US."
+      }
+     ],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2.4 million is not more than 2.4 million."
+   ],
+   "rules_ms": 1.2335999999777414,
+   "latency_ms": 1.25
+  },
+  "v-3991c27571": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The film Victor Frankenstein earned over $5.65 million in North America",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $5.7 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "390bc99ff068",
+       "start": 0,
+       "end": 238,
+       "text": "This passage is from the article “Victor Frankenstein (film)”. , Victor Frankenstein has grossed $5.7 million in North America and $24.7 million in other territories for a worldwide total of $30.5 million, against a budget of $40 million."
+      }
+     ],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "under $24.75 million outside North America",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $5.7 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "390bc99ff068",
+       "start": 0,
+       "end": 238,
+       "text": "This passage is from the article “Victor Frankenstein (film)”. , Victor Frankenstein has grossed $5.7 million in North America and $24.7 million in other territories for a worldwide total of $30.5 million, against a budget of $40 million."
+      }
+     ],
+     "start": 73,
+     "end": 115,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "and more than $30.45 million globally",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $30.5 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "390bc99ff068",
+       "start": 0,
+       "end": 238,
+       "text": "This passage is from the article “Victor Frankenstein (film)”. , Victor Frankenstein has grossed $5.7 million in North America and $24.7 million in other territories for a worldwide total of $30.5 million, against a budget of $40 million."
+      }
+     ],
+     "start": 117,
+     "end": 154,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The film Victor Frankenstein earned over $5.65 million in North America, under $24.75 million outside North America, and more than $30.45 million globally.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 155,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$5.7 million + $24.7 million + $30.5 million + $40 million is $100,900,000 together, if nothing is counted twice.",
+    "$5.7 million is more than $5.65 million.",
+    "$24.7 million is more than $5.65 million.",
+    "$30.5 million is more than $5.65 million.",
+    "$40 million is more than $5.65 million.",
+    "$5.7 million is less than $24.75 million.",
+    "$24.7 million is less than $24.75 million."
+   ],
+   "rules_ms": 3.2831000025907997,
+   "latency_ms": 3.31
+  },
+  "v-3c45032fe8": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Rotten Tomatoes gave the film A Bad Moms Christmas an approval rating of more than 27.5%",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 27%, not more than 27.5%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a61de4bfeeae",
+       "start": 57,
+       "end": 188,
+       "text": "On review aggregator Rotten Tomatoes, the film has an approval rating of 27%, based on 95 reviews, and an average rating of 4.3/10."
+      }
+     ],
+     "start": 0,
+     "end": 88,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "an average rating of more than 43.5% based on less than 95 reviews",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 27%, not more than 43.5%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a61de4bfeeae",
+       "start": 57,
+       "end": 188,
+       "text": "On review aggregator Rotten Tomatoes, the film has an approval rating of 27%, based on 95 reviews, and an average rating of 4.3/10."
+      }
+     ],
+     "start": 93,
+     "end": 159,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "an average rating of more than 43.5% based on less than 95 reviews",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 95 for this, not less than 95.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a61de4bfeeae",
+       "start": 57,
+       "end": 188,
+       "text": "On review aggregator Rotten Tomatoes, the film has an approval rating of 27%, based on 95 reviews, and an average rating of 4.3/10."
+      }
+     ],
+     "start": 93,
+     "end": 159,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "27% is not more than 27.5%.",
+    "27% is not more than 43.5%.",
+    "95 is not less than 95."
+   ],
+   "rules_ms": 3.1369999996968545,
+   "latency_ms": 3.16
+  },
+  "v-3f99d340f5": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Minaj accumulates 106 chart entries on the Billboard Hot 100",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives two for this, not 106.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "faf6b0d64f5c",
+       "start": 60,
+       "end": 374,
+       "text": "Minaj's fourth studio album, Queen (2018), debuted at number two on the Billboard 200 and was certified platinum by the�RIAA.Since 2010, Minaj has accumulated 105 chart entries on the Billboard Hot 100 (including featured credits), giving her the most entries among women of all genres, while being fourth overall."
+      }
+     ],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.9318999986571725,
+   "latency_ms": 2.95
+  },
+  "v-3fa527a944": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Rotten Tomatoes gave the film A Bad Moms Christmas an approval rating of more than 27.5%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 28%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8945bcb756e",
+       "start": 57,
+       "end": 188,
+       "text": "On review aggregator Rotten Tomatoes, the film has an approval rating of 28%, based on 94 reviews, and an average rating of 4.4/10."
+      }
+     ],
+     "start": 0,
+     "end": 88,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "an average rating of more than 43.5% based on less than 95 reviews",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 28%, not more than 43.5%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8945bcb756e",
+       "start": 57,
+       "end": 188,
+       "text": "On review aggregator Rotten Tomatoes, the film has an approval rating of 28%, based on 94 reviews, and an average rating of 4.4/10."
+      }
+     ],
+     "start": 93,
+     "end": 159,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "an average rating of more than 43.5% based on less than 95 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 94.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8945bcb756e",
+       "start": 57,
+       "end": 188,
+       "text": "On review aggregator Rotten Tomatoes, the film has an approval rating of 28%, based on 94 reviews, and an average rating of 4.4/10."
+      }
+     ],
+     "start": 93,
+     "end": 159,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "28% is more than 27.5%.",
+    "28% is not more than 43.5%.",
+    "94 is less than 95."
+   ],
+   "rules_ms": 2.687399999558693,
+   "latency_ms": 2.71
+  },
+  "v-42ab637ef6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Megaforce Records is an independent record label.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8190999978978653,
+   "latency_ms": 0.83
+  },
+  "v-42f3ca722a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "American Woman originated at a live jam at a curling rink concert in Mississauga, Ontario.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 90,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.781700000516139,
+   "latency_ms": 0.79
+  },
+  "v-4388fa8672": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "\" Sweet Dream \" is the title of a song by Jang Na-ra.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 53,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6022999989218079,
+   "latency_ms": 1.62
+  },
+  "v-44f195df78": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Keisha Chanté won the Juno Award, which is equivalent to an Grammy Award.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "six + 5 + two is 13 together, if nothing is counted twice."
+   ],
+   "rules_ms": 1.871600001322804,
+   "latency_ms": 1.88
+  },
+  "v-47056a8d94": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trump is a president.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 21,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019–20 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.1587999979383312,
+   "latency_ms": 1.17
+  },
+  "v-476be6730d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The film Student of the Year 2 was given mixed reviews by critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9357000017189421,
+   "latency_ms": 0.95
+  },
+  "v-4930e5305a": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Fort Collins has population of more than 160,000 as of 2015",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 160,000.",
+     "quotes": [],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.353800002107164,
+   "latency_ms": 1.37
+  },
+  "v-49588c59c0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jew was Bob Ross ' half-brother.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5839000004925765,
+   "latency_ms": 0.6
+  },
+  "v-49d233c7fe": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Oz gave an interview to Ain't it Cool (news website) in 2007.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3154999978723936,
+   "latency_ms": 1.33
+  },
+  "v-4b516260d4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Nigo is associated with various artists",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.782499999331776,
+   "latency_ms": 0.79
+  },
+  "v-4cc9c956ba": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Roc-A-Fella Records was in charge of \" In My Lifetime, Vol. 1 \"'s release.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.161099997261772,
+   "latency_ms": 1.17
+  },
+  "v-4dc047b44d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "How to Train Your Dragon: The Hidden World earned over $359.15 million outside the United States",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $519.9 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "aac7230eca07",
+       "start": 79,
+       "end": 304,
+       "text": "How to Train Your Dragon: The Hidden World grossed $160.8 million in the United States and Canada, and $359.1 million in other territories, for a worldwide gross of $519.9 million, against a production budget of $129 million."
+      }
+     ],
+     "start": 0,
+     "end": 96,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "a worldwide gross of over $519.95 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "$160.8 million + $359.1 million + $519.9 million + $129 million = 1,168,800,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "aac7230eca07",
+       "start": 79,
+       "end": 304,
+       "text": "How to Train Your Dragon: The Hidden World grossed $160.8 million in the United States and Canada, and $359.1 million in other territories, for a worldwide gross of $519.9 million, against a production budget of $129 million."
+      }
+     ],
+     "start": 112,
+     "end": 153,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "How to Train Your Dragon: The Hidden World earned over $359.15 million outside the United States and Canada and a worldwide gross of over $519.95 million.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 154,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$160.8 million + $359.1 million + $519.9 million + $129 million is $1,168,800,000 together, if nothing is counted twice.",
+    "$160.8 million is not more than $359.15 million.",
+    "$359.1 million is not more than $359.15 million.",
+    "$519.9 million is more than $359.15 million.",
+    "$129 million is not more than $359.15 million.",
+    "$160.8 million is not more than $519.95 million.",
+    "$359.1 million is not more than $519.95 million."
+   ],
+   "rules_ms": 3.7371999969764147,
+   "latency_ms": 3.76
+  },
+  "v-4e9cdc1919": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Book Club earned more than $83 million globally",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $85 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "09d5346f85cf",
+       "start": 53,
+       "end": 194,
+       "text": "The film was released on May 18, 2018, by Paramount Pictures, received mixed reviews from critics and has grossed over $85 million worldwide."
+      }
+     ],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Book Club earned more than $83 million globally.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 48,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2040000001434237,
+   "latency_ms": 1.22
+  },
+  "v-4f888a8a9d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "How to Train Your Dragon: The Hidden World was above the fourth highest-earning animated film of the year it was released.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 122,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.384499999403488,
+   "latency_ms": 1.4
+  },
+  "v-4f97109ed9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The recording of \" Led Zeppelin IV \" took place between December 1970 and March 1971.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 85,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.248299999133451,
+   "latency_ms": 1.26
+  },
+  "v-50cdb84154": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The British Army uses the Husky, a variant of the Cougar vehicle.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0828000013134442,
+   "latency_ms": 1.09
+  },
+  "v-516db33924": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In Barely Lethal, Roger is in the car with his dad.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6661000006715767,
+   "latency_ms": 0.68
+  },
+  "v-521da67733": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Book Club earned more than $83 million globally",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than $83 million.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1288999994576443,
+   "latency_ms": 1.14
+  },
+  "v-54a2947ef7": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "under 840 coronavirus cases were confirmed in Bulgaria",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 846 for this, not less than 840. less than 840 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "da99faa51f5f",
+       "start": 74,
+       "end": 216,
+       "text": "As of 17 April 2020, there are 846 officially confirmed cases in 26 out of 28 Bulgarian provinces, with 38 recorded deaths and 122 recoveries."
+      }
+     ],
+     "start": 22,
+     "end": 76,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "26 of 28 is 92.9%, about 93%.",
+    "846 is not less than 840."
+   ],
+   "rules_ms": 3.0501000001095235,
+   "latency_ms": 3.07
+  },
+  "v-561d5dcef7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Chris Martin has described Mylo Xyloto as a concept album.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7976000015332829,
+   "latency_ms": 0.81
+  },
+  "v-57323789be": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The first songs Benny Blanco believes influenced his work were \" The World Is Yours \" and \" I Swear \".",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 102,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7191000006278045,
+   "latency_ms": 1.73
+  },
+  "v-5846ad73b4": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "With under 55 cases in Sofia",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 105 for this, not less than 55. less than 55 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45136c76deb1",
+       "start": 74,
+       "end": 342,
+       "text": "As of 19 March 2020, there are 105 confirmed cases – 54 in Sofia, 9 in Montana Province, 4 in Pleven, 3 in Varna, 3 in Bansko, 2 in Pernik, 2 in Blagoevgrad, 2 in Gabrovo, 1 in Lovech, 3 in Smolyan, 1 in Veliko Tarnovo, 1 in Burgas and 2 in Plovdiv — and three deaths."
+      }
+     ],
+     "start": 0,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "Bulgaria has less than 106 confirmed coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 105.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45136c76deb1",
+       "start": 74,
+       "end": 342,
+       "text": "As of 19 March 2020, there are 105 confirmed cases – 54 in Sofia, 9 in Montana Province, 4 in Pleven, 3 in Varna, 3 in Bansko, 2 in Pernik, 2 in Blagoevgrad, 2 in Gabrovo, 1 in Lovech, 3 in Smolyan, 1 in Veliko Tarnovo, 1 in Burgas and 2 in Plovdiv — and three deaths."
+      }
+     ],
+     "start": 30,
+     "end": 84,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 1 to 2 is an increase of 1, which is 100%. 2 is 200% of 1. 2 is 2 times 1.",
+    "105 is not less than 55.",
+    "105 is less than 106."
+   ],
+   "rules_ms": 5.045900001277914,
+   "latency_ms": 5.07
+  },
+  "v-596aee0359": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "After 2010, Ouagadougou had a population of more than 2,000,000.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1170000034326222,
+   "latency_ms": 1.13
+  },
+  "v-598e38de49": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The movie The Haunting of Sharon Tate got mostly bad reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7365999990724958,
+   "latency_ms": 0.75
+  },
+  "v-5a5416f081": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Roc-A-Fella Records was in charge of \" In My Lifetime, Vol. 1 \"'s release.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.506399999925634,
+   "latency_ms": 1.52
+  },
+  "v-5e88743c9d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Twickenham Stadium can host more than 25,000 people during bible talks",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 25,000.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.971200002823025,
+   "latency_ms": 0.99
+  },
+  "v-5ffcb048f8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Later, Adrian Mutu played for Cesena and French club Ajaccio for a season before going back to Romania in 2014 with Petrolul Ploiești.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 134,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2013–14 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.2238999988767318,
+   "latency_ms": 1.24
+  },
+  "v-609d7c0e24": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "KSHMR's actual name is Jammu Kashmir.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9898999996948987,
+   "latency_ms": 1.0
+  },
+  "v-61fd1b5d2a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sceni Airways crashed as a company after Black Friday in 1929.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7110000005923212,
+   "latency_ms": 0.72
+  },
+  "v-63c48ea419": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Dayanara Torres ' sons are called Cristian Anthony and Ryan Anthony.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9367999991809484,
+   "latency_ms": 0.95
+  },
+  "v-63e4828b5a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Butch Vig is a music remixer as well.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2685999972745776,
+   "latency_ms": 1.28
+  },
+  "v-6511f07c57": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Megaforce Records is an independent record label.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9195999991788995,
+   "latency_ms": 0.94
+  },
+  "v-65de275e05": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Fort Collins has population of more than 160,000 as of 2015.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3661999983014539,
+   "latency_ms": 1.38
+  },
+  "v-6753dfabc9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In 2016, Warcraft premiered first on France and then in the US by Universal Pictures.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 85,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9080999989237171,
+   "latency_ms": 0.93
+  },
+  "v-68d73f15f0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Leona Lewis worked with Pitbull.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0457999997015577,
+   "latency_ms": 1.06
+  },
+  "v-6e9c4a0b57": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trump is a president.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 21,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019–20 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.1269999995420221,
+   "latency_ms": 1.14
+  },
+  "v-74de208f87": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "William Tell's friends called him Willy-T, Biggy Tell, or Telephone.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.249400000233436,
+   "latency_ms": 1.26
+  },
+  "v-750382a025": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Case Keenum led the Vikings in the win over New Orleans Saints in the Minneapolis Miracle.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 90,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9004000021377578,
+   "latency_ms": 0.91
+  },
+  "v-75418b8674": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In 2016, Warcraft premiered first on France and then in the US by Universal Pictures.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 85,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4276000001700595,
+   "latency_ms": 1.44
+  },
+  "v-75ffd8cede": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Phillip proposes to Aurora.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 27,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6027999988873489,
+   "latency_ms": 0.61
+  },
+  "v-769c7048ec": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "General Electric has a less than 62% risk-sharing stake in the GEnx program",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 64%, not less than 62%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f81955b364bf",
+       "start": 58,
+       "end": 124,
+       "text": "General Electric has a 64% risk-sharing stake in the GEnx program."
+      }
+     ],
+     "start": 0,
+     "end": 75,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "64% is not less than 62%."
+   ],
+   "rules_ms": 1.2761999969370663,
+   "latency_ms": 1.29
+  },
+  "v-7833a808f0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "under 840 coronavirus cases were confirmed in Bulgaria",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 800.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4c086c6b7061",
+       "start": 74,
+       "end": 216,
+       "text": "As of 16 April 2020, there are 800 officially confirmed cases in 26 out of 28 Bulgarian provinces, with 38 recorded deaths and 122 recoveries."
+      }
+     ],
+     "start": 22,
+     "end": 76,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "As of April 16, 2020, under 840 coronavirus cases were confirmed in Bulgaria.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "26 of 28 is 92.9%, about 93%.",
+    "800 is less than 840."
+   ],
+   "rules_ms": 2.3710000023129396,
+   "latency_ms": 2.39
+  },
+  "v-79b895ca87": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Based on fewer than 115 reviews",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 115 for this, not less than 115.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4e26435209ca",
+       "start": 49,
+       "end": 387,
+       "text": "\" It currently holds a 75% \" \" Certified Fresh \" \" rating on Rotten Tomatoes based on 115 reviews with the consensus stating: \" \" It's built out of familiar parts, but no matter how formulaic Premium Rush's storyline might seem, it's elevated by high-octane action and enjoyable performances from Joseph Gordon-Levitt and Michael Shannon."
+      }
+     ],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "Premium Rush scored 75%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 75%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4e26435209ca",
+       "start": 49,
+       "end": 387,
+       "text": "\" It currently holds a 75% \" \" Certified Fresh \" \" rating on Rotten Tomatoes based on 115 reviews with the consensus stating: \" \" It's built out of familiar parts, but no matter how formulaic Premium Rush's storyline might seem, it's elevated by high-octane action and enjoyable performances from Joseph Gordon-Levitt and Michael Shannon."
+      }
+     ],
+     "start": 33,
+     "end": 56,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "115 is not less than 115."
+   ],
+   "rules_ms": 2.7550999984669033,
+   "latency_ms": 2.77
+  },
+  "v-7a266c0b6a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Minaj accumulates 106 chart entries on the Billboard Hot 100",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 106.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c61057824fa0",
+       "start": 60,
+       "end": 374,
+       "text": "Minaj's fourth studio album, Queen (2018), debuted at number two on the Billboard 200 and was certified platinum by the�RIAA.Since 2010, Minaj has accumulated 106 chart entries on the Billboard Hot 100 (including featured credits), giving her the most entries among women of all genres, while being fourth overall."
+      }
+     ],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Minaj accumulates 106 chart entries on the Billboard Hot 100.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.823899998475099,
+   "latency_ms": 2.85
+  },
+  "v-7a3187ccfa": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ram Pothineni was born before 1950.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0106999980052933,
+   "latency_ms": 1.04
+  },
+  "v-7b67e411c1": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "New York state has less than 160,000 confirmed coronavirus cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 161,504 for this, not less than 160,000. less than 160,000 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "982ab19e5320",
+       "start": 0,
+       "end": 172,
+       "text": "This passage is from the article “2020 coronavirus pandemic in New York (state)”. there have been 161,504 confirmed cases in the state, and of those 7,067 people have died."
+      }
+     ],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "161,504 is not less than 160,000."
+   ],
+   "rules_ms": 1.973599999473663,
+   "latency_ms": 2.0
+  },
+  "v-7ef218df7b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trinidad and Tobago will close its borders to all foreigners on 16 March.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019–20 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.1341000026732218,
+   "latency_ms": 1.15
+  },
+  "v-7fdf9ffc41": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Beverly Hills Chihuahua earned less than $146,000,000 across the world",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $94,514,402.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "07adb2458ab0",
+       "start": 60,
+       "end": 228,
+       "text": "As of May 10, 2009, Beverly Hills Chihuahua has grossed $94,514,402 domestically and $51,310,495 in other territories leading up to a total of $1,458,248,097 worldwide."
+      }
+     ],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Beverly Hills Chihuahua earned less than $146,000,000 across the world.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$94,514,402 + $51,310,495 + $1,458,248,097 is $1,604,072,994 together, if nothing is counted twice.",
+    "$94,514,402 is less than $146,000,000.",
+    "$51,310,495 is less than $146,000,000.",
+    "$1,458,248,097 is not less than $146,000,000."
+   ],
+   "rules_ms": 2.500099999451777,
+   "latency_ms": 2.52
+  },
+  "v-8005e362aa": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "KSHMR's actual name is Jammu Kashmir.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9994000029109884,
+   "latency_ms": 1.01
+  },
+  "v-81486bc42f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "determined by more than 18 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 100.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab42d81bd0b5",
+       "start": 49,
+       "end": 169,
+       "text": "\" On Metacritic, the film has a score of 69 out of 100, based on 20 reviews, indicating \" generally favorable reviews \"."
+      }
+     ],
+     "start": 52,
+     "end": 86,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Brigsby Bear scored less than 70/100 on Metacritic, determined by more than 18 reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 87,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "69 of 100 is 69%.",
+    "100 is more than 18.",
+    "20 is more than 18."
+   ],
+   "rules_ms": 1.8272000015713274,
+   "latency_ms": 1.85
+  },
+  "v-8341b02a64": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Stressed Out sold more than 2.4 million copies",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 2.4 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4914122df790",
+       "start": 49,
+       "end": 116,
+       "text": "As of December 2016, it has sold over 2.4 million copies in the US."
+      }
+     ],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Stressed Out sold more than 2.4 million copies.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0971999981848057,
+   "latency_ms": 1.12
+  },
+  "v-8517e553d1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sokratis signed a long-term contract with Arsenal for a fee of over £17 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states £17.6 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d06c630b1f02",
+       "start": 62,
+       "end": 193,
+       "text": "On July 2, 2018, Arsenal announced that Sokratis has agreed a long-term contract with the club for a reported fee of £17.6 million."
+      }
+     ],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Sokratis signed a long-term contract with Arsenal for a fee of over £17 million.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 80,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "£17.6 million is more than £17 million."
+   ],
+   "rules_ms": 1.3536000005842652,
+   "latency_ms": 1.37
+  },
+  "v-8a14f6c383": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The name Kareem Abdul-Jabbar means \" the noble one, servant of the Almighty. ”",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.695899998594541,
+   "latency_ms": 1.71
+  },
+  "v-8f8dce408b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Matt Frewer made a cameo appearance as Max Headroom in the film Pixels in 2015.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2013–17 is 4 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 3.4000999985437375,
+   "latency_ms": 3.41
+  },
+  "v-90a08a86cb": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "sold more than 15 million copies",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 15 million.",
+     "quotes": [],
+     "start": 53,
+     "end": 85,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.513600000180304,
+   "latency_ms": 1.53
+  },
+  "v-90a5659842": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "How to Train Your Dragon: The Hidden World was above the fourth highest-earning animated film of the year it was released.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 122,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1665999991237186,
+   "latency_ms": 1.18
+  },
+  "v-93e36d768c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Gerard Piqué was sent off for throwing his boot at the Sporting Gijon utility man during Barcelona's 2011-12 season.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 116,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2011–12 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.8310999985260423,
+   "latency_ms": 1.84
+  },
+  "v-9490c01623": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Gerard Piqué was sent off for throwing his boot at the Sporting Gijon utility man during Barcelona's 2011-12 season.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 116,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2011–12 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 2.018899998802226,
+   "latency_ms": 2.03
+  },
+  "v-95fc37d8bd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Katja Herbers stars in Westworld as Emily.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7336999988183379,
+   "latency_ms": 0.75
+  },
+  "v-9713273d02": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The drug 2C-B is also referred to as \" Benjamins \" and \" Bennys \".",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9959999988495838,
+   "latency_ms": 1.01
+  },
+  "v-97b457f3c0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The film earned more than $2.3 M in other territories",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "42b1c86ede5c",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $2,287,974 in other territories, for a worldwide total of $2,546,991."
+      }
+     ],
+     "start": 0,
+     "end": 53,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "over $2.55 M worldwide",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "42b1c86ede5c",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $2,287,974 in other territories, for a worldwide total of $2,546,991."
+      }
+     ],
+     "start": 58,
+     "end": 80,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The film earned more than $2.3 M in other territories and over $2.55 M worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$259,017 is more than $2.3.",
+    "$2,287,974 is more than $2.3.",
+    "$2,546,991 is more than $2.3.",
+    "$259,017 is more than $2.55.",
+    "$2,287,974 is more than $2.55.",
+    "$2,546,991 is more than $2.55."
+   ],
+   "rules_ms": 2.319700000953162,
+   "latency_ms": 2.34
+  },
+  "v-980bd1a99e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "New York state has less than 160,000 confirmed coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 159,937.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "73327ee1c07a",
+       "start": 0,
+       "end": 172,
+       "text": "This passage is from the article “2020 coronavirus pandemic in New York (state)”. there have been 159,937 confirmed cases in the state, and of those 7,067 people have died."
+      }
+     ],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "New York state has less than 160,000 confirmed coronavirus cases.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "159,937 is less than 160,000."
+   ],
+   "rules_ms": 1.5896999975666404,
+   "latency_ms": 1.61
+  },
+  "v-98ab3af0c3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Episcopal sees of Moesia Inferior are old.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1452999970060773,
+   "latency_ms": 1.16
+  },
+  "v-9a1ae0be95": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The film Victor Frankenstein earned over $5.65 million in North America",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $24.8 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cbc915ce3052",
+       "start": 0,
+       "end": 238,
+       "text": "This passage is from the article “Victor Frankenstein (film)”. , Victor Frankenstein has grossed $5.6 million in North America and $24.8 million in other territories for a worldwide total of $30.4 million, against a budget of $40 million."
+      }
+     ],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "under $24.75 million outside North America",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $5.6 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cbc915ce3052",
+       "start": 0,
+       "end": 238,
+       "text": "This passage is from the article “Victor Frankenstein (film)”. , Victor Frankenstein has grossed $5.6 million in North America and $24.8 million in other territories for a worldwide total of $30.4 million, against a budget of $40 million."
+      }
+     ],
+     "start": 73,
+     "end": 115,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "and more than $30.45 million globally",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $40 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cbc915ce3052",
+       "start": 0,
+       "end": 238,
+       "text": "This passage is from the article “Victor Frankenstein (film)”. , Victor Frankenstein has grossed $5.6 million in North America and $24.8 million in other territories for a worldwide total of $30.4 million, against a budget of $40 million."
+      }
+     ],
+     "start": 117,
+     "end": 154,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The film Victor Frankenstein earned over $5.65 million in North America, under $24.75 million outside North America, and more than $30.45 million globally.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 155,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$5.6 million + $24.8 million + $30.4 million + $40 million is $100,800,000 together, if nothing is counted twice.",
+    "$5.6 million is not more than $5.65 million.",
+    "$24.8 million is more than $5.65 million.",
+    "$30.4 million is more than $5.65 million.",
+    "$40 million is more than $5.65 million.",
+    "$5.6 million is less than $24.75 million.",
+    "$24.8 million is not less than $24.75 million."
+   ],
+   "rules_ms": 4.185099998721853,
+   "latency_ms": 4.21
+  },
+  "v-9ab8329cff": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jadon Sancho was born to parents from Trinidad and Tobago.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6761000004189555,
+   "latency_ms": 0.69
+  },
+  "v-9bb1f40fa3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Case Keenum led the Vikings in the win over New Orleans Saints in the Minneapolis Miracle.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 90,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8694999996805564,
+   "latency_ms": 0.88
+  },
+  "v-9c0db1bdb7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Voyage of Time's IMAX version opened to appreciative reviews from critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6415999996534083,
+   "latency_ms": 0.65
+  },
+  "v-9c81088b4e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The drug 2C-B is also referred to as \" Benjamins \" and \" Bennys \".",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.104999999370193,
+   "latency_ms": 1.13
+  },
+  "v-9e7ee95ef9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Practical Magic earned more than $200 million worldwide",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $486.3 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e447add030f4",
+       "start": 52,
+       "end": 155,
+       "text": "The film went on to gross $486.3 million worldwide, well short of bringing back its $75 million budget."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Practical Magic earned more than $200 million worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$486.3 million + $75 million is $561,300,000 together, if nothing is counted twice.",
+    "$486.3 million is more than $200 million.",
+    "$75 million is not more than $200 million."
+   ],
+   "rules_ms": 2.7363000008335803,
+   "latency_ms": 2.76
+  },
+  "v-a17e5e5b9e": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Practical Magic earned more than $200 million worldwide",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives $68.3 million, not more than $200 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ad348f4d5700",
+       "start": 52,
+       "end": 154,
+       "text": "The film went on to gross $68.3 million worldwide, well short of bringing back its $75 million budget."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$68.3 million + $75 million is $143,300,000 together, if nothing is counted twice.",
+    "$68.3 million is not more than $200 million.",
+    "$75 million is not more than $200 million."
+   ],
+   "rules_ms": 2.582600001915125,
+   "latency_ms": 2.6
+  },
+  "v-a1820066bb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Before 2008, it was stated that Elton Brand would have season-ending shoulder surgery.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 86,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9318000011262484,
+   "latency_ms": 0.94
+  },
+  "v-a1e19100d7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Cinderella and Aurora in Ralph Breaks the Internet are voiced by Jennifer Hale and Kate Higgins respectively.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 109,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0657000020728447,
+   "latency_ms": 1.08
+  },
+  "v-a20b9f1e6f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ezequiel Ivan Lavezzi plays for C.D. Guadalajara.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9377999995194841,
+   "latency_ms": 0.95
+  },
+  "v-a219673826": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The film Savage Grace was chosen to compete at the 2007 Cannes Film Festival",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 2007.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "531863298089",
+       "start": 49,
+       "end": 178,
+       "text": "It was an official selection at the 2007 London Film Festival, the 2007 Sundance Film Festival and the 2007 Cannes Film Festival."
+      }
+     ],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The film Savage Grace was chosen to compete at the 2007 Cannes Film Festival.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.740399999107467,
+   "latency_ms": 1.76
+  },
+  "v-a2a36bf822": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Dayanara Torres ' sons are called Cristian Anthony and Ryan Anthony.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0430999973323196,
+   "latency_ms": 1.06
+  },
+  "v-a2aa4f9d3f": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Augustin is less than 1.81 meters tall",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 1.81 meters.",
+     "quotes": [],
+     "start": 5,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.106200001639081,
+   "latency_ms": 3.12
+  },
+  "v-a2ce19f801": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Nikki Haley's daughter, Rena was born on June 8, 1998.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7796000027155969,
+   "latency_ms": 0.79
+  },
+  "v-a30bfd42fb": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "The Light Between Oceans has a rating of more than 60% based on more than 38 reviews",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 57%, not more than 60%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "52f62e88914d",
+       "start": 68,
+       "end": 203,
+       "text": "On review aggregation website Rotten Tomatoes, the film an approval rating of 57%, based on 37 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 20,
+     "end": 104,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The Light Between Oceans has a rating of more than 60% based on more than 38 reviews",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 37 for this, not more than 38.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "52f62e88914d",
+       "start": 68,
+       "end": 203,
+       "text": "On review aggregation website Rotten Tomatoes, the film an approval rating of 57%, based on 37 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 20,
+     "end": 104,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "57% is not more than 60%.",
+    "37 is not more than 38."
+   ],
+   "rules_ms": 2.3465999984182417,
+   "latency_ms": 2.37
+  },
+  "v-a33a549346": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Morocco has an emergency fund called Fonds spécial pour la gestion de la pandémie du Coronavirus (Covid-19).",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 108,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4421000014408492,
+   "latency_ms": 1.46
+  },
+  "v-a4d107bc43": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The album Confessions on a Dance Floor had sales of more than 6.8 million worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 84,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5182999995886348,
+   "latency_ms": 1.53
+  },
+  "v-a8455cad93": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The film Student of the Year 2 was given mixed reviews by critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9514999983366579,
+   "latency_ms": 0.97
+  },
+  "v-ac4a9b5e4a": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Anirudh Ravichander is 21 years old",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 18-year, not 21 years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "247832f727df",
+       "start": 57,
+       "end": 230,
+       "text": "\" According to 18-year-old composer Anirudh Ravichander, director Aishwarya Rajinikanth Dhanush (actor Dhanush's wife) wanted a \" \" light-hearted \" \" song about failed love."
+      }
+     ],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4429000002564862,
+   "latency_ms": 1.46
+  },
+  "v-acdea1ad74": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "There are over three side effects to the drug 2C-B",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than three.",
+     "quotes": [],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.756800000090152,
+   "latency_ms": 0.77
+  },
+  "v-ad26982b07": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "How to Train Your Dragon: The Hidden World earned over $359.15 million outside the United States",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $359.2 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e72bcab719ec",
+       "start": 79,
+       "end": 302,
+       "text": "How to Train Your Dragon: The Hidden World grossed $160.8 million in the United States and Canada, and $359.2 million in other territories, for a worldwide gross of $520 million, against a production budget of $129 million."
+      }
+     ],
+     "start": 0,
+     "end": 96,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "a worldwide gross of over $519.95 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $520 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e72bcab719ec",
+       "start": 79,
+       "end": 302,
+       "text": "How to Train Your Dragon: The Hidden World grossed $160.8 million in the United States and Canada, and $359.2 million in other territories, for a worldwide gross of $520 million, against a production budget of $129 million."
+      }
+     ],
+     "start": 112,
+     "end": 153,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "How to Train Your Dragon: The Hidden World earned over $359.15 million outside the United States and Canada and a worldwide gross of over $519.95 million.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 154,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$160.8 million + $359.2 million + $520 million + $129 million is $1,169,000,000 together, if nothing is counted twice.",
+    "$160.8 million is not more than $359.15 million.",
+    "$359.2 million is more than $359.15 million.",
+    "$520 million is more than $359.15 million.",
+    "$129 million is not more than $359.15 million.",
+    "$160.8 million is not more than $519.95 million.",
+    "$359.2 million is not more than $519.95 million."
+   ],
+   "rules_ms": 3.84459999986575,
+   "latency_ms": 3.87
+  },
+  "v-ade24c251a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The House That Jack Built has earned less than $2 million worldwide",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5965f40b3798",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $1,655,489 in other territories, for a worldwide total of $1,914,506."
+      }
+     ],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The House That Jack Built has earned less than $2 million worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$259,017 is less than $2 million.",
+    "$1,655,489 is less than $2 million.",
+    "$1,914,506 is less than $2 million."
+   ],
+   "rules_ms": 1.9922999999835156,
+   "latency_ms": 2.01
+  },
+  "v-aec6cf7a0c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Bansko and Karnobat in Bulgaria had COVID-19 (disease) cases before March 20, 2020.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9826999996439554,
+   "latency_ms": 2.0
+  },
+  "v-b0ecfc18e4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The band Killswitch Engage has released less than three live albums",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "85c59ae4542f",
+       "start": 54,
+       "end": 116,
+       "text": "The band has released seven studio albums and two live albums."
+      }
+     ],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The band Killswitch Engage has released less than three live albums.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "seven + two is 9 studio albums together, if nothing is counted twice.",
+    "seven is not less than three.",
+    "two is less than three."
+   ],
+   "rules_ms": 2.0894999979645945,
+   "latency_ms": 2.11
+  },
+  "v-b22163cc65": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Assam has reported more than 41 Covid-19 occurrences in 2020.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.974899998458568,
+   "latency_ms": 1.99
+  },
+  "v-b260deb554": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Phillip proposes to Aurora.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 27,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5893000015930738,
+   "latency_ms": 0.6
+  },
+  "v-b445bb0b22": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "With under 55 cases in Sofia",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 107 for this, not less than 55. less than 55 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1150ea7e11fd",
+       "start": 74,
+       "end": 342,
+       "text": "As of 19 March 2020, there are 107 confirmed cases – 56 in Sofia, 9 in Montana Province, 4 in Pleven, 3 in Varna, 3 in Bansko, 2 in Pernik, 2 in Blagoevgrad, 2 in Gabrovo, 1 in Lovech, 3 in Smolyan, 1 in Veliko Tarnovo, 1 in Burgas and 2 in Plovdiv — and three deaths."
+      }
+     ],
+     "start": 0,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "Bulgaria has less than 106 confirmed coronavirus cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 107 for this, not less than 106. less than 106 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1150ea7e11fd",
+       "start": 74,
+       "end": 342,
+       "text": "As of 19 March 2020, there are 107 confirmed cases – 56 in Sofia, 9 in Montana Province, 4 in Pleven, 3 in Varna, 3 in Bansko, 2 in Pernik, 2 in Blagoevgrad, 2 in Gabrovo, 1 in Lovech, 3 in Smolyan, 1 in Veliko Tarnovo, 1 in Burgas and 2 in Plovdiv — and three deaths."
+      }
+     ],
+     "start": 30,
+     "end": 84,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 1 to 2 is an increase of 1, which is 100%. 2 is 200% of 1. 2 is 2 times 1.",
+    "107 is not less than 55.",
+    "107 is not less than 106."
+   ],
+   "rules_ms": 5.190299998503178,
+   "latency_ms": 5.21
+  },
+  "v-b4d28256c2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The movie Spy Kids: All the Time in the World does not star Robert Downey Jr.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2478999997256324,
+   "latency_ms": 1.26
+  },
+  "v-b6a93d63ec": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Before 2008, it was stated that Elton Brand would have season-ending shoulder surgery.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 86,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9725999989314005,
+   "latency_ms": 0.99
+  },
+  "v-b8fc00e4bd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Matt Frewer made a cameo appearance as Max Headroom in the film Pixels in 2015.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2013–17 is 4 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 2.949500001705019,
+   "latency_ms": 2.96
+  },
+  "v-b92ecfaf5c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Hobo with a Shotgun has been rated restricted.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.937000000703847,
+   "latency_ms": 0.95
+  },
+  "v-ba10ea5de4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The film earned more than $2.3 M in other territories",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1c33c676656f",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $2,300,967 in other territories, for a worldwide total of $2,559,984."
+      }
+     ],
+     "start": 0,
+     "end": 53,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "over $2.55 M worldwide",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1c33c676656f",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $2,300,967 in other territories, for a worldwide total of $2,559,984."
+      }
+     ],
+     "start": 58,
+     "end": 80,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The film earned more than $2.3 M in other territories and over $2.55 M worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$259,017 is more than $2.3.",
+    "$2,300,967 is more than $2.3.",
+    "$2,559,984 is more than $2.3.",
+    "$259,017 is more than $2.55.",
+    "$2,300,967 is more than $2.55.",
+    "$2,559,984 is more than $2.55."
+   ],
+   "rules_ms": 2.328700000362005,
+   "latency_ms": 2.35
+  },
+  "v-ba404a5480": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Katja Herbers stars in Westworld as Emily.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7538999998359941,
+   "latency_ms": 0.77
+  },
+  "v-bc4db11fd1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Another Earth, the film, was well-received by critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1257000005571172,
+   "latency_ms": 1.14
+  },
+  "v-bc5a08f1c5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Keisha Chanté won the Juno Award, which is equivalent to an Grammy Award.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "six + 5 + two is 13 together, if nothing is counted twice."
+   ],
+   "rules_ms": 1.9739999988814816,
+   "latency_ms": 1.99
+  },
+  "v-bf1483a522": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Twickenham Stadium can host more than 25,000 people during bible talks",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 25,000.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9539000020595267,
+   "latency_ms": 0.97
+  },
+  "v-c01d1132ef": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The movie Spy Kids: All the Time in the World does not star Robert Downey Jr.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9498999970674049,
+   "latency_ms": 0.96
+  },
+  "v-c3a61028de": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Max Verstappen was born in Hasselt, Belgium.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6091999966884032,
+   "latency_ms": 0.62
+  },
+  "v-c4028b091a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Marilyn Manson's 2003–2004 Grotesk Burlesk Tour started after May 5, 2003.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2003–2004 is 1 year, give or take one, because no months are given.",
+    "Began May 29, 2003 in Lisbon, Portugal, and ended on January 3, 2004 is 7 months, counting both ends."
+   ],
+   "rules_ms": 1.1487999981909525,
+   "latency_ms": 1.16
+  },
+  "v-c40afe4b80": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Nikki Haley's daughter, Rena was born on June 8, 1998.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8235999994212762,
+   "latency_ms": 0.84
+  },
+  "v-c4b3978004": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "After 61 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 61.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ffb8ed31b4dc",
+       "start": 0,
+       "end": 304,
+       "text": "This passage is from the article “Dolphin Tale 2”. on Rotten Tomatoes, the film has a rating of 70%, based on 61 reviews, with an average rating of 7/10; the consensus states: \" Much like its predecessor, Dolphin Tale 2 offers animal antics and sweet, old-fashioned drama that the whole family can enjoy."
+      }
+     ],
+     "start": 0,
+     "end": 16,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Dolphin Tale 2 got a rating of 70%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 70%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ffb8ed31b4dc",
+       "start": 0,
+       "end": 304,
+       "text": "This passage is from the article “Dolphin Tale 2”. on Rotten Tomatoes, the film has a rating of 70%, based on 61 reviews, with an average rating of 7/10; the consensus states: \" Much like its predecessor, Dolphin Tale 2 offers animal antics and sweet, old-fashioned drama that the whole family can enjoy."
+      }
+     ],
+     "start": 18,
+     "end": 52,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "After 61 reviews, Dolphin Tale 2 got a rating of 70%, and a score above 6.5/10 on Rotten Tomatoes.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 98,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.472299998771632,
+   "latency_ms": 2.5
+  },
+  "v-c6dd7d7d6d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Ouagadougou had a population of more than 2,000,000",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 2,000,000.",
+     "quotes": [],
+     "start": 12,
+     "end": 63,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1328999971738085,
+   "latency_ms": 1.15
+  },
+  "v-c7f28a2649": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Max Verstappen was born in Hasselt, Belgium.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6333000019367319,
+   "latency_ms": 0.65
+  },
+  "v-cae925e799": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Dulquer Salmaan was born before 1985.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6465000005846377,
+   "latency_ms": 0.66
+  },
+  "v-cb21d107e9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Suspiria (2018) is one of the remakes starring Scream Queen Moretz.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.862299999629613,
+   "latency_ms": 1.88
+  },
+  "v-cd7e036792": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "The band Killswitch Engage has released less than three live albums",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives seven for this, not less than three. less than three counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "02b112743284",
+       "start": 54,
+       "end": 116,
+       "text": "The band has released seven studio albums and two DVD/Blu ray."
+      }
+     ],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "seven is not less than three."
+   ],
+   "rules_ms": 1.4061000001674984,
+   "latency_ms": 1.42
+  },
+  "v-d1256f8fa7": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "The band Killswitch Engage has released less than two DVDs/Blu-Ray",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than two.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1631999987002928,
+   "latency_ms": 1.18
+  },
+  "v-d3b75ccec6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Happy Death Day ’ s approval rating on Rotten Tomatoes is 70% based on more than 107 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 70%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a9e85b3ed006",
+       "start": 52,
+       "end": 190,
+       "text": "On review aggregator website Rotten Tomatoes, the film has an approval rating of 70% based on 108 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 0,
+     "end": 92,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Happy Death Day ’ s approval rating on Rotten Tomatoes is 70% based on more than 107 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 108.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a9e85b3ed006",
+       "start": 52,
+       "end": 190,
+       "text": "On review aggregator website Rotten Tomatoes, the film has an approval rating of 70% based on 108 reviews, with an average rating of 6/10."
+      }
+     ],
+     "start": 0,
+     "end": 92,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Happy Death Day ’ s approval rating on Rotten Tomatoes is 70% based on more than 107 reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 93,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "108 is more than 107."
+   ],
+   "rules_ms": 1.9174999979441054,
+   "latency_ms": 1.94
+  },
+  "v-d53c9c640a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "American Woman originated at a live jam at a curling rink concert in Mississauga, Ontario.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 90,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8005999989109114,
+   "latency_ms": 0.81
+  },
+  "v-d63a6cce43": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "The global datasphere will be larger than 170 zettabytes by 2025",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 163 for this, not more than 170.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1ef3423e777e",
+       "start": 46,
+       "end": 166,
+       "text": "\" By 2025, according to an IDC study commissioned by Seagate, \" \" the global datasphere will grow to 163 zettabytes \" \"."
+      }
+     ],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "163 is not more than 170."
+   ],
+   "rules_ms": 1.8565999998827465,
+   "latency_ms": 1.87
+  },
+  "v-d8e5ba9ca8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "William Tell's friends called him Willy-T, Biggy Tell, or Telephone.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1037000003852881,
+   "latency_ms": 1.12
+  },
+  "v-d903180546": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Less than 530 people recovered from coronavirus in Uzbekistan before April 24, 2020.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 84,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9711000022653025,
+   "latency_ms": 1.98
+  },
+  "v-d9767600e6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In The Big Wedding, Robert De Niro plays the part of Vito Corleone and Diane Keaton represents Kay Adams.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 105,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7464000009349547,
+   "latency_ms": 0.76
+  },
+  "v-dbcdf9f86d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Dulquer Salmaan was born before 1985.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6576000014320016,
+   "latency_ms": 0.67
+  },
+  "v-dc05240139": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Assam has reported more than 41 Covid-19 occurrences in 2020",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 41.",
+     "quotes": [],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8969000011566095,
+   "latency_ms": 1.91
+  },
+  "v-dc97098435": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Marilyn Manson's 2003–2004 Grotesk Burlesk Tour started after May 5, 2003.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2003–2004 is 1 year, give or take one, because no months are given.",
+    "Began April 11, 2003 in Lisbon, Portugal, and ended on January 3, 2004 is 9 months, counting both ends."
+   ],
+   "rules_ms": 1.0992999996233266,
+   "latency_ms": 1.11
+  },
+  "v-dd4587d914": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The British Army uses the Husky, a variant of the Cougar vehicle.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1525000008987263,
+   "latency_ms": 1.17
+  },
+  "v-de3eb6a958": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Oz gave an interview to Ain't it Cool (news website) in 2007.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.404700000421144,
+   "latency_ms": 1.42
+  },
+  "v-debd30f65d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Nathan Willett plays the keyboard in Cold War Kids.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0713000010582618,
+   "latency_ms": 1.09
+  },
+  "v-df26b2edaa": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jadon Sancho was born to parents from Trinidad and Tobago.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7413000021188054,
+   "latency_ms": 0.75
+  },
+  "v-df9d186836": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Leona Lewis worked with Pitbull.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9375000008731149,
+   "latency_ms": 0.95
+  },
+  "v-e03d65b310": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Sokratis signed a long-term contract with Arsenal for a fee of over £17 million",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than £17 million.",
+     "quotes": [],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2892000013380311,
+   "latency_ms": 1.3
+  },
+  "v-e0bde4a32b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Beverly Hills Chihuahua earned less than $146,000,000 across the world",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $94,514,402.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "169eb2a34a50",
+       "start": 60,
+       "end": 226,
+       "text": "As of May 10, 2009, Beverly Hills Chihuahua has grossed $94,514,402 domestically and $51,310,495 in other territories leading up to a total of $145,824,897 worldwide."
+      }
+     ],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Beverly Hills Chihuahua earned less than $146,000,000 across the world.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$94,514,402 is less than $146,000,000.",
+    "$51,310,495 is less than $146,000,000.",
+    "$145,824,897 is less than $146,000,000."
+   ],
+   "rules_ms": 2.1751000022049993,
+   "latency_ms": 2.2
+  },
+  "v-e77a0fadc2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Less than 1,850 people have been tested for the 2020 coronavirus in Arkansas.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2034999999741558,
+   "latency_ms": 1.22
+  },
+  "v-e81921bfbc": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "After 61 reviews",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 59 for this, not 61.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "05fa93c610f1",
+       "start": 0,
+       "end": 304,
+       "text": "This passage is from the article “Dolphin Tale 2”. on Rotten Tomatoes, the film has a rating of 71%, based on 59 reviews, with an average rating of 6/10; the consensus states: \" Much like its predecessor, Dolphin Tale 2 offers animal antics and sweet, old-fashioned drama that the whole family can enjoy."
+      }
+     ],
+     "start": 0,
+     "end": 16,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "Dolphin Tale 2 got a rating of 70%",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 71%, not 70%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "05fa93c610f1",
+       "start": 0,
+       "end": 304,
+       "text": "This passage is from the article “Dolphin Tale 2”. on Rotten Tomatoes, the film has a rating of 71%, based on 59 reviews, with an average rating of 6/10; the consensus states: \" Much like its predecessor, Dolphin Tale 2 offers animal antics and sweet, old-fashioned drama that the whole family can enjoy."
+      }
+     ],
+     "start": 18,
+     "end": 52,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.119099998206366,
+   "latency_ms": 4.14
+  },
+  "v-e8a142d388": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trinidad and Tobago will close its borders to all foreigners on 16 March.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019–20 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.394099999743048,
+   "latency_ms": 1.41
+  },
+  "v-eabbc9b1a8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Chris Martin has described Mylo Xyloto as a concept album.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7668999969610013,
+   "latency_ms": 0.78
+  },
+  "v-eb7806a1b9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Episcopal sees of Moesia Inferior are old.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0985000008076895,
+   "latency_ms": 1.11
+  },
+  "v-eb7c1225b7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sceni Airways crashed as a company after Black Friday in 1929.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9447999982512556,
+   "latency_ms": 0.96
+  },
+  "v-eb92c2090f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The AEW World Championship was unveiled after 24 May 2019.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7060999996610917,
+   "latency_ms": 0.72
+  },
+  "v-ebaa6ab3bd": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Less than 1,850 people have been tested for the 2020 coronavirus in Arkansas",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 1,850.",
+     "quotes": [],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1534999975992832,
+   "latency_ms": 1.17
+  },
+  "v-ec6ecd29ab": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Voyage of Time's IMAX version opened to appreciative reviews from critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6720999990648124,
+   "latency_ms": 0.68
+  },
+  "v-ef3cfda724": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Anirudh Ravichander is 21 years old",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 21-year.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0841a8159127",
+       "start": 57,
+       "end": 230,
+       "text": "\" According to 21-year-old composer Anirudh Ravichander, director Aishwarya Rajinikanth Dhanush (actor Dhanush's wife) wanted a \" \" light-hearted \" \" song about failed love."
+      }
+     ],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Anirudh Ravichander is 21 years old.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 36,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3343999999051448,
+   "latency_ms": 1.35
+  },
+  "v-ef64462872": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Bayern Munich has won the Bundesliga fewer than 27 times.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "28 times is not less than 27 times."
+   ],
+   "rules_ms": 0.869399998919107,
+   "latency_ms": 0.88
+  },
+  "v-f3373eacbd": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "the United Kingdom had conducted over 50,000 coronavirus tests",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 44,105 for this, not more than 50,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "21af616266f9",
+       "start": 84,
+       "end": 203,
+       "text": "As of 16 March, after performing 44,105 tests, there have been 1,543 confirmed cases of COVID-19 in the United Kingdom."
+      }
+     ],
+     "start": 16,
+     "end": 78,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "44,105 is not more than 50,000."
+   ],
+   "rules_ms": 2.291900000273017,
+   "latency_ms": 2.31
+  },
+  "v-f520aa2dd2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The AEW World Championship was unveiled after 24 May 2019.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7189000025391579,
+   "latency_ms": 0.73
+  },
+  "v-f6c3764906": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Butch Vig is a music remixer as well.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1463999981060624,
+   "latency_ms": 1.16
+  },
+  "v-f7bc6e5135": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Less than 15 of the 26 players that entered the 500 home run club were right-handed batters",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 26.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "20075db95324",
+       "start": 54,
+       "end": 152,
+       "text": "Of these 26 players, 14 were right-handed batters, 10 were left-handed, and 2 were switch hitters."
+      }
+     ],
+     "start": 0,
+     "end": 91,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Less than 15 of the 26 players that entered the 500 home run club were right-handed batters",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 500.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "20075db95324",
+       "start": 0,
+       "end": 53,
+       "text": "This passage is from the article “500 home run club”."
+      }
+     ],
+     "start": 0,
+     "end": 91,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Less than 15 of the 26 players that entered the 500 home run club were right-handed batters.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 92,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.3045000016281847,
+   "latency_ms": 2.33
+  },
+  "v-f8e15eaaf8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In The Big Wedding, Robert De Niro plays the part of Vito Corleone and Diane Keaton represents Kay Adams.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 105,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.758099999075057,
+   "latency_ms": 0.77
+  },
+  "v-f92b0827f1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "the United Kingdom had conducted over 50,000 coronavirus tests",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 50,442.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5dad9b51c13b",
+       "start": 84,
+       "end": 203,
+       "text": "As of 17 March, after performing 50,442 tests, there have been 1,950 confirmed cases of COVID-19 in the United Kingdom."
+      }
+     ],
+     "start": 16,
+     "end": 78,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "After March 16, the United Kingdom had conducted over 50,000 coronavirus tests.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "50,442 is more than 50,000."
+   ],
+   "rules_ms": 1.713599998765858,
+   "latency_ms": 1.73
+  },
+  "v-fa1f38af8c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Details whether Bob Bryar is dating remain unconfirmed",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5640000017592683,
+   "latency_ms": 0.58
+  },
+  "v-fe68a7985d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Nigo is associated with various artists",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6558999994012993,
+   "latency_ms": 0.67
+  },
+  "v-ff7f45cb8e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The global datasphere will be larger than 170 zettabytes by 2025",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 175.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "acd069303f32",
+       "start": 46,
+       "end": 166,
+       "text": "\" By 2025, according to an IDC study commissioned by Seagate, \" \" the global datasphere will grow to 175 zettabytes \" \"."
+      }
+     ],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The global datasphere will be larger than 170 zettabytes by 2025.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "175 is more than 170."
+   ],
+   "rules_ms": 1.366500000585802,
+   "latency_ms": 1.38
+  },
+  "v-ffdeb8085e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Bansko and Karnobat in Bulgaria had COVID-19 (disease) cases before March 20, 2020.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8597999987832736,
+   "latency_ms": 1.87
+  }
+ }
+}

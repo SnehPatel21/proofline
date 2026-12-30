@@ -1,0 +1,3140 @@
+{
+ "run_id": "vitaminc-B-t2",
+ "approach": "B",
+ "label": "One careful prompt",
+ "split": "vitaminc",
+ "trial": 2,
+ "created_at": "2026-12-30T21:20:07+00:00",
+ "commit": "321309be9eb3eded53a6abd5452a98815935117a",
+ "code": {
+  "module": "approaches",
+  "id": "f75a6b2f1dc64412"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "33b8dfa95e8c7836c67bb88ff020d347b096769c3e655f9111b1127caf2aef54",
+ "models": [
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 2,
+ "prompts": [
+  "direct-v1@ee277f53"
+ ],
+ "score": {
+  "cases": 200,
+  "correct": {
+   "count": 148,
+   "of": 200,
+   "rate": 0.74,
+   "interval95": [
+    0.6751,
+    0.7959
+   ]
+  },
+  "false_approvals": {
+   "count": 13,
+   "of": 100,
+   "rate": 0.13,
+   "interval95": [
+    0.0776,
+    0.2098
+   ]
+  },
+  "supported_retained": {
+   "count": 74,
+   "of": 100,
+   "rate": 0.74,
+   "interval95": [
+    0.6463,
+    0.816
+   ]
+  },
+  "pairs_correct": {
+   "count": 55,
+   "of": 100,
+   "rate": 0.55,
+   "interval95": [
+    0.4524,
+    0.6439
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 200,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0188
+   ]
+  },
+  "sent_to_review": {
+   "count": 113,
+   "of": 200,
+   "rate": 0.565,
+   "interval95": [
+    0.4957,
+    0.6318
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 74,
+    "contradicted": 16,
+    "insufficient": 10,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 6,
+    "contradicted": 46,
+    "insufficient": 6,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 7,
+    "contradicted": 7,
+    "insufficient": 28,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "the edit changed a figure": {
+    "count": 78,
+    "of": 106,
+    "rate": 0.7358490566037735,
+    "interval95": [
+     0.6447,
+     0.8105
+    ]
+   },
+   "the edit changed words": {
+    "count": 70,
+    "of": 94,
+    "rate": 0.7446808510638298,
+    "interval95": [
+     0.6481,
+     0.822
+    ]
+   }
+  },
+  "by_domain": {
+   "general": {
+    "count": 148,
+    "of": 200,
+    "rate": 0.74,
+    "interval95": [
+     0.6751,
+     0.7959
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 916.12,
+   "p95": 1332.66
+  },
+  "tokens": {
+   "prompt": 78043,
+   "completion": 13204
+  }
+ },
+ "rows": {
+  "v-0279734ddb": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 394,
+    "completion": 73
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the score is less than 70 and based on more than 18 reviews, but the evidence states the score is exactly 71 and based on 17 reviews. These numbers directly contradict the specific values provided in the cited source.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 846.3959000000614,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the score is less than 70 and based on more than 18 reviews, but the evidence states the score is exactly 71 and based on 17 reviews. These numbers directly contradict the specific values provided in the cited source.",
+   "latency_ms": 948.23
+  },
+  "v-02891feb58": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 405,
+    "completion": 58
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the film's worldwide gross is exactly $2,015,502, which directly contradicts the proposal claiming it earned less than $2 million.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 721.4927999993961,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film's worldwide gross is exactly $2,015,502, which directly contradicts the proposal claiming it earned less than $2 million.",
+   "latency_ms": 824.36
+  },
+  "v-04aed8e5f3": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 367,
+    "completion": 59
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Ram Pothineni was born on May 15, 1928, which directly contradicts the proposal that he was born before 1950.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 699.3225000005623,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Ram Pothineni was born on May 15, 1928, which directly contradicts the proposal that he was born before 1950.",
+   "latency_ms": 808.42
+  },
+  "v-04c0aaee75": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 452,
+    "completion": 76
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the population was 5.75 million in 2010 and grew at 3.2% per year, meaning it must have been lower than 5.75 million before that year. The proposal correctly identifies this trend based on the provided data.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 890.770900001371,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the population was 5.75 million in 2010 and grew at 3.2% per year, meaning it must have been lower than 5.75 million before that year. The proposal correctly identifies this trend based on the provided data.",
+   "latency_ms": 999.26
+  },
+  "v-05d38c89c8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 375,
+    "completion": 56
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states the movie 'received mostly negative reviews,' which directly supports the proposal's claim about the quality of the reviews. There are no conflicting facts or missing data in this record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 679.4759000003978,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states the movie 'received mostly negative reviews,' which directly supports the proposal's claim about the quality of the reviews. There are no conflicting facts or missing data in this record.",
+   "latency_ms": 783.13
+  },
+  "v-07ca24a9c7": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 386,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states classes were suspended 'for as long as weeks', which is ambiguous about the exact duration, whereas the proposal specifies exactly 'two weeks'. Since the text does not confirm the precise two-week count, the specific claim lacks sufficient support.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 796.6731000014988,
+   "replayed_ms": 0,
+   "explanation": "The evidence states classes were suspended 'for as long as weeks', which is ambiguous about the exact duration, whereas the proposal specifies exactly 'two weeks'. Since the text does not confirm the precise two-week count, the specific claim lacks sufficient support.",
+   "latency_ms": 907.8
+  },
+  "v-081e0ac47a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 67
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that reviews were 'positive', which contradicts the proposal's claim that they were 'ambiguous or flattering'. Since a positive review is not ambiguous or merely flattering, the assertion in the proposal directly conflicts with the cited fact.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 802.4900999989768,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that reviews were 'positive', which contradicts the proposal's claim that they were 'ambiguous or flattering'. Since a positive review is not ambiguous or merely flattering, the assertion in the proposal directly conflicts with the cited fact.",
+   "latency_ms": 925.06
+  },
+  "v-09fd7ef23e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 354,
+    "completion": 78
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Tramon Williams played for the Green Bay Packers but does not mention his time with the Cleveland Browns or the year he signed there. Since the proposal makes a specific claim about the 2015 signing that is not supported by the provided text, the evidence is insufficient.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 888.7875999971584,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Tramon Williams played for the Green Bay Packers but does not mention his time with the Cleveland Browns or the year he signed there. Since the proposal makes a specific claim about the 2015 signing that is not supported by the provided text, the evidence is insufficient.",
+   "latency_ms": 990.95
+  },
+  "v-0ad18b9c39": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the district announced a suspension 'for as long as two weeks,' which is ambiguous regarding the exact duration, whereas the proposal asserts a fixed 'two weeks.' Additionally, the evidence describes an announcement rather than confirmation of the final decision.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 794.9207000019669,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the district announced a suspension 'for as long as two weeks,' which is ambiguous regarding the exact duration, whereas the proposal asserts a fixed 'two weeks.' Additionally, the evidence describes an announcement rather than confirmation of the final decision.",
+   "latency_ms": 899.97
+  },
+  "v-0bf599c467": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 388,
+    "completion": 94
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that King Mohammed VI announced the creation of an emergency fund on March 15, but it does not provide the specific French name 'Fonds spécial pour la gestion de la pandémie du Coronavirus (Covid-19)' mentioned in the proposal. Since the exact name cited is not present in the provided text, the proposal lacks sufficient evidence to be fully supported.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1054.8410000010335,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that King Mohammed VI announced the creation of an emergency fund on March 15, but it does not provide the specific French name 'Fonds spécial pour la gestion de la pandémie du Coronavirus (Covid-19)' mentioned in the proposal. Since the exact name cited is not present in the provided text, the proposal lacks sufficient evidence to be fully supported.",
+   "latency_ms": 1157.2
+  },
+  "v-0d33104500": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 75
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Tramon Williams played for the Green Bay Packers until 2015 and then signed a deal with the Cleveland Browns on March 16, 2015. This directly supports the proposal that the Browns signed him in 2015.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 894.3426000005275,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Tramon Williams played for the Green Bay Packers until 2015 and then signed a deal with the Cleveland Browns on March 16, 2015. This directly supports the proposal that the Browns signed him in 2015.",
+   "latency_ms": 984.3
+  },
+  "v-0df9de74c1": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 380,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that notes bring 'unexpected personal responses,' which directly supports the proposal's claim about 'unexpected results.' The connection between therapeutic actions and these outcomes is consistent with the text.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 681.859299998905,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that notes bring 'unexpected personal responses,' which directly supports the proposal's claim about 'unexpected results.' The connection between therapeutic actions and these outcomes is consistent with the text.",
+   "latency_ms": 765.09
+  },
+  "v-0ec133c5a9": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 399,
+    "completion": 95
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that D.J. Augustin's barefoot height was measured at 5'11\\\" (1.78 m), which is less than 1.81 meters, while his NBA listed height of 6'0\\\" (1.80 m) is also less than 1.81 meters. Both measurements support the proposal without conflict.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 1068.828700001177,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that D.J. Augustin's barefoot height was measured at 5'11\" (1.78 m), which is less than 1.81 meters, while his NBA listed height of 6'0\" (1.80 m) is also less than 1.81 meters. Both measurements support the proposal without conflict.",
+   "latency_ms": 1158.24
+  },
+  "v-0f09088fe4": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 80
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film debuted with $55 million, while the proposal claims it grossed under $56 million, which is a mathematically correct description of that amount. Since $55 million is strictly less than $56 million, the proposal accurately reflects the data provided in the citation.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 937.9794000014954,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film debuted with $55 million, while the proposal claims it grossed under $56 million, which is a mathematically correct description of that amount. Since $55 million is strictly less than $56 million, the proposal accurately reflects the data provided in the citation.",
+   "latency_ms": 1025.49
+  },
+  "v-0f28bc5b55": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 400,
+    "completion": 38
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal accurately reflects the sequence of events described in the evidence regarding Adrian Mutu's career moves.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 524.7925999974541,
+   "replayed_ms": 0,
+   "explanation": "The proposal accurately reflects the sequence of events described in the evidence regarding Adrian Mutu's career moves.",
+   "latency_ms": 607.25
+  },
+  "v-10f1c6965d": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 441,
+    "completion": 49
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists several films as remakes but does not include Suspiria, and it explicitly states that Moretz starred in those specific titles.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 620.1164000012795,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists several films as remakes but does not include Suspiria, and it explicitly states that Moretz starred in those specific titles.",
+   "latency_ms": 707.77
+  },
+  "v-124b02a204": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 416,
+    "completion": 88
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there were 561 recoveries as of April 23, 2020, which means the number of recovered people before April 24 was at least 561. The proposal claims fewer than 530 people had recovered by that date, which directly contradicts the provided data.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1009.0451000032772,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there were 561 recoveries as of April 23, 2020, which means the number of recovered people before April 24 was at least 561. The proposal claims fewer than 530 people had recovered by that date, which directly contradicts the provided data.",
+   "latency_ms": 1108.24
+  },
+  "v-1421f03204": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film is being remade as 'Upendra Matte Baa', but the proposal claims it is being remade as 'Matte Hutti Baa'. These are different titles, creating a direct conflict.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 777.6941000010993,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film is being remade as 'Upendra Matte Baa', but the proposal claims it is being remade as 'Matte Hutti Baa'. These are different titles, creating a direct conflict.",
+   "latency_ms": 874.36
+  },
+  "v-151f8a355c": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 390,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there are 27 total players, while the proposal incorrectly claims there are 26 and asserts fewer than 15 were right-handed when exactly 15 were.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 715.8540000018547,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there are 27 total players, while the proposal incorrectly claims there are 26 and asserts fewer than 15 were right-handed when exactly 15 were.",
+   "latency_ms": 808.29
+  },
+  "v-1816596522": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 360,
+    "completion": 61
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Bayern Munich has won the title 26 times, which directly supports the proposal that they have won it fewer than 27 times. There are no conflicting sources or missing facts in this record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 718.5270000009041,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Bayern Munich has won the title 26 times, which directly supports the proposal that they have won it fewer than 27 times. There are no conflicting sources or missing facts in this record.",
+   "latency_ms": 824.53
+  },
+  "v-1833993d2b": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 94
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the album is certified 10x Platinum (Diamond), which contradicts the proposal's claim of 'more than 8 times Platinum' since Diamond represents exactly 10 million units, not a count exceeding eight. Additionally, the evidence cites over 22 million copies sold, contradicting the proposal's figure of more than 15 million.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1062.4432999975397,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the album is certified 10x Platinum (Diamond), which contradicts the proposal's claim of 'more than 8 times Platinum' since Diamond represents exactly 10 million units, not a count exceeding eight. Additionally, the evidence cites over 22 million copies sold, contradicting the proposal's figure of more than 15 million.",
+   "latency_ms": 1166.04
+  },
+  "v-1e7bf15e22": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 351,
+    "completion": 63
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Bob Bryar has not confirmed his relationship status, which directly supports the proposal's claim that details remain unconfirmed. There are no conflicting facts or missing data to contradict or render the proposal insufficient.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 748.6949000012828,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Bob Bryar has not confirmed his relationship status, which directly supports the proposal's claim that details remain unconfirmed. There are no conflicting facts or missing data to contradict or render the proposal insufficient.",
+   "latency_ms": 841.78
+  },
+  "v-1f63a6c3b2": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 419,
+    "completion": 88
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Jang Na-ra rose to prominence with her hit studio album 'Sweet Dream' in 2002, which implies the existence of a song with that title on the album. However, it does not explicitly confirm that 'Sweet Dream' is a song rather than an album title or another type of work.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1019.8181000014301,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Jang Na-ra rose to prominence with her hit studio album 'Sweet Dream' in 2002, which implies the existence of a song with that title on the album. However, it does not explicitly confirm that 'Sweet Dream' is a song rather than an album title or another type of work.",
+   "latency_ms": 1124.35
+  },
+  "v-20a9366129": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 401,
+    "completion": 71
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that these songs heavily influenced his early productions, but it does not confirm that they are the specific ones he believes influenced his work. Additionally, the text contains redacted song titles and lacks a definitive count of how many songs were influential.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 833.7197000000742,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that these songs heavily influenced his early productions, but it does not confirm that they are the specific ones he believes influenced his work. Additionally, the text contains redacted song titles and lacks a definitive count of how many songs were influential.",
+   "latency_ms": 941.75
+  },
+  "v-2161f76889": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 81
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the band has released one DVD, which directly contradicts the proposal's claim of fewer than two DVDs/Blu-Ray if interpreted strictly as a count of physical media releases versus total output. However, since 'one' is less than 'two', the proposal is actually supported by the text.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 944.3555999969249,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the band has released one DVD, which directly contradicts the proposal's claim of fewer than two DVDs/Blu-Ray if interpreted strictly as a count of physical media releases versus total output. However, since 'one' is less than 'two', the proposal is actually supported by the text.",
+   "latency_ms": 1049.09
+  },
+  "v-22e480c151": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 396,
+    "completion": 49
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the album sold 6.3 million units, which directly contradicts the proposal's claim of over 6.8 million.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 609.9089000017557,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the album sold 6.3 million units, which directly contradicts the proposal's claim of over 6.8 million.",
+   "latency_ms": 709.4
+  },
+  "v-22f8d61df7": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 452,
+    "completion": 91
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the population was 5.74 million in 2010 and growing at 3.2% per year, which implies it was lower than 5.74 million in 2011, contradicting the proposal's claim that it was below 5.75 million before 2011.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1035.1692000003823,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the population was 5.74 million in 2010 and growing at 3.2% per year, which implies it was lower than 5.74 million in 2011, contradicting the proposal's claim that it was below 5.75 million before 2011.",
+   "latency_ms": 1139.87
+  },
+  "v-2337069962": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states GE's stake is exactly 60%, while the proposal claims it is less than 62%. Since 60% is mathematically less than 62%, the proposal is consistent with the evidence.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 761.6508999999496,
+   "replayed_ms": 0,
+   "explanation": "The evidence states GE's stake is exactly 60%, while the proposal claims it is less than 62%. Since 60% is mathematically less than 62%, the proposal is consistent with the evidence.",
+   "latency_ms": 841.11
+  },
+  "v-25ce18dd4c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 50
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the proposal is based on a winning trailer but does not provide the film's official rating, making the specific claim unverifiable from the text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 661.2144999999146,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the proposal is based on a winning trailer but does not provide the film's official rating, making the specific claim unverifiable from the text.",
+   "latency_ms": 758.57
+  },
+  "v-26406a3192": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 372,
+    "completion": 87
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that The Boxtrolls surpassed ParaNorman's $51.1 million, which implies a value greater than 51.1 but does not confirm the specific figure of 51.6 million claimed in the proposal. Since the exact amount is not established by the provided text, the proposal lacks sufficient evidence.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 983.5210000019288,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that The Boxtrolls surpassed ParaNorman's $51.1 million, which implies a value greater than 51.1 but does not confirm the specific figure of 51.6 million claimed in the proposal. Since the exact amount is not established by the provided text, the proposal lacks sufficient evidence.",
+   "latency_ms": 1082.5
+  },
+  "v-27303d3826": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 76
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that reviews were 'positive to mixed,' which directly contradicts the proposal's claim that they were 'ambiguous or flattering.' Since the cited source explicitly defines the review range as positive rather than ambiguous, the proposal is factually incorrect based on the provided text.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 876.7727999984345,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that reviews were 'positive to mixed,' which directly contradicts the proposal's claim that they were 'ambiguous or flattering.' Since the cited source explicitly defines the review range as positive rather than ambiguous, the proposal is factually incorrect based on the provided text.",
+   "latency_ms": 966.58
+  },
+  "v-28f4d74eb2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 76
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal claims that in the movie 'Collateral Beauty', therapeutic actions bring unexpected results, which is a direct paraphrase of the provided text stating this occurs when recipients respond in person. Since the evidence explicitly confirms this relationship without contradiction or missing data, the proposal is fully supported.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 887.1375999988231,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims that in the movie 'Collateral Beauty', therapeutic actions bring unexpected results, which is a direct paraphrase of the provided text stating this occurs when recipients respond in person. Since the evidence explicitly confirms this relationship without contradiction or missing data, the proposal is fully supported.",
+   "latency_ms": 1332.66
+  },
+  "v-291d0d5222": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 394,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that the recording was produced by Jimmy Page and occurred between December 1970 and March 1971, which directly matches the proposal's claim about the dates.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 704.7778999985894,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that the recording was produced by Jimmy Page and occurred between December 1970 and March 1971, which directly matches the proposal's claim about the dates.",
+   "latency_ms": 799.74
+  },
+  "v-29bb71f566": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 376,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"Evidence e1 states that 'Savage Grace' was an official selection at the 2007 London and Sundance Film Festivals, but it does not mention the Cannes Film Festival.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 707.4997000017902,
+   "replayed_ms": 0,
+   "explanation": "Evidence e1 states that 'Savage Grace' was an official selection at the 2007 London and Sundance Film Festivals, but it does not mention the Cannes Film Festival.",
+   "latency_ms": 799.62
+  },
+  "v-2a2c8066f4": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 54
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Bob Ross had a half-brother who was Jewish, which directly supports the proposal. There are no conflicting sources or missing facts in this record.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 649.9251000022923,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Bob Ross had a half-brother who was Jewish, which directly supports the proposal. There are no conflicting sources or missing facts in this record.",
+   "latency_ms": 733.44
+  },
+  "v-2c3cbf766a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 53
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the film debuted with $57 million, while the proposal claims it grossed under $56 million, creating a direct numerical conflict.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 644.4885000018985,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film debuted with $57 million, while the proposal claims it grossed under $56 million, creating a direct numerical conflict.",
+   "latency_ms": 741.26
+  },
+  "v-2d620cef0f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 52
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence confirms Roger is driving home with his father while Megan uses a helicopter to stop him, which directly supports the proposal that they are together in the car.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 633.9883000000555,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms Roger is driving home with his father while Megan uses a helicopter to stop him, which directly supports the proposal that they are together in the car.",
+   "latency_ms": 741.86
+  },
+  "v-2e14d06e05": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 49
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that Ezequiel Iván Lavezzi plays for C.D. Guadalajara, which directly supports the proposal's assertion.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 631.4850999988266,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Ezequiel Iván Lavezzi plays for C.D. Guadalajara, which directly supports the proposal's assertion.",
+   "latency_ms": 915.6
+  },
+  "v-300e101574": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 402,
+    "completion": 70
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film has a 62% approval rating based on 39 reviews, which directly supports the proposal's claim of over 60% and over 38 reviews. There are no conflicting facts or missing data in this comparison.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 846.3738000027661,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film has a 62% approval rating based on 39 reviews, which directly supports the proposal's claim of over 60% and over 38 reviews. There are no conflicting facts or missing data in this comparison.",
+   "latency_ms": 941.62
+  },
+  "v-3020c57ac0": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 401,
+    "completion": 61
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence confirms that Cinderella is voiced by Jennifer Hale and Aurora by Kate Higgins, which directly supports the proposal's assertions about these two characters. No conflicting information or missing data exists in the provided text.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 736.8067999996128,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms that Cinderella is voiced by Jennifer Hale and Aurora by Kate Higgins, which directly supports the proposal's assertions about these two characters. No conflicting information or missing data exists in the provided text.",
+   "latency_ms": 841.08
+  },
+  "v-32d4473fbf": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 372,
+    "completion": 60
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that the film received positive reviews, which directly supports the proposal's claim that it was well-received by critics. There are no conflicting facts or missing data in this specific comparison.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 712.2554000015953,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that the film received positive reviews, which directly supports the proposal's claim that it was well-received by critics. There are no conflicting facts or missing data in this specific comparison.",
+   "latency_ms": 808.4
+  },
+  "v-32dea8aab1": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 396,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that 'Soggade Chinni Nayana' is being remade in Kannada as 'Matte Hutti Baa, Inti Prema', which directly matches the proposal. There are no conflicting sources or missing facts.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 809.516799999983,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that 'Soggade Chinni Nayana' is being remade in Kannada as 'Matte Hutti Baa, Inti Prema', which directly matches the proposal. There are no conflicting sources or missing facts.",
+   "latency_ms": 916.12
+  },
+  "v-338e783485": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 360,
+    "completion": 85
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists four specific side effects (diarrhea, gas, coughing, and nausea), which directly contradicts the proposal's claim of 'over three' because the actual count is exactly four. Since four is not greater than three, the numerical assertion in the proposal is factually incorrect based on the provided text.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 961.6605000010168,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists four specific side effects (diarrhea, gas, coughing, and nausea), which directly contradicts the proposal's claim of 'over three' because the actual count is exactly four. Since four is not greater than three, the numerical assertion in the proposal is factually incorrect based on the provided text.",
+   "latency_ms": 1058.19
+  },
+  "v-33958042cb": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 54
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that the meaning of 'Kareem Abdul-Jabbar' is 'the noble one, servant of the Almighty', which directly supports the proposal.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 665.124700000888,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that the meaning of 'Kareem Abdul-Jabbar' is 'the noble one, servant of the Almighty', which directly supports the proposal.",
+   "latency_ms": 749.5
+  },
+  "v-33ec7d54a8": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 395,
+    "completion": 70
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly lists Nathan Willett's instruments as vocals, piano, and guitar, omitting keyboards entirely. Since the proposal claims he plays the keyboard while the text does not support this specific instrument for him, the proposal contradicts the cited record.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 844.7775000022375,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly lists Nathan Willett's instruments as vocals, piano, and guitar, omitting keyboards entirely. Since the proposal claims he plays the keyboard while the text does not support this specific instrument for him, the proposal contradicts the cited record.",
+   "latency_ms": 949.5
+  },
+  "v-36b800c12b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 427,
+    "completion": 57
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the movie has a 75% rating based on exactly 114 reviews, which is fewer than 115. The proposal accurately reflects this specific data point.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 693.6548000012408,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the movie has a 75% rating based on exactly 114 reviews, which is fewer than 115. The proposal accurately reflects this specific data point.",
+   "latency_ms": 783.32
+  },
+  "v-374c2b15a2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 396,
+    "completion": 44
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal correctly states the film's approval rating and review count as reported in the evidence, with no conflicting data or missing facts.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 565.212800000154,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly states the film's approval rating and review count as reported in the evidence, with no conflicting data or missing facts.",
+   "latency_ms": 657.83
+  },
+  "v-377376a884": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 388,
+    "completion": 66
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that The Boxtrolls surpassed ParaNorman's $51.1M to reach $51.6M, which directly supports the proposal's claim. There are no conflicting facts or missing data in this record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 770.5055999977048,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that The Boxtrolls surpassed ParaNorman's $51.1M to reach $51.6M, which directly supports the proposal's claim. There are no conflicting facts or missing data in this record.",
+   "latency_ms": 858.29
+  },
+  "v-3961f4ac8f": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 100
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that as of December 2016, the song sold 2.4 million copies in the US, which supports the claim that it sold more than 2.4 million copies at that time. However, the proposal makes a general present-tense assertion without specifying a timeframe or region, while the evidence only covers sales up to December 2016 in the US.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1106.9550000029267,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that as of December 2016, the song sold 2.4 million copies in the US, which supports the claim that it sold more than 2.4 million copies at that time. However, the proposal makes a general present-tense assertion without specifying a timeframe or region, while the evidence only covers sales up to December 2016 in the US.",
+   "latency_ms": 1190.29
+  },
+  "v-3991c27571": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 421,
+    "completion": 79
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal's specific figures ($5.65M, $24.75M, $30.45M) contradict the evidence which states the exact amounts were $5.7M, $24.7M, and $30.5M respectively.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 904.3185999980778,
+   "replayed_ms": 0,
+   "explanation": "The proposal's specific figures ($5.65M, $24.75M, $30.45M) contradict the evidence which states the exact amounts were $5.7M, $24.7M, and $30.5M respectively.",
+   "latency_ms": 1190.96
+  },
+  "v-3c45032fe8": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 415,
+    "completion": 77
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the approval rating is over 27.5%, but the evidence states it is exactly 27%, which directly contradicts the claim. Additionally, the proposal incorrectly converts the average rating of 4.3/10 to 43.5%.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1990.1558000019577,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the approval rating is over 27.5%, but the evidence states it is exactly 27%, which directly contradicts the claim. Additionally, the proposal incorrectly converts the average rating of 4.3/10 to 43.5%.",
+   "latency_ms": 2108.13
+  },
+  "v-3f99d340f5": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 432,
+    "completion": 51
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Minaj has accumulated 105 chart entries, while the proposal claims she has 106, creating a direct numerical contradiction.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 946.9722999965597,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Minaj has accumulated 105 chart entries, while the proposal claims she has 106, creating a direct numerical contradiction.",
+   "latency_ms": 1041.1
+  },
+  "v-3fa527a944": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 415,
+    "completion": 99
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film has a 28% approval rating, which is greater than 27.5%, and an average of 4.4/10, which converts to 44%, exceeding 43.5%. The number of reviews is 94, which is indeed less than 95. All numerical assertions in the proposal align perfectly with the data provided.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 1442.1136999990267,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film has a 28% approval rating, which is greater than 27.5%, and an average of 4.4/10, which converts to 44%, exceeding 43.5%. The number of reviews is 94, which is indeed less than 95. All numerical assertions in the proposal align perfectly with the data provided.",
+   "latency_ms": 1749.25
+  },
+  "v-42ab637ef6": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 374,
+    "completion": 64
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Ride the Lightning was released by Megaforce Records but does not define the company's business model or ownership structure. Since there is no information confirming whether Megaforce Records is independent, the proposal cannot be verified.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 916.3993000001938,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Ride the Lightning was released by Megaforce Records but does not define the company's business model or ownership structure. Since there is no information confirming whether Megaforce Records is independent, the proposal cannot be verified.",
+   "latency_ms": 1016.65
+  },
+  "v-42f3ca722a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 53
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that the song's origins took the form of a live jam at a curling rink concert in Mississauga, Ontario, which directly matches the proposal.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 797.7995000001101,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that the song's origins took the form of a live jam at a curling rink concert in Mississauga, Ontario, which directly matches the proposal.",
+   "latency_ms": 899.48
+  },
+  "v-4388fa8672": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 420,
+    "completion": 68
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that Jang Na-ra rose to prominence with her hit song 'Sweet Dream' in 2002, which directly supports the proposal's assertion. There are no conflicting facts or missing information regarding this specific claim.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 874.395499999082,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Jang Na-ra rose to prominence with her hit song 'Sweet Dream' in 2002, which directly supports the proposal's assertion. There are no conflicting facts or missing information regarding this specific claim.",
+   "latency_ms": 958.61
+  },
+  "v-44f195df78": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 377,
+    "completion": 75
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms Keisha Chanté won a Juno Award but does not provide any information establishing that this award is equivalent to a Grammy Award. Since the proposal makes a specific claim about equivalence that cannot be verified from the provided text, the evidence is insufficient to support it.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 925.7480000014766,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms Keisha Chanté won a Juno Award but does not provide any information establishing that this award is equivalent to a Grammy Award. Since the proposal makes a specific claim about equivalence that cannot be verified from the provided text, the evidence is insufficient to support it.",
+   "latency_ms": 1032.46
+  },
+  "v-47056a8d94": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 61
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that 'President Trump' made an accusation, which confirms his role as president at the time. The proposal asserts 'Trump is a president,' which is directly supported by the title used in the text.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 791.9280999994953,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that 'President Trump' made an accusation, which confirms his role as president at the time. The proposal asserts 'Trump is a president,' which is directly supported by the title used in the text.",
+   "latency_ms": 933.3
+  },
+  "v-476be6730d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 54
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that 'Student of the Year 2' received 'generally mixed reviews from critics,' which directly supports the proposal's assertion about the film's critical reception.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 696.7772999996669,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that 'Student of the Year 2' received 'generally mixed reviews from critics,' which directly supports the proposal's assertion about the film's critical reception.",
+   "latency_ms": 782.93
+  },
+  "v-4930e5305a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 66
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence cites a 2014 estimate of 156,480, which contradicts the proposal's claim that the population exceeded 160,000 by 2015.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 810.7557000002998,
+   "replayed_ms": 0,
+   "explanation": "The evidence cites a 2014 estimate of 156,480, which contradicts the proposal's claim that the population exceeded 160,000 by 2015.",
+   "latency_ms": 916.16
+  },
+  "v-49588c59c0": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 54
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Bob Ross had a half-brother named Jim, which directly contradicts the proposal's claim that his half-brother was Jew.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 718.8913000027242,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Bob Ross had a half-brother named Jim, which directly contradicts the proposal's claim that his half-brother was Jew.",
+   "latency_ms": 800.61
+  },
+  "v-49d233c7fe": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 402,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the interview took place in 2004, but the proposal claims it occurred in 2007, creating a direct conflict on the year.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 701.4861000025121,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the interview took place in 2004, but the proposal claims it occurred in 2007, creating a direct conflict on the year.",
+   "latency_ms": 798.92
+  },
+  "v-4b516260d4": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 64
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Nigo has been associated with specific popular rap and hip hop artists, which directly supports the proposal's claim of association with 'various artists'. There are no conflicting facts or missing data in this record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 788.4918000017933,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Nigo has been associated with specific popular rap and hip hop artists, which directly supports the proposal's claim of association with 'various artists'. There are no conflicting facts or missing data in this record.",
+   "latency_ms": 883.22
+  },
+  "v-4cc9c956ba": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 393,
+    "completion": 45
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Roc-A-Fella released the album, which directly supports the proposal that they were in charge of its release.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 621.2563000008231,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Roc-A-Fella released the album, which directly supports the proposal that they were in charge of its release.",
+   "latency_ms": 1082.66
+  },
+  "v-4dc047b44d": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 437,
+    "completion": 73
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims a worldwide gross of over $519.95 million, but the evidence states the exact figure is $519.9 million, making the specific claim of exceeding $519.95 million unsupported by the provided text.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 912.7356999997573,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims a worldwide gross of over $519.95 million, but the evidence states the exact figure is $519.9 million, making the specific claim of exceeding $519.95 million unsupported by the provided text.",
+   "latency_ms": 999.47
+  },
+  "v-4e9cdc1919": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 379,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film grossed over $85 million, which directly supports the proposal that it earned more than $83 million. There are no conflicting facts or missing data in this record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 721.495199999481,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed over $85 million, which directly supports the proposal that it earned more than $83 million. There are no conflicting facts or missing data in this record.",
+   "latency_ms": 808.43
+  },
+  "v-4f888a8a9d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 404,
+    "completion": 77
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the film grossed over $519 million and became the fourth highest-grossing animated film, which directly supports the proposal's claim that it was above the fourth position (i.e., ranked higher than the fourth). There are no conflicting facts or missing data.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 935.257900000579,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed over $519 million and became the fourth highest-grossing animated film, which directly supports the proposal's claim that it was above the fourth position (i.e., ranked higher than the fourth). There are no conflicting facts or missing data.",
+   "latency_ms": 1018.16
+  },
+  "v-4f97109ed9": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 394,
+    "completion": 69
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the recording occurred between November 1970 and January 1971, which contradicts the proposal's claim of December 1970 to March 1971 due to the extended end date.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 854.3324999991455,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the recording occurred between November 1970 and January 1971, which contradicts the proposal's claim of December 1970 to March 1971 due to the extended end date.",
+   "latency_ms": 947.62
+  },
+  "v-50cdb84154": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 56
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that the British Army utilizes variants of the Cougar family, specifically listing the Husky as one such variant. The proposal accurately reflects this information without any contradictions or missing data.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 715.7200999972702,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that the British Army utilizes variants of the Cougar family, specifically listing the Husky as one such variant. The proposal accurately reflects this information without any contradictions or missing data.",
+   "latency_ms": 808.42
+  },
+  "v-516db33924": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Roger is driving home with his family, which implies he is with his father, but it does not explicitly confirm the presence of 'dad' as a specific entity.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 722.3936999980651,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Roger is driving home with his family, which implies he is with his father, but it does not explicitly confirm the presence of 'dad' as a specific entity.",
+   "latency_ms": 940.77
+  },
+  "v-521da67733": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 379,
+    "completion": 52
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film grossed over $81 million, which does not support the specific claim of earning more than $83 million as a confirmed fact.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 661.6747000007308,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed over $81 million, which does not support the specific claim of earning more than $83 million as a confirmed fact.",
+   "latency_ms": 750.13
+  },
+  "v-54a2947ef7": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 407,
+    "completion": 84
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there were 846 cases as of April 17, 2020, which implies the count was lower on April 16, but it does not confirm whether it was specifically under 840. The proposal makes a precise claim that cannot be verified from the provided data.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1018.520500001614,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there were 846 cases as of April 17, 2020, which implies the count was lower on April 16, but it does not confirm whether it was specifically under 840. The proposal makes a precise claim that cannot be verified from the provided data.",
+   "latency_ms": 1116.01
+  },
+  "v-561d5dcef7": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 51
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Chris Martin describes Mylo Xyloto as a concept album, which directly supports the proposal. There are no conflicting facts or missing information.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 654.2393999989145,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Chris Martin describes Mylo Xyloto as a concept album, which directly supports the proposal. There are no conflicting facts or missing information.",
+   "latency_ms": 749.96
+  },
+  "v-57323789be": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 404,
+    "completion": 92
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Aqua's 'Barbie Girl' and Bryan Adams' 'All for One' heavily influenced Benny Blanco's early productions, but it does not mention 'The World Is Yours' or 'I Swear'. The proposal claims the latter two songs were the first to influence his work, which contradicts the specific examples provided in the cited text.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1110.5381999987003,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Aqua's 'Barbie Girl' and Bryan Adams' 'All for One' heavily influenced Benny Blanco's early productions, but it does not mention 'The World Is Yours' or 'I Swear'. The proposal claims the latter two songs were the first to influence his work, which contradicts the specific examples provided in the cited text.",
+   "latency_ms": 1190.93
+  },
+  "v-5846ad73b4": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 468,
+    "completion": 89
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal incorrectly states that Sofia has fewer than 55 cases when the evidence explicitly lists 54 cases there; however, the total count of 105 cases exceeds the proposal's claim of less than 106. Since the assertion about the total number of cases directly contradicts the provided data, the proposal is invalid.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1100.778200001514,
+   "replayed_ms": 0,
+   "explanation": "The proposal incorrectly states that Sofia has fewer than 55 cases when the evidence explicitly lists 54 cases there; however, the total count of 105 cases exceeds the proposal's claim of less than 106. Since the assertion about the total number of cases directly contradicts the provided data, the proposal is invalid.",
+   "latency_ms": 1390.93
+  },
+  "v-596aee0359": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 101
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the population was 2,200,000 in 2015, which implies it exceeded 2,000,000 at that time. However, the proposal makes a claim about the period 'after 2010' without confirming whether the population remained above 2 million between 2010 and 2015.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1173.1623999985459,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the population was 2,200,000 in 2015, which implies it exceeded 2,000,000 at that time. However, the proposal makes a claim about the period 'after 2010' without confirming whether the population remained above 2 million between 2010 and 2015.",
+   "latency_ms": 1266.69
+  },
+  "v-598e38de49": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 369,
+    "completion": 69
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The provided evidence only states the release date and distributor of the film; it contains no information regarding its critical reception or review scores. Since there is no data in the cited source about whether the movie received mostly bad reviews, the proposal cannot be verified.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 849.1386999994575,
+   "replayed_ms": 0,
+   "explanation": "The provided evidence only states the release date and distributor of the film; it contains no information regarding its critical reception or review scores. Since there is no data in the cited source about whether the movie received mostly bad reviews, the proposal cannot be verified.",
+   "latency_ms": 941.22
+  },
+  "v-5a5416f081": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 395,
+    "completion": 53
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Roc-A-Fella Records released the album, which implies responsibility for its release, but it does not explicitly state that they were 'in charge'.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 687.5018999999156,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Roc-A-Fella Records released the album, which implies responsibility for its release, but it does not explicitly state that they were 'in charge'.",
+   "latency_ms": 765.93
+  },
+  "v-5e88743c9d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 367,
+    "completion": 53
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that up to 40,000 people attend, which directly supports the claim that more than 25,000 can be hosted.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 673.6478999991959,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that up to 40,000 people attend, which directly supports the claim that more than 25,000 can be hosted.",
+   "latency_ms": 758.27
+  },
+  "v-5ffcb048f8": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 402,
+    "completion": 69
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Mutu retired at the end of the 2013–14 season, which directly contradicts the proposal's claim that he played for Cesena and Ajaccio before returning to Romania in 2014.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 856.2111999999615,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Mutu retired at the end of the 2013–14 season, which directly contradicts the proposal's claim that he played for Cesena and Ajaccio before returning to Romania in 2014.",
+   "latency_ms": 1091.08
+  },
+  "v-609d7c0e24": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 60
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that the person known as KSHMR was born 'Jammu Kashmir', which directly supports the proposal. There are no conflicting sources or missing facts regarding this specific biographical detail.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 755.3032000032545,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that the person known as KSHMR was born 'Jammu Kashmir', which directly supports the proposal. There are no conflicting sources or missing facts regarding this specific biographical detail.",
+   "latency_ms": 834.1
+  },
+  "v-61fd1b5d2a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 85
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The provided evidence states that Sky Harbor Airport was the fourth built in Phoenix, which is irrelevant to Sceni Airways' history or its crash date. The proposal makes a specific claim about Sceni Airways crashing after Black Friday in 1929, but there is no evidence connecting the airport's construction order to this airline event.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1029.6971000025223,
+   "replayed_ms": 0,
+   "explanation": "The provided evidence states that Sky Harbor Airport was the fourth built in Phoenix, which is irrelevant to Sceni Airways' history or its crash date. The proposal makes a specific claim about Sceni Airways crashing after Black Friday in 1929, but there is no evidence connecting the airport's construction order to this airline event.",
+   "latency_ms": 1115.31
+  },
+  "v-63c48ea419": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 384,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the sons' names are Cristian Marcus Muñiz and Ryan Adrian Muñiz, which directly contradicts the proposal's claim that they are named Cristian Anthony and Ryan Anthony.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 727.2305000005872,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the sons' names are Cristian Marcus Muñiz and Ryan Adrian Muñiz, which directly contradicts the proposal's claim that they are named Cristian Anthony and Ryan Anthony.",
+   "latency_ms": 824.32
+  },
+  "v-63e4828b5a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 407,
+    "completion": 71
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Butch Vig is best known as a drummer and co-producer, but it does not mention him being a music remixer. Since the proposal introduces a new role not supported by the provided text, the claim lacks sufficient evidence.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 871.9073000029312,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Butch Vig is best known as a drummer and co-producer, but it does not mention him being a music remixer. Since the proposal introduces a new role not supported by the provided text, the claim lacks sufficient evidence.",
+   "latency_ms": 959.22
+  },
+  "v-6511f07c57": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 379,
+    "completion": 47
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Ride the Lightning was released by Megaforce Records and identifies it as an independent record label, which directly supports the proposal.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 605.4481999999552,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Ride the Lightning was released by Megaforce Records and identifies it as an independent record label, which directly supports the proposal.",
+   "latency_ms": 690.53
+  },
+  "v-65de275e05": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 78
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Fort Collins had an estimated population of 161,175 in 2015, which directly supports the proposal's claim of more than 160,000 for that year. There are no conflicting facts or missing data regarding this specific statistic.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 938.0505999979505,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Fort Collins had an estimated population of 161,175 in 2015, which directly supports the proposal's claim of more than 160,000 for that year. There are no conflicting facts or missing data regarding this specific statistic.",
+   "latency_ms": 1032.84
+  },
+  "v-6753dfabc9": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 81
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Warcraft premiered in Paris on May 24, 2016, and was released in the United States on June 10, 2016, which confirms the proposal's timeline and distributor. There are no conflicts or missing facts between the proposal and the cited source.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 973.4821999991254,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Warcraft premiered in Paris on May 24, 2016, and was released in the United States on June 10, 2016, which confirms the proposal's timeline and distributor. There are no conflicts or missing facts between the proposal and the cited source.",
+   "latency_ms": 1066.68
+  },
+  "v-68d73f15f0": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 383,
+    "completion": 89
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Leona Lewis released a duet with Calum Scott in 2018, but it makes no mention of Pitbull or any collaboration with him. Since the proposal claims she worked with Pitbull while the only cited source describes her work with Calum Scott, the proposal is not supported by the provided evidence.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1055.4128000003402,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Leona Lewis released a duet with Calum Scott in 2018, but it makes no mention of Pitbull or any collaboration with him. Since the proposal claims she worked with Pitbull while the only cited source describes her work with Calum Scott, the proposal is not supported by the provided evidence.",
+   "latency_ms": 1141.04
+  },
+  "v-6e9c4a0b57": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Trump made accusations against the CDC, but it does not explicitly state his official title or role as President. Since the proposal makes a definitive claim about his identity that cannot be verified from the provided text, the evidence is insufficient.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 864.7822000020824,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Trump made accusations against the CDC, but it does not explicitly state his official title or role as President. Since the proposal makes a definitive claim about his identity that cannot be verified from the provided text, the evidence is insufficient.",
+   "latency_ms": 958.34
+  },
+  "v-74de208f87": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 398,
+    "completion": 84
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that William Tell was known by his friends as Willy-T, Biggy Tell, or Tellephone, which contradicts the proposal's claim that they called him 'Telephone'. The citation provides a specific alternative name ('Tellephone') rather than supporting the generic term used in the proposal.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1008.5042999999132,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that William Tell was known by his friends as Willy-T, Biggy Tell, or Tellephone, which contradicts the proposal's claim that they called him 'Telephone'. The citation provides a specific alternative name ('Tellephone') rather than supporting the generic term used in the proposal.",
+   "latency_ms": 1107.71
+  },
+  "v-750382a025": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 374,
+    "completion": 77
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Case Keenum led the Vikings to a 13-3 season and specifically mentions leading them over the Saints in the Minneapolis Miracle, which directly supports the proposal's claim that he led the team in that specific win. There are no conflicting facts or missing data regarding this event.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 921.4418000010483,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Case Keenum led the Vikings to a 13-3 season and specifically mentions leading them over the Saints in the Minneapolis Miracle, which directly supports the proposal's claim that he led the team in that specific win. There are no conflicting facts or missing data regarding this event.",
+   "latency_ms": 999.83
+  },
+  "v-75418b8674": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 403,
+    "completion": 54
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms the film's gross but provides no information regarding its premiere date or location, making the specific claim about 2016 and the order of release unsupported.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 696.8501999981527,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms the film's gross but provides no information regarding its premiere date or location, making the specific claim about 2016 and the order of release unsupported.",
+   "latency_ms": 799.54
+  },
+  "v-75ffd8cede": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 63
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms that Diaval overhears the proposal, which validates the event itself. However, the proposal is attributed to Prince Phillip in the text, while the proposal states he is proposing to Aurora; this matches the claim.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 781.243600002199,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms that Diaval overhears the proposal, which validates the event itself. However, the proposal is attributed to Prince Phillip in the text, while the proposal states he is proposing to Aurora; this matches the claim.",
+   "latency_ms": 891.01
+  },
+  "v-769c7048ec": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states GE's stake is 64%, while the proposal claims it is less than 62%. Since 64% is not less than 62%, the proposal directly contradicts the cited fact.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 792.1465999970678,
+   "replayed_ms": 0,
+   "explanation": "The evidence states GE's stake is 64%, while the proposal claims it is less than 62%. Since 64% is not less than 62%, the proposal directly contradicts the cited fact.",
+   "latency_ms": 874.94
+  },
+  "v-7833a808f0": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 407,
+    "completion": 109
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there are exactly 800 confirmed cases, while the proposal claims there were under 840 cases; since 800 is less than 840, the proposal's assertion is factually consistent with the provided data. However, the proposal uses the phrase 'under 840' which implies a range or an upper bound estimate rather than stating the specific number of 800 found in the record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 1267.1797999973933,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there are exactly 800 confirmed cases, while the proposal claims there were under 840 cases; since 800 is less than 840, the proposal's assertion is factually consistent with the provided data. However, the proposal uses the phrase 'under 840' which implies a range or an upper bound estimate rather than stating the specific number of 800 found in the record.",
+   "latency_ms": 1356.99
+  },
+  "v-79b895ca87": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 427,
+    "completion": 75
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal correctly identifies the review count (fewer than 115) and the score (75%) from the provided text. The evidence explicitly states 'based on 115 reviews' and 'holds a 75% rating', so the numbers match exactly.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 912.2728000002098,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly identifies the review count (fewer than 115) and the score (75%) from the provided text. The evidence explicitly states 'based on 115 reviews' and 'holds a 75% rating', so the numbers match exactly.",
+   "latency_ms": 1199.44
+  },
+  "v-7a266c0b6a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 432,
+    "completion": 70
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that since 2010, Minaj has accumulated 106 chart entries on the Billboard Hot 100, which directly supports the proposal's assertion. There are no conflicting sources or missing facts regarding this specific statistic.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 867.9354000014428,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that since 2010, Minaj has accumulated 106 chart entries on the Billboard Hot 100, which directly supports the proposal's assertion. There are no conflicting sources or missing facts regarding this specific statistic.",
+   "latency_ms": 958.4
+  },
+  "v-7a3187ccfa": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 367,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Ram Pothineni was born on 15 May 1988, which directly contradicts the proposal that he was born before 1950.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 728.2642999998643,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Ram Pothineni was born on 15 May 1988, which directly contradicts the proposal that he was born before 1950.",
+   "latency_ms": 816.89
+  },
+  "v-7b67e411c1": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 61
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there are 161,504 confirmed cases in New York state, which directly contradicts the proposal's claim of less than 160,000 cases.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 783.5453000006964,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there are 161,504 confirmed cases in New York state, which directly contradicts the proposal's claim of less than 160,000 cases.",
+   "latency_ms": 890.95
+  },
+  "v-7ef218df7b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 381,
+    "completion": 82
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that airports in Trinidad and Tobago are closed until April 30, 2020, but it does not specify the exact date border closures began or confirm they apply to all foreigners. The proposal claims a specific start date of March 16 without supporting evidence from the provided text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1077.536599997984,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that airports in Trinidad and Tobago are closed until April 30, 2020, but it does not specify the exact date border closures began or confirm they apply to all foreigners. The proposal claims a specific start date of March 16 without supporting evidence from the provided text.",
+   "latency_ms": 1174.52
+  },
+  "v-7fdf9ffc41": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 430,
+    "completion": 75
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the film's worldwide gross is approximately $1.458 billion, which directly contradicts the proposal claiming it earned less than $146 million. The numerical figures in the evidence and proposal refer to different magnitudes of the same metric.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1046.428300000116,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film's worldwide gross is approximately $1.458 billion, which directly contradicts the proposal claiming it earned less than $146 million. The numerical figures in the evidence and proposal refer to different magnitudes of the same metric.",
+   "latency_ms": 1332.95
+  },
+  "v-8005e362aa": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 395,
+    "completion": 70
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Niles Hollowell-Dhar is the person known as KSHMR, while the proposal claims his actual name is Jammu Kashmir. Since these are two different names for the same individual, they directly contradict each other.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1017.9531999965548,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Niles Hollowell-Dhar is the person known as KSHMR, while the proposal claims his actual name is Jammu Kashmir. Since these are two different names for the same individual, they directly contradict each other.",
+   "latency_ms": 1116.24
+  },
+  "v-81486bc42f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 394,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal correctly states the film's score of 69 and the review count of 20, which satisfies both conditions (less than 70 and more than 18). There are no conflicts or missing facts in the provided evidence.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 918.4910000003583,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly states the film's score of 69 and the review count of 20, which satisfies both conditions (less than 70 and more than 18). There are no conflicts or missing facts in the provided evidence.",
+   "latency_ms": 1024.98
+  },
+  "v-8341b02a64": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 57
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that 'Stressed Out' has sold over 2.4 million copies in the US as of December 2016, which directly supports the proposal's claim.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 832.1894000000611,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that 'Stressed Out' has sold over 2.4 million copies in the US as of December 2016, which directly supports the proposal's claim.",
+   "latency_ms": 916.13
+  },
+  "v-8517e553d1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 87
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Sokratis agreed to a reported fee of £17.6 million, which satisfies the proposal's claim of over £17 million. However, the evidence only confirms he 'agreed' to the contract on July 2, 2018, without explicitly stating that the contract was finalized or signed.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1318.1370999991486,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Sokratis agreed to a reported fee of £17.6 million, which satisfies the proposal's claim of over £17 million. However, the evidence only confirms he 'agreed' to the contract on July 2, 2018, without explicitly stating that the contract was finalized or signed.",
+   "latency_ms": 1667.5
+  },
+  "v-8a14f6c383": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 64
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that 'Kareem Abdul-Jabbar' means 'the generous one', but the proposal claims it means 'the noble one'. This is a direct contradiction between the cited text and the proposed definition.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 861.6957000012917,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that 'Kareem Abdul-Jabbar' means 'the generous one', but the proposal claims it means 'the noble one'. This is a direct contradiction between the cited text and the proposed definition.",
+   "latency_ms": 956.77
+  },
+  "v-8f8dce408b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 454,
+    "completion": 81
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Matt Frewer portrayed Max Headroom in the 1980s but does not mention a role in the film Pixels or any appearance in 2015. Since the cited text contains no information to support the specific claim about Pixels, the proposal lacks evidentiary backing.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1035.9771000003093,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Matt Frewer portrayed Max Headroom in the 1980s but does not mention a role in the film Pixels or any appearance in 2015. Since the cited text contains no information to support the specific claim about Pixels, the proposal lacks evidentiary backing.",
+   "latency_ms": 1132.8
+  },
+  "v-90a08a86cb": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 383,
+    "completion": 82
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the album is 6x Platinum (6 million) and sold over 10 million copies, while the proposal claims it is more than 8 times Platinum (over 8 million) and sold over 15 million. These specific numbers directly contradict the figures provided in the cited source.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1003.152900000714,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the album is 6x Platinum (6 million) and sold over 10 million copies, while the proposal claims it is more than 8 times Platinum (over 8 million) and sold over 15 million. These specific numbers directly contradict the figures provided in the cited source.",
+   "latency_ms": 1099.89
+  },
+  "v-90a5659842": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 85
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film grossed over $519 million but does not provide a list of other films or their earnings to verify its ranking among the top four. Without knowing the specific box office totals of the other highest-earning animated films that year, it is impossible to confirm if this film was above the fourth place.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1123.8702000009653,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed over $519 million but does not provide a list of other films or their earnings to verify its ranking among the top four. Without knowing the specific box office totals of the other highest-earning animated films that year, it is impossible to confirm if this film was above the fourth place.",
+   "latency_ms": 1215.65
+  },
+  "v-93e36d768c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 417,
+    "completion": 86
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms Gerard Piqué was sent off against Sporting Gijón in the 2011–12 season but does not specify the reason for the red card, whereas the proposal claims it was for throwing his boot. Since the cause of the dismissal is not established by the provided text, the proposal cannot be verified.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1221.493000000919,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms Gerard Piqué was sent off against Sporting Gijón in the 2011–12 season but does not specify the reason for the red card, whereas the proposal claims it was for throwing his boot. Since the cause of the dismissal is not established by the provided text, the proposal cannot be verified.",
+   "latency_ms": 1308.28
+  },
+  "v-9490c01623": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 429,
+    "completion": 64
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Piqué threw his boot at a 'kit man', while the proposal claims he targeted a 'utility man'. Since these roles are not equivalent, the specific detail in the proposal contradicts the cited text.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 871.8625000001339,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Piqué threw his boot at a 'kit man', while the proposal claims he targeted a 'utility man'. Since these roles are not equivalent, the specific detail in the proposal contradicts the cited text.",
+   "latency_ms": 974.38
+  },
+  "v-95fc37d8bd": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 369,
+    "completion": 41
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Katja Herbers plays Emily in the TV series Westworld, which directly supports the proposal.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 566.6586000006646,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Katja Herbers plays Emily in the TV series Westworld, which directly supports the proposal.",
+   "latency_ms": 649.78
+  },
+  "v-9713273d02": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 400,
+    "completion": 60
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that 2C-B is referred to on the street as 'Benjamins' and 'Bennys', which directly supports the proposal. There are no conflicting facts or missing information.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 778.5922999973991,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that 2C-B is referred to on the street as 'Benjamins' and 'Bennys', which directly supports the proposal. There are no conflicting facts or missing information.",
+   "latency_ms": 867.22
+  },
+  "v-97b457f3c0": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 414,
+    "completion": 98
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film grossed $2,287,974 in other territories, which is less than $2.3M, contradicting the proposal's claim that it earned more than $2.3M. The worldwide total of $2,546,991 also contradicts the proposal's assertion of over $2.55M.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1175.6341000000248,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed $2,287,974 in other territories, which is less than $2.3M, contradicting the proposal's claim that it earned more than $2.3M. The worldwide total of $2,546,991 also contradicts the proposal's assertion of over $2.55M.",
+   "latency_ms": 1264.56
+  },
+  "v-980bd1a99e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there were 159,937 confirmed cases in New York state, which is mathematically less than 160,000. The proposal accurately reflects this numerical fact without any conflict or missing information.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 831.4199000014924,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there were 159,937 confirmed cases in New York state, which is mathematically less than 160,000. The proposal accurately reflects this numerical fact without any conflict or missing information.",
+   "latency_ms": 1152.06
+  },
+  "v-98ab3af0c3": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 414,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists specific ancient episcopal sees but does not provide any dates, time periods, or historical context to prove they are 'old'. Without explicit temporal data in the citation, the claim of antiquity cannot be verified from the provided text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 848.9231999992626,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists specific ancient episcopal sees but does not provide any dates, time periods, or historical context to prove they are 'old'. Without explicit temporal data in the citation, the claim of antiquity cannot be verified from the provided text.",
+   "latency_ms": 938.83
+  },
+  "v-9a1ae0be95": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 421,
+    "completion": 88
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the film earned over $5.65 million in North America, but the evidence states exactly $5.6 million, creating a direct contradiction on the specific figure. Additionally, the proposal's global total of $30.45 million contradicts the evidence's stated worldwide total of $30.4 million.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1054.1849000001093,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the film earned over $5.65 million in North America, but the evidence states exactly $5.6 million, creating a direct contradiction on the specific figure. Additionally, the proposal's global total of $30.45 million contradicts the evidence's stated worldwide total of $30.4 million.",
+   "latency_ms": 1149.91
+  },
+  "v-9ab8329cff": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 56
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Jadon Sancho's parents are from Trinidad and Tobago, which directly matches the proposal's assertion. There are no conflicting facts or missing information in this record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 702.7860999987752,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Jadon Sancho's parents are from Trinidad and Tobago, which directly matches the proposal's assertion. There are no conflicting facts or missing information in this record.",
+   "latency_ms": 874.76
+  },
+  "v-9bb1f40fa3": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 376,
+    "completion": 72
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms Case Keenum led the Vikings to a victory over the New Orleans Saints, but it does not mention the 'Minneapolis Miracle' or the specific location of that game. Without external knowledge linking these two facts, the proposal contains an unverified assertion.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 908.6158999998588,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms Case Keenum led the Vikings to a victory over the New Orleans Saints, but it does not mention the 'Minneapolis Miracle' or the specific location of that game. Without external knowledge linking these two facts, the proposal contains an unverified assertion.",
+   "latency_ms": 1016.51
+  },
+  "v-9c0db1bdb7": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 361,
+    "completion": 63
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the reviews were 'appreciative', while the evidence states they were 'strongly positive'. Since strongly positive reviews are a specific type of appreciative review, this assertion is logically supported by the cited text.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 783.4419999999227,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the reviews were 'appreciative', while the evidence states they were 'strongly positive'. Since strongly positive reviews are a specific type of appreciative review, this assertion is logically supported by the cited text.",
+   "latency_ms": 874.35
+  },
+  "v-9c81088b4e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 390,
+    "completion": 87
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that 2C-B is referred to on the street as 'Rusko', 'Bees', or 'Nexus', but it does not mention 'Benjamins' or 'Bennys'. Since the proposal introduces new aliases not found in the provided text, the claim is not supported by the cited evidence.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1058.8552000008349,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that 2C-B is referred to on the street as 'Rusko', 'Bees', or 'Nexus', but it does not mention 'Benjamins' or 'Bennys'. Since the proposal introduces new aliases not found in the provided text, the claim is not supported by the cited evidence.",
+   "latency_ms": 1341.25
+  },
+  "v-9e7ee95ef9": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 54
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film grossed $486.3 million, which directly contradicts the proposal's claim that it earned less than $200 million.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 705.5782999996154,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed $486.3 million, which directly contradicts the proposal's claim that it earned less than $200 million.",
+   "latency_ms": 791.68
+  },
+  "v-a17e5e5b9e": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 369,
+    "completion": 52
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the film grossed $68.3 million, which directly contradicts the proposal's claim of over $200 million.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 690.6538000002911,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed $68.3 million, which directly contradicts the proposal's claim of over $200 million.",
+   "latency_ms": 774.6
+  },
+  "v-a1820066bb": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 63
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the surgery was announced in 2006 for an injury sustained in 2008, which contradicts the proposal's claim that the surgery would happen before 2008.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 789.3919000016467,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the surgery was announced in 2006 for an injury sustained in 2008, which contradicts the proposal's claim that the surgery would happen before 2008.",
+   "latency_ms": 875.07
+  },
+  "v-a1e19100d7": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 390,
+    "completion": 72
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Cinderella and Aurora have traditional actresses, but does not name them, while the proposal claims specific names for both characters. Since the evidence lacks the necessary data to confirm or deny the specific actors mentioned in the proposal, it is insufficient.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 881.0686000033456,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Cinderella and Aurora have traditional actresses, but does not name them, while the proposal claims specific names for both characters. Since the evidence lacks the necessary data to confirm or deny the specific actors mentioned in the proposal, it is insufficient.",
+   "latency_ms": 974.21
+  },
+  "v-a20b9f1e6f": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 393,
+    "completion": 52
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Ezequiel Lavezzi plays for Hebei China Fortune, which directly contradicts the proposal that he plays for C.D. Guadalajara.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 685.1845000019239,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Ezequiel Lavezzi plays for Hebei China Fortune, which directly contradicts the proposal that he plays for C.D. Guadalajara.",
+   "latency_ms": 783.65
+  },
+  "v-a219673826": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 386,
+    "completion": 51
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that 'Savage Grace' was an official selection at the 2007 Cannes Film Festival, which directly supports the proposal's claim.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 657.6672000010149,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that 'Savage Grace' was an official selection at the 2007 Cannes Film Festival, which directly supports the proposal's claim.",
+   "latency_ms": 940.51
+  },
+  "v-a2a36bf822": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 380,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Dayanara Torres has two sons named Cristian Anthony Mu�iz and Ryan Anthony Mu�iz, which directly supports the proposal's claim about their first names.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 691.2225000014587,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Dayanara Torres has two sons named Cristian Anthony Mu�iz and Ryan Anthony Mu�iz, which directly supports the proposal's claim about their first names.",
+   "latency_ms": 775.14
+  },
+  "v-a2aa4f9d3f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 399,
+    "completion": 112
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that D.J. Augustin's barefoot height was measured at 5'11\\\" (1.78 m), which is less than 1.81 meters, while his NBA listed height of 6'0\\\" (1.83 m) includes shoes. Since the proposal refers to his actual height without specifying footwear, the specific barefoot measurement directly supports the claim that he is under 1.81 meters tall.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 1300.4104999999981,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that D.J. Augustin's barefoot height was measured at 5'11\" (1.78 m), which is less than 1.81 meters, while his NBA listed height of 6'0\" (1.83 m) includes shoes. Since the proposal refers to his actual height without specifying footwear, the specific barefoot measurement directly supports the claim that he is under 1.81 meters tall.",
+   "latency_ms": 1390.78
+  },
+  "v-a2ce19f801": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 363,
+    "completion": 57
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The provided evidence states that Nikki Haley has a daughter named Rena but does not mention her birth date. The proposal asserts a specific birth date for Rena which is not supported by the cited text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 739.7958000001381,
+   "replayed_ms": 0,
+   "explanation": "The provided evidence states that Nikki Haley has a daughter named Rena but does not mention her birth date. The proposal asserts a specific birth date for Rena which is not supported by the cited text.",
+   "latency_ms": 833.23
+  },
+  "v-a30bfd42fb": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 402,
+    "completion": 63
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film has a 57% approval rating and is based on 37 reviews, which directly contradicts the proposal's claims of over 60% and over 38 reviews.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 782.0017999983975,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film has a 57% approval rating and is based on 37 reviews, which directly contradicts the proposal's claims of over 60% and over 38 reviews.",
+   "latency_ms": 874.51
+  },
+  "v-a33a549346": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 408,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that King Mohammed VI announced the creation of an emergency fund with the exact name provided in the proposal. There are no conflicting facts or missing details regarding this specific announcement.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 727.427899997565,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that King Mohammed VI announced the creation of an emergency fund with the exact name provided in the proposal. There are no conflicting facts or missing details regarding this specific announcement.",
+   "latency_ms": 816.29
+  },
+  "v-a4d107bc43": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 396,
+    "completion": 50
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the album sold 7.3 million copies, which is mathematically greater than 6.8 million, so the proposal is supported.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 669.223900000361,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the album sold 7.3 million copies, which is mathematically greater than 6.8 million, so the proposal is supported.",
+   "latency_ms": 774.87
+  },
+  "v-a8455cad93": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film received 'generally negative reviews,' which directly contradicts the proposal's claim of 'mixed reviews.' Since a negative reception is not equivalent to a mixed one, the assertion conflicts with the cited fact.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 796.3067999990017,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film received 'generally negative reviews,' which directly contradicts the proposal's claim of 'mixed reviews.' Since a negative reception is not equivalent to a mixed one, the assertion conflicts with the cited fact.",
+   "latency_ms": 900.13
+  },
+  "v-ac4a9b5e4a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 398,
+    "completion": 48
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Anirudh Ravichander is 18, which directly contradicts the proposal that he is 21.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 636.1499000013282,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Anirudh Ravichander is 18, which directly contradicts the proposal that he is 21.",
+   "latency_ms": 732.68
+  },
+  "v-acdea1ad74": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 49
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists exactly three specific side effects (mild diarrhea, gas, and nausea), which directly supports the claim that there are over three side effects.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 633.9169999992009,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists exactly three specific side effects (mild diarrhea, gas, and nausea), which directly supports the claim that there are over three side effects.",
+   "latency_ms": 724.89
+  },
+  "v-ad26982b07": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 435,
+    "completion": 54
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims an overseas gross of $359.15 million, but the evidence states exactly $359.2 million, creating a discrepancy in precision.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 720.0101999987965,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims an overseas gross of $359.15 million, but the evidence states exactly $359.2 million, creating a discrepancy in precision.",
+   "latency_ms": 825.0
+  },
+  "v-ade24c251a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 405,
+    "completion": 63
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the film's worldwide gross is exactly $1,914,506, which is mathematically less than $2 million. The proposal accurately reflects this figure without any conflicting data.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 808.745700000145,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film's worldwide gross is exactly $1,914,506, which is mathematically less than $2 million. The proposal accurately reflects this figure without any conflicting data.",
+   "latency_ms": 907.93
+  },
+  "v-aec6cf7a0c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 452,
+    "completion": 87
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that as of March 20, 2020, there were confirmed cases in Bansko and Karnobat, but it does not specify if these cases occurred before or on that date. Since the proposal makes a claim about the timing relative to March 20, the provided text is insufficient to verify it.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1048.2860999982222,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that as of March 20, 2020, there were confirmed cases in Bansko and Karnobat, but it does not specify if these cases occurred before or on that date. Since the proposal makes a claim about the timing relative to March 20, the provided text is insufficient to verify it.",
+   "latency_ms": 1139.92
+  },
+  "v-b0ecfc18e4": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 43
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the band has released exactly two live albums, which directly supports the proposal that they have released less than three.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 567.3146000008273,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the band has released exactly two live albums, which directly supports the proposal that they have released less than three.",
+   "latency_ms": 658.43
+  },
+  "v-b22163cc65": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 49
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there were 42 positive cases, which is greater than 41, so the proposal's claim is supported by the data provided.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 648.7182000018947,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there were 42 positive cases, which is greater than 41, so the proposal's claim is supported by the data provided.",
+   "latency_ms": 732.81
+  },
+  "v-b260deb554": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 62
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Diaval overhears the proposal, confirming it happened, but does not specify who proposed to whom beyond Phillip proposing to Aurora. The proposal asserts Phillip proposed to Aurora, which matches the evidence.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 767.4332999995386,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Diaval overhears the proposal, confirming it happened, but does not specify who proposed to whom beyond Phillip proposing to Aurora. The proposal asserts Phillip proposed to Aurora, which matches the evidence.",
+   "latency_ms": 866.88
+  },
+  "v-b445bb0b22": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 468,
+    "completion": 70
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there are 107 total cases with 56 in Sofia, but the proposal incorrectly claims there are under 55 cases in Sofia and less than 106 total cases. The numbers directly contradict the provided data.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 878.1963000001269,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there are 107 total cases with 56 in Sofia, but the proposal incorrectly claims there are under 55 cases in Sofia and less than 106 total cases. The numbers directly contradict the provided data.",
+   "latency_ms": 965.98
+  },
+  "v-b4d28256c2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 382,
+    "completion": 43
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that the film is the first without Robert Downey Jr.'s participation, which directly supports the proposal.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 576.8532000001869,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that the film is the first without Robert Downey Jr.'s participation, which directly supports the proposal.",
+   "latency_ms": 866.28
+  },
+  "v-b6a93d63ec": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 64
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the surgery was announced for February 5, 2009, which is after 2008, contradicting the proposal's claim that it was stated before 2008.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 795.4998999994132,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the surgery was announced for February 5, 2009, which is after 2008, contradicting the proposal's claim that it was stated before 2008.",
+   "latency_ms": 884.95
+  },
+  "v-b8fc00e4bd": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 451,
+    "completion": 54
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Matt Frewer had a cameo appearance as Max Headroom in the film Pixels in 2015, which directly matches the proposal's claim.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 706.7567999984021,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Matt Frewer had a cameo appearance as Max Headroom in the film Pixels in 2015, which directly matches the proposal's claim.",
+   "latency_ms": 798.01
+  },
+  "v-b92ecfaf5c": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 374,
+    "completion": 43
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film received an R rating, which directly contradicts the proposal's claim of a restricted rating.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 605.9530999991694,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film received an R rating, which directly contradicts the proposal's claim of a restricted rating.",
+   "latency_ms": 708.32
+  },
+  "v-ba10ea5de4": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 414,
+    "completion": 76
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the film grossed $2,300,967 in other territories and a worldwide total of $2,559,984, which directly supports the proposal's claims. No conflicts or missing facts exist between the provided text and the assertions.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 920.7406999994419,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film grossed $2,300,967 in other territories and a worldwide total of $2,559,984, which directly supports the proposal's claims. No conflicts or missing facts exist between the provided text and the assertions.",
+   "latency_ms": 1016.22
+  },
+  "v-ba404a5480": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 369,
+    "completion": 42
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states Katja Herbers plays Grace, not Emily, which directly contradicts the proposal.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 587.9478999995627,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Katja Herbers plays Grace, not Emily, which directly contradicts the proposal.",
+   "latency_ms": 675.0
+  },
+  "v-bc4db11fd1": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 375,
+    "completion": 69
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the film received 'mixed to positive' reviews, which contradicts the proposal's claim that it was 'well-received'. Additionally, the evidence only mentions two Saturn Award nominations for performance and writing, not critical reception.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 846.8208999984199,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the film received 'mixed to positive' reviews, which contradicts the proposal's claim that it was 'well-received'. Additionally, the evidence only mentions two Saturn Award nominations for performance and writing, not critical reception.",
+   "latency_ms": 1124.46
+  },
+  "v-bc5a08f1c5": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 383,
+    "completion": 86
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Keisha Chanté is a Juno Award winner and describes the Juno as a 'Grammy equivalent,' which supports the proposal's claim of equivalence. However, the evidence does not confirm whether she actually won the specific award mentioned in the proposal, only that she has won Juno Awards in general.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1023.8830000016605,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Keisha Chanté is a Juno Award winner and describes the Juno as a 'Grammy equivalent,' which supports the proposal's claim of equivalence. However, the evidence does not confirm whether she actually won the specific award mentioned in the proposal, only that she has won Juno Awards in general.",
+   "latency_ms": 1116.44
+  },
+  "v-bf1483a522": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 367,
+    "completion": 52
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that up to 25,000 people attend, which contradicts the proposal's claim that it can host more than that number.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 660.9392999998818,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that up to 25,000 people attend, which contradicts the proposal's claim that it can host more than that number.",
+   "latency_ms": 758.13
+  },
+  "v-c01d1132ef": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 381,
+    "completion": 57
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that the film is the first without Antonio Banderas and Carla Gugino, but it never mentions Robert Downey Jr., so the proposal cannot be verified from this text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 739.9890999986383,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that the film is the first without Antonio Banderas and Carla Gugino, but it never mentions Robert Downey Jr., so the proposal cannot be verified from this text.",
+   "latency_ms": 832.76
+  },
+  "v-c3a61028de": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 364,
+    "completion": 48
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Max Emilian Verstappen was born in Hasselt, Belgium, which directly supports the proposal's assertion about his birthplace.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 619.1651000008278,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Max Emilian Verstappen was born in Hasselt, Belgium, which directly supports the proposal's assertion about his birthplace.",
+   "latency_ms": 716.73
+  },
+  "v-c4028b091a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 417,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the tour began on May 29, 2003, which is a specific date that directly contradicts the proposal's claim that it started after May 5, 2003.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 810.8165000012377,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the tour began on May 29, 2003, which is a specific date that directly contradicts the proposal's claim that it started after May 5, 2003.",
+   "latency_ms": 1124.2
+  },
+  "v-c40afe4b80": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 374,
+    "completion": 47
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Nikki Haley's daughter Rena was born on June 8, 1998, which directly matches the proposal.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 638.6740000016289,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Nikki Haley's daughter Rena was born on June 8, 1998, which directly matches the proposal.",
+   "latency_ms": 725.13
+  },
+  "v-c4b3978004": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 433,
+    "completion": 72
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal correctly cites the review count (61) and the percentage rating (70%) from source e1, but it incorrectly asserts a score above 6.5/10 when the evidence explicitly states the average is 7/10.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 879.2060999985551,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly cites the review count (61) and the percentage rating (70%) from source e1, but it incorrectly asserts a score above 6.5/10 when the evidence explicitly states the average is 7/10.",
+   "latency_ms": 990.96
+  },
+  "v-c6dd7d7d6d": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 75
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the population was 1,475,223 in 2006, which does not support a claim about the population after 2010 exceeding 2,000,000 without additional data on growth rates.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 909.2238000012003,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the population was 1,475,223 in 2006, which does not support a claim about the population after 2010 exceeding 2,000,000 without additional data on growth rates.",
+   "latency_ms": 1008.15
+  },
+  "v-c7f28a2649": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 364,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Max Verstappen was born in Reuver, Netherlands, while the proposal claims he was born in Hasselt, Belgium. These locations are mutually exclusive and directly contradict each other.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 758.4314999985509,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Max Verstappen was born in Reuver, Netherlands, while the proposal claims he was born in Hasselt, Belgium. These locations are mutually exclusive and directly contradict each other.",
+   "latency_ms": 857.94
+  },
+  "v-cae925e799": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 75
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Dulquer Salmaan was born on 28 July 1983, which is a specific date prior to 1985. The proposal that he was born before 1985 directly follows from this fact without any conflict or missing information.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 899.9717999977292,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Dulquer Salmaan was born on 28 July 1983, which is a specific date prior to 1985. The proposal that he was born before 1985 directly follows from this fact without any conflict or missing information.",
+   "latency_ms": 1008.2
+  },
+  "v-cb21d107e9": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 450,
+    "completion": 52
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly lists Suspiria (2018) as a remake in which Moretz appeared, directly supporting the proposal's claim that she starred in it.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 676.4623999988544,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly lists Suspiria (2018) as a remake in which Moretz appeared, directly supporting the proposal's claim that she starred in it.",
+   "latency_ms": 1118.18
+  },
+  "v-cd7e036792": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 48
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The cited evidence states the number of studio albums and DVDs but provides no information about live albums, making it impossible to verify the proposal.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 628.0050999994273,
+   "replayed_ms": 0,
+   "explanation": "The cited evidence states the number of studio albums and DVDs but provides no information about live albums, making it impossible to verify the proposal.",
+   "latency_ms": 756.02
+  },
+  "v-d1256f8fa7": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 361,
+    "completion": 52
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the band has released two DVD/Blu-ray releases, which directly contradicts the proposal's claim that they have released less than two.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 667.5687999995716,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the band has released two DVD/Blu-ray releases, which directly contradicts the proposal's claim that they have released less than two.",
+   "latency_ms": 757.78
+  },
+  "v-d3b75ccec6": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 396,
+    "completion": 78
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the review count is 'more than 107', but the evidence explicitly states it is exactly 108, which does not satisfy the condition of being greater than 107. This creates a direct numerical contradiction between the proposed fact and the cited record.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 939.367900002253,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the review count is 'more than 107', but the evidence explicitly states it is exactly 108, which does not satisfy the condition of being greater than 107. This creates a direct numerical contradiction between the proposed fact and the cited record.",
+   "latency_ms": 1024.78
+  },
+  "v-d53c9c640a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 371,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the song originated in Waterloo, Ontario, while the proposal claims it originated in Mississauga, Ontario. Since these are different cities and constitute a direct conflict with the cited record, the proposal is contradicted.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 803.4086000006937,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the song originated in Waterloo, Ontario, while the proposal claims it originated in Mississauga, Ontario. Since these are different cities and constitute a direct conflict with the cited record, the proposal is contradicted.",
+   "latency_ms": 899.48
+  },
+  "v-d63a6cce43": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the datasphere will grow to 163 zettabytes by 2025, which directly contradicts the proposal's claim that it will be larger than 170 zettabytes.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 836.0634999989998,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the datasphere will grow to 163 zettabytes by 2025, which directly contradicts the proposal's claim that it will be larger than 170 zettabytes.",
+   "latency_ms": 933.37
+  },
+  "v-d8e5ba9ca8": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 382,
+    "completion": 86
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that William Tell was known as a strong man and an expert shot with the crossbow, but it does not mention any of the nicknames 'Willy-T', 'Biggy Tell', or 'Telephone'. The proposal makes specific claims about his friends calling him these things, which are not supported by the provided text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1043.3611999978893,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that William Tell was known as a strong man and an expert shot with the crossbow, but it does not mention any of the nicknames 'Willy-T', 'Biggy Tell', or 'Telephone'. The proposal makes specific claims about his friends calling him these things, which are not supported by the provided text.",
+   "latency_ms": 1315.7
+  },
+  "v-d903180546": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 416,
+    "completion": 77
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that as of April 23, 2020, there were 503 recoveries, which supports the claim that fewer than 530 people had recovered before April 24. There are no conflicting facts or missing data in this specific comparison.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 938.4309999986726,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that as of April 23, 2020, there were 503 recoveries, which supports the claim that fewer than 530 people had recovered before April 24. There are no conflicting facts or missing data in this specific comparison.",
+   "latency_ms": 1032.89
+  },
+  "v-d9767600e6": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 378,
+    "completion": 54
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that Vito Corleone is played by De Niro and Kay Adams by Keaton, which directly supports the proposal's claims about their roles.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 686.931199998071,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Vito Corleone is played by De Niro and Kay Adams by Keaton, which directly supports the proposal's claims about their roles.",
+   "latency_ms": 774.98
+  },
+  "v-dbcdf9f86d": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 57
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Dulquer Salmaan was born on 28 July 1986, which directly contradicts the proposal that he was born before 1985.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 711.0200999995868,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Dulquer Salmaan was born on 28 July 1986, which directly contradicts the proposal that he was born before 1985.",
+   "latency_ms": 799.6
+  },
+  "v-dc05240139": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 45
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states there were exactly 41 positive cases, whereas the proposal claims 'more than 41' occurrences.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 602.7622000001429,
+   "replayed_ms": 0,
+   "explanation": "The evidence states there were exactly 41 positive cases, whereas the proposal claims 'more than 41' occurrences.",
+   "latency_ms": 691.56
+  },
+  "v-dc97098435": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 417,
+    "completion": 71
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the tour began on April 11, 2003, which is before May 5, 2003. The proposal claims the tour started after this date, creating a direct conflict with the cited start date.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 868.31119999988,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the tour began on April 11, 2003, which is before May 5, 2003. The proposal claims the tour started after this date, creating a direct conflict with the cited start date.",
+   "latency_ms": 1182.91
+  },
+  "v-dd4587d914": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 64
+   },
+   "raw": [
+    "{\n\"reasoning\": \"Evidence e1 lists the Panther, Foxhound, and Cougar variants used by the British Army but does not mention the Husky. The proposal asserts the use of the Husky, which is not supported by the provided text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 804.5714999971096,
+   "replayed_ms": 0,
+   "explanation": "Evidence e1 lists the Panther, Foxhound, and Cougar variants used by the British Army but does not mention the Husky. The proposal asserts the use of the Husky, which is not supported by the provided text.",
+   "latency_ms": 890.83
+  },
+  "v-de3eb6a958": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 407,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Oz gave an interview to Ain't It Cool in 2007, which directly supports the proposal's claim about the timing and venue of the interview.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 707.308599998214,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Oz gave an interview to Ain't It Cool in 2007, which directly supports the proposal's claim about the timing and venue of the interview.",
+   "latency_ms": 800.12
+  },
+  "v-debd30f65d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 399,
+    "completion": 57
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly lists Nathan Willett as playing keyboards among other instruments for Cold War Kids, which directly supports the proposal. There are no conflicting sources or missing facts regarding this specific role.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 747.3896000010427,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly lists Nathan Willett as playing keyboards among other instruments for Cold War Kids, which directly supports the proposal. There are no conflicting sources or missing facts regarding this specific role.",
+   "latency_ms": 841.15
+  },
+  "v-df26b2edaa": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 372,
+    "completion": 59
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Jadon Sancho's parents are British, while the proposal claims they are from Trinidad and Tobago. This creates a direct conflict between the cited fact and the proposed assertion.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 738.8915000010456,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Jadon Sancho's parents are British, while the proposal claims they are from Trinidad and Tobago. This creates a direct conflict between the cited fact and the proposed assertion.",
+   "latency_ms": 825.25
+  },
+  "v-df9d186836": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 380,
+    "completion": 53
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that Leona Lewis collaborated with Pitbull on a song for the film Gotti in 2018, which directly supports the proposal.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 670.3817999987223,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Leona Lewis collaborated with Pitbull on a song for the film Gotti in 2018, which directly supports the proposal.",
+   "latency_ms": 757.72
+  },
+  "v-e03d65b310": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 48
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms Sokratis signed a long-term contract but provides no information regarding the transfer fee, making the specific claim about the cost unsupported.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 666.799999999057,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms Sokratis signed a long-term contract but provides no information regarding the transfer fee, making the specific claim about the cost unsupported.",
+   "latency_ms": 766.08
+  },
+  "v-e0bde4a32b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 428,
+    "completion": 72
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the worldwide gross is $145,824,897, which is mathematically less than $146,000,000, directly supporting the proposal. There are no conflicting sources or missing facts.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 877.8808999995817,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the worldwide gross is $145,824,897, which is mathematically less than $146,000,000, directly supporting the proposal. There are no conflicting sources or missing facts.",
+   "latency_ms": 966.68
+  },
+  "v-e77a0fadc2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 372,
+    "completion": 63
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states exactly 1,839 tests were processed, which mathematically confirms that the count is less than 1,850. There are no conflicting sources or missing facts regarding this specific number.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 776.9862999994075,
+   "replayed_ms": 0,
+   "explanation": "The evidence states exactly 1,839 tests were processed, which mathematically confirms that the count is less than 1,850. There are no conflicting sources or missing facts regarding this specific number.",
+   "latency_ms": 866.04
+  },
+  "v-e81921bfbc": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 433,
+    "completion": 70
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims there were 61 reviews and a score above 6.5/10, but the evidence states there were 59 reviews and an average of exactly 6/10. These numbers directly contradict the cited data.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 897.353699998348,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims there were 61 reviews and a score above 6.5/10, but the evidence states there were 59 reviews and an average of exactly 6/10. These numbers directly contradict the cited data.",
+   "latency_ms": 982.98
+  },
+  "v-e8a142d388": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 397,
+    "completion": 57
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the closure was announced on March 16 but explicitly took effect at midnight on March 17, whereas the proposal claims the closure happens on March 16.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 726.6180000005988,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the closure was announced on March 16 but explicitly took effect at midnight on March 17, whereas the proposal claims the closure happens on March 16.",
+   "latency_ms": 824.58
+  },
+  "v-eabbc9b1a8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 372,
+    "completion": 57
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that Chris Martin describes Mylo Xyloto as a concept album based on a love story, which directly supports the proposal. There are no conflicting facts or missing information.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 715.6921999994665,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Chris Martin describes Mylo Xyloto as a concept album based on a love story, which directly supports the proposal. There are no conflicting facts or missing information.",
+   "latency_ms": 799.93
+  },
+  "v-eb7806a1b9": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 412,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The provided evidence lists specific titular sees from Moesia Inferior but offers no information regarding their historical age or antiquity. Without data on the founding dates of these sees, the proposal that they are 'old' cannot be verified.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 810.9715999999025,
+   "replayed_ms": 0,
+   "explanation": "The provided evidence lists specific titular sees from Moesia Inferior but offers no information regarding their historical age or antiquity. Without data on the founding dates of these sees, the proposal that they are 'old' cannot be verified.",
+   "latency_ms": 899.69
+  },
+  "v-eb7c1225b7": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 84
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that Scenic Airways collapsed in 1929 after the Black Friday stock market crash, which directly supports the proposal's claim about the timing and cause of the collapse. The spelling difference between 'Sceni' and 'Scenic' in the proposal is a minor typo that does not alter the factual assertion.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 995.3257000015583,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that Scenic Airways collapsed in 1929 after the Black Friday stock market crash, which directly supports the proposal's claim about the timing and cause of the collapse. The spelling difference between 'Sceni' and 'Scenic' in the proposal is a minor typo that does not alter the factual assertion.",
+   "latency_ms": 1083.26
+  },
+  "v-eb92c2090f": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 376,
+    "completion": 79
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the championship was unveiled on May 23, 2019, which is a specific date after May 24. The proposal claims it was unveiled after May 24, 2019, which contradicts the exact date provided in the source.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 949.9184999986028,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the championship was unveiled on May 23, 2019, which is a specific date after May 24. The proposal claims it was unveiled after May 24, 2019, which contradicts the exact date provided in the source.",
+   "latency_ms": 1032.8
+  },
+  "v-ebaa6ab3bd": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 372,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states exactly 1,868 tests were processed, which directly contradicts the proposal's claim that fewer than 1,850 people were tested.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 716.4334999979474,
+   "replayed_ms": 0,
+   "explanation": "The evidence states exactly 1,868 tests were processed, which directly contradicts the proposal's claim that fewer than 1,850 people were tested.",
+   "latency_ms": 815.86
+  },
+  "v-ec6ecd29ab": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 363,
+    "completion": 46
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that both versions received favorable responses, which supports the proposal's claim about appreciative reviews for the IMAX version without contradiction.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 609.1627999994671,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that both versions received favorable responses, which supports the proposal's claim about appreciative reviews for the IMAX version without contradiction.",
+   "latency_ms": 700.03
+  },
+  "v-ef3cfda724": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 398,
+    "completion": 44
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that composer Anirudh Ravichander is 21 years old, which directly supports the proposal.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 632.5424000024213,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that composer Anirudh Ravichander is 21 years old, which directly supports the proposal.",
+   "latency_ms": 724.86
+  },
+  "v-ef64462872": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 360,
+    "completion": 54
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states Bayern Munich has won the title 28 times, which directly contradicts the proposal's claim that they have won it fewer than 27 times.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 680.9631999967678,
+   "replayed_ms": 0,
+   "explanation": "The evidence states Bayern Munich has won the title 28 times, which directly contradicts the proposal's claim that they have won it fewer than 27 times.",
+   "latency_ms": 766.36
+  },
+  "v-f3373eacbd": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 398,
+    "completion": 84
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that as of March 16, there were 44,105 tests performed, which does not support the claim that over 50,000 tests had been conducted after that date. The proposal makes an unsupported assertion about a future count exceeding the specific number recorded in the source.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1010.7712000026368,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that as of March 16, there were 44,105 tests performed, which does not support the claim that over 50,000 tests had been conducted after that date. The proposal makes an unsupported assertion about a future count exceeding the specific number recorded in the source.",
+   "latency_ms": 1124.39
+  },
+  "v-f520aa2dd2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 376,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the championship was unveiled on May 25, 2019, which is after May 24, 2019. The proposal accurately reflects this timeline.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 724.2215000005672,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the championship was unveiled on May 25, 2019, which is after May 24, 2019. The proposal accurately reflects this timeline.",
+   "latency_ms": 825.05
+  },
+  "v-f6c3764906": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 403,
+    "completion": 54
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence explicitly states that Butch Vig is a 'remixer' and lists his roles, which directly supports the proposal. There are no conflicting facts or missing information.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 709.8167000003741,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Butch Vig is a 'remixer' and lists his roles, which directly supports the proposal. There are no conflicting facts or missing information.",
+   "latency_ms": 816.05
+  },
+  "v-f7bc6e5135": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 390,
+    "completion": 45
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states exactly 14 players were right-handed, which is less than 15, directly supporting the proposal's claim.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 609.2325999998138,
+   "replayed_ms": 0,
+   "explanation": "The evidence states exactly 14 players were right-handed, which is less than 15, directly supporting the proposal's claim.",
+   "latency_ms": 716.69
+  },
+  "v-f8e15eaaf8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 380,
+    "completion": 87
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal correctly identifies the actors and their roles as stated in the evidence, but it incorrectly names the character 'Kay Adams' instead of 'Kay Adams', which is a minor inconsistency. However, the core assertion about Robert De Niro playing Vito Corleone and Diane Keaton playing Kay Adams is supported by the evidence.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 1029.447999997501,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly identifies the actors and their roles as stated in the evidence, but it incorrectly names the character 'Kay Adams' instead of 'Kay Adams', which is a minor inconsistency. However, the core assertion about Robert De Niro playing Vito Corleone and Diane Keaton playing Kay Adams is supported by the evidence.",
+   "latency_ms": 1158.28
+  },
+  "v-f92b0827f1": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 398,
+    "completion": 78
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that as of March 17, there were 50,442 tests performed, which is consistent with the proposal's claim of over 50,000 tests after March 16. There are no conflicting facts or missing data regarding the test count.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 947.978600001079,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that as of March 17, there were 50,442 tests performed, which is consistent with the proposal's claim of over 50,000 tests after March 16. There are no conflicting facts or missing data regarding the test count.",
+   "latency_ms": 1057.3
+  },
+  "v-fa1f38af8c": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 75
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Bob Bryar is currently dating Rachel \\\"Are\\\", which directly contradicts the proposal's claim that this information remains unconfirmed. Since the cited source provides a definitive assertion about his relationship status, the proposal is factually incorrect based on the provided record.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 906.2445999988995,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Bob Bryar is currently dating Rachel \"Are\", which directly contradicts the proposal's claim that this information remains unconfirmed. Since the cited source provides a definitive assertion about his relationship status, the proposal is factually incorrect based on the provided record.",
+   "latency_ms": 1007.94
+  },
+  "v-fe68a7985d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 48
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states that Nigo has been associated with specific artists like Kanye West and Pharrell Williams, which directly supports the proposal's general claim.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 622.957800002041,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states that Nigo has been associated with specific artists like Kanye West and Pharrell Williams, which directly supports the proposal's general claim.",
+   "latency_ms": 1808.43
+  },
+  "v-ff7f45cb8e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 69
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the datasphere will grow to 175 zettabytes by 2025, which directly supports the proposal that it will be larger than 170 zettabytes. There are no conflicting facts or missing data.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 893.2636000026832,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the datasphere will grow to 175 zettabytes by 2025, which directly supports the proposal that it will be larger than 170 zettabytes. There are no conflicting facts or missing data.",
+   "latency_ms": 1315.19
+  },
+  "v-ffdeb8085e": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 446,
+    "completion": 90
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists 14 specific provinces with confirmed cases as of March 20, 2020, but Bansko and Karnobat are not among them. Since the proposal claims these two towns had cases before that date while the record only confirms cases in other locations on or after that date, the proposal contradicts the provided evidence.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1081.5112000018416,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists 14 specific provinces with confirmed cases as of March 20, 2020, but Bansko and Karnobat are not among them. Since the proposal claims these two towns had cases before that date while the record only confirms cases in other locations on or after that date, the proposal contradicts the provided evidence.",
+   "latency_ms": 1357.67
+  }
+ }
+}
