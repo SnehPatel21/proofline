@@ -30,9 +30,29 @@ def test_the_tables_hold_the_counts_of_the_run_files(publish):
     [ours] = [line for line in text.splitlines() if line.startswith("| **Proofline v0.2** ")]
     assert ours.strip("| ").split(" | ")[1:] == ["2/4", "0/2 (0% to 66%)", "1/2 (9% to 91%)", "1/2", "3/4", "0/4", "1.5 s / 1.5 s", "10,000"]
     assert "refused 2 false claims here, and for 1 of them" in text
-    [prompt] = [line for line in text.splitlines() if line.startswith("| One careful prompt |") and "95%" not in line and " s / " in line]
+    [prompt] = [line for line in text.splitlines() if line.startswith("| One careful prompt (4B model) |") and "95%" not in line and " s / " in line]
     assert [prompt.split(" | ")[i] for i in (1, 6)] == ["2/4", "1/4"]       # the failed answer is wrong, though its placeholder says "insufficient"
     assert "commit `abcdef1`" in text and "`ollama/some-model`" in text
+
+
+def test_a_lead_is_called_luck_until_the_cases_say_otherwise(publish, tmp_path):
+    assert report.head_to_head([True] * 9 + [False], [False] * 9 + [True]) == {"only_first": 9, "only_second": 1, "chance": 22 / 1024}
+    assert report.head_to_head([True, False], [True, False])["chance"] == 1          # both alike, so nothing to tell them apart
+    publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", "contradicted")
+    publish("v0.2", "probe2", "B", "supported", "supported", "failed", "insufficient")
+    assert report.case_by_case("probe2") == ""                                # without the labels there is nothing to compare
+    (tmp_path / "benchmark").mkdir()
+    (tmp_path / "benchmark/answers.probe2.jsonl").write_text("\n".join(json.dumps(a) for a in ANSWERS), "utf-8")
+    text = report.case_by_case("probe2")
+    assert "| One careful prompt (4B model) | all | 2 | 1 | 100% |" in text and "| One careful prompt (4B model) | true | 1 | 0 | 100% |" in text
+    assert "Grounding model alone" not in text                                # it has not been run here
+
+
+def test_the_report_says_how_much_better_a_known_set_looks(publish):
+    publish("v0.2", "probe2", "C", "supported", "contradicted", "insufficient", "contradicted")
+    assert "what tuning adds" not in report.compose()
+    publish("v0.2", "probe", "C", "supported", "contradicted", "supported", "insufficient")
+    assert "v0.2 gets 4/4 right on the first set of fresh pairs, whose failures shaped it, and 2/4 on the second" in report.compose()
 
 
 def test_a_target_is_met_only_when_every_fresh_set_meets_it(publish):
@@ -62,7 +82,7 @@ def test_what_the_last_version_scored_shows_before_the_new_one_has_run(publish):
         publish("v0.1", "probe", "B", "supported", "contradicted", "supported", "insufficient", trial=trial)
     text = report.compose()
     assert "N/A. v0.2 has not been run on a set it has never seen." in text and "*Not approved*" not in text
-    assert "| Fresh pairs, first set | Proofline v0.1 | 3, 3 | 1, 1 | 0 |" in text and "| Fresh pairs, first set | One careful prompt | 4, 4 | 0, 0 | 0 |" in text
+    assert "| Fresh pairs, first set | Proofline v0.1 | 3, 3 | 1, 1 | 0 |" in text and "| Fresh pairs, first set | One careful prompt (4B model) | 4, 4 | 0, 0 | 0 |" in text
     assert "| Fresh pairs, first set | 3/4 | 1/2 | not run | not run |" in text
 
 

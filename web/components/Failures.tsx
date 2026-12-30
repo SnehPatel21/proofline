@@ -52,7 +52,7 @@ export function Failures({ failures, layers }: { failures: Failure[]; layers: Re
               ) : null}
               <dl className="reasons">
                 <dt>Cause</dt><dd>{f.cause}</dd>
-                <dt>Fix</dt><dd>{f.fix}</dd>
+                <dt>{f.status === "fixed" ? "Fix" : "What a fix would take"}</dt><dd>{f.fix}</dd>
                 <dt>What a careless fix would break</dt><dd>{f.risk}</dd>
               </dl>
               {f.case ? <p className="note"><Link href={`/evidence/${f.case}/`}>See what the current version says about this case</Link></p> : null}

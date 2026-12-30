@@ -6,16 +6,22 @@ import { allCases, allRuns, currentRow, run, SPLITS } from "@/lib/data";
 import type { Run } from "@/lib/types";
 import { phenomenon } from "@/lib/words";
 
-/** Chosen because each one fooled at least one of the systems compared here. */
-const FRONT_PAGE = ["resume/dashboard-and-backend", "resume/runs-vs-scenarios", "resume/caching-by-to", "resume/estimate-not-actual", "resume/grant-with-lea"];
+/** Chosen because each one fooled at least one of the systems compared here. The third still fools the current one. */
+const FRONT_PAGE = [
+  "c-30f7cb7ad7", // Omar wrote the backend
+  "c-17050fa13c", // fell by 25%, or to 25%
+  "c-615fc30e8e", // a job advert asks for three years
+  "c-116cb25a6a", // an estimate told as a result
+  "c-48d346864c", // co-wrote, and says so
+];
 
 const SYSTEMS: { version: string; approach: string; name: string; main?: boolean }[] = [
   { version: "v0.2", approach: "C", name: "Proofline v0.2", main: true },
   { version: "v0.1", approach: "C", name: "Proofline v0.1" },
-  { version: "v0.2", approach: "C-reader-only", name: "Grounding model alone" },
+  { version: "v0.2", approach: "C-reader-only", name: "Grounding model alone (8B)" },
   { version: "v0.2", approach: "C-rules-only", name: "Typed checks alone" },
   { version: "v0.2", approach: "C-general-reader", name: "Proofline with a general 4B model" },
-  { version: "v0.2", approach: "B", name: "One careful prompt" },
+  { version: "v0.2", approach: "B", name: "One careful prompt (4B model)" },
   { version: "v0.2", approach: "A", name: "Citation exists" },
 ];
 
@@ -37,17 +43,17 @@ export default function Home() {
       return found && (found.version === s.version || ["A", "B"].includes(s.approach)) ? [line(found, s.name, s.main)] : [];
     }),
   })).filter((b) => b.lines.length > 1);
-  const guesses = FRONT_PAGE.flatMap((family) => {
-    const item = [...allCases().values()].filter((c) => c.family === family).sort((a, b) => a.id.localeCompare(b.id))[0];
-    const found = item && currentRow(item.id);
-    return found ? [{ item, row: found.row, pair: item.pair ? allCases().get(item.pair) : undefined }] : [];
+  const guesses = FRONT_PAGE.map((id) => {
+    const item = allCases().get(id), found = currentRow(id);
+    if (!item || !found) throw new Error(`The front page shows ${id}, but there is no such case or no run of it.`);
+    return { item, row: found.row, pair: item.pair ? allCases().get(item.pair) : undefined };
   });
   const current = run("v0.2", boards[0]!.key, "C") ?? run("v0.1", boards[0]!.key, "C")!;
   const kinds = Object.entries(current.score.by_phenomenon).sort((a, b) => (a[1].rate ?? 0) - (b[1].rate ?? 0) || b[1].of - a[1].of);
   return (
     <div className="stack-lg">
       <section className="stack">
-        <h1>Can an AI prove that everything it says is true?</h1>
+        <h1>Can an AI prove that everything it says is supported by the evidence?</h1>
         <p className="lede">Proofline checks each claim and each tool call against its sources. It approves only what it can point to. Try it yourself before you see what it said.</p>
       </section>
       <section className="panel" aria-label="Guess before the machine does"><GuessFirst items={guesses} /></section>

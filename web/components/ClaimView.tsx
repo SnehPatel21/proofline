@@ -55,7 +55,9 @@ function SourceText({ text, marks, ignored, tone }: { text: string; marks: [numb
 }
 
 export function ClaimView({ proposal, evidence, citations, claims, warnings = [], heading = "Claim", bare = false }: Props) {
-  const worst = claims.reduce((best, c, i) => (best < 0 || RANK[c.verdict] < RANK[claims[best]!.verdict] ? i : best), -1);
+  // Open with the finding that weighs most. Among equals, take one that points at a source: an assumption or a settled doubt has nothing to point at.
+  const weight = (c: Claim) => RANK[c.verdict] * 2 + (c.quotes?.length ? 0 : 1);
+  const worst = claims.reduce((best, c, i) => (best < 0 || weight(c) < weight(claims[best]!) ? i : best), -1);
   const [picked, setPicked] = useState<number | null>(null);
   const active = picked !== null && picked < claims.length ? picked : worst;
   const box = useRef<HTMLDivElement>(null);

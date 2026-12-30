@@ -8,10 +8,11 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from math import comb
 from pathlib import Path
 from typing import Any
 
-from .model import CONTRADICTED, INSUFFICIENT
+from .model import CONTRADICTED, INSUFFICIENT, SUPPORTED
 from .runner import ROOT, read_jsonl
 
 REPORT, README = ROOT / "docs/REPORT.md", ROOT / "README.md"
@@ -22,16 +23,17 @@ SETS = {
     "validation": "Validation", "development": "Development", "starter": "Starter cases",
 }
 WHAT = {
-    "probe2": "written and labelled after v0.2 was frozen, then run once",
+    "probe2": "written and labelled after v0.2 was frozen, before any system saw it",
     "vitaminc": "a random sample of VitaminC, drawn after v0.2 was frozen: Wikipedia claims that other people wrote and labelled",
     "probe": "fresh for v0.1. Its failures shaped v0.2, so for v0.2 it is development data",
     "test": "opened once with v0.1. For v0.2 it is a second look",
     "stress": "written to find mistakes in v0.2 while it was being built",
     "validation": "used to choose between versions", "development": "used to write the checks", "starter": "came with the task",
 }
-SYSTEMS = [(CURRENT, "C", "**Proofline v0.2**"), (BEFORE, "C", "Proofline v0.1"), (CURRENT, "B", "One careful prompt"), (CURRENT, "A", "Citation exists")]
+PROMPT, READER = "One careful prompt (4B model)", "Grounding model alone (8B)"
+SYSTEMS = [(CURRENT, "C", "**Proofline v0.2**"), (CURRENT, "C-reader-only", READER), (BEFORE, "C", "Proofline v0.1"), (CURRENT, "B", PROMPT), (CURRENT, "A", "Citation exists")]
 PARTS = [(CURRENT, "C", "**Everything**"), (CURRENT, "C-one-question", "without the question about overstatement"), (CURRENT, "C-no-objections", "without putting a doubt to the model"), (CURRENT, "C-no-notes", "without the arithmetic notes"),
-         (CURRENT, "C-reader-only", "grounding model alone"), (CURRENT, "C-rules-only", "typed checks alone"), (CURRENT, "C-general-reader", "the 4B chat model as the reader")]
+         (CURRENT, "C-reader-only", "grounding model alone"), (CURRENT, "C-rules-only", "typed checks alone"), (CURRENT, "C-general-reader", "with the 4B chat model as the reader")]
 FRESH = ("probe2", "vitaminc")
 SLOTS = {"tool": "Right tool", "schema": "Arguments the tool accepts", "asset": "Right equipment", "parameter": "Right measurement", "time": "Right time range", "other": "Right filters",
          "clarified": "Asked when the request was unclear", "ready": "**Everything right**"}
@@ -92,6 +94,31 @@ def kinds(split: str) -> str:
     return f"Proofline v0.2 refused {refused} false claims here, and for {right} of them it also got right whether the record contradicts the claim or is silent."
 
 
+def head_to_head(one: list[bool], other: list[bool]) -> dict[str, Any]:
+    """Two systems on the same cases. Where both did well or both did badly, a case says nothing about which is better.
+
+    `chance` is how often a fair coin would divide the remaining cases at least this unevenly (exact sign test, two-sided)."""
+    first = sum(a and not b for a, b in zip(one, other, strict=True))
+    second = sum(b and not a for a, b in zip(one, other, strict=True))
+    n = first + second
+    return {"only_first": first, "only_second": second, "chance": min(1.0, 2 * sum(comb(n, j) for j in range(min(first, second) + 1)) / 2 ** n)}
+
+
+def case_by_case(split: str) -> str:
+    """Is a lead more than luck? All systems saw the same cases, so two of them can be compared where only one was right."""
+    ours, labels = run(CURRENT, split, "C"), ROOT / f"benchmark/answers.{split}.jsonl"
+    if not ours or not labels.exists():
+        return ""
+    answers, rows = read_jsonl(labels), []
+    for approach, name in (("C-reader-only", READER), ("B", PROMPT)):
+        if not (other := run(CURRENT, split, approach)):
+            continue
+        for which, cases in (("all", answers), ("true", [a for a in answers if a["verdict"] == SUPPORTED])):
+            found = head_to_head(*([r["rows"][a["id"]]["verdict"] == a["verdict"] and not r["rows"][a["id"]].get("error") for a in cases] for r in (ours, other)))
+            rows.append([name, which, str(found["only_first"]), str(found["only_second"]), "< 1%" if found["chance"] < 0.01 else f"{found['chance']:.0%}"])
+    return table(["Proofline v0.2 against", "Claims", "Only Proofline right", "Only the other right", "Chance"], rows, 2) if rows else ""
+
+
 def pairs_since() -> int:
     """Pairs that were added after the first 120."""
     files = [ROOT / f"benchmark/answers.{split}.jsonl" for split in ("probe", "probe2", "vitaminc")]
@@ -140,11 +167,18 @@ def targets() -> str:
 def stability(version: str = CURRENT, splits: tuple[str, ...] = FRESH) -> str:
     rows = []
     for split in splits:
-        for approach, name in (("C", f"Proofline {version}"), ("B", "One careful prompt")):
+        for approach, name in (("C", f"Proofline {version}"), ("B", PROMPT)):
             runs = trials(version, split, approach)
             if len(runs) > 1:
                 rows.append([SETS[split], name, ", ".join(str(r["score"]["correct"]["count"]) for r in runs), ", ".join(str(r["score"]["false_approvals"]["count"]) for r in runs), str(moved(runs))])
     return table(["Set", "System", "Right verdicts in each repeat", "False claims approved", "Cases whose verdict changed"], rows, 2) if rows else ""
+
+
+def tuned_and_fresh() -> str:
+    """The two sets of fresh pairs follow one plan, but the current version was tuned on the first."""
+    known, new = run(CURRENT, "probe", "C"), run(CURRENT, "probe2", "C")
+    return (f" {CURRENT} gets {cell(known['score']['correct'])} right on the first set of fresh pairs, whose failures shaped it, and {cell(new['score']['correct'])} on the second, which follows the same plan. "
+            "The gap is what tuning adds to a score.") if known and new else ""
 
 
 def older() -> str:
@@ -181,7 +215,8 @@ def rewriting() -> str:
     if not data or data["lines"] < 12:
         return "Not run."
     a, b = data["summary"]["direct"], data["summary"]["proofline"]
-    return (f"From {data['lines']} weak but true lines, one direct prompt wrote {a['versions']} versions and {cell(a['passed_first_check'])} passed Proofline's check. Proofline wrote {b['versions']}: {cell(b['passed_first_check'])} passed at once, "
+    return (f"From {data['lines']} weak but true lines, one direct prompt wrote {a['versions']} versions and {cell(a['passed_first_check'])} passed Proofline's check. That prompt asks for a stronger and more impressive line, as people do, and does not mention the truth. "
+            f"Proofline's prompt asks for details from the record only. Of its {b['versions']} versions {cell(b['passed_first_check'])} passed at once, "
             f"{cell(b['repaired'])} of the rest passed after one repair, and {cell(b['asked'])} became a question. Proofline is the judge here, so this cannot show that Proofline is right. Whether the new lines are better is for people to say, and nobody has yet.")
 
 
@@ -192,18 +227,19 @@ def compose() -> str:
         "# Benchmark report", "<!-- Written by `proofline report` from the run files. Do not edit it by hand. -->",
         f"Proofline {CURRENT} at commit `{current['commit'][:7]}`, with {', '.join(f'`{m}`' for m in current['models'])}, on one desktop graphics card with 8 GB. Open models, so no fees: 100 checks cost electricity and time." if current else "",
         "## Fresh data",
-        "*Not approved* means refuted or left to a person. *No usable answer* means an unreadable reply or a timeout, and it counts as wrong. Intervals come from the first run only, because a repeat is not a new case."
+        "*Not approved* means refuted or left to a person. *No usable answer* means an unreadable reply or a timeout, and it counts as wrong. Intervals come from the first run only, because a repeat is not a new case.\n\n"
+        "The smaller table under each set goes case by case and counts where only one of two systems was right. *Chance* says how often a coin would divide those cases at least this unevenly. Below 5%, a lead is more than luck."
         if met else f"N/A. {CURRENT} has not been run on a set it has never seen."]
     for split in met:
-        parts += [f"**{SETS[split]}** ({run(CURRENT, split, 'C')['score']['cases']} cases): {WHAT[split]}.", results(split, SYSTEMS), kinds(split)]
-    parts += ["Repeats, each with its own seed and no stored replies:", stability()] if stability() else []
+        parts += [f"**{SETS[split]}** ({run(CURRENT, split, 'C')['score']['cases']} cases): {WHAT[split]}.", results(split, SYSTEMS), case_by_case(split), kinds(split)]
+    parts += ["Repeats, each with its own seed and no stored replies. The grounding model runs at temperature 0 and the chat model behind the single prompt at 0.2, which explains much of the difference in the last column.", stability()] if stability() else []
     studied = [s for s in FRESH if run(CURRENT, s, "C-reader-only")]
     parts += ["## Which part does the work?", "One run each."] if studied else []
     for split in studied:
         parts += [f"**{SETS[split]}**", results(split, PARTS)]
     parts += ["## Targets", targets()]
-    parts += [f"## Why there is a {CURRENT}", f"{BEFORE} did well on its locked test and then lost to a prompt on pairs that were written after it was frozen.", before] if (before := stability(BEFORE, ("test", "probe"))) else []
-    parts += ["## Older sets", "The system was built on these, so read them as a regression test and not as a score.", older(),
+    parts += [f"## Why there is a {CURRENT}", f"{BEFORE} did well on its locked test and then lost to a prompt on pairs that were written after it was frozen.", before] if (before := stability(BEFORE, ("test", "probe", "probe2"))) else []
+    parts += ["## Older sets", "The system was built on these, so read them as a regression test and not as a score." + tuned_and_fresh(), older(),
               "## Plant tools", keel(), "## Forms", forms(), "## Rewriting", rewriting(),
               "## What nobody has measured yet", "\n".join([
                   "- Agreement between two people on the labels. One author wrote the résumé and plant cases with the help of an AI assistant and labelled them alone. `proofline review sheets` writes blind sheets for a second person.",

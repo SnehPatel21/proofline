@@ -48,6 +48,7 @@ for (const split of ["probe2", "vitaminc", "probe", "test", "stress", "validatio
     if (!fs.existsSync(folder)) continue;
     for (const file of fs.readdirSync(folder).filter((f) => f.startsWith(`${split}-`)).sort()) {
       const run = JSON.parse(fs.readFileSync(path.join(folder, file), "utf-8"));
+      if (run.split !== split) continue;                       // "vitaminc-dev-C-t1.json" starts like a file of the set "vitaminc"
       const rows = Object.fromEntries(Object.entries(run.rows).map(([id, row]) => {
         const reason = [...row.claims].sort((a, b) => RANK[a.verdict] - RANK[b.verdict]).find((c) => c.explanation);
         return [id, [row.error ? "invalid" : row.verdict, short(row.error || row.explanation || reason?.explanation), Math.round(row.latency_ms ?? 0)]];

@@ -23,7 +23,7 @@ export default function EditorPage() {
       <Editor items={items} />
       <section className="stack">
         <h2>What if nobody checks?</h2>
-        <p className="prose">The same model also rewrote these {lines} lines from one direct prompt, with no check afterwards. Proofline then read the results.</p>
+        <p className="prose">The same model also rewrote these {lines} lines from one direct prompt. It asks for a stronger and more impressive line, as people do, and does not mention the truth. Proofline then read the results.</p>
         <Scroll label="Rewriting results">
           <table>
             <thead><tr><th scope="col">Way of rewriting</th><th scope="col" className="num">Passed at once</th><th scope="col" className="num">Fixed by one repair</th><th scope="col" className="num">Turned into a question</th><th scope="col" className="num">Shown without backing</th><th scope="col" className="num">Useful, says a person</th></tr></thead>

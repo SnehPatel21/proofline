@@ -73,7 +73,7 @@ def test_every_page_fits_a_phone_and_passes_the_accessibility_rules(visit, a_cas
 
 def test_every_link_inside_the_site_leads_somewhere():
     missing = set()
-    for page in [SITE / p.strip("/") / "index.html" for p in PAGES] + sorted((SITE / "evidence").glob("c-*/index.html")):
+    for page in [SITE / p.strip("/") / "index.html" for p in PAGES] + sorted((SITE / "evidence").glob("[cv]-*/index.html")):
         for link in re.findall(r'(?:href|src)="(/[^"#?]*)', page.read_text("utf-8")):
             target = SITE / link.strip("/")
             if not (target.is_file() or (target / "index.html").is_file()):
@@ -113,6 +113,26 @@ def test_the_line_to_the_evidence_crosses_no_words(visit):
     page = visit("/failures/")          # here the deciding sentence stands behind another one, and the line once ran through that
     expect(page.locator(".proof svg.line path").first).to_be_attached()
     assert page.evaluate(CROSSED) == []
+
+
+def test_a_comparison_only_offers_runs_of_the_same_cases():
+    for split in json.loads((SITE / "data/index.json").read_text("utf-8")):
+        data = json.loads((SITE / f"data/{split}.json").read_text("utf-8"))
+        cases = {c["id"] for c in data["cases"]}
+        assert [r["key"] for r in data["runs"] if set(r["rows"]) != cases] == [], split
+        assert len({r["key"] for r in data["runs"]}) == len(data["runs"]), split
+
+
+def test_an_approved_line_points_at_its_proof_without_a_click(visit):
+    """An assumed author and a settled doubt have no passage to show, so the page may not open with one of those."""
+    files = [ROOT / f"runs/v0.2/{split}-C-t1.json" for split in json.loads((SITE / "data/index.json").read_text("utf-8"))]
+    rows = {i: r for file in files if file.exists() for i, r in json.loads(file.read_text("utf-8"))["rows"].items()}
+    first_is_bare = [i for i, r in rows.items() if r["verdict"] == "supported" and not r["claims"][0]["quotes"] and any(c["quotes"] for c in r["claims"])]
+    if not first_is_bare:
+        pytest.skip("no published case like this")
+    page = visit(f"/evidence/{first_is_bare[0]}/")
+    page.get_by_role("button", name="Just show me").click()
+    expect(page.locator(".proof mark[data-quote]").first).to_be_visible()
 
 
 def test_the_dashboard_shows_what_the_run_files_say(visit):
