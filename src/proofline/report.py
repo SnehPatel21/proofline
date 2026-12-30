@@ -190,14 +190,16 @@ def compose() -> str:
     parts = [
         "# Benchmark report", "<!-- Written by `proofline report` from the run files. Do not edit it by hand. -->",
         f"Proofline {CURRENT} at commit `{current['commit'][:7]}`, with {', '.join(f'`{m}`' for m in current['models'])}, on one desktop graphics card with 8 GB. Open models, so no fees: 100 checks cost electricity and time." if current else "",
-        "## Fresh data"]
+        "## Fresh data",
+        "*Not approved* means refuted or left to a person. *No usable answer* means an unreadable reply or a timeout, and it counts as wrong. Intervals come from the first run only, because a repeat is not a new case."]
     for split in FRESH:
         if run(CURRENT, split, "C"):
             parts += [f"**{SETS[split]}** ({run(CURRENT, split, 'C')['score']['cases']} cases): {WHAT[split]}.", results(split, SYSTEMS), kinds(split)]
     parts += ["Repeats, each with its own seed and no stored replies:", stability()] if stability() else []
-    shown = next((s for s in FRESH if run(CURRENT, s, "C-reader-only")), None)
-    if shown:
-        parts += ["## Which part does the work?", f"{SETS[shown]}, one run each.", results(shown, PARTS)]
+    studied = [s for s in FRESH if run(CURRENT, s, "C-reader-only")]
+    parts += ["## Which part does the work?", "One run each."] if studied else []
+    for split in studied:
+        parts += [f"**{SETS[split]}**", results(split, PARTS)]
     parts += ["## Targets", targets(), "## Older sets", "The system was built on these, so read them as a regression test and not as a score.", older(),
               "## Plant tools", keel(), "## Forms", forms(), "## Rewriting", rewriting(),
               "## What nobody has measured yet", "\n".join([
