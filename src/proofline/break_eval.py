@@ -40,5 +40,5 @@ def evaluate(models: Models, progress: bool = True) -> dict[str, Any]:
             wrong.append(key)
         if progress:
             print(f"  {key}: {decision['error'] or decision['verdict']}{'   <- wrong' if key in wrong else ''}", flush=True)
-    return {**provenance("break_eval"), "models": models.names, "prompts": [prompt_id("records-v2"), prompt_id("overstates-v1")],
+    return {**provenance("break_eval"), "models": models.names, "prompts": [prompt_id("records-v2"), prompt_id("overstates-v1"), prompt_id("objection-v1")],
             "attempts": len(rows), "wrong": wrong, "failed": failed, "rows": rows}

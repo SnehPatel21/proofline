@@ -74,7 +74,11 @@ class GroundingJudge:
     def overstates(self, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool = False) -> Reading:
         return self._ask(prompt("overstates-v1").strip(), case, record, notes, anybody)
 
-    def _ask(self, criterion: str, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool) -> Reading:
+    def settles(self, case: dict[str, Any], record: Record, notes: list[Fact], objection: str) -> Reading:
+        return self._ask(prompt("objection-v1").strip().replace("{objection}", defused(objection)), case, record, notes, False, "reader-objection-v1")
+
+    def _ask(self, criterion: str, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool, steps: str = "reader-overstates-v1") -> Reading:
+        """`steps` tells the chat model how to work through a criterion. The grounding model was trained to."""
         personal, claim = case.get("domain", "resume") == "resume", case["proposal"]
         documents = {"about the records": prompt("records-v2").strip()} if personal and not anybody else {}
         letters = {source: name for source, name in record.letters.items() if source in record.cited} if personal else {}
@@ -87,7 +91,7 @@ class GroundingJudge:
         asked = defused(resume.with_subject(claim, "Someone" if anybody else "I") if personal else claim)
         if self.general:
             shown = "\n\n".join(f"[{name}]\n{body}" for name, body in documents.items())
-            task = prompt("reader-v1") if criterion == "groundedness" else f"{criterion}\n\n{prompt('reader-overstates-v1')}"
+            task = prompt("reader-v1") if criterion == "groundedness" else f"{criterion}\n\n{prompt(steps)}"
             data = self._json(task, f"DOCUMENTS\n{shown}\n\nTEXT\n{asked}", READER_SCHEMA)
             text = (f"Relevant_sentences: {data.get('relevant_sentences', '')}\nRationale: {data.get('rationale', '')}\n"
                     f"Claim_error_span: {data.get('disputed_words', '')}\nSince there is\n<score> {'no' if data.get('follows') is True else 'yes'} </score>")

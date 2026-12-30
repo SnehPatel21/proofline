@@ -42,7 +42,7 @@ def summarise(style: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
 def evaluate(models: Models, seed: int = 1, progress: bool = True) -> dict[str, Any]:
     out: dict[str, Any] = {
         **provenance("rewrite_eval"), "models": models.names, "seed": seed,
-        "prompts": [prompt_id(p) for p in (*STYLES.values(), "repair-v1", "records-v2", "overstates-v1")],
+        "prompts": [prompt_id(p) for p in (*STYLES.values(), "repair-v1", "records-v2", "overstates-v1", "objection-v1")],
         "lines": len(load()), "rows": {}, "summary": {}, "usefulness": None}
     for style, name in STYLES.items():
         rows = []

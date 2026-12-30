@@ -22,11 +22,12 @@ APPROACHES = {
     "C-rules-only": "Typed checks alone, where no objection counts as approval",
     "C-reader-only": "Grounding model alone, asked one question",
     "C-one-question": "Proofline without the question about overstatement",
+    "C-no-objections": "Proofline when an approval may pass over a doubt",
     "C-no-notes": "Proofline without the arithmetic notes",
     "C-general-reader": "Proofline with the general model from B as its reader",
 }
 OPTIONS = {"C-rules-only": Options(silence_approves=True, doubts_decide=True), "C-reader-only": Options(rules=False, notes=False, second_look=False),
-           "C-one-question": Options(second_look=False), "C-no-notes": Options(notes=False)}
+           "C-one-question": Options(second_look=False), "C-no-objections": Options(objections=False), "C-no-notes": Options(notes=False)}
 
 
 def show(case: dict[str, Any]) -> str:
@@ -107,8 +108,9 @@ def prompts_used(name: str) -> list[str]:
     if name == "B":
         return [prompt_id("direct-v1")]
     used = ["records-v2", "slots-v1"]
-    if OPTIONS.get(name, Options()).second_look:
-        used.append("overstates-v1")
+    options = OPTIONS.get(name, Options())
+    used += ["overstates-v1"] if options.second_look else []
+    used += ["objection-v1"] if options.objections and options.rules else []
     if name == "C-general-reader":
-        used += ["reader-v1", "reader-overstates-v1"]
+        used += ["reader-v1", "reader-overstates-v1", "reader-objection-v1"]
     return [prompt_id(p) for p in used]

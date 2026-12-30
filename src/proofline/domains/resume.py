@@ -243,9 +243,11 @@ def check_actor(line: str, record: Record) -> list[Claim]:
     return out
 
 
+JOB = r"(?:work|roles?|positions?|jobs?|posts?|placements?|intern\w*|employment|experience|contracts?|apprentice\w*|trainee\w*)"
 CLASS = {
     "full-time": r"\bfull[- ]time\b",
-    "paid": r"\bsalaried\b|\bemployed\b|\bpaid\b(?!\s+(?:ads?|advert\w*|media|search|social|campaigns?|marketing|traffic|subscri\w*|plans?|for|the|by|in|to|holiday|leave)\b)",
+    # "Paid the club's bills" and "and paid suppliers" are things somebody did with money, not a kind of job.
+    "paid": rf"\bsalaried\b|\bemployed\b|\bpaid\s+(?!(?:the|an?|my|our|their|his|her|its|each|every|all)\b)(?:[\w-]+\s+){{0,2}}{JOB}\b|(?<!^)(?<!\band )(?<!\bor )(?<!\bI )(?<!\bwe )(?<!, )(?<!\. )\bpaid\b(?!\s+(?:ads?|advert\w*|media|search|social|campaigns?|marketing|traffic|subscri\w*|plans?|for|the|by|in|to|holiday|leave)\b)",
     "part-time": r"\bpart[- ]time\b", "internship": r"\bintern(?:ship|ing|s|ed)?\b", "freelance": r"\bfreelanc\w*|\bself[- ]employed\b", "volunteer": r"\bvolunt\w*|\bunpaid\b",
 }
 EXCLUDES = {"full-time": {"part-time", "volunteer", "internship"}, "paid": {"volunteer"}}

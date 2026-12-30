@@ -39,14 +39,20 @@ def reply(follows: bool, sentences: str = "", why: str = "Because.", disputed: s
             f"\n\nSince there is {'no ' if follows else 'a '}risk associated, the score is {'no' if follows else 'yes'}.\n<score> {'no' if follows else 'yes'} </score>")
 
 
-def reader(decide: Callable[[dict[str, str], str], Any], overstated: Callable[[dict[str, str], str], Any] | None = None) -> Callable[..., Any]:
-    """Turns `decide(documents, text)` into a grounding model. Its second question is answered by `overstated`, by default with "no, it does not"."""
+def reader(decide: Callable[[dict[str, str], str], Any], overstated: Callable[[dict[str, str], str], Any] | None = None,
+           objected: Callable[[dict[str, str], str, str], Any] | None = None) -> Callable[..., Any]:
+    """Turns `decide(documents, text)` into a grounding model. Its second question is answered by `overstated`, by default with "no, it does not",
+    and an objection by `objected(documents, text, objection)`, by default with "the record answers it"."""
+    before, after = prompt("objection-v1").strip().split("{objection}")
+
     def answer(system, user, schema):
         request = json.loads(user)
         if system == "groundedness":
             return decide(request["documents"], request["text"])
-        assert system == prompt("overstates-v1").strip()
-        return (overstated or agrees)(request["documents"], request["text"])
+        if system == prompt("overstates-v1").strip():
+            return (overstated or agrees)(request["documents"], request["text"])
+        assert system.startswith(before) and system.endswith(after)
+        return objected(request["documents"], request["text"], system[len(before):-len(after)]) if objected else agrees(request["documents"], request["text"])
     return answer
 
 

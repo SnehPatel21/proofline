@@ -59,8 +59,29 @@
       "said": "contradicted",
       "should": "supported",
       "cause": "“Won” meant an award, so the check looked for one and refuted the line when it found none. “Merged two membership lists” was refuted because a question to the committee was “still open”, as if it were a pull request. On 78 true lines from kitchens, farms, wards and choirs, these checks refused 40.",
-      "fix": "A check that matches wording can only raise a doubt now. The grounding model reads the whole line and may clear it.",
+      "fix": "A check that matches wording can only raise a doubt now. The grounding model reads the whole line and says whether the record settles it.",
       "risk": "“Won the regional coding contest” still needs a record of the win."
+    },
+    {
+      "id": "doubt-unheard",
+      "title": "The model cleared a doubt that nobody had told it about",
+      "layer": "reasoning",
+      "version": "v0.2 in development",
+      "found_by": "Release gate",
+      "status": "fixed",
+      "case": "c-850a2def0e",
+      "evidence": {
+        "e1": "We expect the new form to save five hours a week. It has not launched yet."
+      },
+      "claim": "New form saves five hours a week.",
+      "disputed": "saves",
+      "source": "e1",
+      "deciding": "It has not launched yet.",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "A check had noticed that the five hours are only expected. The model was asked two general questions, never heard of the doubt and approved the line twice. The program then noted the doubt as cleared. v0.1 had refused this line, so the gate stopped the release.",
+      "fix": "An approval has to settle every doubt first. The model gets the doubt in the words of the check. In the development data it upheld 105 of 107 justified doubts and dropped 14 of 17 mistaken ones, and no true line was lost.",
+      "risk": "A check can be wrong. “Paid a cricket club's bills” was doubted because the treasurer is a volunteer, and that doubt has to be dropped."
     },
     {
       "id": "before-2018",
@@ -144,7 +165,7 @@
       "said": "supported",
       "should": "contradicted",
       "cause": "The dates add up to 18 distinct months. The total forgot that four of them were an internship.",
-      "fix": "A total now belongs to every kind of work it adds up, so it can't pass as full-time alone.",
+      "fix": "When only the total of several periods fits, the check asks whether all of them were that kind of work. The line passes only if the record settles that.",
       "risk": "“18 months of experience, four of them as an intern” is true."
     },
     {
@@ -165,7 +186,7 @@
       "said": "supported",
       "should": "insufficient",
       "cause": "A check doubted the cause, and the grounding model was allowed to clear every doubt. It cleared this one although the same sentence names a holiday sale.",
-      "fix": "A doubt that rests on a passage is now final. Only a doubt that came up empty can be cleared.",
+      "fix": "The doubt is now put to the model in the words of the check, and the line passes only if the record settles it. At first such doubts were made final, and that refused true lines from other trades.",
       "risk": "“Cut page weight by 75% by compressing images” is true when the record says the drop came after the compression and names nothing else."
     },
     {
@@ -383,7 +404,7 @@
       "said": "insufficient",
       "should": "supported",
       "cause": "People write “the cache serves 60%” in their own notes and don't add that they built it. A strict reader is right that the record leaves this open. Refusing every such line makes the tool useless.",
-      "fix": "If the record names nobody, the model is asked whether the thing happened at all. That the applicant did it is then shown as an assumption on the claim, so a reviewer can disagree with it.",
+      "fix": "If the record names nobody and the model objects, it is asked again with “someone” as the subject. That the applicant did it is then shown as an assumption on the claim, so a reviewer can disagree with it. The question about overstatement had the same blind spot and got the same remedy.",
       "risk": "“The previous intern built the scraper” names somebody, so it must still block “Built a scraper”."
     },
     {

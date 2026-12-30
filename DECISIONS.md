@@ -28,7 +28,7 @@ Since then:
 Checks that match wording understood the trades their author knew. On 78 true lines from kitchens, farms, wards and
 choirs, the checks of v0.1 refused 40. "Won back lapsed donors by phone" was refuted because the record shows no award.
 
-Finding nothing wrong is not proof either. So a wording check can raise a doubt, and the grounding model may clear it. A
+Finding nothing wrong is not proof either. So a wording check can only raise a doubt, and decision 4 says who settles it. A
 number, date or unit check does arithmetic, and it may refute, but only when nothing is left open: the same thing
 counted, the same period, the same unit, no denial, and no other figure that would fit. Over the 31,484 supported claims
 in VitaminC's development file, the number checks alone now refute 17 ([runs/sweep.json](runs/sweep.json)). In most of
@@ -47,17 +47,27 @@ compared word by word, and what the site shows is always cut from the source.
 
 *This would change if* a smaller model, or one that runs in a browser, did as well on fresh data.
 
-## 4. An approval faces a second question
+## 4. An approval has to get past two more questions
 
 "Led" for "took part in" follows closely enough to pass the first reading. So every approved résumé line is asked again:
-does it say more than the documents do? On development data this caught 10 of 15 false approvals and wrongly stopped 9
-of 152 true ones. The report shows what the system does without it.
+does it say more than the documents do? In the development data 11 false lines got past the first reading. This question
+stopped 8 of them, and with them 4 of 164 true ones.
+
+The other question comes up only when a check has raised a doubt. Shortly before the release, the gate (decision 11)
+stopped v0.2 over "New form saves five hours a week". The record calls that an expectation and says the form has not
+launched. A check had noticed. The model was never told, approved the line twice, and the program noted the doubt as
+cleared. Now the model gets the doubt in the words of the check, and the line passes only if the record settles it. That
+stopped 2 of the 3 false lines that were left and no true one. Asked about every doubt in the development data, the
+model upheld 105 of 107 justified ones and dropped 14 of 17 mistaken ones.
+
+The report shows what the system does without either question.
 
 ## 5. Unnamed work belongs to the person who wrote the notes, and this is shown
 
 People write "the cache serves 60% of requests" and don't add that they built it. A strict reader refuses every such
-line, and then the tool is useless. If the record names nobody, the model is asked whether the thing happened at all. That
-the applicant did it is then shown on the claim as an assumption. If the record names somebody else, nothing is assumed.
+line, and then the tool is useless. If the record names nobody and the model objects, it is asked once more with
+"someone" as the subject. That the applicant did it is then shown on the claim as an assumption. If the record names
+somebody else, or a check has a doubt, nothing is assumed.
 
 ## 6. Conflict or gap is a weaker verdict than yes or no
 

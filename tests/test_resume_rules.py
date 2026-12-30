@@ -31,6 +31,9 @@ def test_a_check_holding_a_fact_refutes(line, source):
     ("Designed the poster series.", "The poster series was designed by a freelance artist.", "ROLE_BELONGS_TO_ANOTHER"),
     ("Passed the forklift exam.", "Attended the forklift course. Did not sit the exam.", "DENIED_BY_RECORD"),
     ("Cut the 95th percentile wait by 25%.", "The median wait went from 40 minutes to 30 minutes.", "METRIC_CHANGED"),
+    ("Paid work as a bookkeeper for a food bank.", "Volunteer bookkeeper for a food bank.", "EMPLOYMENT_CLASS_CHANGED"),
+    ("Two years of warehouse experience.", "Picker, March 2021 to July 2021. Forklift driver, January 2022 to May 2022.", "VALUE_MISMATCH"),
+    ("Ten months as a paid cook.", "Cook, March 2021 to August 2021. Trainee, January 2022 to April 2022.", "PERIODS_ADDED_UP"),      # the total fits, the kind may not
 ])
 def test_reading_sentence_structure_only_raises_a_doubt(line, source, code):
     found = {c.reason_code: c.firm for c in objections(line, source)}
@@ -70,6 +73,14 @@ ERRORS = "There were 40 errors a week before the change and 10 errors a week aft
 def test_true_lines_are_never_refuted(line, source):
     """A refutation cannot be appealed, so this is the costliest mistake a check can make. Eleven of these failed at first."""
     assert not [c for c in objections(line, source) if c.firm], line
+
+
+@pytest.mark.parametrize(("line", "source"), [
+    ("Paid a chess club's bills every month.", "Volunteer treasurer for a chess club. I settle its bills every month."),      # something done with money, not a kind of job
+    ("Kept the accounts and paid suppliers.", "Volunteer bookkeeper for a food bank. I keep the accounts and pay the suppliers."),
+])
+def test_a_mistaken_doubt_is_a_question_nobody_should_have_to_answer(line, source):
+    assert not objections(line, source), line
 
 
 @pytest.mark.parametrize(("line", "source"), [

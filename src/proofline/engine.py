@@ -3,12 +3,14 @@
 1. Text that cannot count as evidence is set aside.
 2. Typed checks look for one kind of distortion each. A check that did the sums can refute. A check that matched wording
    can only doubt. Neither can approve: finding nothing wrong is not the same as finding proof.
-3. A grounding model reads the whole claim against the record. It can clear a doubt but not a refutation, and its
-   approval only counts when the sentences it relied on really are in a cited source.
+3. A grounding model reads the whole claim against the record. It cannot overrule a refutation, and its approval only
+   counts when the sentences it relied on really are in a cited source.
 4. An approval faces one more question: does the line say more than the record does? "Led" for "took part in" follows
    closely enough to pass the first reading, and it is the kind of mistake that costs an applicant the job.
-5. Notes often describe a thing without saying who made it. Then the model is asked whether it happened at all, and
-   that the applicant did it is written down as an assumption anyone can see.
+5. An approval that would go over a doubt has to answer it. The doubt is put to the model in the words of the check,
+   and the line passes only if the record settles it.
+6. Notes often describe a thing without saying who made it. If the model objects to such a line, it is asked again with
+   "someone" as the subject. That the applicant did it is then written down as an assumption anyone can see.
 """
 from __future__ import annotations
 
@@ -58,6 +60,10 @@ class Judge(Protocol):
         """Does the claim say more than the record? `supported` is True when it does not."""
         ...
 
+    def settles(self, case: dict[str, Any], record: Record, notes: list[Fact], objection: str) -> Reading:
+        """Does the record settle this objection to the claim? `supported` is True when it does."""
+        ...
+
     def slots(self, case: dict[str, Any], record: Record, unbound: set[str]) -> list[Claim]: ...
 
 
@@ -67,6 +73,7 @@ class Options:
     rules: bool = True
     notes: bool = True              # arithmetic worked out by code and shown to the model
     second_look: bool = True        # the question about overstatement
+    objections: bool = True         # a doubt is put to the model before an approval goes over it
     silence_approves: bool = False  # without a model: what happens if "no objection" is mistaken for proof
     doubts_decide: bool = False     # without a model: take every doubt as the final word
 
@@ -163,13 +170,12 @@ def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list
         return [*claims, Claim(proposal[start:end], CONTRADICTED if conflict else INSUFFICIENT, code or ("CONFLICTS_WITH_RECORD" if conflict else "NOT_IN_RECORD"),
                                reading.why, reading.quotes or reading.nearest, start, end, by)]
 
-    reading, assumed = judge.read(case, record, notes), []
-    if not reading.supported and not doubts and personal and resume.author_unnamed(proposal, record):
+    reading, assumed = judge.read(case, record, notes), False
+    unsigned = personal and not doubts and resume.author_unnamed(proposal, record)
+    if unsigned and not reading.supported:
         event = judge.read(case, record, notes, anybody=True)
         if event.supported:
-            reading = event
-            assumed = [Claim(proposal, SUPPORTED, "AUTHOR_ASSUMED", "The record does not say who did this. These are the applicant's own notes, so it is taken to be them.",
-                             [], *whole, "rules/authorship")]
+            reading, assumed = event, True
     if not reading.supported:
         return refuse(reading, "", "model/grounding")
     genuine = [q for q in reading.quotes if q.is_genuine(record.evidence) and q.source in record.cited and record.facts[q.source][q.start:q.end].strip()]
@@ -177,13 +183,21 @@ def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list
         return [*claims, Claim(proposal, INSUFFICIENT, "QUOTE_NOT_FOUND", "The model approved this without copying a sentence from a cited source.",
                                [], *whole, "model/grounding+quote-audit")]
     if options.second_look and personal:
-        look = judge.overstates(case, record, notes, anybody=bool(assumed))
+        look = judge.overstates(case, record, notes, anybody=assumed)
+        if unsigned and not assumed and not look.supported:
+            look = judge.overstates(case, record, notes, anybody=True)
+            assumed = look.supported
         if not look.supported:
             return refuse(look, "OVERSTATED", "model/overstatement")
-    kept = [c for c in claims if c.verdict == SUPPORTED]
-    cleared = [f"{c.reason_code}: {c.explanation}" for c in doubts]
-    return [*kept, *assumed, Claim(proposal, SUPPORTED, "GROUNDED", reading.why + (f" Doubts it cleared: {'; '.join(cleared)}" if cleared else ""), genuine, *whole,
-                         "model/grounding")]
+    kept, resolved = [c for c in claims if c.verdict == SUPPORTED], []
+    if doubts and options.objections:
+        objection = " ".join(dict.fromkeys(c.explanation for c in doubts))
+        reply = judge.settles(case, record, notes, objection)
+        if not reply.supported:
+            return refuse(reply, "OBJECTION_HOLDS", "model/objection")
+        resolved = [Claim(proposal, SUPPORTED, "OBJECTION_SETTLED", f"A check objected: {objection} The model replied: {reply.why}", [], *whole, "model/objection")]
+    author = [Claim(proposal, SUPPORTED, "AUTHOR_ASSUMED", "The record does not say who did this. These are the applicant's own notes, so it is taken to be them.", [], *whole, "rules/authorship")]
+    return [*kept, *(author if assumed else []), *resolved, Claim(proposal, SUPPORTED, "GROUNDED", reading.why, genuine, *whole, "model/grounding")]
 
 
 QUESTIONS = {
@@ -198,6 +212,7 @@ QUESTIONS = {
     "SKILL_TENURE_NOT_ESTABLISHED": "How many months of that work used this skill?",
     "SETTING_CHANGED": "Have you used this professionally? If so, where?",
     "UNSUPPORTED_QUANTITY": "Where does this number come from?",
+    "PERIODS_ADDED_UP": "Do all of these periods count towards it?",
     "CHANGE_NOT_ESTABLISHED": "What was the value before the change, measured the same way?",
     "AWARD_NOT_ESTABLISHED": "Did this win an award? If so, which one?",
     "NOT_IN_PRODUCTION": "Was this released to real users?",

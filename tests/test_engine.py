@@ -7,10 +7,10 @@ from proofline.grounding import GroundingJudge
 from proofline.model import CONTRADICTED, INSUFFICIENT, SUPPORTED, Quote
 
 
-def run(proposal, *evidence, cite=None, read=None, options=None):
-    """`read` plays the grounding model. Without it there is no model at all."""
+def run(proposal, *evidence, cite=None, read=None, overstated=None, objected=None, options=None):
+    """`read` plays the grounding model, `overstated` its second look and `objected` its answer to a doubt. Without `read` there is no model at all."""
     docs = {f"e{i}": text for i, text in enumerate(evidence, 1)}
-    judge = GroundingJudge(models(grounding=read if read is broken else reader(read))) if read else None
+    judge = GroundingJudge(models(grounding=read if read is broken else reader(read, overstated, objected))) if read else None
     return verify({"proposal": proposal, "evidence": docs, "citations": cite or list(docs), "domain": "resume"}, judge, options)
 
 
@@ -89,11 +89,36 @@ def test_model_is_not_asked_to_overrule_a_refutation():
     assert run("Cut load time by 60%.", LOAD, read=never).verdict == CONTRADICTED
 
 
-def test_model_can_clear_a_doubt():
-    source = "Fixed the kiosk software on my own Galaxy phone."
-    assert "UNSUPPORTED_TERM" in codes(run("Fixed the kiosk software on an Android phone.", source))
-    decision = run("Fixed the kiosk software on an Android phone.", source, read=agrees)
-    assert decision.verdict == SUPPORTED and "UNSUPPORTED_TERM" in decision.claims[-1].explanation
+BUS = "We expect the night bus to carry 300 people a week. It has not started running."
+
+
+def test_an_approval_has_to_answer_every_doubt():
+    line, source, heard = "Fixed the kiosk software on an Android phone.", "Fixed the kiosk software on my own Galaxy phone.", []
+    [doubt] = [c for c in run(line, source).claims if c.reason_code == "UNSUPPORTED_TERM"]
+
+    def answers(documents, text, objection):
+        heard.append(objection)
+        return reply(True, source, "A Galaxy phone runs Android.")
+    decision = run(line, source, read=agrees, objected=answers)
+    [answer] = [c for c in decision.claims if c.reason_code == "OBJECTION_SETTLED"]
+    assert decision.verdict == SUPPORTED and heard == [doubt.explanation]
+    assert doubt.explanation in answer.explanation and "A Galaxy phone runs Android." in answer.explanation
+
+
+def test_a_doubt_that_the_record_bears_out_stops_an_approval():
+    """Both readings approved a line like this one, and neither had been told what the check found."""
+    def upholds(documents, text, objection):
+        assert "has not been carried out" in objection
+        return reply(False, BUS, "It has not started.")
+    decision = run("Night bus carries 300 people a week.", BUS, read=agrees, objected=upholds)
+    assert decision.verdict == CONTRADICTED and {"TARGET_STATED_AS_RESULT", "OBJECTION_HOLDS"} <= codes(decision)
+    assert run("Night bus carries 300 people a week.", BUS, read=agrees, objected=upholds, options=Options(objections=False)).verdict == SUPPORTED
+
+
+def test_without_a_doubt_there_is_nothing_to_answer():
+    def never(*_):
+        raise AssertionError("nobody objected")
+    assert run("Night bus is expected to carry 300 people a week.", BUS, read=agrees, objected=never).verdict == SUPPORTED
 
 
 # --- the model is never taken at its word ---
@@ -145,15 +170,28 @@ def test_an_unnamed_author_is_an_assumption_anyone_can_see():
     assert asked == [("I built a timetable app used by 30 drivers.", True), ("Someone built a timetable app used by 30 drivers.", False)]
 
 
+def test_the_second_look_may_not_stop_a_line_only_because_nobody_signed_the_notes():
+    line, source, asked = "Built a timetable app used by 30 drivers.", "The timetable app is used by 30 drivers.", []
+
+    def look(documents, text):
+        asked.append(text.split()[0])
+        return reply(text.startswith("Someone"), source, "It does not say who built it.")
+    decision = run(line, source, read=agrees, overstated=look)
+    assert decision.verdict == SUPPORTED and "AUTHOR_ASSUMED" in codes(decision) and asked == ["I", "Someone"]
+    decision = run(line, source, read=agrees, overstated=lambda *_: reply(False, source, "It says more."))
+    assert decision.verdict != SUPPORTED and "OVERSTATED" in codes(decision) and "AUTHOR_ASSUMED" not in codes(decision)
+
+
 @pytest.mark.parametrize(("line", "source"), [
     ("Built a timetable app.", "Marta built a timetable app."),                        # somebody is named
     ("Built an award-winning timetable app.", "The timetable app is used by 30 drivers."),   # a check has a doubt
 ])
 def test_authorship_is_never_assumed_against_the_record_or_over_a_doubt(line, source):
-    def read(documents, text):
+    def refuses(documents, text):
         assert not text.startswith("Someone")
         return reply(False, source, "It does not say so.")
-    assert run(line, source, read=read).verdict != SUPPORTED
+    assert run(line, source, read=refuses).verdict != SUPPORTED
+    assert run(line, source, read=agrees, overstated=refuses).verdict != SUPPORTED
 
 
 def test_a_check_names_the_kind_of_problem_and_the_explanation_is_the_fallback():

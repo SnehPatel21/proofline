@@ -30,7 +30,7 @@ WHAT = {
     "validation": "used to choose between versions", "development": "used to write the checks", "starter": "came with the task",
 }
 SYSTEMS = [(CURRENT, "C", "**Proofline v0.2**"), (BEFORE, "C", "Proofline v0.1"), (CURRENT, "B", "One careful prompt"), (CURRENT, "A", "Citation exists")]
-PARTS = [(CURRENT, "C", "**Everything**"), (CURRENT, "C-one-question", "without the question about overstatement"), (CURRENT, "C-no-notes", "without the arithmetic notes"),
+PARTS = [(CURRENT, "C", "**Everything**"), (CURRENT, "C-one-question", "without the question about overstatement"), (CURRENT, "C-no-objections", "without putting a doubt to the model"), (CURRENT, "C-no-notes", "without the arithmetic notes"),
          (CURRENT, "C-reader-only", "grounding model alone"), (CURRENT, "C-rules-only", "typed checks alone"), (CURRENT, "C-general-reader", "the 4B chat model as the reader")]
 FRESH = ("probe2", "vitaminc")
 SLOTS = {"tool": "Right tool", "schema": "Arguments the tool accepts", "asset": "Right equipment", "parameter": "Right measurement", "time": "Right time range", "other": "Right filters",
@@ -124,7 +124,7 @@ def targets() -> str:
     rows = [
         ["240 examples reviewed by people", f"240 written, {labels['of'] if labels else 0} checked by a second person", "yes" if labels and labels["of"] >= 240 else "**no**"],
         ["120 paired scenarios", f"120, and {pairs_since()} more in the sets that came later", "yes"],
-        ["Three approaches or more", "3, plus 5 versions of Proofline with a part taken out", "yes"],
+        ["Three approaches or more", "3, plus 6 versions of Proofline with a part taken out or replaced", "yes"],
         ["Both halves of a pair right: 85%", *each("pairs_correct", 0.85)],
         ["True claims kept: 90%", *each("supported_retained", 0.9)],
         ["False claims approved: none", *each("false_approvals", 0, more=False)],

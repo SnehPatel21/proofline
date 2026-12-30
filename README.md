@@ -46,10 +46,12 @@ flowchart TD
     C -- "no objection, or only a doubt" --> D["A grounding model reads the whole claim"]
     D -- "it follows" --> E["Is the sentence it copied really in a source?"]
     E -- "yes" --> F["Does the line say more than the record?"]
-    F -- "no" --> S["Supported"]
+    F -- "no" --> G["If a check had a doubt, does the record settle it?"]
+    G -- "yes, or nobody had one" --> S["Supported"]
     D -- "it does not follow" --> N["Contradicted, or not enough evidence"]
     E -- "no" --> N
     F -- "yes" --> N
+    G -- "no" --> N
 ```
 
 A verdict never goes further than its evidence. The checks can't approve, the model can't overrule arithmetic, and a

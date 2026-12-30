@@ -396,6 +396,13 @@ def _role_in_change(line: str, q: qty.Quantity, span: tuple[int, int], words: se
     return finding(line, span, CONTRADICTED, "VALUE_MISMATCH", f"The value {role} the change is {getattr(about[0], role).shown}, not {q.shown}.", quotes, sure)
 
 
+def _adds_up(q: qty.Quantity, page: Figures) -> int | None:
+    """The months that several dated periods cover together, when that is the length of time claimed."""
+    spans = [p for p in page.periods if p.precision != "year"]
+    union = union_months(spans) if len(spans) > 1 else 0
+    return union if q.dimension == "calendar" and any(qty.satisfies(q, m) for m in range(max(1, union - len(spans)), union + 1)) else None
+
+
 def _period_level(line: str, q: qty.Quantity, span: tuple[int, int], page: Figures, record: Record) -> Claim | None:
     """A length of time that the recorded dates bear out."""
     if q.dimension not in ("calendar", "time") or any(_comparable(q, e) and qty.satisfies(q, e) for e in page.direct):
@@ -516,6 +523,9 @@ def _mismatch(line: str, q: qty.Quantity, span: tuple[int, int], words: set[str]
         sure = len({x.value for x in other_rate}) == 1 and qty.close(e.value, q.value) and q.is_point and bool(words & page.topic(e.source, e.start))
         return finding(line, span, CONTRADICTED if qty.close(e.value, q.value) else INSUFFICIENT, "UNIT_CHANGED" if qty.close(e.value, q.value) else "UNSUPPORTED_QUANTITY",
                        f"The record gives {e.shown} per {e.rate}, not per {q.rate}.", quote_at(record, e.source, e.start), sure)
+    if _adds_up(q, page):       # 14 months of work and 4 of an internship are 18 months of something, but not of work
+        return finding(line, span, CONTRADICTED, "PERIODS_ADDED_UP", f"{said[0].upper()}{said[1:]} is every dated period added together. That is right only if all of them were what the line says.",
+                       [Quote.take(record.evidence, p.source, p.start, p.end) for p in page.periods], firm=False)
     if q.dimension == "calendar" and not alike and page.periods:
         p = max(page.periods, key=lambda p: len(words & page.topic(p.source, p.start)))
         shown = f"{page.docs[p.source][p.start:p.end]} is {f'{p.days} days' if p.months < 2 else f'{p.months} months'}, counting both ends, not {said}."
@@ -552,7 +562,7 @@ def check_dates(line: str, record: Record) -> list[Claim]:
         for q in qty.extract(line):
             if q.dimension != "calendar" or any(_fits_period(q, p) for p in spans) or any(_comparable(q, e) and qty.satisfies(q, e) for e in page.direct):
                 continue
-            if any(qty.satisfies(q, m) for m in range(max(1, union - len(spans)), union + 1)):
+            if _adds_up(q, page):
                 out.append(finding(line, (q.start, q.end), SUPPORTED, "QUANTITY_AGREES", f"The dated periods cover {union} different months.", quotes))
             elif naive != union and qty.satisfies(q, naive):
                 out.append(finding(line, (q.start, q.end), CONTRADICTED, "OVERLAP_COUNTED_TWICE",

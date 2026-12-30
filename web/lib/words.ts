@@ -3,7 +3,7 @@ const REASONS: Record<string, string> = {
   QUANTITY_AGREES: "Number checks out", CALCULATION_AGREES: "Arithmetic checks out", READING_AGREES: "Matches the tool result", AGGREGATE_AGREES: "Recalculated and correct",
   COUNT_AGREES: "Count matches the tool result", CHANGE_AGREES: "Change matches the tool result", LIMIT_AGREES: "Limit matches the tool result",
   GROUNDED: "Follows from the record", AUTHOR_ASSUMED: "Assumed to be the applicant’s own work", NO_OBJECTION: "No objection, no proof", CONFLICTS_WITH_RECORD: "The record says otherwise", NOT_IN_RECORD: "Not in the record",
-  OVERSTATED: "Says more than the record", QUOTE_NOT_FOUND: "No genuine quote", JUDGE_UNAVAILABLE: "The model gave no usable answer", CHECK_FAILED: "A check stopped early",
+  OVERSTATED: "Says more than the record", OBJECTION_HOLDS: "The objection stands", OBJECTION_SETTLED: "An objection, settled", PERIODS_ADDED_UP: "Several periods added up", QUOTE_NOT_FOUND: "No genuine quote", JUDGE_UNAVAILABLE: "The model gave no usable answer", CHECK_FAILED: "A check stopped early",
   COUNTED_UNIT_CHANGED: "Counts something else", COUNT_MISMATCH: "Wrong count", VALUE_MISMATCH: "Wrong value", UNIT_CHANGED: "Wrong unit", METRIC_CHANGED: "A different metric",
   WRONG_BASE_OR_VALUE: "Wrong arithmetic", POINTS_VS_PERCENT: "Points told as percent", DIRECTION_REVERSED: "Direction reversed", WRONG_AGGREGATE: "Wrong aggregate",
   PER_ITEM_VS_TOTAL: "Per item or in total", BELONGS_TO_ANOTHER_ITEM: "Belongs to something else", ROLE_BELONGS_TO_ANOTHER: "Somebody else did this", SHARED_WORK_CLAIMED_ALONE: "Shared work told as solo work",
@@ -34,6 +34,7 @@ export function reason(code: string): string {
 export function decidedBy(who: string): string {
   if (who.startsWith("model/slots")) return "read blind by a language model";
   if (who === "model/overstatement") return "grounding model, asked whether the line says too much";
+  if (who === "model/objection") return "grounding model, asked about the objection of a check";
   if (who.startsWith("model")) return "read by the grounding model";
   if (who.startsWith("judge")) return "read by a language model";
   const check = who.split("/")[1];
