@@ -40,8 +40,8 @@ export default function KeelPage() {
       <section className="stack">
         <h2>Which part goes wrong?</h2>
         <Scroll label="Results by part of the call">
-          <table>
-            <caption>{data.cases} questions, first of {data.trials} {data.trials === 1 ? "run" : "runs"}. A part a question doesn’t test is left out of its count. {data.v2_unstable_cases.length ? `The model changed its call between runs on ${data.v2_unstable_cases.length} of them.` : ""}</caption>
+          <table className="narrow">
+            <caption>{data.cases} questions, {data.trials === 1 ? "one run" : `the first of ${data.trials} runs`}. A part a question doesn’t test is left out of its count. {data.v2_unstable_cases.length ? `The model changed its call between runs on ${data.v2_unstable_cases.length} of them.` : ""}</caption>
             <thead><tr><th scope="col">Part</th><th scope="col" className="num">Language model alone</th><th scope="col" className="num">With Proofline</th></tr></thead>
             <tbody>{PARTS.map(([key, title]) => <tr key={key} className={key === "ready" ? "main" : ""}><td>{title}</td>{cell(data.v2.model[key]!)}{cell(data.v2.bound[key]!)}</tr>)}</tbody>
           </table>

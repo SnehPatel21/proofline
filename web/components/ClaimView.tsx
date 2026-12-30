@@ -59,20 +59,23 @@ export function ClaimView({ proposal, evidence, citations, claims, warnings = []
   const [picked, setPicked] = useState<number | null>(null);
   const active = picked !== null && picked < claims.length ? picked : worst;
   const box = useRef<HTMLDivElement>(null);
-  const [path, setPath] = useState("");
+  const [line, setLine] = useState<{ d: string; x: number; y: number } | null>(null);
   const claim = claims[active];
 
   const measure = useCallback(() => {
     const root = box.current;
     if (!root) return;
-    const from = root.querySelector<HTMLElement>("[data-active]")?.getClientRects();
-    const to = root.querySelector<HTMLElement>("[data-quote]")?.getClientRects();
+    const words = root.querySelector<HTMLElement>("[data-active]"), quote = root.querySelector<HTMLElement>("[data-quote]");
+    const a = [...(words?.getClientRects() ?? [])].sort((p, q) => q.right - p.right)[0], b = quote?.getClientRects()[0], card = quote?.closest(".source")?.getBoundingClientRect();
+    if (!a || !b || !card || window.innerWidth <= 820) return setLine(null);
+    // The line must not cross any words. It runs along the foot of its own text line until the claim ends, and stops at the edge of the source.
+    const text = document.createRange();
+    text.selectNodeContents(words!.parentElement!);
+    const end = Math.max(...[...text.getClientRects()].map((r) => r.right));
     const frame = root.getBoundingClientRect();
-    const a = from?.[from.length - 1], b = to?.[0];
-    if (!a || !b || window.innerWidth <= 820) return setPath("");
-    const x1 = a.right - frame.left + 4, y1 = a.bottom - frame.top - 1, x2 = b.left - frame.left - 6, y2 = b.top - frame.top + b.height / 2;
-    const bend = Math.max(40, (x2 - x1) / 2);
-    setPath(`M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`);
+    const from = a.right - frame.left + 2, bow = end - frame.left + 4, low = a.bottom - frame.top - 1;
+    const x = card.left - frame.left, y = b.top - frame.top + b.height / 2, bend = Math.max(24, (x - bow) / 2);
+    setLine({ d: `M${from},${low} H${bow} C${bow + bend},${low} ${x - bend},${y} ${x},${y}`, x, y });
   }, []);
 
   useBrowserLayoutEffect(measure, [active, claims, evidence, measure]);
@@ -131,7 +134,7 @@ export function ClaimView({ proposal, evidence, citations, claims, warnings = []
           </div>
         ))}
       </div>
-      <svg className="line" aria-hidden="true">{path && claim ? <path key={path} d={path} pathLength={1} stroke={COLOR[claim.verdict]} /> : null}</svg>
+      <svg className="line" aria-hidden="true">{line && claim ? <><path key={line.d} d={line.d} pathLength={1} stroke={COLOR[claim.verdict]} /><circle cx={line.x} cy={line.y} r="4" fill={COLOR[claim.verdict]} /></> : null}</svg>
     </div>
   );
 }

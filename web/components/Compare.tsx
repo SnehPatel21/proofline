@@ -47,7 +47,7 @@ export function Compare({ splits, prompts, start }: { splits: { key: string; nam
   const byId = useMemo(() => new Map(data?.cases.map((c) => [c.id, c])), [data]);
 
   const pick = (value: string, set: (v: string) => void, label: string) => (
-    <label className="field" style={{ minWidth: 0 }}>{label}
+    <label className="field picker">{label}
       <select value={value} onChange={(e) => set(e.target.value)}>{data?.runs.map((r) => <option key={r.key} value={r.key}>{name(r)}</option>)}</select>
     </label>
   );

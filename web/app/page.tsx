@@ -59,7 +59,7 @@ export default function Home() {
       <section className="stack">
         <h2>Which kinds of mistake does it catch?</h2>
         <Scroll label="Results by kind of mistake">
-          <table>
+          <table className="narrow">
             <caption>Proofline {current.version}, {boards[0]!.name.toLowerCase()}. The weakest kinds come first.</caption>
             <thead><tr><th scope="col">Kind</th><th scope="col" className="num">Right verdict</th><th scope="col" className="num">Share</th></tr></thead>
             <tbody>{kinds.map(([kind, r]) => <tr key={kind}><td>{phenomenon(kind)}</td><td className="num">{r.count}/{r.of}</td><td className="num">{Math.round((r.rate ?? 0) * 100)}%</td></tr>)}</tbody>

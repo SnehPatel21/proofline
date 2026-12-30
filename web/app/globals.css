@@ -99,6 +99,7 @@ main { padding-block: 44px 80px; }
 .filters { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 14px; color: var(--ink-2); min-width: 0; max-width: 100%; }
 .field select { max-width: 100%; text-overflow: ellipsis; }
+.field.picker { width: 21rem; }
 .field select, .field input, textarea { min-height: 40px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 15px; }
 textarea { width: 100%; font-family: var(--serif); font-size: 16px; line-height: 1.5; resize: vertical; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -111,8 +112,8 @@ textarea { width: 100%; font-family: var(--serif); font-size: 16px; line-height:
 .columns { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
 
 /* verdicts: always an icon and a word */
-.verdict { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; white-space: nowrap; }
-.verdict svg { width: 16px; height: 16px; flex: none; }
+.verdict { display: inline-flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.verdict svg { width: 16px; height: 16px; flex: none; align-self: center; }
 .verdict.supported { color: var(--good-ink); }
 .verdict.contradicted { color: var(--bad-ink); }
 .verdict.insufficient { color: var(--warn-ink); }
@@ -176,6 +177,7 @@ mark { color: inherit; padding: 1px 0; border-radius: 2px; }
 /* tables */
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+table.narrow { max-width: 44rem; }
 caption { text-align: left; color: var(--ink-3); font-size: 14px; padding-bottom: 8px; }
 th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 13px; }
 th, td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }

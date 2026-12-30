@@ -92,6 +92,29 @@ def test_a_visitor_decides_before_the_verdict_is_shown(visit):
     expect(panel.get_by_text("Proofline said")).to_have_count(0)
 
 
+CROSSED = """() => {
+  const proof = document.querySelector('.proof'), line = proof.querySelector('svg.line path'), box = proof.getBoundingClientRect(), crossed = new Set();
+  const words = document.createTreeWalker(proof, NodeFilter.SHOW_TEXT), range = document.createRange();
+  const points = Array.from({length: 201}, (_, i) => line.getPointAtLength(line.getTotalLength() * i / 200)).map(p => [p.x + box.left, p.y + box.top]);
+  while (words.nextNode()) {
+    range.selectNodeContents(words.currentNode);
+    for (const r of range.getClientRects())
+      if (points.some(([x, y]) => x > r.left + 1 && x < r.right - 1 && y > r.top + 5 && y < r.bottom - 5)) crossed.add(words.currentNode.textContent);
+  }
+  return [...crossed];
+}"""
+
+
+def test_the_line_to_the_evidence_crosses_no_words(visit):
+    page = visit("/")
+    page.get_by_role("group", name="Your verdict").get_by_role("button").first.click()
+    expect(page.locator(".proof svg.line path")).to_have_count(1)
+    assert page.evaluate(CROSSED) == []
+    page = visit("/failures/")          # here the deciding sentence stands behind another one, and the line once ran through that
+    expect(page.locator(".proof svg.line path").first).to_be_attached()
+    assert page.evaluate(CROSSED) == []
+
+
 def test_the_dashboard_shows_what_the_run_files_say(visit):
     page = visit("/")
     choose = page.get_by_label("Results by system").get_by_label("Cases")
