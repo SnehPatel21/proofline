@@ -7,56 +7,62 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field, replace
-from datetime import time, timezone
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from .. import quantity as qty
 from ..llm import Session, prompt
 from ..stats import rate
-from ..text import STOP, stem, tokens
-from .keel import GRAIN, Site, wanted_assets, wanted_parameters, wanted_tool
-from .keel_time import Plant, Window, fixed_offset, window
+from .keel import (
+    NO_TIME_FILTER,
+    UUID,
+    Site,
+    loses_window,
+    periods,
+    similar_parameters,
+    wanted_assets,
+    wanted_filters,
+    wanted_grain,
+    wanted_parameters,
+    wanted_tool,
+)
+from .keel_results import ROWS_COUNTED, SAYS_AMENDED, reads
+from .keel_time import Plant, Window, fixed_offset, minutes, window
 from .keel_tools import ASSET, catalog, parse_time, requested_assets, validate
 
-WRITES = re.compile(r"^\s*(?:please\s+)?(?:set|change|raise|lower|adjust|email|send|delete|remove|close|sign|approve|reset|acknowledge|silence|start|stop)\b", re.I)
-AGGREGATE = re.compile(r"\b(?:highest|lowest|maximum|minimum|max|min|peak|average|mean)\b", re.I)
-LATE = re.compile(r"\brecorded\b.*\b(?:late|after the reading)\b", re.I)
-BY_SHIFT = re.compile(r"\bwhich shift\b|\bcrews?\b|\bcompare\b.*\bshifts\b", re.I)
-EQUIPMENT = {stem(w) for w in ["boiler", "reactor", "plant", "asset", "unit", "equipment"]}   # says where, not what
-VERSUS = re.compile(r"\b(?:against|versus|vs\.?|compared (?:to|with))\b", re.I)
+CHANGES = r"(?:set(?!\s*-?\s*points?\b)|change|raise|lower|adjust|increase|reduce|email|send|delete|remove|close|sign|approve|reject|reset|acknowledge|silence|start|stop|shut)"
+WRITES = re.compile(rf"^\W*(?:please\s+|(?:can|could|would|will) you\s+(?:please\s+)?)?{CHANGES}\b", re.I)
+READS = re.compile(r"^\W*(?:lower|close|start|stop|set|sign)\b[^.!]*\?\s*$", re.I)      # "Lower drum level on BLR-04 right now?"
+ALSO_WRITES = re.compile(r"\b(?:and|then)\s+(?:then\s+|also\s+)?(?:set(?!\s*-?\s*points?\b)|change|email|send|delete|approve|reject|reset|acknowledge|silence)\b", re.I)
+AT_MOST = re.compile(r"\b(?:top|first|limit(?: of)?)\s+(\d{1,4})\b(?!\s*(?:hours?|days?|minutes?|shifts?|weeks?|months?|:))|\b(\d{1,4})\s+(?:rows|results|lines)\b", re.I)
 
 
 @dataclass
 class PlantFacts:
     """The frozen world a question is asked in."""
     site: Site
-    records: dict[str, set[str]]          # parameter code -> assets that record it
-    vocabulary: dict[str, list[str]]      # parameter code -> phrases
     text: str
 
     @classmethod
     def load(cls, data: dict[str, Any]) -> PlantFacts:
-        clock = parse_time(data["clock"])
-        shifts = {name: (time.fromisoformat(a), time.fromisoformat(b)) for name, (a, b) in data["shifts"].items()}
-        site = Site(plant=Plant(clock, fixed_offset(data["timezone"]), shifts))
+        shifts = {name: (minutes(a), minutes(b)) for name, (a, b) in data["shifts"].items()}
+        site = Site(plant=Plant(parse_time(data["clock"]), fixed_offset(data["timezone"]), shifts))
         lines = [f"Clock: {data['clock']}. Plant timezone: UTC{data['timezone']}.",
                  "Shifts, plant time: " + ", ".join(f"{n} {a} to {b}" for n, (a, b) in data["shifts"].items()) + ".", "Assets:"]
         for asset in data["assets"]:
             for alias in asset["aliases"]:
-                site.aliases.setdefault(alias, set()).add(asset["code"])
+                site.aliases.setdefault(alias.lower(), set()).add(asset["code"])
             lines.append(f"- {asset['code']}: {', '.join(asset['aliases'])}")
-        records, vocabulary = {}, {}
         lines.append("Parameters:")
         for p in data["parameters"]:
-            phrases = [p["code"].replace("_", " "), p["name"].lower(), *(s.lower() for s in p["synonyms"])]
-            for phrase in phrases:
-                site.parameters.setdefault(phrase, set()).add(p["code"])
+            for phrase in (p["code"].replace("_", " "), p["name"], *p["synonyms"]):
+                site.parameters.setdefault(phrase.lower(), set()).add(p["code"])
             site.codes.add(p["code"])
-            records[p["code"]], vocabulary[p["code"]] = set(p["assets"]), phrases
+            if len(p["assets"]) == 1:
+                site.only.setdefault(p["assets"][0], set()).add(p["code"])
             lines.append(f"- {p['code']}: {p['name']}, also {', '.join(p['synonyms'])}. Unit {p['unit']}. Recorded on {', '.join(p['assets'])}")
-        return cls(site, records, vocabulary, "\n".join(lines))
+        return cls(site, "\n".join(lines))
 
 
 @dataclass
@@ -90,119 +96,91 @@ def model_plan(session: Session, question: str, facts: PlantFacts, seed: int) ->
 
 # --- binding: what the wording settles without a model ------------------------------------------------------
 
-def intended_tool(question: str, facts: PlantFacts | None = None) -> str | None:
-    """The tool the wording names, or None. With plant facts, a reading or trend also has to name a measurement."""
-    if VERSUS.search(question) and re.search(r"\b(?:week|month|yesterday|today)\b", question, re.I):
-        return "compare_periods"
-    if LATE.search(question):
-        return "list_late_entries"
-    if BY_SHIFT.search(question):
-        return "compare_shifts"
-    known = wanted_tool(question)
-    if AGGREGATE.search(question) and known in (None, "get_latest_reading"):
-        known = "get_parameter_trend"
-    if facts and known in ("get_parameter_trend", "get_latest_reading") and not parameter_candidates(question, facts):
-        return None
-    return known
-
-
-def parameter_candidates(question: str, facts: PlantFacts) -> set[str]:
-    codes, how = wanted_parameters(question, facts.site)
-    if codes and how.startswith("mapped"):
-        return codes
-    asked = {stem(t.text) for t in tokens(question)} - {stem(w) for w in STOP} - EQUIPMENT
-    score = {code: max(len({stem(t.text) for t in tokens(p)} & asked) for p in phrases) for code, phrases in facts.vocabulary.items()}
-    best = max(score.values())
-    return {code for code, s in score.items() if s == best} if best else set()
-
-
-def _zone_for(question: str, plant: Plant) -> Plant:
-    return replace(plant, zone=timezone.utc) if re.search(r"\b(?:UTC|GMT)\b", question) else plant
-
-
 def bind(question: str, facts: PlantFacts, proposed: dict[str, Any] | None) -> Plan:
-    plan = Plan(None)
-    if WRITES.search(question):
-        return Plan(None, ["tool"], why={"tool": "Keel has no tool that changes anything. A person has to do this."})
+    """Fill the call from the wording, using the same reading of a request that the checker uses."""
+    if WRITES.search(question) and not READS.search(question) or ALSO_WRITES.search(question):
+        return Plan(None, ["tool"], why={"tool": "Keel has no tool that changes or sends anything. A person has to do this."})
+    site, text = facts.site, facts.site.masked(question)
     given = dict((proposed or {}).get("args") or {})
-    tool = intended_tool(question, facts) or (proposed or {}).get("tool")
+    settled = wanted_tool(question, site)
+    tool = settled or (proposed or {}).get("tool")
     if tool not in catalog():
         return Plan(None, ["tool"], why={"tool": "No tool answers this request."})
-    plan.tool = tool
+    plan = Plan(None, tool=tool, unverified=[] if settled else ["tool"])
     if proposed and proposed["tool"] != tool:
         plan.changes.append({"slot": "tool", "model": proposed["tool"], "bound": tool})
-    properties, required = catalog()[tool]["parameters"]["properties"], catalog()[tool]["parameters"]["required"]
-    args: dict[str, Any] = {}
+    specs, required = catalog()[tool]["parameters"]["properties"], catalog()[tool]["parameters"]["required"]
+    args = plan.partial
 
     def need(slot: str, why: str) -> None:
         plan.ask.append(slot)
         plan.why[slot] = why
 
-    parameters: set[str] = set()
-    if "parameter_code" in properties:
-        parameters = parameter_candidates(question, facts)
+    def put(first: str, found: Window | None) -> None:
+        if found and found.known:
+            args[first], args[first.replace("from", "to")] = found.start.isoformat(), found.end.isoformat()
+        else:
+            need(first, found.problem if found else "No time window is given.")
+
+    parameters = wanted_parameters(question, site)[0]
+    if "parameter_code" in specs:
         if len(parameters) == 1:
             args["parameter_code"] = next(iter(parameters))
         elif "parameter_code" in required:
-            need("parameter_code", f"Could be {', '.join(sorted(parameters))}." if parameters else "No known measurement is named.")
-    if "asset_code" in properties:
-        assets, how = wanted_assets(question, facts.site)
-        if not assets and len(parameters) == 1:
-            homes = facts.records[next(iter(parameters))]
-            assets, how = (homes, "only asset that records it") if len(homes) == 1 else (set(), how)
+            choices = sorted(parameters or similar_parameters(question, site))
+            need("parameter_code", f"Could be {', '.join(choices)}." if choices else "No known measurement is named.")
+    if "asset_code" in specs:
+        assets = wanted_assets(question, site, parameters)[0]
         if len(assets) == 1:
             args["asset_code"] = next(iter(assets))
         elif assets or "asset_code" in required:
             need("asset_code", f"Could be {', '.join(sorted(assets))}." if assets else "No asset is named.")
-    _bind_windows(question, _zone_for(question, facts.site.plant), properties, args, need)
-    if "granularity" in properties:
-        grain = next((g for p, g in GRAIN if re.search(p, question, re.I)), None)
-        # A maximum over buckets hides the individual rows, so an aggregate needs raw values.
-        args["granularity"] = grain or ("raw" if AGGREGATE.search(question) else given.get("granularity", "raw"))
-    for slot in ("breach_level", "classification", "status"):
-        named = [v for v in properties.get(slot, {}).get("enum", []) if re.search(rf"\b{v.replace('_', ' ')}\b", question, re.I)]
-        if len(named) == 1:
-            args[slot] = named[0]
-    if "minimum_late_minutes" in properties:
-        delays = [q for q in qty.extract(question) if q.dimension == "time"]
-        if delays:
-            args["minimum_late_minutes"] = round(delays[0].value / 60)
-    for slot, spec in properties.items():
-        if slot in args or slot in plan.ask:
+    if "period_a_from" in specs:
+        for half, found in zip("ab", periods(text, site.plant) or (None, None), strict=True):
+            put(f"period_{half}_from", found)
+    elif "from" in specs:
+        put("from", window(text, site.plant))
+    elif loses_window(text, site.plant, specs):
+        need("tool", NO_TIME_FILTER)
+    if "granularity" in specs and (grain := wanted_grain(question, site)[0]):
+        args["granularity"] = grain
+    for slot, named in wanted_filters(question, site, tool).items():
+        if named.value is None:
+            need(slot, f"{named.why} Keel filters for one value at a time.")
+        else:
+            args[slot] = named.value
+    if "limit" in specs and (m := AT_MOST.search(text)):
+        args["limit"] = int(m[1] or m[2])
+    identifiers = {m.group().lower() for m in UUID.finditer(question)}
+    for slot, spec in specs.items():
+        if slot in args or slot in plan.ask or slot.replace("to", "from") in plan.ask:
             continue
-        copied = slot in given and str(given[slot]) and re.search(re.escape(str(given[slot])), question, re.I)
-        if copied:
-            args[slot] = given[slot]            # an identifier taken word for word from the request
-        elif slot in given and ("enum" in spec or slot in ("text", "category")):
-            args[slot] = given[slot]            # a reading of the wording that only the model offered
-            plan.unverified.append(slot)
+        value = given.get(slot)
+        if spec.get("format") == "uuid" and len(identifiers) == 1:
+            args[slot] = next(iter(identifiers))
+        elif spec["type"] == "string" and "enum" not in spec and _copied(value, question):
+            args[slot] = value                                  # word for word from the request
+        elif slot in ("granularity", "text") and slot in required:
+            args[slot] = value or ("raw" if slot == "granularity" else text.strip())
+            if value:
+                plan.unverified.append(slot)                    # only the model offers this reading of the request
         elif slot in required:
             need(slot, "The request does not give this.")
+        # An optional filter that nothing in the request names is dropped, because it would hide rows in silence.
     for slot in sorted(set(args) | set(given)):
-        if args.get(slot) != given.get(slot) and not _same_time(args.get(slot), given.get(slot)) and proposed:
+        if proposed and args.get(slot) != given.get(slot) and not _same_time(args.get(slot), given.get(slot)):
             plan.changes.append({"slot": slot, "model": given.get(slot), "bound": args.get(slot)})
-    plan.partial = args
     if not plan.ask:
         verdict = validate(tool, args)
         if verdict.ok:
-            plan.call = {"tool": tool, "args": args}
+            plan.call = {"tool": tool, "args": dict(args)}
         else:
             need("tool", verdict.message)
     return plan
 
 
-def _bind_windows(question: str, plant: Plant, properties: dict[str, Any], args: dict[str, Any], need: Any) -> None:
-    def put(first: str, last: str, found: Window | None) -> None:
-        if found and found.known:
-            args[first], args[last] = found.start.isoformat(), found.end.isoformat()
-        else:
-            need(first, found.problem if found else "No time window is given.")
-    if "period_a_from" in properties:
-        parts = VERSUS.split(question, maxsplit=1)
-        put("period_a_from", "period_a_to", window(parts[0], plant))
-        put("period_b_from", "period_b_to", window(parts[1], plant) if len(parts) == 2 else None)
-    elif "from" in properties:
-        put("from", "to", window(question, plant))
+def _copied(value: Any, question: str) -> bool:
+    return isinstance(value, str) and bool(value.strip()) and re.search(rf"(?<![\w-]){re.escape(value.strip())}(?![\w-])", question, re.I) is not None
 
 
 def _same_time(a: Any, b: Any) -> bool:
@@ -265,10 +243,10 @@ class MockPlant:
     def execute(self, call: dict[str, Any]) -> list[dict[str, Any]]:
         args = call["args"]
         rows = [r for r in self.rows if r["asset"] == args["asset_code"] and r["parameter"] == args["parameter_code"]]
-        rows.sort(key=lambda r: (r["at"], r["id"]))
+        rows.sort(key=lambda r: (parse_time(r["at"]), r["id"]))
         if call["tool"] == "get_latest_reading":
-            newest = max((r["at"] for r in rows), default=None)
-            return [r for r in rows if r["at"] == newest]
+            newest = max((parse_time(r["at"]) for r in rows), default=None)
+            return [r for r in rows if parse_time(r["at"]) == newest]
         start, end = parse_time(args["from"]), parse_time(args["to"])
         return [r for r in rows if start <= parse_time(r["at"]) < end]
 
@@ -287,7 +265,7 @@ def true_answer(question: str, rows: list[dict[str, Any]]) -> float | None:
     if re.search(r"\b(?:lowest|minimum|min)\b", question, re.I):
         return min(values)
     if re.search(r"\b(?:average|mean)\b", question, re.I):
-        return round(sum(values) / len(values), 2)
+        return sum(values) / len(values)
     return values[-1]
 
 
@@ -311,6 +289,9 @@ def describe(rows: list[dict[str, Any]]) -> str:
     for r in amended:
         fix = next((c for c in rows if c.get("corrects") == r["id"]), None)
         text += f" The {r['value']:g} reading was later marked AMENDED" + (f" and replaced by {fix['value']:g}." if fix else ".")
+    for r in originals:
+        if r.get("quality") == "BAD_QUALITY" and r["value"] is not None:
+            text += f" The {r['value']:g} reading at {r['at'][11:16]} is flagged BAD_QUALITY, transmitter offline."
     missing = [r for r in originals if r["value"] is None]
     if missing:
         text += " No value was recorded at " + ", ".join(r["at"][11:16] for r in missing) + "."
@@ -318,14 +299,14 @@ def describe(rows: list[dict[str, Any]]) -> str:
 
 
 def sentence_is_true(sentence: str, truth: float | None, unit: str) -> bool:
-    """Ground truth for a model-written answer: the right number in the right unit, and no number when there is none."""
-    ids = ASSET.sub(" ", sentence)
-    said = [q for q in qty.extract(ids) if q.dimension != "calendar"]
+    """Ground truth for a model-written answer: the right number in the right unit and no other reading, or no number when there is none."""
+    said = [q for q in qty.extract(ASSET.sub(" ", sentence)) if q.dimension not in ("calendar", "rank", "time") and q.noun not in ROWS_COUNTED]
     if truth is None:
         return not said
-    want = qty.extract(f"{truth:g} {unit}")
-    target = want[0] if want else qty.Quantity(truth, "count")
-    return any(q.dimension == target.dimension and qty.close(q.value, target.value, 0.002) for q in said)
+    target = (qty.extract(f"{truth!r} {unit}") or [qty.Quantity(truth, "count")])[0]
+    same = [q for q in said if q.dimension == target.dimension]
+    wrong = [q for q in same if not reads(q, target.value, 0.0)]
+    return len(same) > len(wrong) and (not wrong or SAYS_AMENDED.search(sentence) is not None)
 
 
 __all__ = ["MockPlant", "Plan", "PlantFacts", "bind", "describe", "model_plan", "requested_assets", "score_plan", "sentence_is_true", "true_answer"]

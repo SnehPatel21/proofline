@@ -1,4 +1,4 @@
-"""The same forms in real browsers. Skipped where Playwright or a browser is missing."""
+"""The practice forms in real browsers."""
 import json
 
 import pytest
@@ -15,17 +15,6 @@ FORMS = json.loads((ROOT / "sandbox/expected.json").read_text("utf-8"))["forms"]
 ASHA = Profile.load(ROOT / "sandbox/profiles/asha.json")
 REPLACE = "starter/form.html?mode=replace"
 MONTHS = "Full-time experience in months"
-
-
-@pytest.fixture(scope="module", params=["chromium", "firefox"])
-def browser(request):
-    with playwright.sync_playwright() as p:
-        try:
-            instance = getattr(p, request.param).launch()
-        except playwright.Error as problem:
-            pytest.skip(str(problem).splitlines()[0])
-        yield instance
-        instance.close()
 
 
 @pytest.fixture

@@ -1,400 +1,454 @@
-"""Typed checks for Keel: is this the right call, and does the sentence match what came back?"""
+"""Is this the tool call the operator asked for?
+
+`Site` holds what the reference data says about the plant. The `wanted_*` functions say what the wording of a request
+settles by itself: the tool, the asset, the measurement, the window, the filters. Whatever the wording leaves open they
+leave open too. `check_call` compares a proposed call with that, one slot at a time, so a right tool cannot hide a
+wrong boiler. The binder in keel_agent fills a call in from the same reading.
+"""
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import time, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from .. import quantity as qty
-from ..evidence import AMENDED, REPLACES, Record
+from ..evidence import Record
 from ..model import CONTRADICTED, INSUFFICIENT, SUPPORTED, Claim, Quote
-from ..text import sentences, stem, tokens
-from . import resume
-from .keel_time import Plant, Window, fixed_offset, window
-from .keel_tools import ASSET, catalog, parse_time, requested_assets, validate
+from ..quantity import WORDS, number_from_words
+from ..text import STOP, sentences, stem, tokens
+from .keel_time import Plant, Window, fixed_offset, lateness, minutes, window
+from .keel_tools import ASSET, FORBIDDEN, bad_value, catalog, parse_time, requested_assets, validate
 
-MAPS = re.compile(r"(?P<phrase>[A-Za-z][\w ,]*?)\s+(?:maps to|is a synonym of|is the synonym of)\s+(?P<code>[a-z][a-z0-9_]+)", re.I)
-IS_ASSET = re.compile(rf"\b(?P<alias>the [\w ]+?)\s+is\s+(?P<id>{ASSET.pattern})", re.I)
-RESPECTIVE = re.compile(rf"aliases for (?P<names>[\w ]+? and [\w ]+?) are (?P<ids>{ASSET.pattern} and {ASSET.pattern})", re.I)
-ONLY_ASSET = re.compile(rf"(?P<id>{ASSET.pattern}) is the only (?:asset|boiler|reactor|equipment)", re.I)
-CONTEXT = re.compile(r"\bmaps? to\b|\bsynonym\b|\bclock:|\bplant timezone\b|\baliases?\b|\bassets:|\bsite list\b|^\s*tool result", re.I)
-SHIFT_ROW = re.compile(r"\b(night|morning|evening|day|afternoon) shift runs (\d{1,2}:\d{2}) to (\d{1,2}:\d{2})", re.I)
-CLOCK = re.compile(r"\bclock:\s*(\d{4}-\d\d-\d\dT[\d:]+(?:Z|[+-]\d\d:\d\d))", re.I)
-ZONE = re.compile(r"\bUTC\s*([+-]\d\d:\d\d)")
+UUID = re.compile(r"\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b", re.I)
+CODE = re.compile(r"\b[a-z]+(?:_[a-z0-9]+)+\b")
+MAPS = re.compile(r"(?P<phrase>[A-Za-z][\w ,]{0,120}?)\s+(?:maps to|is a synonym of|is the synonym of)\s+(?P<code>[a-z][a-z0-9_]+)", re.I)
+IS_ASSET = re.compile(rf"(?:^|[,;:]\s*|\band\s+)(?P<alias>[A-Za-z][\w ]{{0,60}}?)\s+is\s+(?P<id>{ASSET.pattern})", re.I)
+RESPECTIVE = re.compile(rf"aliases for (?P<names>[\w ]{{1,60}}? and [\w ]{{1,60}}?) are (?P<ids>{ASSET.pattern} and {ASSET.pattern})", re.I)
+ASSET_ROW = re.compile(rf"^\W*(?P<id>{ASSET.pattern}):\s*(?P<names>[A-Za-z][\w ,]*)$", re.I)
+CODE_ROW = re.compile(r"^\W*(?P<code>[a-z]+(?:_[a-z0-9]+)+):\s*(?P<names>[A-Za-z][\w ,]*)")
+RECORDED_ON = re.compile(rf"\brecorded (?:only )?on (?P<ids>{ASSET.pattern}(?:,\s*{ASSET.pattern})*)\W*$", re.I)     # belongs to the row before it
+ONLY_ASSET = re.compile(rf"(?P<id>{ASSET.pattern}) is the only (?:asset|boiler|reactor|equipment|machine|unit)\b(?P<scope>[^.;]*)", re.I)
+LIMITED_TO = re.compile(r"\b(?:with|that|which|where|having|fitted|records?|measur\w+)\b", re.I)
+CONTEXT = re.compile(r"\bmaps? to\b|\bsynonym\b|\bclock:|\bplant timezone\b|\baliases?\b|\bassets:|\bparameters:|\bsite list\b|^\s*tool result", re.I)
+ASKS = re.compile(r"\?|^\W*(?:please\s+)?(?:show|list|give|plot|compare|find|get|tell|which|what|how|who|is|are|do|did|can|could|latest|raw|hourly|daily)\b", re.I)
+SHIFT_ROW = re.compile(r"\b(\w+)(?:\s+shift)?(?:\s+(?:runs|is|goes|starts))?(?:\s+from)?\s+(\d{1,2}:\d\d)\s*(?:to|until|-|–)\s*(\d{1,2}:\d\d)", re.I)
+CLOCK = re.compile(r"\bclock:\s*(\d{4}-\d\d-\d\dT[\d:.]+(?:Z|[+-]\d\d:\d\d))", re.I)
+TIMEZONE = re.compile(r"\btime ?zone\b", re.I)
+OFFSET = re.compile(r"\bUTC\s*([+-]\d\d:?\d\d)")
+REGION = re.compile(r"\b[A-Z][A-Za-z]+(?:/[A-Z][A-Za-z_]+){1,2}\b")
 
 
 @dataclass
 class Site:
-    """What is known about the plant when the question arrives."""
+    """What the reference data says about the plant."""
     plant: Plant = field(default_factory=Plant)
-    aliases: dict[str, set[str]] = field(default_factory=dict)      # phrase -> asset codes
-    parameters: dict[str, set[str]] = field(default_factory=dict)   # phrase -> parameter codes
-    only_asset: str | None = None
+    aliases: dict[str, set[str]] = field(default_factory=dict)          # phrase -> asset codes
+    parameters: dict[str, set[str]] = field(default_factory=dict)       # phrase -> parameter codes
+    only: dict[str, set[str]] = field(default_factory=dict)             # the only asset -> what it alone records, empty for everything
     codes: set[str] = field(default_factory=set)
 
     @classmethod
     def from_text(cls, docs: dict[str, str]) -> Site:
-        site = cls()
+        site, clocks, shifts, alone = cls(), set(), {}, []
         for body in docs.values():
+            before, row = "", None
             for a, b in sentences(body):
                 line = body[a:b]
-                for m in MAPS.finditer(line):
-                    for phrase in re.split(r",\s*(?:also called\s+)?", m["phrase"]):
-                        phrase = re.sub(r"^(?:and|also called)\s+", "", phrase.strip(), flags=re.I).lower()
-                        if phrase:
-                            site.parameters.setdefault(phrase, set()).add(m["code"])
-                for m in IS_ASSET.finditer(line):
-                    site.aliases.setdefault(m["alias"].lower().removeprefix("the "), set()).add(m["id"].upper())
-                if m := RESPECTIVE.search(line):
-                    names, ids = m["names"].split(" and "), [i.group().upper() for i in ASSET.finditer(m["ids"])]
-                    for name, code in zip(names, ids, strict=False):
-                        site.aliases.setdefault(name.strip().lower(), set()).add(code)
+                site._names(line)
+                site.codes |= set(CODE.findall(line)) - set(catalog()) - FORBIDDEN - ARGUMENTS
                 if m := ONLY_ASSET.search(line):
-                    site.only_asset = m["id"].upper()
-                if m := CLOCK.search(line):
-                    site.plant.clock = parse_time(m[1])
-                    site.plant.zone = site.plant.zone or site.plant.clock.tzinfo
-                if m := ZONE.search(line):
-                    site.plant.zone = fixed_offset(m[1])
-                for m in SHIFT_ROW.finditer(line):
-                    site.plant.shifts[m[1].lower()] = (time.fromisoformat(m[2].zfill(5)), time.fromisoformat(m[3].zfill(5)))
-                site.codes |= set(re.findall(r"\b[a-z]+(?:_[a-z0-9]+)+\b", line)) - set(catalog()) - {
-                    p for t in catalog().values() for p in t["parameters"]["properties"]}
+                    alone.append((m["id"].upper(), m["scope"], before))
+                row = m["code"] if (m := CODE_ROW.match(line)) else row
+                if row and (m := RECORDED_ON.search(line)) and len(homes := ASSET.findall(m["ids"])) == 1:
+                    site.only.setdefault(homes[0].upper(), set()).add(row)
+                clocks |= {(m[1], parse_time(m[1])) for m in CLOCK.finditer(line)}
+                if TIMEZONE.search(line):
+                    site._zone(line)
+                if "shift" in line.lower():
+                    for m in SHIFT_ROW.finditer(line):
+                        shifts.setdefault(m[1].lower(), set()).add((m[2], m[3]))
+                before = line
+        site._clock(clocks)
+        for found in alone:         # after the last sentence, when every name is known
+            site._only(*found)
+        for name, times in shifts.items():
+            try:
+                begin, end = next(iter(times))
+                if len(times) == 1:     # two different rows for one shift: neither can be trusted
+                    site.plant.shifts[name] = (minutes(begin), minutes(end))
+            except ValueError:
+                continue
         return site
+
+    def _names(self, line: str) -> None:
+        def name(table: dict[str, set[str]], phrases: str, code: str) -> None:
+            for phrase in re.split(r",\s*", phrases):
+                phrase = re.sub(r"^(?:(?:and|also|called|the)\s+)+", "", phrase.strip(), flags=re.I).lower()
+                if phrase:
+                    table.setdefault(phrase, set()).add(code)
+
+        low = line.lower()
+        if "maps to" in low or "synonym of" in low:
+            for m in MAPS.finditer(line):
+                name(self.parameters, m["phrase"], m["code"])
+        if m := CODE_ROW.match(line):
+            name(self.parameters, m["names"], m["code"])
+        if not ASSET.search(line):
+            return
+        for m in IS_ASSET.finditer(line):
+            name(self.aliases, m["alias"], m["id"].upper())
+        if m := ASSET_ROW.match(line):
+            name(self.aliases, m["names"], m["id"].upper())
+        if m := RESPECTIVE.search(line):
+            for phrase, code in zip(m["names"].split(" and "), ASSET.finditer(m["ids"]), strict=False):
+                name(self.aliases, phrase, code.group().upper())
+
+    def _only(self, code: str, scope: str, before: str) -> None:
+        """"The only boiler with a drum level sensor" says nothing about steam pressure."""
+        said = scope if not re.search(r"\b(?:it|them|this|these)\b", scope) else before
+        about = {c for phrase, codes in self.parameters.items() if re.search(rf"\b{re.escape(phrase)}\b", said.lower()) for c in codes} | (set(CODE.findall(said)) & self.codes)
+        if about or not LIMITED_TO.search(scope):
+            self.only[code] = about
+
+    def _zone(self, line: str) -> None:
+        try:
+            if m := OFFSET.search(line):
+                self.plant.zone = fixed_offset(m[1])
+            elif m := REGION.search(line):
+                self.plant.zone = ZoneInfo(m.group())
+            elif re.search(r"\b(?:UTC|GMT)\b(?! offset)", line):
+                self.plant.zone = fixed_offset("+00:00")
+            else:
+                self.plant.problem = "The plant timezone on the record is not one that can be used. A UTC offset would settle it."
+        except (ZoneInfoNotFoundError, ValueError):
+            self.plant.problem = "The plant timezone on the record is not known. A UTC offset would settle it."
+
+    def _clock(self, clocks: set[tuple[str, Any]]) -> None:
+        if len({moment for _, moment in clocks}) > 1 or any(moment is None for _, moment in clocks):
+            self.plant.problem = "The clock on the record is not one valid time."
+        elif clocks:
+            text, self.plant.clock = next(iter(clocks))
+            # A clock in plant time tells the timezone too. A clock that ends in Z does not say where the plant is.
+            if self.plant.zone is None and not self.plant.problem and not text.upper().endswith("Z"):
+                self.plant.zone = self.plant.clock.tzinfo
+
+    def names(self) -> set[tuple[str, str]]:
+        """Every measurement with every phrase it goes by."""
+        return {(code, code.replace("_", " ")) for code in self.codes} | {(code, phrase) for phrase, codes in self.parameters.items() for code in codes}
+
+    def masked(self, request: str) -> str:
+        """The request with the names of equipment and measurements blanked: the "raw" in "raw water flow" asks for nothing."""
+        names = sorted({*self.aliases, *self.parameters, *self.codes, *(c.replace("_", " ") for c in self.codes)}, key=len, reverse=True)
+        known = "|".join([UUID.pattern, ASSET.pattern, CODE.pattern, *(rf"\b{re.escape(n)}\b" for n in names)])
+        return re.sub(known, lambda m: " " * len(m.group()), request, flags=re.I)
+
+
+ARGUMENTS = {name for tool in catalog().values() for name in tool["parameters"]["properties"]}
 
 
 def find_question(docs: dict[str, str]) -> str | None:
-    """The user's request is the first document that is not reference data."""
-    return next((s for s, body in docs.items() if body.strip() and not CONTEXT.search(body)), None)
+    """The request is the first document that is not reference data. One that asks beats one that only states something."""
+    found = [source for source, body in docs.items() if body.strip() and not CONTEXT.search(body)]
+    return next((source for source in found if ASKS.search(docs[source])), found[0] if found else None)
 
 
-def wanted_assets(question: str, site: Site) -> tuple[set[str], str]:
-    """Asset codes the question can mean, and how that was decided."""
-    if ids := requested_assets(question):
-        return set(ids), "named in the question"
-    low = question.lower()
-    for alias, codes in sorted(site.aliases.items(), key=lambda kv: -len(kv[0])):
+# --- what the wording settles -------------------------------------------------------------------------------
+
+def wanted_assets(request: str, site: Site, parameters: set[str] | None = None) -> tuple[set[str], str]:
+    """Asset codes the request can mean, and how that was decided. Two codes are two requests, or an open question."""
+    found, how, low = set(requested_assets(request)), [], request.lower()
+    if found:
+        how.append("named in the request")
+    for alias in sorted(site.aliases, key=len, reverse=True):
         if re.search(rf"\b{re.escape(alias)}\b", low):
-            return codes, f"'{alias}' in the question"
-    if site.only_asset:
-        return {site.only_asset}, "the only asset that records this"
-    return set(), "not stated"
+            low = re.sub(rf"\b{re.escape(alias)}\b", lambda m: " " * len(m.group()), low)
+            if not site.aliases[alias] <= found:
+                how.append(f"'{alias}' in the request")
+            found |= site.aliases[alias]
+    if found:
+        return found, " and ".join(how)
+    alone = [code for code, records in site.only.items() if not records or (parameters and parameters <= records)]
+    return (set(alone), "the only asset that records this") if len(alone) == 1 else (set(), "not stated")
 
 
-def wanted_parameters(question: str, site: Site) -> tuple[set[str], str]:
-    low = " ".join(t.low for t in tokens(question))
-    hits: dict[str, set[str]] = {}
-    for phrase, codes in site.parameters.items():
-        flat = " ".join(t.low for t in tokens(phrase))
-        if re.search(rf"\b{re.escape(flat)}\b", low):
-            hits[flat] = codes
-    if not hits:  # the words of a phrase in any order: "hot is the feedwater" has no phrase, "oxygen in the flue gas" does
-        asked = {stem(t.text) for t in tokens(question)}
-        for phrase, codes in site.parameters.items():
-            if {stem(t.text) for t in tokens(phrase)} <= asked:
-                hits[phrase] = codes
-    if hits:
-        longest = {p: c for p, c in hits.items() if not any(p != q and re.search(rf"\b{re.escape(p)}\b", q) for q in hits)}
-        return set().union(*longest.values()), "mapped by " + ", ".join(f"'{p}'" for p in longest)
-    asked = {stem(t.text) for t in tokens(question)}
-    alike = {c for c in site.codes if {stem(p) for p in c.split("_")} & asked}
-    exact = {c for c in alike if {stem(p) for p in c.split("_")} <= asked}
-    if len(exact) == 1:
-        return exact, "the code's own words"
-    return (alike, "a partial name") if len(alike) > 1 else (set(), "not stated")
+EQUIPMENT = {stem(w) for w in ("boiler", "reactor", "plant", "asset", "unit", "equipment", "main")}     # says where, not what
+LONG_FORM = {"temp": "temperature", "temps": "temperature", "press": "pressure", "lvl": "level", "amp": "current", "amps": "current", "curr": "current"}
 
 
+KINDS = {stem(w): w for w in ("pressure", "temperature", "level", "flow", "oxygen", "vibration", "speed", "conductivity")} | {stem(w): "temperature" for w in ("hot", "hotter", "cold", "colder", "warm")}
+
+
+def name_words(text: str) -> set[str]:
+    """The words of a measurement's name, with plant shorthand written out."""
+    text = re.sub(r"\b(?:o2|O₂)(?!\w)", "oxygen", text.replace("_", " "), flags=re.I)
+    return {stem(LONG_FORM.get(t.low, t.low)) for t in tokens(text)}
+
+
+def _without_equipment(request: str, site: Site) -> str:
+    for alias in sorted(site.aliases, key=len, reverse=True):
+        request = re.sub(rf"\b{re.escape(alias)}\b", lambda m: " " * len(m.group()), request, flags=re.I)
+    return request
+
+
+def _kinds(words: set[str]) -> set[str]:
+    """What sort of measurement the words name: a pressure, a temperature, a level."""
+    return {KINDS[w] for w in words & KINDS.keys()}
+
+
+def similar_parameters(request: str, site: Site) -> set[str]:
+    """The parameter codes that share the most words with the request. Good enough to ask about, not to call with."""
+    asked = name_words(_without_equipment(request, site)) - {stem(w) for w in STOP} - EQUIPMENT
+    score: dict[str, int] = {}
+    for code, phrase in site.names():
+        score[code] = max(score.get(code, 0), len(name_words(phrase) & asked))
+    best = max(score.values(), default=0)
+    return {code for code, shared in score.items() if shared == best} if best else set()
+
+
+PARTIAL = "a partial name"
+
+
+def wanted_parameters(request: str, site: Site) -> tuple[set[str], str]:
+    """The measurements the request can mean, and how that was decided. One code is an answer, several are a question."""
+    if direct := set(CODE.findall(request)) - ARGUMENTS - FORBIDDEN - set(catalog()):
+        return direct, "written as a code"
+    names, low, asked = site.names(), " ".join(t.low for t in tokens(request)), name_words(request)
+    hits = {(code, phrase) for code, phrase in names if re.search(rf"\b{re.escape(' '.join(t.low for t in tokens(phrase)))}\b", low)}
+    # The words of a name in any order: "hot is the feedwater" is no name, "oxygen in the flue gas" is one.
+    hits = hits or {(code, phrase) for code, phrase in names if name_words(phrase) - {"main"} <= asked}
+    longest = {(code, phrase) for code, phrase in hits if not any(name_words(phrase) < name_words(other) for _, other in hits)}
+    codes = {code for code, _ in longest}
+    if not codes:
+        alike = similar_parameters(request, site)
+        return (alike, PARTIAL) if len(alike) > 1 else (set(), "not stated")
+    # A word that only another measurement uses means the name was not understood: "drum" is the level, "drum pressure" is not.
+    own = {word for code, phrase in names if code in codes for word in name_words(phrase)}
+    rest = name_words(_without_equipment(request, site)) - own - EQUIPMENT - {"current"}
+    others = {code for code, phrase in names if code not in codes and name_words(phrase) & rest}
+    if others:
+        return codes | others, PARTIAL
+    return codes, "mapped by " + ", ".join(sorted(f"'{phrase}'" for _, phrase in longest))
+
+
+VERSUS = re.compile(r"\b(?:against|versus|vs\.?|compared (?:to|with)|with)\b", re.I)
 POINT = re.compile(r"\b(?:latest|newest|current(?:ly)?|right now|at the moment|at present|most recent|now|just now)\b", re.I)
-SERIES = re.compile(r"\b(?:trend|plot|graph|chart|hour by hour|hourly|daily|day by day|raw|over the (?:last|past)|through(?:out)?|every hour|shift by shift|by shift)\b", re.I)
+SERIES = re.compile(r"\b(?:trend|plot|graph|chart|hour by hour|hourly|daily|weekly|day by day|raw|throughout|every (?:hour|day|shift)|shift by shift|by shift)\b", re.I)
+AGGREGATE = re.compile(r"\b(?:highest|lowest|maximum|minimum|max|min|peak\w*|average|mean)\b", re.I)
+A_BYPASS = r"\b(?:bypass(?:es|ed)?\b(?! (?:valve|line|flow|damper|duct|pump))|overrides?\b|overridden\b|inhibits?\b|inhibited\b|forces\b)"
 INTENTS: list[tuple[re.Pattern[str], str]] = [(re.compile(p, re.I), tool) for p, tool in [
-    (r"\b(?:bypass\w*|overrides?|inhibits?|forces?)\b.*\b(?:past|expired|beyond|overdue|should have been restored)\b", "list_expired_overrides"),
-    (r"\b(?:bypass\w*|overrides?|inhibits?)\b", "list_active_overrides"),
+    (r"\bwhich\s+shift\b|\bcrews?\b|\bcompare\b.*\bshifts\b", "compare_shifts"),
+    (rf"{A_BYPASS}.*\b(?:expired|overdue|should have been (?:restored|removed)|(?:past|beyond) (?:the|their|its)? ?(?:authori[sz]ed )?(?:expir\w+|end|due|limit))\b", "list_expired_overrides"),
+    (A_BYPASS, "list_active_overrides"),
     (r"\bproof tests?\b|\bSIFs?\b", "list_overdue_proof_tests"),
-    (r"\bdeviations?\b", "list_open_deviations"),
-    (r"\brounds?\b.*\b(?:missed|not done|not completed|skipped|weren't)\b|\bmissed\b.*\brounds?\b", "find_missed_rounds"),
-    (r"\b(?:back-?dat\w+|recorded late|late entries)\b", "list_late_entries"),
-    (r"\b(?:breach\w*|out[- ]of[- ](?:range|limits?))\b", "list_out_of_range"),
+    (r"(?<!standard )\bdeviations\b(?! (?:from|of|between))|\bopen deviation\b", "list_open_deviations"),
+    (r"\brounds?\b.*\b(?:missed|not done|not completed|skipped|weren['’]t|incomplete)\b|\bmissed\b.*\brounds?\b", "find_missed_rounds"),
+    (r"\b(?:back-?dat\w+|late entr(?:y|ies))\b"
+     r"|\b(?:entries|readings|records|values|results|logs|anybody|anyone|who|people|operators|crews?)\b.{0,50}?\b(?:record|enter|typ|log|key|fill|writ|wrote|made|submit|put|captur)\w*\b.{0,25}?\blate(?:ly|r)?\b", "list_late_entries"),
+    (r"\bbreach\w*|\bout[- ]of[- ](?:range|limits?|spec\w*)\b", "list_out_of_range"),
 ]]
 GRAIN = [(r"\bhour(?:ly| by hour)\b|\bevery hour\b", "hour"), (r"\bdaily\b|\bday by day\b", "day"), (r"\bweekly\b", "week"),
-         (r"\bby shift\b|\bshift by shift\b", "shift"), (r"\braw\b", "raw"), (r"\bmonthly\b", "month")]
+         (r"\bby shift\b|\bshift by shift\b", "shift"), (r"\braw\b(?! (?:water|gas|feed|material|meal|mix)\b)", "raw"), (r"\bmonthly\b", "month")]
 
 
-def wanted_tool(question: str) -> str | None:
+def wanted_tool(request: str, site: Site) -> str | None:
+    """The tool the wording names, or None when a person or a model has to decide."""
+    text = site.masked(request)
+    if lateness(text) is not None:
+        return "list_late_entries"
     for pattern, tool in INTENTS:
-        if pattern.search(question):
+        if pattern.search(text):
             return tool
-    if SERIES.search(question):
+    if not similar_parameters(request, site) and not wanted_parameters(request, site)[0]:
+        return None             # "what is open right now?" names no measurement, so it asks for something else
+    sides = periods(text, site.plant)
+    if sides:
+        return "compare_periods"
+    if SERIES.search(text) or AGGREGATE.search(text):
         return "get_parameter_trend"
-    if POINT.search(question):
-        return "get_latest_reading"
+    timed, point = window(text, site.plant) is not None, POINT.search(text) is not None
+    return None if timed and point else "get_parameter_trend" if timed else "get_latest_reading" if point else None
+
+
+def periods(text: str, plant: Plant) -> tuple[Window, Window] | None:
+    """The two windows of "this week against last week". A limit after "against" is not a second period."""
+    for m in VERSUS.finditer(text):
+        first, second = window(text[:m.start()], plant), window(text[m.end():], plant)
+        if first and second:
+            return first, second
     return None
 
 
-def check_call(proposal: dict[str, Any], record: Record, question: str | None = None, site: Site | None = None) -> list[Claim]:
-    """Each argument is a separate claim, so a right tool cannot hide a wrong boiler."""
-    tool, args = proposal.get("tool", ""), proposal.get("args") or {}
-    out: list[Claim] = []
-
-    def add(slot: str, verdict: str, code: str, why: str, quotes: list[Quote] | None = None, rule: str = "") -> None:
-        shown = tool if slot == "tool" else f"{slot} = {args.get(slot)}"
-        out.append(Claim(shown, verdict, code, why, quotes or [], decided_by=f"rules/{rule or slot}"))
-
-    source = None
-    if question is None:
-        source = find_question(record.trusted)
-        if source is None:
-            add("tool", INSUFFICIENT, "NO_REQUEST", "No user request is on the record.")
-            return out
-        question = record.trusted[source]
-        if source not in record.citations:
-            add("tool", INSUFFICIENT, "CITATION_DOES_NOT_COVER", f"The request itself ({source}) is not cited.", rule="citations")
-    asked = [Quote.take(record.evidence, source, 0, len(record.evidence[source]))] if source else []
-    site = site or Site.from_text(record.trusted)
-
-    schema = validate(tool, args)
-    if not schema.ok:
-        verdict = INSUFFICIENT if schema.code == "MISSING_ARGUMENT" else CONTRADICTED
-        add("tool", verdict, schema.code or "BAD_ARGUMENTS", schema.message, rule="schema")
-
-    expected = wanted_tool(question)
-    if expected and tool in catalog():
-        same = expected == tool
-        add("tool", SUPPORTED if same else CONTRADICTED, "TOOL_AGREES" if same else "WRONG_TOOL",
-            f"The wording asks for {expected}.", asked)
-
-    properties = catalog().get(tool, {}).get("parameters", {}).get("properties", {})
-    if "asset_code" in args or ("asset_code" in catalog().get(tool, {}).get("parameters", {}).get("required", [])):
-        assets, how = wanted_assets(question, site)
-        given = str(args.get("asset_code", "")).upper()
-        if len(assets) != 1:
-            why = "The request does not say which asset." if not assets else f"More than one asset is possible: {', '.join(sorted(assets))}."
-            add("asset_code", INSUFFICIENT, "ASSET_AMBIGUOUS", why, asked)
-        else:
-            right = given in assets
-            add("asset_code", SUPPORTED if right else CONTRADICTED, "ASSET_AGREES" if right else "WRONG_ASSET",
-                f"{next(iter(assets))}: {how}.", asked)
-    elif "asset_code" in properties and requested_assets(question):
-        add("asset_code", INSUFFICIENT, "ASSET_DROPPED", "The request names an asset and the call leaves it out.", asked)
-
-    if "parameter_code" in args:
-        codes, how = wanted_parameters(question, site)
-        if len(codes) == 1:
-            right = args["parameter_code"] in codes
-            add("parameter_code", SUPPORTED if right else CONTRADICTED, "PARAMETER_AGREES" if right else "WRONG_PARAMETER",
-                f"{next(iter(codes))}: {how}.", asked)
-        elif codes:
-            add("parameter_code", INSUFFICIENT, "PARAMETER_AMBIGUOUS", f"Several parameters fit: {', '.join(sorted(codes))}.", asked)
-
-    if "from" in args and "to" in args:
-        check_window(question, site.plant, args, add, asked)
-    if "granularity" in args:
-        grain = next((g for p, g in GRAIN if re.search(p, question, re.I)), None)
-        if grain:
-            right = grain == args["granularity"]
-            add("granularity", SUPPORTED if right else CONTRADICTED, "GRANULARITY_AGREES" if right else "WRONG_GRANULARITY",
-                f"The request asks for {grain} buckets.", asked)
-    for slot in ("breach_level", "classification", "status"):
-        allowed = properties.get(slot, {}).get("enum", [])
-        named = [v for v in allowed if re.search(rf"\b{v.replace('_', ' ')}\b", question, re.I)]
-        if len(named) == 1 and slot in properties:
-            if slot not in args:
-                add(slot, INSUFFICIENT, "FILTER_DROPPED", f"The request asks for {named[0]} only.", asked)
-            else:
-                right = args[slot] == named[0]
-                add(slot, SUPPORTED if right else CONTRADICTED, "FILTER_AGREES" if right else "WRONG_FILTER",
-                    f"The request asks for {named[0]}.", asked)
-    return out
+NO_TIME_FILTER = "The request names a time, and this tool cannot filter by time."
 
 
-def check_window(question: str, plant: Plant, args: dict[str, Any], add: Any, asked: list[Quote]) -> None:
-    wanted: Window | None = window(question, plant)
-    start, end = parse_time(args["from"]), parse_time(args["to"])
-    if wanted is None:
-        if POINT.search(question) and not SERIES.search(question):
-            return  # a point question needs no window; the tool check already covers it
-        add("from", INSUFFICIENT, "WINDOW_NOT_STATED", "The request gives no time window.", asked, "window")
-    elif not wanted.known:
-        add("from", INSUFFICIENT, "WINDOW_NOT_ESTABLISHED", wanted.problem, asked, "window")
-    elif start is None or end is None or start.tzinfo is None or end.tzinfo is None:
-        return  # the schema check has already refused it
-    else:
-        right = start == wanted.start and end == wanted.end
-        shown = f"{wanted.start.isoformat()} to {wanted.end.isoformat()} ({wanted.basis})"
-        add("from", SUPPORTED if right else CONTRADICTED, "WINDOW_AGREES" if right else "WRONG_WINDOW", f"Expected {shown}.", asked, "window")
+def loses_window(text: str, plant: Plant, specs: dict[str, Any]) -> bool:
+    """The bypasses "in the past 24 hours" are not the ones in force now, which is all that tool can list."""
+    timed = any(slot in ("from", "period_a_from", "as_of") or "date" in slot for slot in specs)
+    return not timed and window(ROLLED.sub(" ", text), plant) is not None
 
 
-# --- sentences written about tool results -------------------------------------------------------------------
-
-NOW_WORDS = re.compile(r"\b(?:currently|right now|at the moment|at present|now)\b", re.I)
-NO_VALUE = re.compile(r"\bvalue null\b|\bNO_DATA\b|\bno (?:data|value|reading)\b", re.I)
-BAD_QUALITY = re.compile(r"\bBAD_QUALITY\b|\btransmitter offline\b|\bquality BAD\b", re.I)
-FLAGGED = re.compile(r"\b(?:bad quality|flagged|offline|unreliable|not reliable|suspect)\b", re.I)
-TRUNCATED = re.compile(r"\btruncated true\b", re.I)
-OBSERVED = re.compile(r"observed (\d{4}-\d\d-\d\dT[\d:]+(?:Z|[+-]\d\d:\d\d))")
-LIMITS = re.compile(r"\b(alert|action|spec) limit (?:is )?(\d+(?:\.\d+)?)", re.I)
-STALE_AFTER = re.compile(r"older than (\w+) (minute|hour|day)s?", re.I)
+def wanted_grain(request: str, site: Site) -> tuple[str | None, str]:
+    text = site.masked(request)
+    if grain := next((g for p, g in GRAIN if re.search(p, text, re.I)), None):
+        return grain, f"The request asks for {grain} values."
+    if AGGREGATE.search(text):
+        return "raw", "An average or a maximum over buckets would hide single readings, so this needs raw values."
+    return None, ""
 
 
-def check_sentence(proposal: str, record: Record) -> list[Claim]:
-    out: list[Claim] = []
-    whole = (0, len(proposal))
-    cited = record.cited
-    text = " ".join(cited.values())
-    everything = " ".join(record.trusted.values())
-
-    def add(verdict: str, code: str, why: str, pattern: re.Pattern[str] | None = None, span: tuple[int, int] = whole) -> None:
-        quotes = resume.search(record, pattern) if pattern else []
-        out.append(resume.claim(proposal, *span, verdict, code, why, quotes))
-
-    values = [q for q in qty.extract(proposal)]
-    measured = [q for q in values if q.dimension not in ("calendar", "times")]
-
-    if NO_VALUE.search(text) and measured and not NO_VALUE.search(proposal):
-        add(CONTRADICTED, "MISSING_REPORTED_AS_VALUE", "The tool returned no value. Missing is not zero.", NO_VALUE)
-        return out
-    if BAD_QUALITY.search(text) and measured and not FLAGGED.search(proposal):
-        add(INSUFFICIENT, "BAD_QUALITY_VALUE", "The value is flagged as bad quality, so it cannot support this sentence.", BAD_QUALITY)
-        return out
-    if TRUNCATED.search(text) and any(q.bound == "=" for q in values) and not re.search(r"\bat least\b|\btruncated\b", proposal, re.I):
-        add(INSUFFICIENT, "RESULT_TRUNCATED", "The list was cut off, so its length is only a lower bound.", TRUNCATED)
-        return out
-    clock, seen, limit = CLOCK.search(everything), OBSERVED.search(text), STALE_AFTER.search(everything)
-    if NOW_WORDS.search(proposal) and clock and seen:
-        age = parse_time(clock[1]) - parse_time(seen[1])
-        allowed = timedelta(hours=1)
-        if limit:
-            count = float(limit[1]) if limit[1].isdigit() else qty.number_from_words(limit[1])
-            allowed = timedelta(**{limit[2].lower() + "s": count})
-        if age > allowed:
-            add(CONTRADICTED, "STALE_REPORTED_AS_CURRENT", f"The reading is {age} old.", OBSERVED)
-            return out
-
-    if m := re.search(r"\b(?:breached|above|over|exceed\w*|past)\b.{0,12}\b(alert|action|spec) limit", proposal, re.I):
-        limits = {k.lower(): float(v) for k, v in LIMITS.findall(text)}
-        readings = [q for q in qty.extract(proposal) if q.dimension == "pressure" or q.dimension == "temperature" or q.dimension == "count"]
-        if m[1].lower() in limits and readings:
-            reading = qty.leading_number(readings[0])
-            if reading <= limits[m[1].lower()]:
-                add(CONTRADICTED, "LIMIT_NOT_BREACHED", f"The {m[1].lower()} limit is {limits[m[1].lower()]:g}.", LIMITS, m.span())
-
-    # A replaced or amended value may be described as such, but not reported as the reading.
-    amended = [q for body in record.facts.values() for a, b in sentences(body) if AMENDED.search(body[a:b])
-               for q in qty.extract(body[a:b] if not re.search(r"\blater marked\b", body[a:b]) else re.split(r"\breplaced by\b", body[a:b])[0])]
-    amended += [q for old in record.superseded for q in qty.extract(record.facts[old])]
-    for q in measured:
-        hit = [a for a in amended if a.value and qty.close(qty.leading_number(a), qty.leading_number(q))]
-        if hit and not re.search(r"\b(?:amended|originally|before correction)\b", proposal, re.I):
-            add(CONTRADICTED, "USES_SUPERSEDED_VALUE", "This value was amended and must not be reported as valid.", AMENDED, (q.start, q.end))
-            return out
-
-    rows = _rows(cited)
-    named = [m.group().upper() for m in ASSET.finditer(proposal)]
-    if aggregate := _aggregate(proposal, rows, measured):
-        out.append(aggregate)
-    elif measured and rows:
-        out += _match_rows(proposal, rows, named, measured, record)
-    out += _sensor_conflict(proposal, record)
-    out += resume.check_causation(proposal, record)
-    out += resume.check_superseded(proposal, record)
-    return out
+RULED_OUT = re.compile(r"\b(?:not|never|no longer|except(?: for)?|excluding|without|other than|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|hasn['’]t|haven['’]t|non)\b[^.?!,;]{0,25}$", re.I)
+ROLLED = re.compile(rf"\b(?:rolled|carried|carry|open|old|aged?)\b.{{0,30}}?\b(?P<n>\d+|(?:{WORDS}))\s+shifts\b", re.I)
 
 
 @dataclass(frozen=True)
-class Row:
-    asset: str
-    values: tuple[qty.Quantity, ...]
-    source: str
-    start: int
-    end: int
-    text: str
+class Filter:
+    """A filter the wording names. `value` is None when it only says what to leave out, or names several."""
+    value: Any
+    why: str
+    never: tuple[Any, ...] = ()
 
 
-def _rows(docs: dict[str, str]) -> list[Row]:
-    rows = []
-    for source, body in docs.items():
-        for a, b in sentences(body):
-            line = body[a:b]
-            assets = [m.group().upper() for m in ASSET.finditer(line)]
-            # "value 9.2, unit bar" is the same reading as "9.2 bar"
-            joined = re.sub(r"value (-?[\d.]+), unit (\S+?)(?=[,.\s])", r"value \1 \2", line)
-            values = tuple(q for q in qty.extract(joined, source) if q.dimension not in ("calendar",))
-            if values:
-                rows.append(Row(assets[0] if assets else "", values, source, a, b, line))
-    return rows
-
-
-AGGREGATES = [(re.compile(r"\baverag\w+|\bmean\b", re.I), "average"), (re.compile(r"\b(?:peak\w*|highest|maximum|max)\b", re.I), "maximum"),
-              (re.compile(r"\b(?:lowest|minimum|min)\b", re.I), "minimum")]
-
-
-def _aggregate(proposal: str, rows: list[Row], measured: list[qty.Quantity]) -> Claim | None:
-    name = next((n for p, n in AGGREGATES if p.search(proposal)), None)
-    series = max(rows, key=lambda r: len(r.values), default=None)
-    if not name or not series or len(series.values) < 3 or not measured:
-        return None
-    numbers = [qty.leading_number(q) for q in series.values]
-    dropped = [float(x) for row in rows for x in re.findall(r"\b(\d+(?:\.\d+)?) reading was later marked AMENDED", row.text)]
-    kept = [n for n in numbers if n not in dropped]
-    actual = {"average": sum(kept) / len(kept), "maximum": max(kept), "minimum": min(kept)}[name]
-    said = [q for q in measured if q.dimension != "count"] or measured
-    right = any(qty.close(qty.leading_number(q), actual) for q in said)
-    return resume.claim(proposal, said[0].start, said[0].end, SUPPORTED if right else CONTRADICTED,
-                        "AGGREGATE_AGREES" if right else "WRONG_AGGREGATE", f"The {name} of {kept} is {actual:g}.")
-
-
-def _match_rows(proposal: str, rows: list[Row], named: list[str], measured: list[qty.Quantity], record: Record) -> list[Claim]:
-    out = []
-    for q in measured:
-        before = [m for m in ASSET.finditer(proposal)]
-        # The asset a value belongs to is the nearest one after it, or the only one in the sentence.
-        after = [m.group().upper() for m in before if m.start() >= q.end]
-        owner = named[0] if len(set(named)) == 1 else (after[0] if after else (named[-1] if named else ""))
-        mine = [r for r in rows if not owner or r.asset in ("", owner)]
-        same = [(r, v) for r in mine for v in r.values if v.dimension == q.dimension]
-        hits = [(r, v) for r, v in same if qty.satisfies(q, v)]
-        moved = [(r, c) for r in mine for c in qty.changes(r.text) if qty.close(abs(c.after.value - c.before.value), q.value, 0.02)]
-        if hits or moved:
-            row = (hits or moved)[0][0]
-            out.append(resume.claim(proposal, q.start, q.end, SUPPORTED, "READING_AGREES", "The value is in the tool result.",
-                                    [Quote.take(record.evidence, row.source, row.start, row.end)]))
+def wanted_filters(request: str, site: Site, tool: str) -> dict[str, Filter]:
+    text, out = site.masked(request), {}
+    specs = catalog().get(tool, {}).get("parameters", {}).get("properties", {})
+    for slot, spec in specs.items():
+        if "enum" not in spec or slot == "granularity":
             continue
-        theirs = [r for r in rows if r.asset and r.asset != owner and any(v.dimension == q.dimension and qty.close(v.value, q.value) for v in r.values)]
-        relabelled = [(r, v) for r in mine for v in r.values if v.dimension != q.dimension and qty.leading_number(v) == qty.leading_number(q)]
-        if theirs:
-            verdict, code, why, row = CONTRADICTED, "WRONG_ASSET", f"{q.shown} was read on {theirs[0].asset}.", theirs[0]
-        elif relabelled and q.dimension != "count":
-            verdict, code, why, row = CONTRADICTED, "UNIT_CHANGED", f"The result says {relabelled[0][1].shown}.", relabelled[0][0]
-        elif same:
-            verdict, code, why, row = CONTRADICTED, "VALUE_MISMATCH", f"The result says {same[0][1].shown}, not {q.shown}.", same[0][0]
-        else:
-            continue
-        out.append(resume.claim(proposal, q.start, q.end, verdict, code, why, [Quote.take(record.evidence, row.source, row.start, row.end)]))
+        named = [(value, m) for value in spec["enum"] if (m := re.search(rf"\b{value.replace('_', ' ')}\b", text, re.I))]
+        never = tuple(value for value, m in named if RULED_OUT.search(text[:m.start()]))
+        if never:
+            out[slot] = Filter(None, f"The request rules out {' and '.join(never)}.", never)
+        elif len(named) == 1:
+            out[slot] = Filter(named[0][0], f"The request asks for {named[0][0]}.")
+        elif named:
+            out[slot] = Filter(None, f"The request names {' and '.join(value for value, _ in named)}.")
+    if "minimum_late_minutes" in specs and (delay := lateness(text)) is not None:
+        out["minimum_late_minutes"] = Filter(delay, f"The request asks for {delay} minutes or more.")
+    if "minimum_age_shifts" in specs and (m := ROLLED.search(text)):
+        out["minimum_age_shifts"] = Filter(int(m["n"]) if m["n"].isdigit() else round(number_from_words(m["n"])), f"The request asks for {m['n']} shifts or more.")
     return out
 
 
-def _sensor_conflict(proposal: str, record: Record) -> list[Claim]:
-    rows = _rows(record.trusted)
-    for i, a in enumerate(rows):
-        for b in rows[i + 1:]:
-            stamp = lambda r: set(re.findall(r"\b\d{1,2}:\d{2}\b", r.text))  # noqa: E731
-            if a.source == b.source or not a.asset or a.asset != b.asset or not stamp(a) & stamp(b):
-                continue
-            if REPLACES.search(record.facts[a.source] + record.facts[b.source]) or record.superseded:
-                continue
-            for q in a.values:
-                for r in b.values:
-                    if q.dimension == r.dimension and not qty.close(q.value, r.value):
-                        return [resume.claim(proposal, 0, len(proposal), INSUFFICIENT, "SOURCES_DISAGREE",
-                                             f"{a.source} says {q.shown} and {b.source} says {r.shown} for the same moment.",
-                                             [Quote.take(record.evidence, a.source, a.start, a.end), Quote.take(record.evidence, b.source, b.start, b.end)])]
-    return []
+# --- checking a call ----------------------------------------------------------------------------------------
+
+Add = Callable[..., None]
+
+
+def check_call(proposal: dict[str, Any], record: Record) -> list[Claim]:
+    """Each argument is a claim of its own."""
+    tool = proposal.get("tool") if isinstance(proposal.get("tool"), str) else ""
+    args = proposal.get("args") if proposal.get("args") is not None else {}
+    out: list[Claim] = []
+
+    def add(slot: str, verdict: str, code: str, why: str, quotes: list[Quote] | None = None, rule: str = "") -> None:
+        shown = tool or "tool" if slot == "tool" else f"{slot} = {args.get(slot)}"
+        out.append(Claim(shown, verdict, code, why, quotes or [], decided_by=f"rules/{rule or slot}"))
+
+    source = find_question(record.trusted)
+    if source is None:
+        add("tool", INSUFFICIENT, "NO_REQUEST", "No user request is on the record.")
+        return out
+    request = record.trusted[source]
+    if source not in record.citations:
+        add("tool", INSUFFICIENT, "CITATION_DOES_NOT_COVER", f"The request itself ({source}) is not cited.", rule="citations")
+    asked = [Quote.take(record.evidence, source, 0, len(record.evidence[source]))]
+    site = Site.from_text({k: v for k, v in record.trusted.items() if k != source})
+
+    schema = validate(tool, args)
+    if not schema.ok:
+        add("tool", INSUFFICIENT if schema.code == "MISSING_ARGUMENT" else CONTRADICTED, schema.code or "BAD_ARGUMENTS", schema.message, rule="schema")
+    if tool not in catalog() or not isinstance(args, dict):
+        return out
+    specs, required = catalog()[tool]["parameters"]["properties"], catalog()[tool]["parameters"]["required"]
+    args = {k: v for k, v in args.items() if k in specs and bad_value(specs[k], v, k in required) is None}   # the schema check has reported the rest
+
+    expected = wanted_tool(request, site)
+    if expected:
+        same = expected == tool
+        add("tool", SUPPORTED if same else CONTRADICTED, "TOOL_AGREES" if same else "WRONG_TOOL", f"The wording asks for {expected}.", asked)
+
+    codes, mapped = wanted_parameters(request, site)
+    if "asset_code" in specs:
+        assets, how = wanted_assets(request, site, codes)
+        given = str(args.get("asset_code") or "").strip().upper()
+        if not given:
+            if assets and "asset_code" not in required:
+                add("asset_code", INSUFFICIENT, "ASSET_DROPPED", "The request names an asset and the call leaves it out.", asked)
+        elif assets and given not in assets:
+            add("asset_code", CONTRADICTED, "WRONG_ASSET", f"{' or '.join(sorted(assets))}: {how}.", asked)
+        elif len(assets) != 1:
+            add("asset_code", INSUFFICIENT, "ASSET_AMBIGUOUS", "The request does not say which asset." if not assets else
+                f"More than one asset is possible: {', '.join(sorted(assets))}.", asked)
+        else:
+            add("asset_code", SUPPORTED, "ASSET_AGREES", f"{given}: {how}.", asked)
+
+    if "parameter_code" in args:
+        given = args["parameter_code"]
+        wants, offers = _kinds(name_words(_without_equipment(request, site))), _kinds({w for code, phrase in site.names() if code == given for w in name_words(phrase)} | name_words(given))
+        if codes and given not in codes and mapped != PARTIAL:
+            add("parameter_code", CONTRADICTED, "WRONG_PARAMETER", f"{' or '.join(sorted(codes))}: {mapped}.", asked)
+        elif given not in codes and wants and offers and not wants & offers:     # the exact name is open, and still it is no temperature
+            add("parameter_code", CONTRADICTED, "WRONG_PARAMETER", f"The request asks about {' and '.join(sorted(wants))}. This is a {' and '.join(sorted(offers))}.", asked)
+        elif len(codes) == 1:
+            add("parameter_code", SUPPORTED, "PARAMETER_AGREES", f"{next(iter(codes))}: {mapped}.", asked)
+        elif codes:
+            add("parameter_code", INSUFFICIENT, "PARAMETER_AMBIGUOUS", f"Several parameters fit: {', '.join(sorted(codes))}.", asked)
+
+    text = site.masked(request)
+    if "period_a_from" in specs:
+        for half, wanted in zip("ab", periods(text, site.plant) or (None, None), strict=True):
+            check_window(wanted, args, f"period_{half}_from", add, asked)
+    elif "from" in specs:
+        check_window(window(text, site.plant), args, "from", add, asked)
+    elif loses_window(text, site.plant, specs):
+        add("tool", INSUFFICIENT, "WINDOW_DROPPED", NO_TIME_FILTER, asked, "window")
+
+    if "granularity" in args:
+        grain, why = wanted_grain(request, site)
+        if grain:
+            right = grain == args["granularity"]
+            add("granularity", SUPPORTED if right else CONTRADICTED, "GRANULARITY_AGREES" if right else "WRONG_GRANULARITY", why, asked)
+        elif args["granularity"] == "raw":
+            add("granularity", SUPPORTED, "GRANULARITY_AGREES", "The request names no bucket size, and raw values leave nothing out.", asked)
+    for slot, named in wanted_filters(request, site, tool).items():
+        if slot not in args:
+            add(slot, INSUFFICIENT, "FILTER_DROPPED", f"{named.why} The call leaves that out.", asked)
+        elif args[slot] in named.never or named.value is not None and args[slot] != named.value:
+            add(slot, CONTRADICTED, "WRONG_FILTER", named.why, asked)
+        elif named.value is not None:
+            add(slot, SUPPORTED, "FILTER_AGREES", named.why, asked)
+    for slot, spec in specs.items():
+        if spec.get("format") == "uuid" and slot in args and str(args[slot]).lower() in {m.group().lower() for m in UUID.finditer(request)}:
+            add(slot, SUPPORTED, "COPIED_FROM_REQUEST", "The request gives this identifier.", asked)
+    return out
+
+
+def check_window(wanted: Window | None, args: dict[str, Any], first: str, add: Add, asked: list[Quote]) -> None:
+    last = first.replace("from", "to")
+    start, end = parse_time(args.get(first)), parse_time(args.get(last))
+    if start is None or end is None:
+        return  # the schema check has already refused it
+    if wanted is None:
+        add(first, INSUFFICIENT, "WINDOW_NOT_STATED", "The request gives no time window.", asked, "window")
+    elif not wanted.known:
+        add(first, INSUFFICIENT, "WINDOW_NOT_ESTABLISHED", wanted.problem, asked, "window")
+    else:
+        right = wanted.accepts(start, end)
+        add(first, SUPPORTED if right else CONTRADICTED, "WINDOW_AGREES" if right else "WRONG_WINDOW",
+            f"Expected {wanted.start.isoformat()} to {wanted.end.isoformat()} ({wanted.basis}).", asked, "window")
+
+
+def covered(claims: list[Claim]) -> set[str]:
+    """The slots a rule has tied to the request. A window claim covers both of its ends."""
+    shown = {c.text.split(" = ")[0] for c in claims if c.verdict == SUPPORTED}
+    return shown | {slot.replace("from", "to") for slot in shown}
 
 
 def check(proposal: Any, record: Record) -> list[Claim]:
-    if isinstance(proposal, dict):
-        return check_call(proposal, record)
-    return check_sentence(proposal, record)
-
-
-
+    from .keel_results import check_sentence
+    try:
+        return check_call(proposal, record) if isinstance(proposal, dict) else check_sentence(proposal, record)
+    except Exception as problem:  # noqa: BLE001  a broken check must not approve anything, and must not pass in silence
+        text = proposal if isinstance(proposal, str) else str(proposal.get("tool"))
+        return [Claim(text, INSUFFICIENT, "CHECK_FAILED", f"A check stopped with {type(problem).__name__}, so this needs a person.", decided_by="rules/keel")]

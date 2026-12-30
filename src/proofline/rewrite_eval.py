@@ -5,12 +5,11 @@ Whether a rewrite is *better* is for people to say, so this only measures what c
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
 from typing import Any
 
-from .llm import Session, prompt_id
+from .llm import Models, prompt_id
 from .rewrite import ACCEPT, ASK, REPAIRED, Rewriter
-from .runner import ROOT, git
+from .runner import ROOT, provenance
 from .stats import rate
 
 STYLES = {"direct": "rewrite-direct-v1", "proofline": "rewrite-v1"}
@@ -40,15 +39,15 @@ def summarise(style: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def evaluate(session: Session, seed: int = 1, progress: bool = True) -> dict[str, Any]:
+def evaluate(models: Models, seed: int = 1, progress: bool = True) -> dict[str, Any]:
     out: dict[str, Any] = {
-        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "commit": git("rev-parse", "HEAD"),
-        "model": session.provider.name, "seed": seed, "prompts": [prompt_id(p) for p in (*STYLES.values(), "repair-v1", "residual-v1")],
+        **provenance("rewrite_eval"), "models": models.names, "seed": seed,
+        "prompts": [prompt_id(p) for p in (*STYLES.values(), "repair-v1", "records-v2", "overstates-v1")],
         "lines": len(load()), "rows": {}, "summary": {}, "usefulness": None}
     for style, name in STYLES.items():
         rows = []
         for item in load():
-            result = Rewriter(session, seed, name, repairs=style != "direct").run(item["line"], item["evidence"]).to_dict()
+            result = Rewriter(models, seed, name, repairs=style != "direct").run(item["line"], item["evidence"]).to_dict()
             rows.append({"id": item["id"], "evidence": item["evidence"], **result})
         out["rows"][style], out["summary"][style] = rows, summarise(style, rows)
         if progress:

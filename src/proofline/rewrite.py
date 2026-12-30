@@ -5,33 +5,21 @@ checked again as a new proposal. If it still fails, the original stays and the a
 """
 from __future__ import annotations
 
-import difflib
 import json
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from . import quantity as qty
-from .approaches import SemanticJudge
-from .domains.resume import named_terms
+from .additions import Addition, additions, details
 from .engine import verify
 from .evidence import read
-from .llm import ModelError, Session, prompt
-from .model import SUPPORTED, Decision, Quote
-from .text import STOP, concept, content, sentences, tokens
+from .grounding import GroundingJudge
+from .llm import ModelError, Models, prompt
+from .model import SUPPORTED, Decision
 
 ACCEPT, REPAIRED, ASK = "accept", "repaired", "ask"
 VERSIONS = {"type": "object", "required": ["versions"], "additionalProperties": False, "properties": {
     "versions": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}}}
 LINE = {"type": "object", "required": ["line"], "additionalProperties": False, "properties": {"line": {"type": "string"}}}
-
-
-@dataclass
-class Addition:
-    """Words that were not in the original, and the source sentence behind them."""
-    start: int
-    end: int
-    text: str
-    quote: Quote | None
 
 
 @dataclass
@@ -65,49 +53,27 @@ def show_sources(evidence: dict[str, str], citations: list[str]) -> str:
     return f"RECORDS\n{facts or 'none'}" + (f"\n\nJOB DESCRIPTION, not about the applicant\n{ads}" if ads else "")
 
 
-def additions(original: str, text: str, evidence: dict[str, str], citations: list[str]) -> list[Addition]:
-    """Word-level additions. Each one points at the source sentence that shares the most words with it."""
-    old, new = tokens(original), tokens(text)
-    matcher = difflib.SequenceMatcher(a=[concept(t.text) for t in old], b=[concept(t.text) for t in new], autojunk=False)
-    record, out = read(evidence, citations), []
-    lines = [(s, a, b, body[a:b]) for s, body in record.trusted.items() for a, b in sentences(body)]
-    for tag, _, _, j1, j2 in matcher.get_opcodes():
-        if tag not in ("insert", "replace") or all(t.low in STOP for t in new[j1:j2]):
-            continue
-        start, end = new[j1].start, new[j2 - 1].end
-        words, numbers = content(text[start:end]), {q.value for q in qty.extract(text[start:end])}
-        best = max(lines, key=lambda row: len(content(row[3]) & words) + 2 * len({q.value for q in qty.extract(row[3])} & numbers), default=None)
-        related = best and (content(best[3]) & words or {q.value for q in qty.extract(best[3])} & numbers)
-        out.append(Addition(start, end, text[start:end], Quote.take(evidence, *best[:3]) if best and related else None))
-    return out
-
-
-def details(text: str) -> set[str]:
-    """Things a reader can check: quantities and named tools."""
-    return {f"{q.value:g} {q.dimension} {q.noun}" for q in qty.extract(text)} | {t.lower() for t, _, _ in named_terms(text)}
-
-
 def specifics_gained(original: str, text: str, decision: Decision) -> int:
     """Copying the original scores zero. So does adding details nobody can back up."""
     return len(details(text) - details(original)) if decision.verdict == SUPPORTED else 0
 
 
 class Rewriter:
-    def __init__(self, session: Session, seed: int = 1, style: str = "rewrite-v1", repairs: bool = True) -> None:
-        self.session, self.seed, self.style, self.repairs = session, seed, style, repairs
+    def __init__(self, models: Models, seed: int = 1, style: str = "rewrite-v1", repairs: bool = True) -> None:
+        self.models, self.seed, self.style, self.repairs = models, seed, style, repairs
 
     def verify(self, text: str, evidence: dict[str, str], citations: list[str]) -> Decision:
-        return verify({"proposal": text, "evidence": evidence, "citations": citations, "domain": "resume"}, SemanticJudge(self.session, self.seed))
+        return verify({"proposal": text, "evidence": evidence, "citations": citations, "domain": "resume"}, GroundingJudge(self.models, self.seed))
 
     def draft(self, line: str, evidence: dict[str, str], citations: list[str]) -> list[str]:
         user = f"{show_sources(evidence, citations)}\n\nLINE\n{line}"
-        data = json.loads(self.session.complete(prompt(self.style), user, VERSIONS, self.seed).text)
+        data = json.loads(self.models.chat.complete(prompt(self.style), user, VERSIONS, self.seed).text)
         return [" ".join(str(v).split()) for v in data["versions"]]
 
     def repair(self, text: str, decision: Decision, evidence: dict[str, str], citations: list[str]) -> str:
         problems = "\n".join(f"- \"{c.text}\": {c.explanation}" for c in decision.claims if c.verdict != SUPPORTED)
         user = f"{show_sources(evidence, citations)}\n\nLINE\n{text}\n\nPROBLEMS\n{problems}"
-        return " ".join(str(json.loads(self.session.complete(prompt("repair-v1"), user, LINE, self.seed).text)["line"]).split())
+        return " ".join(str(json.loads(self.models.chat.complete(prompt("repair-v1"), user, LINE, self.seed).text)["line"]).split())
 
     def run(self, line: str, evidence: dict[str, str], citations: list[str] | None = None) -> Rewrite:
         cited = citations or [s for s in evidence if s not in read(evidence, list(evidence)).job_ads]

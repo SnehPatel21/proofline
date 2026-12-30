@@ -1,9 +1,8 @@
 """The steps between a question and a sentence. Expected values here were read off the fixture by hand."""
-import json
 
 import pytest
 
-from fakes import broken, session
+from fakes import agrees, broken, models, reader, session
 from proofline.domains.keel_agent import (
     MockPlant,
     Plan,
@@ -16,7 +15,9 @@ from proofline.domains.keel_agent import (
     sentence_is_true,
     true_answer,
 )
+from proofline.engine import verify
 from proofline.keel_eval import evaluate, load
+from proofline.model import SUPPORTED
 
 V2 = load("tool-selection-v2.json")
 MOCK = load("mock-plant.json")
@@ -53,9 +54,30 @@ def test_unsettled_requests_become_questions(question, slot):
     assert plan.call is None and slot in plan.ask and plan.why[slot]
 
 
-def test_value_only_the_model_offered_is_marked():
-    plan = bind("Any breaches on BLR-01 yesterday?", FACTS, {"tool": "list_threshold_breaches", "args": {"asset_code": "BLR-01", "breach_level": "CRITICAL"}})
-    assert plan.unverified == ["breach_level"]
+def test_a_filter_nobody_asked_for_is_dropped_and_a_bucket_size_is_marked():
+    """An extra filter hides rows in silence. A bucket size has to be something, so the model's choice stays and is marked."""
+    plan = bind("Any breaches on BLR-01 yesterday?", FACTS, {"tool": "list_out_of_range", "args": {"asset_code": "BLR-01", "breach_level": "SPEC", "limit": 1}})
+    assert set(plan.call["args"]) == {"asset_code", "from", "to"} and {c["slot"] for c in plan.changes if c["bound"] is None} == {"breach_level", "limit"}
+    plan = bind("Steam temperature trend for BLR-01 yesterday.", FACTS, trend(asset_code="BLR-01", granularity="day"))
+    assert plan.call["args"]["granularity"] == "day" and plan.unverified == ["granularity"]
+
+
+@pytest.mark.parametrize(("question", "call"), [
+    ("Lower drum level on BLR-01 right now?", True), ("Set point for steam pressure on BLR-01 right now?", True), ("Lower the drum level on BLR-01.", False),
+    ("Could you lower the drum level on BLR-01?", False), ("Latest drum level on BLR-01, and email it to the shift lead.", False),
+])
+def test_a_request_to_change_something_goes_to_a_person(question, call):
+    assert (bind(question, FACTS, None).call is not None) is call
+
+
+def test_the_binder_and_the_checker_read_a_request_the_same_way():
+    """Whatever the binder settles, the checker accepts. Every other call in the fixture it refuses."""
+    calls = [c for c in V2["cases"] if "args" in c]
+    for asked in V2["cases"]:
+        for case in calls:
+            decision = verify({"domain": "keel", "evidence": {"e1": asked["question"], "e2": FACTS.text}, "citations": ["e1", "e2"], "proposal": {"tool": case["tool"], "args": case["args"]}})
+            same = "args" in asked and (asked["tool"], asked["args"]) == (case["tool"], case["args"])
+            assert (decision.verdict == SUPPORTED) is same, (asked["question"], case["tool"], case["args"])
 
 
 def test_binder_alone_solves_the_fixture_it_was_developed_on():
@@ -127,6 +149,8 @@ def test_evidence_text_names_missing_and_replaced_readings():
     ("The highest was 408 degC on BLR-02.", 408, "degC", True), ("The highest was 455 degC on BLR-02.", 408, "degC", False),
     ("BLR-01 is at 9.2 bar.", 9.2, "bar", True), ("BLR-01 is at 920 kPa.", 9.2, "bar", True), ("BLR-01 is at 9.2 mm.", 9.2, "bar", False),
     ("There is no usable drum level for BLR-01.", None, "mm", True), ("Drum level on BLR-01 is 0 mm.", None, "mm", False),
+    ("Neither of the 2 readings can be used.", None, "mm", True), ("The average was 398 degC.", 398.125, "degC", True), ("The average was 398.4 degC.", 398.125, "degC", False),
+    ("It averaged 408 degC and peaked at 999 degC.", 408, "degC", False), ("The highest was 408 degC. The 455 degC reading was amended.", 408, "degC", True),
 ])
 def test_truth_of_a_sentence(sentence, truth, unit, good):
     assert sentence_is_true(sentence, truth, unit) is good
@@ -153,14 +177,12 @@ def test_false_sentences_are_counted_against_the_checker():
     def answer(system, user, schema):
         if "TOOL RESULT" in user:
             return "The value is 455 degC."
-        if schema:
-            return json.dumps({"items": {}})
         return {"calls": [], "text": "?"}
-    result = evaluate_scripted(answer)
+    result = evaluate_scripted(answer)   # and a grounding model that approves whatever it is shown
     summary = result["answer_summary"]
     assert summary["false_sentences"] == summary["sentences"] == 12
     assert summary["false_caught"]["count"] == 12
 
 
 def evaluate_scripted(answer):
-    return evaluate(session(answer), trials=1, progress=False)
+    return evaluate(models(answer, reader(agrees)), trials=1, progress=False)

@@ -14,7 +14,7 @@ LABELS = (SUPPORTED, CONTRADICTED, INSUFFICIENT)
 
 def source_version(text: str) -> str:
     """Short content hash. A quote taken from an older text stops matching."""
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()[:12]   # pasted text can hold half an emoji
 
 
 @dataclass(frozen=True)
@@ -62,6 +62,7 @@ class Claim:
     start: int = -1
     end: int = -1
     decided_by: str = "rules"
+    firm: bool = True   # False marks a doubt: something a check could not find, which a reading model may clear
 
 
 @dataclass
@@ -72,6 +73,7 @@ class Decision:
     question: str | None = None
     suggested_rewrite: str | None = None
     warnings: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)   # arithmetic worked out from the cited sources
     error: str | None = None
 
     def to_dict(self) -> dict[str, Any]:

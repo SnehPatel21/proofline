@@ -1,19 +1,22 @@
 """Keel's tool catalog and argument validator.
 
 The catalog is exported from Keel's own C# source at a pinned revision (tools/keel-fixture). The validator is
-a port, held to the original by tests/test_keel_conformance.py, which replays verdicts recorded from .NET.
+a port, held to the original by tests/test_keel_conformance.py, which replays verdicts recorded from .NET. It never
+accepts what Keel refuses. It is stricter in one way: spellings such as "10 March 2026", which .NET also reads, are refused.
 """
 from __future__ import annotations
 
 import json
 import re
-import uuid
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import cache
 from importlib.resources import files
 from typing import Any
 
+MOMENT = re.compile(r"\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:[Zz]|[+-]\d\d:\d\d)?)?")
+DAY = re.compile(r"\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d)?")
+IDENTIFIER = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}|[0-9a-f]{32}", re.I)
 KEEL_REVISION = "98592e1d5561cae4c4d1e3d0e6770b8fc5b87687"
 FORBIDDEN = {"tenant_id", "tenantid", "tenant", "user_id", "actor_id", "role", "sql", "query", "limit_bypass", "row_cap"}
 
@@ -32,20 +35,22 @@ class Validation:
 
 
 def parse_time(raw: Any) -> datetime | None:
-    if not isinstance(raw, str):
+    """An ISO 8601 time, or None. Python alone would also take "20260310" and an offset of 15 hours."""
+    if not isinstance(raw, str) or not MOMENT.fullmatch(raw):
         return None
     try:
-        return datetime.fromisoformat(raw.strip().replace("Z", "+00:00").replace("z", "+00:00"))
-    except ValueError:
+        moment = datetime.fromisoformat(raw.replace("Z", "+00:00").replace("z", "+00:00"))
+    except (ValueError, OverflowError):
         return None
+    return moment if abs(moment.utcoffset() or timedelta(0)) <= timedelta(hours=14) else None
 
 
-def _check_value(spec: dict[str, Any], value: Any, required: bool) -> str | None:
+def bad_value(spec: dict[str, Any], value: Any, required: bool) -> str | None:
     if value is None:
         return "is required and cannot be null" if required else None
     kind, fmt = spec["type"], spec.get("format")
     if kind == "integer":
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or value != int(value):
+        if isinstance(value, bool) or not isinstance(value, int):     # Keel refuses 5.0 as well
             return "must be an integer"
         if "minimum" in spec and value < spec["minimum"]:
             return f"must be at least {spec['minimum']}"
@@ -61,9 +66,7 @@ def _check_value(spec: dict[str, Any], value: Any, required: bool) -> str | None
     if "enum" in spec:
         return None if value in spec["enum"] else "must be one of " + ", ".join(spec["enum"])
     if fmt == "uuid":
-        try:
-            uuid.UUID(value)
-        except ValueError:
+        if not IDENTIFIER.fullmatch(value):
             return "must be a UUID"
     elif fmt == "date-time":
         if parse_time(value) is None:
@@ -73,17 +76,16 @@ def _check_value(spec: dict[str, Any], value: Any, required: bool) -> str | None
     elif fmt == "date":
         # Keel accepts a timestamp without an offset here and drops its time of day (DateOnly.TryParse).
         # Mirrored so the port stays faithful. See DECISIONS.md.
-        moment = parse_time(value)
-        if moment is None or moment.tzinfo is not None:
+        if not DAY.fullmatch(value) or parse_time(value) is None:
             return "must be a date, YYYY-MM-DD"
-    elif len(value) > 512:
+    elif len(value.encode("utf-16-le", "surrogatepass")) > 2 * 512:     # .NET counts UTF-16 units
         return "is longer than 512 characters"
     return None
 
 
 def validate(tool: str, args: Any) -> Validation:
     """Same order and same deny codes as Keel.Ai.ToolValidator."""
-    entry = catalog().get(tool)
+    entry = catalog().get(tool) if isinstance(tool, str) else None
     if entry is None:
         return Validation(False, "UNKNOWN_TOOL", f"There is no tool named '{tool}'.")
     if not isinstance(args, dict):
@@ -99,7 +101,7 @@ def validate(tool: str, args: Any) -> Validation:
         if name not in args:
             return Validation(False, "MISSING_ARGUMENT", f"'{tool}' requires '{name}'.")
     for name, value in args.items():
-        if problem := _check_value(specs[name], value, name in required):
+        if problem := bad_value(specs[name], value, name in required):
             return Validation(False, "BAD_ARGUMENT_TYPE", f"'{name}' {problem}.")
     start, end = parse_time(args.get("from")), parse_time(args.get("to"))
     if start and end and end <= start:
@@ -123,8 +125,8 @@ def requested_assets(question: str) -> list[str]:
     ids = [(m.start(), m.group().upper()) for m in ASSET.finditer(question)]
     withdrawn = {m["id"].upper() for m in WITHDRAWN.finditer(question)}
     if meant := list(MEANT.finditer(question)):
-        last = meant[-1]
-        withdrawn |= {name for at, name in ids if at < last.start("id")} - {last["id"].upper()}
+        last, later = meant[-1], {m["id"].upper() for m in WITHDRAWN.finditer(question, meant[-1].end())}
+        withdrawn = {name for at, name in ids if at < last.start("id")} - {last["id"].upper()} | later     # the last word counts
     return list(dict.fromkeys(name for _, name in ids if name not in withdrawn))
 
 

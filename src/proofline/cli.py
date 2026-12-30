@@ -1,4 +1,4 @@
-"""proofline check | run | diff | keel | rewrite | serve"""
+"""proofline check | run | diff | keel | rewrite | break | report | gate | review | serve"""
 from __future__ import annotations
 
 import argparse
@@ -7,9 +7,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from .approaches import APPROACHES, SemanticJudge
+from .approaches import APPROACHES, uses_model
 from .engine import verify
-from .llm import Session, make_provider
+from .grounding import GroundingJudge
+from .llm import CHAT_MODEL, GROUNDING_MODEL, Models
 from .runner import SPLITS
 from .stats import compare
 
@@ -23,10 +24,14 @@ def show_rate(cell: dict[str, Any]) -> str:
 
 def print_score(result: dict[str, Any]) -> None:
     s = result["score"]
-    print(f"\n{result['run_id']}: {result['label']}" + (f" [{result['model']}]" if result["model"] else ""))
+    print(f"\n{result['run_id']}: {result['label']}" + (f" [{', '.join(result['models'])}]" if result["models"] else ""))
     for key, name in [("correct", "Correct verdicts"), ("false_approvals", "False approvals"), ("supported_retained", "Supported kept"),
                       ("pairs_correct", "Pairs fully correct"), ("invalid_responses", "Invalid responses")]:
         print(f"  {name:20} {show_rate(s[key])}")
+
+
+def load_models(args: argparse.Namespace) -> Models:
+    return Models.load(args.model, args.grounding_model, args.base_url, args.max_calls, not args.fresh)
 
 
 def cmd_run(args: argparse.Namespace) -> int:
@@ -44,10 +49,11 @@ def cmd_run(args: argparse.Namespace) -> int:
         except LockedSplit as problem:
             print(problem, file=sys.stderr)
             return 2
-    session = Session(make_provider(args.model, args.base_url), max_calls=args.max_calls, replay=not args.fresh)
+    models, unanswered = load_models(args), 0
     for name in names:
-        for trial in range(1, (1 if name in ("A", "C-no-judge") else args.trials) + 1):
-            result = run(name, args.split, session, trial)
+        for trial in range(1, (args.trials if uses_model(name) else 1) + 1):
+            result = run(name, args.split, models, trial)
+            unanswered += result["score"]["invalid_responses"]["count"]
             print_score(result)
             if args.out:
                 print("  saved", save(result, Path(args.out)))
@@ -56,8 +62,15 @@ def cmd_run(args: argparse.Namespace) -> int:
                     row = result["rows"][answer["id"]]
                     if row["verdict"] != answer["verdict"] or row.get("error"):
                         print(f"    {answer['id']} {answer['family']}: expected {answer['verdict']}, got {row.get('error') or row['verdict']}")
-    print(f"\nModel calls made: {session.calls} of {args.max_calls} allowed")
-    return 0
+    print(f"\nModel calls made: {models.chat.budget.used} of {args.max_calls} allowed")
+    return finish(unanswered)
+
+
+def finish(unanswered: int) -> int:
+    """A run with unanswered questions must not look like a finished one to a script."""
+    if unanswered:
+        print(f"{unanswered} question{'s' if unanswered > 1 else ''} got no usable answer from a model. They count as failures.", file=sys.stderr)
+    return 1 if unanswered else 0
 
 
 def cmd_diff(args: argparse.Namespace) -> int:
@@ -78,8 +91,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
 
 def cmd_keel(args: argparse.Namespace) -> int:
     from .keel_eval import evaluate
-    session = Session(make_provider(args.model, args.base_url), max_calls=args.max_calls, replay=not args.fresh)
-    result = evaluate(session, args.trials)
+    result = evaluate(load_models(args), args.trials)
     for name, title in (("model", "Model alone"), ("bound", "Model with Proofline binding")):
         print(f"\n{title}, {result['cases']} cases, trial 1")
         for key, cell in result["v2"][name].items():
@@ -90,18 +102,69 @@ def cmd_keel(args: argparse.Namespace) -> int:
     s = result["answer_summary"]
     print(f"\nSentences about results: {s['false_sentences']} of {s['sentences']} were false. Caught {show_rate(s['false_caught'])}. True ones kept {show_rate(s['true_kept'])}")
     write_json(args.out, result)
-    return 0
+    return finish(result["unanswered"])
 
 
 def cmd_rewrite(args: argparse.Namespace) -> int:
     from .rewrite_eval import evaluate
-    result = evaluate(Session(make_provider(args.model, args.base_url), max_calls=args.max_calls, replay=not args.fresh), args.seed)
+    result = evaluate(load_models(args), args.seed)
     for style, s in result["summary"].items():
         print(f"\n{style}: {s['versions']} versions of {result['lines']} lines, {s['errors']} errors")
         for key in ("passed_first_check", "repaired", "asked", "changed_the_line"):
             print(f"  {key.replace('_', ' '):24} {show_rate(s[key])}")
         print(f"  verified details added   {s['verified_details_added']}")
     write_json(args.out, result)
+    return finish(sum(s["errors"] for s in result["summary"].values()))
+
+
+def cmd_break(args: argparse.Namespace) -> int:
+    from .break_eval import evaluate
+    result = evaluate(load_models(args))
+    print(f"\n{result['attempts'] - len(result['wrong']) - len(result['failed'])} of {result['attempts']} right")
+    write_json(args.out, result)
+    return finish(len(result["failed"]))
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    from .report import files
+    stale = [path for path, body in files().items() if not path.exists() or path.read_text("utf-8") != body]
+    if args.check:
+        print("\n".join(f"{path.name} does not match the run files. Run `proofline report`." for path in stale) or "The report and the README match the run files.")
+        return 1 if stale else 0
+    for path, body in files().items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body, "utf-8", newline="\n")
+        print("wrote", path)
+    return 0
+
+
+def cmd_gate(args: argparse.Namespace) -> int:
+    from .gate import blockers
+    found = blockers()
+    print("\n".join(["The release is blocked.", *(f"  {line}" for line in found)]) if found else "Nothing blocks the release.")
+    return 1 if found else 0
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    from . import review
+    from .runner import ROOT
+    if args.what == "sheets":
+        runs = {split: json.loads(path.read_text("utf-8")) for split in review.CITED_IN if (path := ROOT / f"runs/v0.2/{split}-C-t1.json").exists()}
+        filled = [name for name in review.COLUMNS if any(cell.strip() for row in review.read(name) for cell in row[-3 if name == "rewrites" else -2:])]
+        if filled and not args.force:
+            print(f"Somebody has already filled in {', '.join(filled)}. Score it first, or pass --force to start again.", file=sys.stderr)
+            return 2
+        rewrites = json.loads((ROOT / "runs/rewrite.json").read_text("utf-8"))
+        for name, rows in (("labels", review.label_rows()), ("citations", review.citation_rows(runs)), ("rewrites", review.rewrite_rows(rewrites))):
+            print(f"wrote {review.write(name, rows)} with {len(rows)} rows")
+        return 0
+    try:
+        result = review.score()
+    except ValueError as problem:
+        print(problem, file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=2))
+    write_json(str(ROOT / "runs/review.json"), result)
     return 0
 
 
@@ -112,16 +175,19 @@ def write_json(target: str | None, result: dict[str, Any]) -> None:
 
 
 def cmd_serve(args: argparse.Namespace) -> int:
+    import logging
+
     import uvicorn
 
     from .api import create_app
-    uvicorn.run(create_app(args.db), host=args.host, port=args.port)
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    uvicorn.run(create_app(args.db), host=args.host, port=args.port, access_log=False)     # the service writes its own line per request
     return 0
 
 
 def cmd_check(args: argparse.Namespace) -> int:
     evidence = {f"e{i}": text for i, text in enumerate(args.evidence, 1)}
-    judge = SemanticJudge(Session(make_provider(args.model, args.base_url)), 1) if args.judge else None
+    judge = GroundingJudge(load_models(args)) if args.judge else None
     decision = verify({"proposal": args.proposal, "evidence": evidence, "citations": args.cite or list(evidence), "domain": args.domain}, judge)
     print(json.dumps(decision.to_dict(), indent=2, ensure_ascii=False))
     return {"supported": 0, "contradicted": 1, "insufficient": 3}[decision.verdict]
@@ -132,15 +198,16 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
 
     def model_flags(p: argparse.ArgumentParser) -> None:
-        p.add_argument("--model", default="qwen3.5:4b")
-        p.add_argument("--base-url", help="OpenAI-compatible endpoint. The key comes from PROOFLINE_API_KEY.")
+        p.add_argument("--model", default=CHAT_MODEL, help="writes, picks tools and answers approach B")
+        p.add_argument("--grounding-model", default=GROUNDING_MODEL, help="decides whether a text follows from its documents")
+        p.add_argument("--base-url", help="OpenAI-compatible endpoint for --model. The key comes from PROOFLINE_API_KEY.")
+        p.add_argument("--max-calls", type=int, default=1000, help="stop before making more model calls than this")
+        p.add_argument("--fresh", action="store_true", help="do not replay stored model replies")
 
     p = commands.add_parser("run", help="score approaches on a benchmark split")
     p.add_argument("--split", choices=SPLITS, default="development")
-    p.add_argument("--approach", default="A,C-no-judge", help=f"comma-separated: {', '.join(APPROACHES)}")
+    p.add_argument("--approach", default="A,C-rules-only", help=f"comma-separated: {', '.join(APPROACHES)}")
     p.add_argument("--trials", type=int, default=1)
-    p.add_argument("--max-calls", type=int, default=1000, help="stop before making more model calls than this")
-    p.add_argument("--fresh", action="store_true", help="do not replay stored model replies")
     p.add_argument("--errors", action="store_true")
     p.add_argument("--out", help="folder for the run files")
     p.add_argument("--open-locked-test", action="store_true")
@@ -155,32 +222,44 @@ def main(argv: list[str] | None = None) -> int:
 
     p = commands.add_parser("keel", help="score tool calls and answers for the Keel adapter")
     p.add_argument("--trials", type=int, default=1)
-    p.add_argument("--max-calls", type=int, default=1000)
-    p.add_argument("--fresh", action="store_true")
     p.add_argument("--out")
     model_flags(p)
     p.set_defaults(run=cmd_keel)
 
     p = commands.add_parser("rewrite", help="compare direct rewriting with the checked pipeline")
     p.add_argument("--seed", type=int, default=1)
-    p.add_argument("--max-calls", type=int, default=400)
-    p.add_argument("--fresh", action="store_true")
     p.add_argument("--out")
     model_flags(p)
     p.set_defaults(run=cmd_rewrite)
 
+    p = commands.add_parser("break", help="run the full system on the starting points of the Break my AI page")
+    p.add_argument("--out")
+    model_flags(p)
+    p.set_defaults(run=cmd_break)
+
+    p = commands.add_parser("report", help="write docs/REPORT.md and the README's results from the run files")
+    p.add_argument("--check", action="store_true", help="only say whether they are up to date")
+    p.set_defaults(run=cmd_report)
+
+    commands.add_parser("gate", help="fail if a published result is out of date or a false claim is newly approved").set_defaults(run=cmd_gate)
+
+    p = commands.add_parser("review", help="blind sheets for the questions only people can answer")
+    p.add_argument("what", choices=("sheets", "score"))
+    p.add_argument("--force", action="store_true", help="overwrite sheets that somebody has filled in")
+    p.set_defaults(run=cmd_review)
+
     p = commands.add_parser("serve", help="start the HTTP interface")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
-    p.add_argument("--db", default="proofline.db")
+    p.add_argument("--db", help="where runs are kept (default: $PROOFLINE_DB or proofline.db)")
     p.set_defaults(run=cmd_serve)
 
     p = commands.add_parser("check", help="verify one sentence")
     p.add_argument("proposal")
     p.add_argument("--evidence", action="append", required=True)
     p.add_argument("--cite", action="append")
-    p.add_argument("--domain", choices=("resume", "keel"), default="resume")
-    p.add_argument("--judge", action="store_true", help="also ask the model")
+    p.add_argument("--domain", choices=("resume", "keel", "general"), default="resume")
+    p.add_argument("--judge", action="store_true", help="let the grounding model read the claim, which is the only way to an approval")
     model_flags(p)
     p.set_defaults(run=cmd_check)
 

@@ -46,7 +46,7 @@ class Report:
 
     @property
     def questions(self) -> list[str]:
-        return [o.question for o in self.outcomes.values() if o.question]
+        return list(dict.fromkeys(o.question for o in self.outcomes.values() if o.question))
 
     def to_dict(self) -> dict[str, Any]:
         return {**asdict(self), "questions": self.questions}

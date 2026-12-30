@@ -2,24 +2,30 @@ import json
 
 import pytest
 
-from proofline import runner
+from fakes import agrees, models, reader
+from proofline import cli, runner
 from proofline.cli import main
 
 
-def test_check_reports_and_exits_by_verdict(capsys):
-    assert main(["check", "Cut load time by 40%.", "--evidence", "Cut load time from 5 seconds to 3 seconds."]) == 0
-    assert json.loads(capsys.readouterr().out)["verdict"] == "supported"
-    assert main(["check", "Cut load time by 60%.", "--evidence", "Cut load time from 5 seconds to 3 seconds."]) == 1
+def test_check_reports_and_exits_by_verdict(capsys, monkeypatch):
+    source = "Cut load time from 5 seconds to 3 seconds."
+    assert main(["check", "Cut load time by 60%.", "--evidence", source]) == 1
+    capsys.readouterr()
+    assert main(["check", "Cut load time by 40%.", "--evidence", source]) == 3   # nothing is approved without a model
+    assert "NO_OBJECTION" in {c["reason_code"] for c in json.loads(capsys.readouterr().out)["claims"]}
+    monkeypatch.setattr(cli, "load_models", lambda args: models(grounding=reader(agrees)))
+    assert main(["check", "Cut load time by 40%.", "--evidence", source, "--judge"]) == 0
 
 
 def test_run_and_diff(tmp_path, capsys):
-    assert main(["run", "--split", "starter", "--approach", "A,C-no-judge", "--out", str(tmp_path)]) == 0
-    old, new = tmp_path / "starter-A-t1.json", tmp_path / "starter-C-no-judge-t1.json"
+    assert main(["run", "--split", "starter", "--approach", "A,C-rules-only", "--out", str(tmp_path)]) == 0
+    old, new = tmp_path / "starter-A-t1.json", tmp_path / "starter-C-rules-only-t1.json"
     capsys.readouterr()
     assert main(["diff", str(old), str(old), "--fail-on-regression"]) == 0
-    # Citation-only approves everything, so the one valid case the rules send to review is a real regression.
-    assert main(["diff", str(old), str(new), "--fail-on-regression"]) == 1
-    assert "fixed: 14\n" in capsys.readouterr().out
+    assert main(["diff", str(old), str(new), "--fail-on-regression"]) == 0
+    printed = capsys.readouterr().out
+    assert "fixed: 14\n" in printed and "regressed: 0\n" in printed
+    assert main(["diff", str(new), str(old), "--fail-on-regression"]) == 1
 
 
 def test_unknown_approach_and_locked_test_are_refused(capsys):

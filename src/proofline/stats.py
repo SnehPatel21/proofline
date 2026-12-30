@@ -38,9 +38,10 @@ def score(answers: list[dict[str, Any]], rows: dict[str, dict[str, Any]]) -> dic
         predicted = row["verdict"] if not row.get("error") else "invalid"
         right = predicted == answer["verdict"]
         confusion[answer["verdict"], predicted] += 1
-        families[answer["family"]].append(right)
+        families[answer["family"]].append(right)      # a pair, except where a split has single lines
         by_kind[answer["phenomenon"]].append(right)
         by_domain[answer["family"].split("/")[0]].append(right)
+    pairs = [f for f in families.values() if len(f) > 1]
     unsafe = [a for a in answers if a["verdict"] != SUPPORTED]
     safe = [a for a in answers if a["verdict"] == SUPPORTED]
     approved = {i for i, r in rows.items() if r["verdict"] == SUPPORTED and not r.get("error")}
@@ -50,7 +51,7 @@ def score(answers: list[dict[str, Any]], rows: dict[str, dict[str, Any]]) -> dic
         "correct": rate(sum(confusion[label, label] for label in LABELS), len(answers)),
         "false_approvals": rate(sum(a["id"] in approved for a in unsafe), len(unsafe)),
         "supported_retained": rate(sum(a["id"] in approved for a in safe), len(safe)),
-        "pairs_correct": rate(sum(all(f) for f in families.values()), len(families)),
+        "pairs_correct": rate(sum(all(f) for f in pairs), len(pairs)),
         "invalid_responses": rate(sum(bool(r.get("error")) for r in rows.values()), len(rows)),
         "sent_to_review": rate(sum(r["verdict"] != SUPPORTED or bool(r.get("error")) for r in rows.values()), len(rows)),
         "confusion": {e: {p: confusion[e, p] for p in (*LABELS, "invalid")} for e in LABELS},

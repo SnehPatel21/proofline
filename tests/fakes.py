@@ -1,11 +1,11 @@
-"""A scripted model. Tests never call a real one."""
+"""Scripted models. Tests never call a real one."""
 from __future__ import annotations
 
 import json
 from collections.abc import Callable
 from typing import Any
 
-from proofline.llm import ModelError, Reply, Session
+from proofline.llm import ModelError, Models, Reply, Session, prompt
 
 
 class Scripted:
@@ -31,3 +31,29 @@ def session(answer, **options) -> Session:
 
 def broken(*_: Any) -> ModelError:
     return ModelError("connection refused")
+
+
+def reply(follows: bool, sentences: str = "", why: str = "Because.", disputed: str = "") -> str:
+    """What Granite Guardian writes, in its own layout."""
+    return (f"Okay I need to check the response.\n\nRelevant_sentences: {sentences}\n\nRationale: {why}\n\nClaim_error_span: {disputed or '[None]'}"
+            f"\n\nSince there is {'no ' if follows else 'a '}risk associated, the score is {'no' if follows else 'yes'}.\n<score> {'no' if follows else 'yes'} </score>")
+
+
+def reader(decide: Callable[[dict[str, str], str], Any], overstated: Callable[[dict[str, str], str], Any] | None = None) -> Callable[..., Any]:
+    """Turns `decide(documents, text)` into a grounding model. Its second question is answered by `overstated`, by default with "no, it does not"."""
+    def answer(system, user, schema):
+        request = json.loads(user)
+        if system == "groundedness":
+            return decide(request["documents"], request["text"])
+        assert system == prompt("overstates-v1").strip()
+        return (overstated or agrees)(request["documents"], request["text"])
+    return answer
+
+
+def agrees(documents: dict[str, str], text: str) -> str:
+    """Approves everything and points at every source sentence."""
+    return reply(True, " ".join(body for name, body in documents.items() if name.startswith("e")))
+
+
+def models(chat: Callable[..., Any] = broken, grounding: Callable[..., Any] = broken, conflict: Callable[[str], bool] | None = None) -> Models:
+    return Models(session(chat), session(grounding), conflict)

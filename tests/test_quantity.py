@@ -68,6 +68,23 @@ def test_a_count_that_looks_like_a_year_is_still_a_count():
     assert qty.extract("since 2023 at the same firm") == []
 
 
+@pytest.mark.parametrize(("text", "months"), [
+    ("Sep 2024 to Jan. 2025", 5), ("5 May 2023 – 28 July 2023", 3), ("March to June 2025", 4),
+    ("Started at the bakery on 3 February 2025 and left on 28 November 2025.", 10),
+])
+def test_periods_are_read_however_they_are_written(text, months):
+    span, = intervals(text)
+    assert span.months == months
+
+
+@pytest.mark.parametrize(("text", "values"), [
+    ("410, 398 and 405 degC", 3), ("-12 degC overnight", 1), ("2.5 million rows", 1), ("two thirds of members", 1),
+])
+def test_lists_signs_multipliers_and_fractions(text, values):
+    assert len(qty.extract(text)) == values
+    assert one("2.5 million rows").value == 2_500_000 and one("-12 degC").value == -12
+
+
 def test_overlapping_jobs_count_once_and_gaps_show():
     jobs = [*intervals("January 2023 to December 2023"), *intervals("July 2023 to December 2023")]
     assert union_months(jobs) == 12

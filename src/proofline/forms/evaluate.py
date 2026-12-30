@@ -6,11 +6,10 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from ..runner import ROOT, git
+from ..runner import ROOT, provenance
 from ..stats import rate
 from .assistant import complete, naive_fill
 from .profile import Profile
@@ -91,7 +90,7 @@ def evaluate(browsers: list[str], replay: Path | None = None, traces: Path | Non
             browser.close()
     assisted = [r["score"] for r in results if r["approach"] == "assistant"]
     return {
-        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "commit": git("rev-parse", "HEAD"), "browsers": browsers,
+        **provenance("forms/evaluate"), "browsers": browsers,
         "summary": {
             "answerable_correct": rate(sum(s["correct"] for s in assisted), sum(s["answerable"] for s in assisted)),
             "unknown_left_for_person": rate(sum(s["abstained"] for s in assisted), sum(s["unknown"] for s in assisted)),

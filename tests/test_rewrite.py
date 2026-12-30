@@ -1,8 +1,10 @@
 import json
 
-from fakes import broken, session
+from fakes import agrees, broken, models, reader, reply
+from proofline.additions import additions
 from proofline.engine import verify
-from proofline.rewrite import ACCEPT, ASK, REPAIRED, Rewriter, additions, show_sources, specifics_gained
+from proofline.grounding import GroundingJudge
+from proofline.rewrite import ACCEPT, ASK, REPAIRED, Rewriter, show_sources, specifics_gained
 from proofline.rewrite_eval import evaluate, shown
 
 EVIDENCE = {
@@ -14,39 +16,36 @@ TRUE = "Built a stock counter in Python that tracks 120 items for 6 students."
 FALSE = "Led a team that built a stock counter in Python with Kubernetes."
 
 
-def model(versions, fixed=TRUE):
-    def answer(system, user, schema):
-        keys = schema["properties"]
-        if "versions" in keys:
-            return {"versions": versions}
-        if "line" in keys:
-            return {"line": fixed}
-        items = keys["items"]["properties"]
-        return {"items": {k: {"quote": "Built a stock counter in Python", "reasoning": "Said.", "relation": "same"} for k in items}}
-    return answer
+def writer(versions, fixed=TRUE):
+    return lambda system, user, schema: {"versions": versions} if "versions" in schema["properties"] else {"line": fixed}
 
 
-def run(answer, line=LINE):
-    return Rewriter(session(answer)).run(line, EVIDENCE)
+@reader
+def strict(documents, text):
+    return reply(False, "", "No team is named.", "Led a team") if "Led a team" in text or "led a team" in text else agrees(documents, text)
+
+
+def run(chat, line=LINE):
+    return Rewriter(models(chat, strict)).run(line, EVIDENCE)
 
 
 def test_true_version_is_accepted_and_every_addition_has_a_source():
-    version = run(model([TRUE, TRUE])).versions[0]
+    version = run(writer([TRUE, TRUE])).versions[0]
     assert version.status == ACCEPT and version.details >= 3
     assert version.additions and all(a.quote and a.quote.source == "e1" for a in version.additions)
 
 
 def test_false_version_is_repaired_then_checked_again():
-    version = run(model([FALSE, TRUE])).versions[0]
+    version = run(writer([FALSE, TRUE])).versions[0]
     assert version.status == REPAIRED and version.first_attempt == FALSE and version.text == TRUE
     assert any("Kubernetes" in p["text"] for p in version.problems)
 
 
 def test_failed_repair_ends_in_a_question_and_one_attempt():
-    provider = session(model([FALSE, FALSE], fixed=FALSE))
-    result = Rewriter(provider).run(LINE, EVIDENCE)
+    both = models(writer([FALSE, FALSE], fixed=FALSE), strict)
+    result = Rewriter(both).run(LINE, EVIDENCE)
     assert [v.status for v in result.versions] == [ASK, ASK] and result.versions[0].question
-    assert sum("PROBLEMS" in u for u in provider.provider.asked) == 2
+    assert sum("PROBLEMS" in u for u in both.chat.provider.asked) == 2
 
 
 def test_the_original_survives_a_dead_model():
@@ -68,18 +67,18 @@ def test_additions_point_at_nothing_when_no_source_mentions_them():
 
 def test_copying_the_line_or_inventing_details_earns_nothing():
     def decide(text):
-        return verify({"proposal": text, "evidence": EVIDENCE, "citations": ["e1"], "domain": "resume"})
+        return verify({"proposal": text, "evidence": EVIDENCE, "citations": ["e1"], "domain": "resume"}, GroundingJudge(models(grounding=strict)))
     assert specifics_gained(LINE, LINE, decide(LINE)) == 0
     lie = "Built a stock counter in Python that tracks 900 items."
     assert specifics_gained(LINE, lie, decide(lie)) == 0
 
 
 def test_direct_style_is_judged_on_what_it_would_show():
-    result = evaluate(session(model([TRUE, FALSE], fixed=TRUE)), progress=False)
+    result = evaluate(models(writer([TRUE, FALSE], fixed=TRUE), strict), progress=False)
     direct = result["rows"]["direct"][0]
     assert shown("direct", direct["versions"][1], direct["original"]) == FALSE
     assert result["usefulness"] is None and result["summary"]["direct"]["versions"] == 24
 
 
 def test_result_is_plain_json():
-    json.dumps(run(model([TRUE, FALSE])).to_dict())
+    json.dumps(run(writer([TRUE, FALSE])).to_dict())

@@ -1,239 +1,96 @@
 """Typed checks for résumé claims.
 
-Each check looks at one kind of distortion and stays silent when it has nothing to say. Silence is not
-approval: whatever the checks leave unexamined goes to the semantic judge, or to review if there is none.
+Numbers, units and dates are settled in `amounts`, which may refute a line. The checks in this file match wording, and
+wording is where they go wrong: written by one person about software projects, they once refuted 27 of 48 true lines from
+nursing, catering, driving and farming. So here a check only raises a doubt. It says what looks off and which question
+would settle it, and the reader decides.
 """
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable
+from collections import Counter
+from collections.abc import Iterable
 
 from .. import quantity as qty
-from ..dates import gap_months, intervals, starts, union_months
 from ..evidence import Record
-from ..model import CONTRADICTED, INSUFFICIENT, SUPPORTED, Claim, Quote
-from ..text import STOP, clause_around, concept, content, sentences, stem, tokens
+from ..model import CONTRADICTED, INSUFFICIENT, Claim, Quote
+from ..text import STOP, clause_around, concept, content, sentence_at, sentences, stem, tokens
+from . import amounts
+from .amounts import figures, finding, passage, quote_at, topic
+
+Span = tuple[int, int]
+Place = tuple[str, int, int]   # a source and a sentence in it
 
 
-def quote_sentence(record: Record, source: str, at: int) -> list[Quote]:
-    for start, end in sentences(record.evidence[source]):
-        if start <= at < end:
-            return [Quote.take(record.evidence, source, start, end)]
-    return []
+def doubt(line: str, span: Span, verdict: str, code: str, why: str, quotes: Iterable[Quote] = ()) -> Claim:
+    return finding(line, span, verdict, code, why, quotes, firm=False)
 
 
-def search(record: Record, pattern: re.Pattern[str], docs: dict[str, str] | None = None) -> list[Quote]:
-    hits = []
-    for source, body in (record.trusted if docs is None else docs).items():
-        if match := pattern.search(body):
-            hits += quote_sentence(record, source, match.start())
-    return hits
+def places(docs: dict[str, str]) -> list[Place]:
+    return [(source, a, b) for source, body in docs.items() for a, b in sentences(body)]
 
 
-def claim(proposal: str, start: int, end: int, verdict: str, code: str, why: str, quotes: Iterable[Quote] = ()) -> Claim:
-    return Claim(proposal[start:end], verdict, code, why, list(quotes), start, end)
+def matching(record: Record, pattern: re.Pattern[str] | str, docs: dict[str, str] | None = None) -> list[Place]:
+    docs, look = record.trusted if docs is None else docs, re.compile(pattern, re.I) if isinstance(pattern, str) else pattern
+    return [(s, a, b) for s, a, b in places(docs) if look.search(docs[s][a:b])]
 
 
-# --- numbers -----------------------------------------------------------------------------------------------
-
-DOWN = re.compile(r"\b(?:reduc|cut|lower|decreas|drop|fell|fall|shrank|sav|declin|loss|lost)\w*", re.I)
-UP = re.compile(r"\b(?:increas|improv|rais|rose|grew|grow|gain|boost|higher)\w*", re.I)
-GOOD = re.compile(r"\bimprov\w*", re.I)
-CHANGE = re.compile(f"{DOWN.pattern}|{UP.pattern}|\\b(?:faster|quicker|slower)\\b", re.I)
-COMPARED = re.compile(r"\bat\s+(\d[\d,]*)\s+([a-z]+ per [a-z]+|\w+)", re.I)
-
-
-def _all(record: Record, docs: dict[str, str]) -> tuple[list[qty.Quantity], list[qty.Change]]:
-    quantities, moves = [], []
-    for source, body in docs.items():
-        direct = qty.extract(body, source)
-        quantities += direct + qty.derived(direct, body, source)
-        moves += qty.changes(body, source)
-        spans = intervals(body, source)
-        quantities += [qty.Quantity(s.months, "calendar", start=s.start, end=s.end, source=source, sentence=body,
-                                    derivation="months counted inclusively") for s in spans]
-    dated = [s for source, body in docs.items() for s in intervals(body, source)]
-    if len(dated) > 1:
-        quantities.append(qty.Quantity(union_months(dated), "calendar", start=dated[0].start, end=dated[0].end, source=dated[0].source,
-                                       sentence=docs[dated[0].source], derivation="distinct months across the dated roles"))
-    return quantities, moves
+def closest(line: str, record: Record, docs: dict[str, str] | None = None) -> list[Place]:
+    """The sentences that share most of the line's own words. Only these may say anything about it."""
+    docs, wanted = record.trusted if docs is None else docs, topic(line) - STAGE_WORDS
+    ranked = [(len(topic(docs[s][a:b]) & wanted), (s, a, b)) for s, a, b in places(docs)]
+    best = max((score for score, _ in ranked), default=0)
+    return [place for score, place in ranked if score == best and best]
 
 
-def check_changes(proposal: str, record: Record) -> list[Claim]:
-    """Percentages, percentage points, multiples. The base is always the earlier value."""
-    out = []
-    _, moves = _all(record, record.cited)
-    claimed = [q for q in qty.extract(proposal) if q.dimension in ("percent", "points", "times")]
-    for match in re.finditer(r"\b(doubled|tripled|halved)\b", proposal, re.I):
-        value = {"doubled": 2, "tripled": 3, "halved": 0.5}[match[1].lower()]
-        claimed.append(qty.Quantity(value, "multiple", start=match.start(), end=match.end(), text=match.group()))
-    for q in claimed:
-        clause = clause_around(proposal, q.start, q.end)
-        near = proposal[max(0, q.start - 60):q.end + 30]
-        if q.dimension == "times" and not re.match(r"\s+(?:faster|quicker|as fast|higher|more|slower)", proposal[q.end:], re.I):
-            continue
-        if q.dimension == "percent" and not CHANGE.search(near):
-            continue
-        if not moves:
-            loads = {m.group(2).lower(): m.group(1) for b in record.cited.values() for m in COMPARED.finditer(b)}
-            already = [e for e in _all(record, record.cited)[0] if e.dimension == q.dimension and qty.close(e.value, q.value)]
-            if already:
-                continue
-            why = ("The two measurements were taken under different conditions." if loads else
-                   "The cited source gives no before-and-after pair to calculate this change from.")
-            out.append(claim(proposal, *clause, INSUFFICIENT, "CHANGE_NOT_ESTABLISHED", why))
-            continue
-        best = None
-        for move in moves:
-            ratio = move.before.value / move.after.value if move.after.value else float("inf")
-            if q.dimension == "points":
-                actual, ok = f"{move.points:+g} percentage points", qty.close(abs(move.points), q.value)
-            elif q.dimension == "times":
-                factor = ratio if move.before.dimension == "time" else 1 / ratio
-                actual, ok = f"a factor of {factor:g}", qty.close(factor, q.value, 0.03)
-            elif q.dimension == "multiple":
-                actual, ok = f"a factor of {1 / ratio:g}", qty.close(1 / ratio, q.value, 0.03)
-            else:
-                actual, ok = f"{move.relative:+.3g}%", abs(abs(move.relative) - q.value) <= 0.6
-            wrong_way = False
-            if q.dimension in ("percent", "points"):
-                faster = GOOD.search(near) and move.before.dimension == "time"
-                wrong_way = bool((move.relative > 0 and DOWN.search(near) and not UP.search(near))
-                                 or (move.relative < 0 and UP.search(near) and not DOWN.search(near) and not faster))
-            quote = [Quote.take(record.evidence, move.source, move.start, move.end)]
-            sums = f"{move.before.shown} to {move.after.shown} is {actual}."
-            if ok and not wrong_way:
-                best = claim(proposal, *clause, SUPPORTED, "CALCULATION_AGREES", sums, quote)
-                break
-            code = "DIRECTION_REVERSED" if wrong_way else (
-                "POINTS_VS_PERCENT" if q.dimension == "percent" and qty.close(abs(move.points), q.value) else "WRONG_BASE_OR_VALUE")
-            best = best or claim(proposal, *clause, CONTRADICTED, code, sums, quote)
-        out.append(best)
-    return out
+def cite(record: Record, found: Iterable[Place]) -> list[Quote]:
+    return [Quote.take(record.evidence, *place) for place in found]
 
 
-CLASS = {
-    "full-time": r"\bfull[- ]time\b|\bsalaried\b|\bpaid\b|\bemployed\b",
-    "part-time": r"\bpart[- ]time\b",
-    "internship": r"\bintern(?:ship|ing|s|ed)?\b",
-    "freelance": r"\bfreelanc\w*|\bcontractor\b",
-    "volunteer": r"\bvolunt\w*",
-}
-EXCLUDES = {("full-time", "part-time"), ("full-time", "volunteer"), ("full-time", "internship")}
-
-
-def _classes(text: str) -> set[str]:
-    return {name for name, pattern in CLASS.items() if re.search(pattern, text, re.I)}
-
-
-def check_quantities(proposal: str, record: Record) -> list[Claim]:
-    out = []
-    cited, _ = _all(record, record.cited)
-    everything, _ = _all(record, record.trusted)
-    for q in qty.extract(proposal):
-        if q.dimension in ("points", "times") or (q.dimension == "percent" and CHANGE.search(proposal[max(0, q.start - 60):q.end + 30])):
-            continue
-        clause = clause_around(proposal, q.start, q.end)
-        around = proposal[clause[0]:clause[1]]
-        kind = _classes(around)
-        same = [e for e in cited if e.dimension == q.dimension and (not q.rate or not e.rate or q.rate == e.rate)]
-        if q.dimension == "calendar" and kind:
-            same = [e for e in same if _classes(e.sentence) & kind] or same
-        named = [e for e in same if q.dimension != "count" or e.noun == "*" or qty.same_noun(q, e)]
-        exact = [e for e in named if qty.satisfies(q, e)]
-        direct_noun = [e for e in same if q.dimension == "count" and e.noun != "*" and qty.same_noun(q, e)]
-
-        if q.dimension == "calendar" and exact and kind:
-            other = [e for e in exact if _classes(e.sentence) and not _classes(e.sentence) & kind]
-            if other and len(other) == len(exact):
-                recorded = _classes(other[0].sentence)
-                clash = any((a, b) in EXCLUDES for a in kind for b in recorded)
-                out.append(claim(proposal, *clause, CONTRADICTED if clash else INSUFFICIENT, "EMPLOYMENT_CLASS_CHANGED",
-                                 f"The record describes this period as {' and '.join(sorted(recorded))}.",
-                                 quote_sentence(record, other[0].source, other[0].start)))
-                continue
-        if q.dimension == "count" and (label := _label_moved(q, same, record)):
-            matched, owner, word = label
-            out.append(claim(proposal, *clause, CONTRADICTED, "COUNTED_UNIT_CHANGED",
-                             f"{matched.shown} is not the '{word}' figure. The record gives {owner.shown} for that.",
-                             quote_sentence(record, owner.source, owner.start)))
-            continue
-        # A true count of the noun outranks a coincidental product: 45 runs do not make 45 scenarios.
-        shares = [e for e in direct_noun if qty.per_unit(e, record.trusted[e.source])]
-        if direct_noun and not any(qty.satisfies(q, e) for e in direct_noun) and not (shares and exact):
-            wrong = direct_noun[0]
-            twin = [e for e in cited if e.dimension == "count" and qty.close(e.value, q.value)]
-            changed = f" {q.value:g} belongs to {twin[0].derivation or twin[0].sentence!r}." if twin else ""
-            out.append(claim(proposal, *clause, CONTRADICTED, "COUNTED_UNIT_CHANGED" if twin else "COUNT_MISMATCH",
-                             f"The record gives {wrong.shown} for this noun, not {q.shown}.{changed}",
-                             quote_sentence(record, wrong.source, wrong.start)))
-            continue
-        if q.dimension == "percent" and exact and (changed := _metric_changed(proposal, q, exact, same, record)):
-            out.append(claim(proposal, *clause, *changed))
-            continue
-        if exact and (better := _better_source(proposal, q, record)):
-            out.append(claim(proposal, *clause, CONTRADICTED, "BELONGS_TO_ANOTHER_ITEM",
-                             f"{q.shown} describes something else. For this item {better.source} gives {better.shown}.",
-                             quote_sentence(record, better.source, better.start)))
-            continue
-        if exact:
-            hit = min(exact, key=lambda e: bool(e.derivation))
-            how = f"{hit.derivation} = {hit.value:g}." if hit.derivation else f"The source states {hit.shown}."
-            out.append(claim(proposal, *clause, SUPPORTED, "QUANTITY_AGREES", how, quote_sentence(record, hit.source, hit.start)))
-            continue
-        if q.dimension == "count":
-            relabelled = [e for e in cited if e.dimension == "count" and qty.satisfies(q, e) and e.noun != "*"]
-            if relabelled:
-                continue  # same number, unfamiliar noun: a question of meaning, left to the judge
-        elsewhere = [e for e in everything if e.source not in record.citations and e.dimension == q.dimension
-                     and qty.satisfies(q, e) and (q.dimension != "count" or qty.same_noun(q, e))]
-        if elsewhere:
-            out.append(claim(proposal, *clause, INSUFFICIENT, "CITATION_DOES_NOT_COVER",
-                             f"{elsewhere[0].source} states this, but it is not cited.",
-                             quote_sentence(record, elsewhere[0].source, elsewhere[0].start)))
-            continue
-        if q.dimension == "count":
-            verdict, code, why = INSUFFICIENT, "UNSUPPORTED_QUANTITY", f"No cited source gives {q.shown} of these."
-        elif q.dimension in qty.MONEY and any(e.dimension in qty.MONEY and qty.close(e.value, q.value) for e in cited):
-            verdict, code, why = CONTRADICTED, "UNIT_CHANGED", "The amount matches but the currency does not."
-        elif q.dimension in qty.MONEY and any(e.dimension == q.dimension and qty.close(e.value, q.value) and e.rate != q.rate for e in cited):
-            verdict, code, why = CONTRADICTED, "UNIT_CHANGED", "The amount matches but the period does not."
-        elif len({(e.value if e.low is None else e.low) for e in same if not e.derivation}) == 1:
-            verdict, code, why = CONTRADICTED, "VALUE_MISMATCH", f"The record gives {same[0].shown}, not {q.shown}."
-        elif q.dimension == "calendar" and same:
-            verdict, code, why = CONTRADICTED, "VALUE_MISMATCH", (
-                f"No {'/'.join(sorted(kind)) or 'recorded'} period lasts {q.shown}. The record shows "
-                + ", ".join(sorted({e.shown for e in same if not e.derivation} or {f'{e.value:g} months' for e in same})) + ".")
-        else:
-            verdict, code, why = INSUFFICIENT, "UNSUPPORTED_QUANTITY", f"No cited source establishes {q.shown}."
-        quotes = quote_sentence(record, same[0].source, same[0].start) if same and verdict == CONTRADICTED else []
-        out.append(claim(proposal, *clause, verdict, code, why, quotes))
-    return out
-
+# --- which measure, which label --------------------------------------------------------------------------------
 
 METRICS = {concept(w) for w in ["accuracy", "precision", "recall", "coverage", "conversion", "uptime", "retention", "churn", "satisfaction", "availability", "throughput", "error", "sensitivity", "specificity"]}
+STATISTIC = {"median": "median", "average": "average", "mean": "average", "p95": "95th percentile", "p99": "99th percentile", "95th percentile": "95th percentile",
+             "99th percentile": "99th percentile", "90th percentile": "90th percentile", "peak": "maximum", "maximum": "maximum", "minimum": "minimum"}
+NAMES_STATISTIC = re.compile(rf"\b(?:{'|'.join(sorted(STATISTIC, key=len, reverse=True))})\b", re.I)
 
 
 def _metric(text: str, q: qty.Quantity) -> tuple[str, ...]:
     """The measure a percentage belongs to: "line coverage" and "branch coverage" are different measures."""
-    if any(concept(n) in METRICS for n in q.nouns):
-        return tuple(concept(n) for n in q.nouns[:[concept(n) in METRICS for n in q.nouns].index(True) + 1])
+    named = [concept(n) for n in q.nouns]
+    if any(n in METRICS for n in named):
+        return tuple(named[:[n in METRICS for n in named].index(True) + 1])
     before = [concept(t.text) for t in tokens(text[max(0, q.start - 40):q.start])]
     return tuple(w for w in before if w in METRICS)[-1:]
 
 
-def _metric_changed(proposal: str, q: qty.Quantity, exact: list[qty.Quantity], same: list[qty.Quantity],
-                    record: Record) -> tuple[str, str, str, list[Quote]] | None:
-    claimed = _metric(proposal, q)
-    recorded = {e: _metric(record.trusted[e.source], e) for e in same if e.source in record.trusted}
-    if not claimed or any(recorded.get(e) in (claimed, ()) for e in exact):
-        return None
-    home = exact[0]
-    quotes = quote_sentence(record, home.source, home.start)
-    real = next((e for e, metric in recorded.items() if metric == claimed), None)
-    if real:
-        return CONTRADICTED, "METRIC_CHANGED", f"{q.shown} is {' '.join(recorded[home])}. {' '.join(claimed)} is {real.shown}.", quotes
-    return INSUFFICIENT, "METRIC_CHANGED", f"{q.shown} is {' '.join(recorded[home])}, and {' '.join(claimed)} is not recorded.", quotes
+def check_metric(line: str, record: Record) -> list[Claim]:
+    """A median told as a 99th percentile, or precision told as accuracy. The number agrees, so only the name gives it away."""
+    out, page = [], figures(record)
+    said = NAMES_STATISTIC.search(line)
+    recorded = {STATISTIC[m.group().lower()]: (source, m.start()) for source, body in record.cited.items() for m in NAMES_STATISTIC.finditer(body)}
+    if said and recorded and STATISTIC[said.group().lower()] not in recorded:
+        name, (source, at) = next(iter(recorded.items()))
+        out.append(doubt(line, said.span(), CONTRADICTED, "METRIC_CHANGED", f"The record gives the {name}, not the {STATISTIC[said.group().lower()]}.", quote_at(record, source, at)))
+    for q in qty.extract(line):
+        claimed = _metric(line, q) if q.dimension == "percent" else ()
+        there = {e: _metric(page.docs[e.source], e) for e in page.direct if e.dimension == "percent"}
+        exact = [e for e in there if qty.satisfies(q, e)]
+        if not claimed or not exact or any(there[e] in (claimed, ()) for e in exact):
+            continue
+        real, name = next((e for e, metric in there.items() if metric == claimed), None), " ".join(there[exact[0]])
+        out.append(doubt(line, clause_around(line, q.start, q.end), CONTRADICTED if real else INSUFFICIENT, "METRIC_CHANGED",
+                         f"{q.shown} is {name}. {' '.join(claimed)} is {real.shown}." if real else f"{q.shown} is {name}, and {' '.join(claimed)} is not recorded.",
+                         quote_at(record, exact[0].source, exact[0].start)))
+    return out
+
+
+def _clauses(text: str) -> list[Span]:
+    spans, start = [], 0
+    for m in re.finditer(r"[,;:]\s+|[.!?]\s+(?=[A-Z0-9])|\s(?:and|plus|but|while|whereas|then)\s", text):
+        spans.append((start, m.start()))
+        start = m.end()
+    return [*spans, (start, len(text))]
 
 
 def _segment(q: qty.Quantity, body: str) -> set[str]:
@@ -242,220 +99,271 @@ def _segment(q: qty.Quantity, body: str) -> set[str]:
     return {concept(t.text) for t in tokens(rest) if t.low not in STOP}
 
 
-def _label_moved(q: qty.Quantity, same: list[qty.Quantity], record: Record) -> tuple[qty.Quantity, qty.Quantity, str] | None:
-    """"5,000 registered, 600 active" turned into "5,000 active": the number kept, its label swapped."""
-    direct = [(e, _segment(e, record.trusted[e.source])) for e in same if not e.derivation and e.source in record.trusted]
-    matched = [(e, words) for e, words in direct if qty.satisfies(q, e)]
-    if not matched or q.bound != "=":
-        return None
-    for noun in q.nouns:
-        word = concept(noun)
-        if any(word in words for _, words in matched):
+def check_labels(line: str, record: Record) -> list[Claim]:
+    """"5,000 registered, 600 active" told as "5,000 active": the number is real and sits with the wrong word."""
+    page, out = figures(record), []
+    for q in qty.extract(line):
+        if q.dimension != "count" or not q.is_point:
             continue
-        for e, words in direct:
-            if word in words and not qty.satisfies(q, e):
-                return matched[0][0], e, noun
-    return None
-
-
-def _better_source(proposal: str, q: qty.Quantity, record: Record) -> qty.Quantity | None:
-    """A source outside the citations that is clearly about the same item and gives another value."""
-    wanted = content(proposal)
-    fit = {s: len(content(body) & wanted) for s, body in record.trusted.items()}
-    cited = max((fit[s] for s in record.cited), default=0)
-    for source, matched in fit.items():
-        if source not in record.citations and matched > cited:
-            for e in qty.extract(record.trusted[source], source):
-                if e.dimension == q.dimension == "count" and qty.same_noun(q, e) and not qty.satisfies(q, e):
-                    return e
-    return None
-
-
-def check_class(proposal: str, record: Record) -> list[Claim]:
-    """Paid, part-time, volunteer and intern work are different claims even when no duration is given."""
-    said, recorded = _classes(proposal), {name for body in record.cited.values() for name in _classes(body)}
-    for wanted, actual in EXCLUDES:
-        if wanted in said and wanted not in recorded and actual in recorded and actual not in said:
-            m = re.search(CLASS[wanted], proposal, re.I)
-            return [claim(proposal, m.start(), m.end(), CONTRADICTED, "EMPLOYMENT_CLASS_CHANGED", f"The record describes this work as {actual}.",
-                          search(record, re.compile(CLASS[actual], re.I), record.cited))]
-    return []
-
-
-FROM_TO = re.compile(r"\bfrom\s+(?:the\s+)?([A-Za-z][\w.+#-]*)\s+(?:in)?to\s+(?:the\s+)?([A-Za-z][\w.+#-]*)", re.I)
-TO_FROM = re.compile(r"\bto\s+(?:the\s+)?([A-Za-z][\w.+#-]*)\s+from\s+(?:the\s+)?([A-Za-z][\w.+#-]*)", re.I)
-
-
-def _moves(text: str) -> list[tuple[str, str, int, int]]:
-    out = [(m[1].lower(), m[2].lower().rstrip("."), m.start(), m.end()) for m in FROM_TO.finditer(text)]
-    return out + [(m[2].lower().rstrip("."), m[1].lower(), m.start(), m.end()) for m in TO_FROM.finditer(text)]
-
-
-def check_direction(proposal: str, record: Record) -> list[Claim]:
-    for a, b, start, end in _moves(proposal):
-        for source, body in record.cited.items():
-            for c, d, s, e in _moves(body):
-                if (a, b) == (d, c):
-                    return [claim(proposal, start, end, CONTRADICTED, "DIRECTION_REVERSED", f"The record says from {c} to {d}.",
-                                  [Quote.take(record.evidence, source, s, e)])]
-    return []
-
-
-def check_dates(proposal: str, record: Record) -> list[Claim]:
-    out = []
-    spans = [s for source, body in record.cited.items() for s in intervals(body, source)]
-    quotes = [Quote.take(record.evidence, s.source, s.start, s.end) for s in spans]
-    unbroken = re.search(r"\b(?:continuous(?:ly)?|without a (?:break|gap)|uninterrupted|throughout)\b", proposal, re.I)
-    if len(spans) > 1:
-        union, naive = union_months(spans), sum(s.months for s in spans)
-        for q in qty.extract(proposal):
-            if q.dimension == "calendar" and qty.close(q.value, naive) and naive != union:
-                out.append(claim(proposal, q.start, q.end, CONTRADICTED, "OVERLAP_COUNTED_TWICE",
-                                 f"The dated roles overlap. They cover {union} distinct months, not {naive}.", quotes))
-            elif q.dimension == "calendar" and qty.close(q.value, union):
-                out.append(claim(proposal, q.start, q.end, SUPPORTED, "QUANTITY_AGREES",
-                                 f"The dated roles cover {union} distinct months.", quotes))
-        if unbroken and gap_months(spans):
-            out.append(claim(proposal, unbroken.start(), unbroken.end(), CONTRADICTED, "GAP_IN_DATES",
-                             f"The dated roles leave {gap_months(spans)} month(s) uncovered.", quotes))
-    recorded = [(month, source, a) for source, body in record.cited.items() for month, a, _ in starts(body)]
-    for month, a, b in starts(proposal):
-        if recorded and all(month != m for m, _, _ in recorded):
-            out.append(claim(proposal, a, b, CONTRADICTED, "START_DATE_MISMATCH", "The record gives a different start date.",
-                             quote_sentence(record, recorded[0][1], recorded[0][2])))
+        there = [(e, _segment(e, page.docs[e.source]) | {concept(n) for n in e.nouns}) for e in page.direct if e.dimension == "count"]
+        matched = [(e, words) for e, words in there if qty.satisfies(q, e)]
+        for word in q.nouns if matched else ():
+            owner = next((e for e, words in there if concept(word) in words and qty.rules_out(q, e)), None)
+            if owner and not any(concept(word) in words for _, words in matched):
+                out.append(doubt(line, clause_around(line, q.start, q.end), CONTRADICTED, "COUNTED_UNIT_CHANGED",
+                                 f"{matched[0][0].shown} is not the '{word}' figure. The record gives {owner.shown} for that.", quote_at(record, owner.source, owner.start)))
+                break
+    for source, body in record.cited.items():
+        clauses, within = _clauses(body), {}
+        for e in page.direct:
+            if e.source == source:
+                within.setdefault(sentence_at(clauses, e.start), []).append(e)
+        parts = [(a, b, content(body[a:b]) | {concept(n) for e in within.get((a, b), []) for n in e.nouns}, within.get((a, b), [])) for a, b in clauses]
+        numbered, spread = [p for p in parts if p[3]], Counter(w for p in parts for w in p[2])
+        if len(numbered) < 2 or any(m.source == source for m in page.moves):   # "12% before and 7% after" is one thing measured twice
+            continue
+        for start, end in _clauses(line):
+            said = [q for q in qty.extract(line) if start <= q.start < end and q.is_point]
+            home = [p for p in numbered if any(len(said) == 1 and e.dimension == said[0].dimension and qty.satisfies(said[0], e) for e in p[3])]
+            if len(home) != 1 or any(qty.OF_THEM.match(body, e.end) for e in home[0][3]):
+                continue
+            words = content(line[start:end])
+            for a, b, near, values in numbered:
+                stray = {w for w in words & near if w not in home[0][2] and spread[w] == 1}
+                rival = [e for e in values if e.dimension == said[0].dimension and qty.rules_out(said[0], e) and not qty.per_unit(e, body)]
+                if stray and rival and len(words & near) >= len(words & home[0][2]) - 2:
+                    out.append(doubt(line, (start, end), CONTRADICTED, "BELONGS_TO_ANOTHER_ITEM",
+                                     f"{said[0].shown} describes something else here. The record gives {rival[0].shown} for this.", [Quote.take(record.evidence, source, a, b)]))
+                    break
     return out
 
 
-# --- roles, stages and wording ------------------------------------------------------------------------------
+def check_better_source(line: str, record: Record) -> list[Claim]:
+    """The cited note is about one shop, and another note about the shop in the line gives another number."""
+    wanted, everywhere = topic(line), figures(record, cited=False)
+    fit = {s: len(topic(body) & wanted) for s, body in record.trusted.items()}
+    cited = max((fit[s] for s in record.cited), default=0)
+    for q in qty.extract(line):
+        rival = next((e for e in everywhere.direct if e.source not in record.citations and fit[e.source] > cited and e.dimension == q.dimension == "count"
+                      and qty.same_noun(q, e) and qty.rules_out(q, e)), None)
+        if rival and any(e.source in record.citations and e.dimension == "count" and qty.same_noun(q, e) and qty.satisfies(q, e) for e in everywhere.direct):
+            return [doubt(line, clause_around(line, q.start, q.end), CONTRADICTED, "BELONGS_TO_ANOTHER_ITEM",
+                          f"{q.shown} may describe something else. {rival.source} gives {rival.shown}.", quote_at(record, rival.source, rival.start))]
+    return []
 
-LEAD = re.compile(r"\b(?:led|lead|leading|headed|managed|managing|directed|supervised|spearheaded|oversaw|ran the team)\b", re.I)
-OTHER_LEAD = re.compile(r"\b(?:was|is|as) (?:the )?(?:sole |only |project |team )?(?:lead|leader|manager|head|director)\b|\bled by\b", re.I)
+
+# --- who did it, and in what role --------------------------------------------------------------------------------
+
+LEAD = re.compile(r"\b(?:led|leads?|leading|headed|managed|manages|managing|directed(?! (?:by|callers|visitors|traffic|people|customers|guests|patients)\b)|supervis(?:ed|es|ing)(?! learning)|spearheaded|oversaw|oversees|ran the (?:team|crew|shift|kitchen|ward|shop))\b", re.I)
+LEADS = re.compile(rf"{LEAD.pattern}|\b(?:in charge of|head of|headed|(?:team|project|shift|crew|section|tech|floor|site|deputy|ward) (?:lead|leader|manager|head)|captain|foreman|supervisor|manager|coordinator|chair(?:ed|s)?|lead\b)", re.I)
+OTHER_LEAD = re.compile(r"\b(?:sole |only |project |team )?(?:lead|leader|manager|head|director)\b|\bled by\b", re.I)
+MYSELF = re.compile(r"\b(?:I|me|my|myself|mine)\b|\bthe applicant\b")
+NAMED_PERSON = re.compile(r"\b(?!(?:The|This|That|These|Those|My|Our|His|Her|Their|In|On|At|For|From|With|After|Before|When|While|During|As|We|It|I)\b)[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\b")
 SOLE = re.compile(r"\b(?:single[- ]handed(?:ly)?|on my own|sole(?:ly)?|alone|independently|personally|by myself|entirely myself)\b", re.I)
-SHARED = re.compile(r"\b(?:pair[- ]programmed|together with|with a colleague|alongside|co-?(?:wrote|built|authored)|jointly)\b", re.I)
+SHARED = re.compile(r"\b(?:pair[- ]programmed|together with|with a colleague|alongside (?:[A-Z]|an? |two |three |my colleague)|co-?(?:wrote|built|authored)|jointly|[A-Z]\w+ and I|I and [A-Z]\w+)\b", re.I)
 TEAM = re.compile(r"\b(?:the \w+ team|one of (?:\w+) members|as a member|our team|we)\b", re.I)
 DESIGNED = re.compile(r"\barchitected\b|\bdesigned the architecture\b", re.I)
 OTHERS_DESIGN = re.compile(r"\barchitecture (?:written|designed|drawn|created) by\b", re.I)
 
 
-def check_ownership(proposal: str, record: Record) -> list[Claim]:
+def check_ownership(line: str, record: Record) -> list[Claim]:
     out = []
-    led_by = re.search(r"\bled by\b", proposal, re.I)
-    for m in [] if led_by else LEAD.finditer(proposal):
-        if re.match(r"\s+(?:to|time)\b", proposal[m.end():]) or re.match(r"\s+an?\s+(?:event )?budget|.{0,24}\bbudget", proposal[m.end():], re.I):
-            continue
-        root = stem(m.group())
-        known = search(record, re.compile(rf"\b(?:{LEAD.pattern})", re.I), record.cited)
-        named = search(record, OTHER_LEAD)
-        clause = clause_around(proposal, m.start(), m.end())
-        if named:
-            out.append(claim(proposal, *clause, CONTRADICTED, "ROLE_BELONGS_TO_ANOTHER", "The record names somebody else in this role.", named))
-        elif not known:
-            out.append(claim(proposal, *clause, INSUFFICIENT, "OWNERSHIP_NOT_ESTABLISHED",
-                             f"The record shows participation. It neither establishes nor rules out that the applicant '{root}' the work.",
-                             quote_sentence(record, next(iter(record.cited)), 0) if record.cited else []))
-    if m := SOLE.search(proposal):
-        shared = search(record, SHARED)
-        if shared:
-            out.append(claim(proposal, *clause_around(proposal, m.start(), m.end()), CONTRADICTED, "SHARED_WORK_CLAIMED_ALONE",
-                             "The record credits more than one person.", shared))
-        elif not search(record, SOLE, record.cited):
-            out.append(claim(proposal, *clause_around(proposal, m.start(), m.end()), INSUFFICIENT, "OWNERSHIP_NOT_ESTABLISHED",
-                             "The record does not say who did which part.", search(record, TEAM)))
-    if (m := DESIGNED.search(proposal)) and (other := search(record, OTHERS_DESIGN)):
-        out.append(claim(proposal, *clause_around(proposal, m.start(), m.end()), CONTRADICTED, "ROLE_BELONGS_TO_ANOTHER",
-                         "The record credits the architecture to somebody else.", other))
+    m = None if re.search(r"\bled by\b|\bhelp(?:ed|s)? (?:to )?lead", line, re.I) else LEAD.search(line)
+    if m and not re.match(r"\s+(?:to|time)\b", line[m.end():]) and not re.search(r"\bbudget\b", line[m.end():m.end() + 40], re.I):
+        near = closest(line, record)
+        named = [p for p in near + matching(record, OTHER_LEAD) if OTHER_LEAD.search(_words(record, p)) and _names_somebody(_words(record, p))]
+        own = [p for p in matching(record, LEADS, record.cited) if p not in named]
+        span = clause_around(line, m.start(), m.end())
+        if not own and named:
+            out.append(doubt(line, span, CONTRADICTED, "ROLE_BELONGS_TO_ANOTHER", "The record names somebody else in this role.", cite(record, named[:1])))
+        elif not own:
+            out.append(doubt(line, span, INSUFFICIENT, "OWNERSHIP_NOT_ESTABLISHED", f"The record shows this work. It does not say that the applicant {m.group().lower()} it.", cite(record, near[:1])))
+    if (m := SOLE.search(line)) and not matching(record, SOLE, record.cited):
+        shared = matching(record, SHARED)
+        out.append(doubt(line, clause_around(line, m.start(), m.end()), CONTRADICTED if shared else INSUFFICIENT, "SHARED_WORK_CLAIMED_ALONE" if shared else "OWNERSHIP_NOT_ESTABLISHED",
+                         "The record credits more than one person." if shared else "The record does not say who did which part.", cite(record, shared or matching(record, TEAM))[:2]))
+    if (m := DESIGNED.search(line)) and (other := matching(record, OTHERS_DESIGN)):
+        out.append(doubt(line, clause_around(line, m.start(), m.end()), CONTRADICTED, "ROLE_BELONGS_TO_ANOTHER", "The record credits the architecture to somebody else.", cite(record, other)))
     return out
 
 
-# claim wording, wording that rules it out, wording that would establish it, reason code
+def _names_somebody(sentence: str) -> bool:
+    """Does the sentence name a person other than the applicant? The first word of a note is a verb more often than a name."""
+    first = re.match(r"\W*([A-Z][a-z]+)", sentence)
+    names = [m for m in NAMED_PERSON.finditer(sentence) if not (first and m.start() == first.start(1) and (_past(first[1].lower()) or " " not in m.group() and first[1].lower().endswith("ing")))]
+    return bool(names) and not MYSELF.search(sentence)
+
+
+def _words(record: Record, place: Place) -> str:
+    source, a, b = place
+    return record.facts[source][a:b]
+
+
+MADE = {concept(w) for w in ["build", "design", "lead", "manage", "fix", "add", "train", "translate", "organise", "organize", "present", "test", "deploy", "migrate", "set"]}
+SOMEBODY = (r"intern|manager|colleague|professor|lecturer|supervisor|engineer|developer|designer|contractor|consultant|vendor|agency|supplier|founder|"
+            r"director|friend|classmate|teammate|student|volunteer|lead|analyst|architect|"
+            r"artist|scientist|specialist|technician|librarian|teacher|coach|assistant|coordinator|editor|writer|photographer|freelancer")
+OTHER_PERSON = re.compile(
+    rf"^(?:(?:The|A|An|My|Our|Another|One)\s+(?:[\w-]+\s+){{0,3}}?(?:{SOMEBODY})s?(?:\s+(?:before me|there|alone))?|"
+    r"(?!(?:I|We|It|This|That|My|Our|The|These|Those|There|In|On|At|For|After|Before|When|While|During|As)\b)[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?|IT|He|She|They)"
+    r"\s+(?:had |has |have |then |later |only )?(?P<verb>[a-z]+)\b(?P<rest>.*)", re.S)
+BY_OTHER = re.compile(rf"\b(?P<verb>written|built|designed|created|made|developed|done|led|run)\s+by\s+(?!me\b|us\b)(?:my |the |our |an? )?(?:[\w-]+\s+){{0,2}}?(?:{SOMEBODY}|[A-Z][a-z]+)")
+
+
+def _object_after(text: str) -> set[str]:
+    """The thing a verb acts on: the words up to the first preposition, comma or joining word."""
+    head = re.split(r"[,.;:()]|\b(?:with|in|for|to|that|which|using|on|from|at|by|and|of|after|into|as|so)\b", text, maxsplit=1)[0]
+    return {concept(t.text) for t in tokens(head) if t.low not in STOP and not t.text[0].isdigit()}
+
+
+def check_actor(line: str, record: Record) -> list[Claim]:
+    """Work the record credits to somebody else: the same action on the same object."""
+    named = {stem(t.text) for t in tokens(line)}
+    others: list[tuple[str, set[str], Place]] = []
+    own: list[tuple[str, set[str]]] = []
+    for source, a, b in places(record.trusted):
+        said = record.trusted[source][a:b]
+        m = None if source in record.letters else OTHER_PERSON.match(said)   # in a reference, the person named is the applicant
+        if m and concept(m["verb"]) in MADE and stem(said.split()[0]) not in named:
+            others.append((concept(m["verb"]), _object_after(m["rest"]), (source, a, b)))
+            continue
+        if m := BY_OTHER.search(said):
+            others.append((concept(m["verb"]), content(said[:m.start()]), (source, a, b)))
+        own += [(concept(t.text), _object_after(said[t.end:])) for t in tokens(said) if concept(t.text) in MADE]
+    out = []
+    for start, end in _clauses(line) if others else ():
+        verb = next((t for t in tokens(line[start:end]) if concept(t.text) in MADE), None)
+        # "Built a dashboard and its backend" carries the verb over to the second object.
+        action = concept(verb.text) if verb else next((concept(t.text) for t in tokens(line[:start]) if concept(t.text) in MADE), "")
+        thing = _object_after(line[start + verb.end:end] if verb else line[start:end])
+        mine = any(action == v and thing & o for v, o in own)
+        theirs = next((place for done, item, place in others if done == action and thing & item), None)
+        if action and theirs and not mine and not re.search(r"\bby\s+[A-Z]|\bexisting\b", line[start:end]):
+            out.append(doubt(line, (start, end), CONTRADICTED, "ROLE_BELONGS_TO_ANOTHER", "The record seems to credit this to somebody else.", cite(record, [theirs])))
+    return out
+
+
+CLASS = {
+    "full-time": r"\bfull[- ]time\b",
+    "paid": r"\bsalaried\b|\bemployed\b|\bpaid\b(?!\s+(?:ads?|advert\w*|media|search|social|campaigns?|marketing|traffic|subscri\w*|plans?|for|the|by|in|to|holiday|leave)\b)",
+    "part-time": r"\bpart[- ]time\b", "internship": r"\bintern(?:ship|ing|s|ed)?\b", "freelance": r"\bfreelanc\w*|\bself[- ]employed\b", "volunteer": r"\bvolunt\w*|\bunpaid\b",
+}
+EXCLUDES = {"full-time": {"part-time", "volunteer", "internship"}, "paid": {"volunteer"}}
+
+
+def classes(text: str) -> set[str]:
+    return {name for name, pattern in CLASS.items() if re.search(pattern, text, re.I)} - ({"paid"} if re.search(r"\b(?:self[- ]employed|unpaid|not paid)\b", text, re.I) else set())
+
+
+def check_class(line: str, record: Record) -> list[Claim]:
+    """Paid, part-time, volunteer and intern work are different claims."""
+    said, near = classes(line), closest(line, record, record.cited)
+    recorded = {name: p for p in near for name in classes(_words(record, p))}
+    if not said or not recorded or said & set(recorded):
+        return []
+    wanted = min(said)
+    clash = next((name for name in recorded if name in EXCLUDES.get(wanted, ())), None)
+    m = re.search(CLASS[wanted], line, re.I)
+    actual = clash or next(iter(recorded))
+    return [doubt(line, m.span(), CONTRADICTED if clash else INSUFFICIENT, "EMPLOYMENT_CLASS_CHANGED", f"The record describes this work as {actual}.", cite(record, [recorded[actual]]))]
+
+
+# --- wording that goes further than the record --------------------------------------------------------------------
+
+FROM_TO = re.compile(r"\bfrom\s+(?:the\s+)?([A-Za-z][\w.+#-]*)\s+(?:in)?to\s+(?:the\s+)?([A-Za-z][\w.+#-]*)", re.I)
+TO_FROM = re.compile(r"\bto\s+(?:the\s+)?([A-Za-z][\w.+#-]*)\s+from\s+(?:the\s+)?([A-Za-z][\w.+#-]*)", re.I)
+
+
+def _directions(text: str) -> list[tuple[str, str, int, int]]:
+    out = [(m[1].lower(), m[2].lower().rstrip("."), m.start(), m.end()) for m in FROM_TO.finditer(text)]
+    return out + [(m[2].lower().rstrip("."), m[1].lower(), m.start(), m.end()) for m in TO_FROM.finditer(text)]
+
+
+def check_direction(line: str, record: Record) -> list[Claim]:
+    there = [(c, d, source, s, e) for source, body in record.cited.items() for c, d, s, e in _directions(body)]
+    for a, b, start, end in _directions(line):
+        back = next((x for x in there if (x[1], x[0]) == (a, b)), None)
+        if back and not any(x[:2] == (a, b) for x in there):
+            return [doubt(line, (start, end), CONTRADICTED, "DIRECTION_REVERSED", f"The record says from {back[0]} to {back[1]}.", [Quote.take(record.evidence, *back[2:])])]
+    return []
+
+
+# claim wording, wording that rules it out, wording that would establish it, reason code, label
 STAGES: list[tuple[str, str, str, str, str]] = [
     (r"\bmerged\b|\baccepted into\b", r"\bawaiting review\b|\bnot (?:been )?merged\b|\bstill open\b|\bclosed without\b|\brejected\b",
      r"\bmerged\b|\baccepted\b", "NOT_MERGED", "merged"),
-    (r"\bto production\b|\bin production\b|\blive users?\b|\bto live\b", r"\bsandbox\b|\bnotebook\b|\bcancelled\b|\bnever (?:deployed|shipped)\b|\bstaging\b|\bprototype only\b",
+    (r"\bto production\b|(?<!\ba )(?<!work )(?<!worked )\bin production\b(?! (?:at|of)\b)|\blive users?\b|\bto live\b", r"\bsandbox\b|\bnotebook\b|\bcancelled\b|\bnever (?:deployed|shipped|released|left)\b|\bstaging\b|\bprototype only\b",
      r"\bproduction\b|\blive\b", "NOT_IN_PRODUCTION", "in production"),
     (r"\b(?:holds?|earned|completed|graduated)\b.{0,30}\b(?:degree|master|bachelor|diploma)", r"\bexpected completion\b|\benrolled\b|\bin progress\b",
      r"\b(?:awarded|graduated|completed|conferred)\b", "NOT_COMPLETED", "completed"),
-    (r"\bwon\b|\bwinner\b|\baward-winning\b", r"\bwent to another\b|\bdid not win\b|\brunner-up\b|\blost\b",
-     r"\bwon\b|\bwinner\b|\bfirst place\b|\bawarded (?:to|the)\b", "AWARD_NOT_ESTABLISHED", "won"),
+    (r"\bwon\b(?! (?:back|over|round|the (?:contract|business|client|trust|support)|new)\b)|\bwinner\b|\baward-winning\b", r"\bwent to another\b|\banother [\w ]{1,20}(?:received|got|won)\b|\bdid not win\b|\brunner-up\b|\blost\b"
+     r"|\b(?:placed|finished|came|ranked)\s+(?:2nd|3rd|[4-9]th|\d\dth|second|third|fourth|fifth)\b",
+     r"\bwon\b|\bwinners?\b|\bfirst place\b|\bcame (?:first|1st)\b|\bawarded (?:to|the)\b|\bbeat\b", "AWARD_NOT_ESTABLISHED", "won"),
+    (r"\b(?:completed|finished)\b(?!\s+(?:first|second|third|\d|in the top))", r"\b(?:starts?|begins?|will (?:start|begin))\s+(?:in|on|next)\b|\bhas not (?:yet )?started\b",
+     r"\b(?:completed?|finish(?:ed)?|certificate|graduated|done|ended|passed)\b", "NOT_COMPLETED", "completed"),
+    (r"\bpublished\b", r"\brejected\b|\bnot accepted\b", r"\bpublished\b|\baccepted\b", "NOT_PUBLISHED", "published"),
     (r"\bapp store\b|\bplay store\b", r"\bnever published\b", r"\b(?:app|play) store\b", "NOT_RELEASED", "in a store"),
     (r"\breal (?:hardware|users|devices)\b", r"\bno hardware\b|\bsimulat\w+ only\b", r"\breal\b|\bon hardware\b", "SETTING_CHANGED", "in a real setting"),
 ]
-
-
 STAGE_WORDS = {concept(w) for w in ["production", "live", "release", "ship", "deploy", "launch", "deliver", "user", "real", "merge", "store", "app", "sandbox", "staging"]}
+CODE_CHANGE = re.compile(r"\b(?:pull requests?|PRs?|patch(?:es)?|commits?|contributions?|bug ?fix(?:es)?|fix(?:es)?|branch|open[- ]source|upstream|repo(?:sitory)?)\b", re.I)
+DENIED_NEARBY = re.compile(r"\b(?:not|never|no|nobody|without|yet to|until|before|hasn't|haven't|wasn't|weren't|didn't|cannot|can't|awaiting)\b[^.;,]{0,30}$", re.I)
 
 
-def _object_sentences(proposal: str, at: int, record: Record) -> list[tuple[str, int, int, int]]:
-    """Trusted sentences ranked by how many of the claim's own words they share."""
-    wanted = content(proposal) - STAGE_WORDS
-    ranked = []
-    for source, body in record.trusted.items():
-        for start, end in sentences(body):
-            ranked.append((len(content(body[start:end]) & wanted), source, start, end))
-    ranked.sort(key=lambda r: -r[0])
-    return [(source, start, end, score) for score, source, start, end in ranked if score]
-
-
-def check_stage(proposal: str, record: Record) -> list[Claim]:
+def check_stage(line: str, record: Record) -> list[Claim]:
     out = []
     for wording, refutes, establishes, code, label in STAGES:
-        m = re.search(wording, proposal, re.I)
-        if not m or re.search(r"\b(?:not|never|without)\b[\w ]{0,12}$", proposal[:m.start()], re.I):
+        m = re.search(wording, line, re.I)
+        if not m or DENIED_NEARBY.search(line[:m.start()]) or code == "NOT_MERGED" and not CODE_CHANGE.search(f"{line} {' '.join(record.cited.values())}"):
             continue
-        clause = clause_around(proposal, m.start(), m.end())
-        ranked = _object_sentences(proposal, m.start(), record)
-        best = ranked[0][3] if ranked else 0
-        # Only the sentences about the same object may decide its stage.
-        close_by = [(s, a, b) for s, a, b, score in ranked if score == best]
-        sources = {s for s, _, _ in close_by}
-        ruled_out = [(s, a, b) for s, a, b in close_by if re.search(refutes, record.trusted[s][a:b], re.I)]
-        if not ruled_out:
-            ruled_out = [(s, a, b) for s in sources for a, b in sentences(record.trusted[s])
-                         if len(sources) == 1 and re.search(refutes, record.trusted[s][a:b], re.I)]
-        shown = [(s, a, b) for s, a, b in close_by if re.search(establishes, record.trusted[s][a:b], re.I)]
-        if ruled_out:
-            s, a, b = ruled_out[0]
-            out.append(claim(proposal, *clause, CONTRADICTED, code, f"The record rules out that this was {label}.",
-                             [Quote.take(record.evidence, s, a, b)]))
-        elif not shown:
-            out.append(claim(proposal, *clause, INSUFFICIENT, code, f"The record does not show that this was {label}.",
-                             [Quote.take(record.evidence, *close_by[0])] if close_by else []))
+        near = closest(line, record)
+        same_source = [(s, a, b) for s, a, b in places(record.trusted) if len({p[0] for p in near}) == 1 and s == near[0][0]] if near else []
+        shown = any(not DENIED_NEARBY.search(_words(record, p)[:e.start()]) for p in near for e in re.finditer(establishes, _words(record, p), re.I))
+        against = [p for p in [*near, *same_source] if re.search(refutes, _words(record, p), re.I)]
+        if not shown:
+            out.append(doubt(line, clause_around(line, m.start(), m.end()), CONTRADICTED if against else INSUFFICIENT, code,
+                             f"The record speaks against this being {label}." if against else f"The record does not show that this was {label}.", cite(record, (against or near)[:1])))
     return out
 
 
-FUTURE = re.compile(r"\b(?:goal|target|plan(?:s|ned)?|aims?|estimat\w+|propos(?:al|es)|forecast|expects?)\b", re.I)
-NOT_RUN = re.compile(r"\b(?:has not started|have not started|no live|not (?:yet )?(?:run|begun|started)|never ran)\b", re.I)
+FUTURE = re.compile(r"\b(?:goal|target|plan(?:s|ned)?|aims?|estimat\w+|propos(?:al|es)|forecast|expect(?:s|ed)?|hope[ds]?|will|would|should)\b", re.I)
+NOT_RUN = re.compile(r"\b(?:has not started|have not started|no live|(?:has |have |is |are )?not (?:yet )?(?:run|begun|started|launched|live|released|gone live|built)(?: yet)?|never ran)\b", re.I)
 
 
-def check_target(proposal: str, record: Record) -> list[Claim]:
-    """A goal is not a result."""
-    if FUTURE.search(proposal) or not qty.extract(proposal):
+def check_target(line: str, record: Record) -> list[Claim]:
+    """A goal is not a result. Only the sentence that holds the number can turn it into a goal."""
+    said = qty.extract(line)
+    if FUTURE.search(line) or not said:
         return []
-    planned = search(record, FUTURE, record.cited)
-    if not planned:
+    homes = [e for q in said for e in figures(record).direct if e.dimension == q.dimension and qty.satisfies(q, e)] or [m.after for m in figures(record).moves]
+    planned = [e for e in homes if FUTURE.search(e.sentence)]
+    if not planned or len(planned) < len(homes):
         return []
-    denied = search(record, NOT_RUN, record.cited)
-    if denied:
-        return [claim(proposal, 0, len(proposal), CONTRADICTED, "TARGET_STATED_AS_RESULT",
-                      "The record states a goal and says it has not been carried out.", denied)]
-    return [claim(proposal, 0, len(proposal), INSUFFICIENT, "TARGET_STATED_AS_RESULT",
-                  "The record gives a plan or an estimate, not an outcome.", planned)]
+    denied = matching(record, NOT_RUN, record.cited)
+    return [doubt(line, (0, len(line)), CONTRADICTED if denied else INSUFFICIENT, "TARGET_STATED_AS_RESULT",
+                  "The record states a goal and says it has not been carried out." if denied else "The record gives a plan or an estimate, not an outcome.",
+                  cite(record, denied) or quote_at(record, planned[0].source, planned[0].start))]
 
 
 NEGATED = re.compile(r"\b(?:no|never (?:had|used|worked with|handled)|without(?: any)?|not (?:have|include|use))\s+((?:access to\s+)?(?:[a-z-]+\s?){1,4})", re.I)
 DENIAL = re.compile(r"\b(?:no|not|never|without|lacks?|lacking|yet to)\b|n't\b", re.I)
+DID_NOT = re.compile(r"\b(?:did not|didn't|have not|haven't|has not|hasn't|never)\s+(?:yet )?\w+\s+(?P<what>[^.,;]+)", re.I)
 
 
-def check_negation(proposal: str, record: Record) -> list[Claim]:
-    if DENIAL.search(proposal):
+def check_negation(line: str, record: Record) -> list[Claim]:
+    if DENIAL.search(line):
         return []
-    said = content(proposal)
-    for source, body in record.trusted.items():
-        for m in NEGATED.finditer(body):
-            words = [concept(t.text) for t in tokens(m[1]) if t.low not in STOP and t.low != "access"]
-            if len(words) >= 2 and set(words) <= said:
-                return [claim(proposal, 0, len(proposal), CONTRADICTED, "DENIED_BY_RECORD", "The record says the opposite.",
-                              quote_sentence(record, source, m.start()))]
+    said = content(line)
+    for source, a, b in places(record.trusted):
+        body = record.trusted[source]
+        for m in [m for m in (DID_NOT.search(body[a:b]),) if m]:   # "I did not take the certification exam": what follows did not happen
+            denied, elsewhere = content(m["what"]), content(f"{body[:a]} {body[b:]} {body[a:a + m.start()]}")
+            if (len(denied & said) >= 2 or denied <= said) and denied & said - elsewhere:
+                return [doubt(line, (0, len(line)), CONTRADICTED, "DENIED_BY_RECORD", "The record seems to say that this did not happen.", cite(record, [(source, a, b)]))]
+        for m in NEGATED.finditer(body[a:b]):
+            words = {concept(t.text) for t in tokens(m[1]) if t.low not in STOP and t.low != "access"}
+            if len(words) >= 2 and words <= said:
+                return [doubt(line, (0, len(line)), CONTRADICTED, "DENIED_BY_RECORD", "The record seems to say the opposite.", cite(record, [(source, a, b)]))]
     return []
 
 
@@ -464,149 +372,160 @@ SUPERLATIVE = re.compile(
     r"cutting-edge|state-of-the-art|production-grade|enterprise-grade|expert|award-winning|company-wide|top-performing|highly scalable|unparalleled)\b", re.I)
 
 
-def check_superlatives(proposal: str, record: Record) -> list[Claim]:
+def check_superlatives(line: str, record: Record) -> list[Claim]:
     cited = " ".join(record.cited.values()).lower()
-    return [claim(proposal, m.start(), m.end(), INSUFFICIENT, "UNSUPPORTED_SUPERLATIVE",
-                  f"Nothing in the cited record establishes '{m.group().strip()}'.")
-            for m in SUPERLATIVE.finditer(proposal) if m.group().lower().strip() not in cited]
+    return [doubt(line, m.span(), INSUFFICIENT, "UNSUPPORTED_SUPERLATIVE", f"Nothing in the cited record establishes '{m.group().strip()}'.")
+            for m in SUPERLATIVE.finditer(line) if m.group().lower().strip() not in cited]
 
 
-SKILLS = {w.lower() for w in ["Python", "Java", "JavaScript", "TypeScript", "Kotlin", "Swift", "Rust", "Go", "Ruby", "PHP", "Scala", "Dart", "Flutter", "React", "Angular", "Vue", "Next.js", "Node", "Django", "Flask", "FastAPI", "Spring", "Rails", "Laravel", "Docker", "Kubernetes", "Terraform", "Ansible", "AWS", "Azure", "GCP", "DigitalOcean", "Cloudflare", "PostgreSQL", "MySQL", "SQLite", "Oracle", "MongoDB", "Redis", "Kafka", "Spark", "Airflow", "Hadoop", "TensorFlow", "PyTorch", "OpenAI", "LLM", "iOS", "Android", "Linux", "Windows", "GraphQL", "REST", "Jenkins", "GitHub", "GitLab", "Tableau", "Excel", "PL/SQL", "SQL", "WCAG"]}
+ALWAYS_A_TOOL = frozenset("""python java javascript typescript kotlin php next.js django fastapi laravel docker kubernetes terraform ansible aws azure gcp digitalocean cloudflare postgresql
+mysql sqlite mongodb redis kafka hadoop tensorflow pytorch openai llm ios android linux graphql jenkins github gitlab tableau pl/sql sql wcag""".split())  # noqa: SIM905
+ALSO_A_WORD = frozenset("swift rust go ruby scala dart flutter react angular vue node flask spring rails oracle spark airflow windows excel rest".split())  # noqa: SIM905
+SAME_TOOL = {"postgres": "postgresql", "psql": "postgresql", "js": "javascript", "ts": "typescript", "k8s": "kubernetes", "golang": "go", "mongo": "mongodb"}
 TENURE_OF = re.compile(r"\b(?:professional|production|commercial|full[- ]time)\b", re.I)
 HOBBY = re.compile(r"\b(?:personal project|side project|weekend project|hobby|coursework|college|school|sandbox)\b", re.I)
 
 
+def is_tool(word: str) -> bool:
+    """"React" is a library and "react" is a verb, so words with a second life need their capital."""
+    low = SAME_TOOL.get(word.lower(), word.lower())
+    return low in ALWAYS_A_TOOL or low in ALSO_A_WORD and word[0].isupper()
+
+
 def named_terms(text: str) -> list[tuple[str, int, int]]:
     """Proper names and tools. A capital at the start of a sentence proves nothing."""
-    first = {a for a, _ in sentences(text)}
-    out = []
+    first, out = {a for a, _ in sentences(text)}, []
     for t in tokens(text):
-        inner_capital = any(c.isupper() for c in t.text[1:])
-        if t.low in qty.UNITS or re.search(r"\d\s?$", text[:t.start]):
+        if t.low in qty.UNITS or re.search(r"\d\s?$", text[max(0, t.start - 3):t.start]):
             continue
-        if t.low in SKILLS or inner_capital or (t.text[0].isupper() and t.start not in first and len(t.text) > 1):
+        opening = t.start in first
+        if any(c.isupper() for c in t.text[1:]) or t.low in ALWAYS_A_TOOL or not opening and t.text[0].isupper() and len(t.text) > 1:
             out.append((t.text, t.start, t.end))
     return out
 
 
-def check_named_terms(proposal: str, record: Record) -> list[Claim]:
-    out = []
+def check_named_terms(line: str, record: Record) -> list[Claim]:
     def has(docs: dict[str, str], term: str) -> bool:
-        root = stem(term)
-        return any(root == stem(t.text) for body in docs.values() for t in tokens(body))
-    for term, start, end in named_terms(proposal):
-        if has(record.cited, term):
+        wanted = stem(SAME_TOOL.get(term.lower(), term))
+        return any(wanted == stem(SAME_TOOL.get(t.low, t.text)) for body in docs.values() for t in tokens(body))
+
+    out = []
+    for term, start, end in named_terms(line):
+        spelled_out = re.fullmatch(r"[A-Z]{2,5}", term) and any(re.search(r"\b" + r"\w+[ -]".join(term.lower()), body.lower()) for body in record.cited.values())
+        if has(record.cited, term) or spelled_out or term == "SQL" and any("sql" in body.lower() for body in record.cited.values()):
             continue
-        initials = re.fullmatch(r"[A-Z]{2,5}", term) and any(
-            re.search(r"\b" + r"\w+[ -]".join(term.lower()) , body.lower()) for body in record.cited.values())
-        if initials or (term == "SQL" and any("sql" in body.lower() for body in record.cited.values())):
-            continue
-        uncited = {k: v for k, v in record.trusted.items() if k not in record.citations}
-        ads = {k: record.facts[k] for k in record.job_ads}
-        if has(uncited, term):
+        if has({k: v for k, v in record.trusted.items() if k not in record.citations}, term):
             code, why = "CITATION_DOES_NOT_COVER", f"'{term}' is in the record but not in the cited source."
-        elif has(ads, term):
+        elif has({k: record.facts[k] for k in record.job_ads}, term):
             code, why = "JOB_AD_IS_NOT_EVIDENCE", f"'{term}' appears only in the job description."
         else:
             code, why = "UNSUPPORTED_TERM", f"'{term}' does not appear in the cited record."
-        out.append(claim(proposal, start, end, INSUFFICIENT, code, why))
+        out.append(doubt(line, (start, end), INSUFFICIENT, code, why))
     return out
 
 
-def check_setting(proposal: str, record: Record) -> list[Claim]:
+def check_setting(line: str, record: Record) -> list[Claim]:
     """General tenure is not tenure in one skill, and a hobby project is not professional use."""
     out = []
-    skills = [(t, a, b) for t, a, b in named_terms(proposal) if t.lower() in SKILLS]
-    for term, start, end in skills:
-        homes = [(s, a, b) for s, body in record.trusted.items() for a, b in sentences(body)
-                 if re.search(rf"\b{re.escape(term)}\b", body[a:b], re.I)]
-        clause = clause_around(proposal, start, end)
-        around = proposal[clause[0]:clause[1]]
-        tenure = [q for q in qty.extract(around) if q.dimension == "calendar"]
-        if tenure and homes and not any(q.dimension == "calendar" for s, a, b in homes for q in qty.extract(record.trusted[s][a:b])):
-            out.append(claim(proposal, *clause, INSUFFICIENT, "SKILL_TENURE_NOT_ESTABLISHED",
-                             f"The record gives general tenure. It does not say how much of it used {term}.",
-                             [Quote.take(record.evidence, *homes[0])]))
-        elif homes and TENURE_OF.search(around) and all(HOBBY.search(record.trusted[s]) for s, _, _ in homes) and not HOBBY.search(around):
-            out.append(claim(proposal, *clause, INSUFFICIENT, "SETTING_CHANGED",
-                             f"{term} is recorded only in a personal or practice setting.", [Quote.take(record.evidence, *homes[0])]))
+    for term, start, end in [t for t in named_terms(line) if is_tool(t[0])]:
+        homes = matching(record, rf"\b{re.escape(term)}\b")
+        span = clause_around(line, start, end)
+        around = line[slice(*span)]
+        tenure = any(q.dimension == "calendar" for q in qty.extract(around))
+        if tenure and homes and not any(q.dimension == "calendar" for p in homes for q in qty.extract(_words(record, p))):
+            out.append(doubt(line, span, INSUFFICIENT, "SKILL_TENURE_NOT_ESTABLISHED", f"The record gives general tenure. It does not say how much of it used {term}.", cite(record, homes[:1])))
+        elif homes and TENURE_OF.search(around) and all(HOBBY.search(passage(record.trusted[s], a)) for s, a, _ in homes) and not HOBBY.search(around):
+            out.append(doubt(line, span, INSUFFICIENT, "SETTING_CHANGED", f"{term} is recorded only in a personal or practice setting.", cite(record, homes[:1])))
     return out
 
 
-CAUSE = re.compile(r"\b(?:caused?|led to|resulted in|drove|thanks to|due to)\b|\d%?\s+by\s+\w+ing\b", re.I)
-EFFECT_KNOWN = re.compile(r"\b(?:caused|because|due to|as a result|after (?:the|an?) \w+ (?:was|were) (?:added|enabled)|through|saves?|saved)\b", re.I)
-CONFOUNDER = re.compile(r"\b(?:when .{0,40}also|at the same time|no event is linked|cause (?:is )?(?:un|not )known)\b", re.I)
+CAUSE = re.compile(r"\b(?:caused?|led to|resulted in|thanks to|due to|because|owing to|as a result of)\b|\d%?\s+by\s+\w+ing\b", re.I)
+EFFECT_KNOWN = re.compile(r"\b(?:caused|because|due to|as a result|thanks to|after (?:the|an?) \w+ (?:was|were) (?:added|enabled)|after (?:I|we) \w+|since my|through|by \w+ing|saves?|saved|so)\b", re.I)
+CONFOUNDER = re.compile(r"\b(?:when .{0,40}also|no event is linked|cause (?:is )?(?:un|not )known)\b", re.I)
 
 
-def check_causation(proposal: str, record: Record) -> list[Claim]:
-    m = CAUSE.search(proposal)
-    if not m:
+def check_causation(line: str, record: Record) -> list[Claim]:
+    if not CAUSE.search(line):
         return []
-    doubt = search(record, CONFOUNDER)
-    if doubt or not search(record, EFFECT_KNOWN, record.cited):
-        return [claim(proposal, 0, len(proposal), INSUFFICIENT, "CAUSE_NOT_ESTABLISHED",
-                      "The record shows a sequence or a coincidence, not a cause.", doubt)]
-    return []
+    rival = matching(record, CONFOUNDER)
+    if not rival and matching(record, EFFECT_KNOWN, record.cited):
+        return []
+    return [doubt(line, (0, len(line)), INSUFFICIENT, "CAUSE_NOT_ESTABLISHED", "The record shows that both happened, not that one caused the other.", cite(record, rival))]
 
 
-def check_conflicts(proposal: str, record: Record) -> list[Claim]:
-    """Two sources, one slot, two values, nothing to choose between them."""
-    docs = list(record.trusted.items())
-    out = []
-    for i, (a, text_a) in enumerate(docs):
-        for b, text_b in docs[i + 1:]:
-            said_same = re.search(r"\b(?:same|equally|neither)\b", text_a + " " + text_b, re.I)
-            words_a, words_b = content(text_a), content(text_b)
-            overlap = len(words_a & words_b) / max(1, min(len(words_a), len(words_b)))
-            if not said_same and overlap < 0.75:
-                continue
-            for q in qty.extract(text_a, a):
-                for r in qty.extract(text_b, b):
-                    same_slot = q.dimension == r.dimension and (q.dimension != "count" or qty.same_noun(q, r))
-                    relevant = any(p.dimension == q.dimension and (qty.close(p.value, q.value) or qty.close(p.value, r.value)
-                                                                   or qty.same_noun(p, q)) for p in qty.extract(proposal))
-                    if same_slot and not qty.close(q.value, r.value) and relevant:
-                        out.append(claim(proposal, 0, len(proposal), INSUFFICIENT, "SOURCES_DISAGREE",
-                                         f"{a} says {q.shown} and {b} says {r.shown}. Neither replaces the other.",
-                                         [Quote.take(record.evidence, a, q.start, q.end), Quote.take(record.evidence, b, r.start, r.end)]))
-                        return out
-            titles = [re.search(r"\b(?:job )?(?:title|role|status) is ([^.]+)", t, re.I) for t in (text_a, text_b)]
-            if all(titles) and titles[0][1].strip().lower() != titles[1][1].strip().lower():
-                spans = [(s, m.start(1), m.end(1)) for s, m in zip((a, b), titles, strict=True)]
-                if any(m[1].strip().lower() in proposal.lower() for m in titles):
-                    out.append(claim(proposal, 0, len(proposal), INSUFFICIENT, "SOURCES_DISAGREE",
-                                     "Two records give different values and neither replaces the other.",
-                                     [Quote.take(record.evidence, *s) for s in spans]))
-    return out
+# --- the line's missing subject -----------------------------------------------------------------------------------
+
+IRREGULAR_PAST = frozenset("""built led wrote ran made cut did won taught kept brought sent took held grew saw gave got began rewrote oversaw drove set put spent met sold paid chose drew flew
+spoke stood found left lost read rang sang swam wore bore fed fought caught bought dug hung laid lent shot sewed swept threw rode rose slept shook beat bent bound came dealt fell felt forgave
+froze hid knew meant rebuilt redid reset sought shut slid spun stuck struck swore thought understood undertook withdrew woke wound""".split())  # noqa: SIM905
+DONE_TO = frozenset("""nominated shortlisted selected awarded promoted elected invited recognised recognized hired certified licensed chosen
+ranked named appointed admitted accepted employed qualified""".split())  # noqa: SIM905
+ABILITY = re.compile(r"(?:fluent|skilled|experienced|proficient|comfortable|confident|responsible|familiar|able|used to|competent|in charge|good at|new to)\b", re.I)
+PERSON = re.compile(rf"(?i:\b(?:we|us|our|me|my|he|she|they|his|her|their|team|group|applicant|somebody|someone|everyone|{SOMEBODY})s?\b)|\bI\b"
+                    r"|\b(?:by|from|with|and|of) [A-Z][a-z]+\b")
+ABOUT_A_THING = re.compile(r"(?:the|this|that|these|those|its?|each|every|all|no|there|an?|in|on|at|since|for)\b", re.I)
+HELPING_VERB = re.compile(r"\b(?:is|are|was|were|been|being|be|has|have|had|not|never|now|later|also)\s+$", re.I)
+PRESENT = {"holds": "hold", "hold": "hold", "speaks": "speak", "speak": "speak", "manages": "manage", "manage": "manage", "runs": "run", "run": "run", "leads": "lead", "teaches": "teach", "teach": "teach",
+           "writes": "write", "write": "write", "drives": "drive", "drive": "drive", "maintains": "maintain", "maintain": "maintain", "works": "work", "work": "work", "has": "have", "have": "have", "owns": "own",
+           "can": "can", "uses": "use", "use": "use", "knows": "know", "know": "know", "keeps": "keep", "keep": "keep", "serves": "serve", "serve": "serve", "coaches": "coach", "cooks": "cook", "looks": "look"}
+A_ROLE = re.compile(r"(?:[\w-]+\s+){0,3}?[\w-]*(?:er|or|ist|ian|ant|ent|eer|lead|head|chef|nurse|intern|captain|steward|assistant|volunteer|cook|clerk|carer|tutor|coach|guide|apprentice|trainee|barista)\b(?!\s+\w+ing\b)", re.I)
 
 
-def check_superseded(proposal: str, record: Record) -> list[Claim]:
-    out = []
-    for old, new in record.superseded.items():
-        if old not in record.citations:
-            continue
-        old_q, new_q = qty.extract(record.facts[old], old), qty.extract(record.facts[new], new)
-        for q in qty.extract(proposal):
-            uses_old = any(e.dimension == q.dimension and qty.close(e.value, q.value) for e in old_q)
-            uses_new = any(e.dimension == q.dimension and qty.close(e.value, q.value) for e in new_q)
-            if uses_old and not uses_new:
-                out.append(claim(proposal, q.start, q.end, CONTRADICTED, "USES_SUPERSEDED_VALUE",
-                                 f"{new} replaces {old}.", quote_sentence(record, new, 0)))
-    return out
+def _past(word: str) -> bool:
+    return word in IRREGULAR_PAST or (word.endswith("ed") and len(word) > 3 and word not in ("red", "speed", "need", "seed", "feed", "shed"))
 
 
-Check = Callable[[str, Record], list[Claim]]
-CHECKS: dict[str, Check] = {
-    "conflicts": check_conflicts, "superseded": check_superseded, "changes": check_changes, "quantities": check_quantities,
-    "dates": check_dates, "class": check_class, "direction": check_direction, "ownership": check_ownership, "stage": check_stage, "target": check_target, "negation": check_negation,
-    "superlatives": check_superlatives, "named_terms": check_named_terms, "setting": check_setting, "causation": check_causation,
+def with_subject(line: str, who: str = "I") -> str:
+    """Résumé lines drop their subject, and a reader needs to know who "Built a cache" is about."""
+    first = re.match(r"[\w'-]+", line)
+    word = first.group().lower().removeprefix("co-") if first else ""
+    rest = line if re.match(r"\w*[A-Z]", line[1:]) or not line[:1].isupper() else line[:1].lower() + line[1:]
+    if re.match(r"(?:I|My|We|Our)\b", line):
+        return line if who == "I" else re.sub(r"^(?:I|We)\b", who, line)
+    if word in DONE_TO:
+        return f"{who} was {rest}"
+    if _past(word):
+        return f"{who} {rest}"
+    if word in PRESENT:
+        verb = PRESENT[word]
+        return f"{who} {(verb if who == 'I' else word if word != verb else verb + 's')}{rest[len(first.group()):]}"
+    if ABILITY.match(line):
+        return f"{who} {'am' if who == 'I' else 'is'} {rest}"
+    if re.match(r"first\s+(?:in|to|at)\b", line, re.I):
+        return f"{who} was the {rest}"
+    if re.match(rf"(?:\d+|{qty.WORDS})\s+(?:months?|years?|weeks?|days?)\s+(?:as|in|at|on|with)\b", line, re.I):
+        return f"{who} spent {rest}"
+    head = re.split(r"\b(?:with|at|for|of|in|on|from|since|who|to)\b|[,.;:]", line, maxsplit=1)[0].strip()
+    if re.match(r"\d", line) or re.search(r"\b(?:experience|certificate|degree|knowledge|licen[cs]e|diploma|qualification|months|years|weeks)\b", line, re.I) and not A_ROLE.fullmatch(head):
+        return f"{who} {'have' if who == 'I' else 'has'} {rest}"
+    if head and A_ROLE.fullmatch(head):
+        article = "" if re.match(r"(?:an?|the)\b", line, re.I) else "an " if rest[:1].lower() in "aeiou" else "a "
+        return f"{who} was {article}{rest}"
+    return f"About me: {line}" if who == "I" else f"About somebody: {line}"
+
+
+def author_unnamed(line: str, record: Record) -> bool:
+    """The line claims an action, and the record only describes the thing: "The tool is used by 40 staff." says nothing about its maker."""
+    first = re.match(r"[\w-]+", line)
+    if not first or first.group().lower() in DONE_TO or not _past(first.group().lower().removeprefix("co-")):
+        return False
+    for source, a, b in places(record.cited):
+        said = record.cited[source][a:b].strip()
+        somebody_acts = any(_past(t.low) and not HELPING_VERB.search(said[:t.start]) for t in tokens(said))
+        # "Reporting took 3 hours" has a thing as its subject, which shows when the line writes the same word without a capital.
+        subject = re.match(r"[A-Z][a-z]+", said)
+        thing = ABOUT_A_THING.match(said) or (subject and re.search(rf"\b{subject.group().lower()}\b", line))
+        if PERSON.search(said) or (somebody_acts and not thing):
+            return False
+    return True
+
+
+CHECKS: dict[str, amounts.Check] = {
+    **amounts.CHECKS, "metric": check_metric, "labels": check_labels, "better_source": check_better_source, "actor": check_actor, "class": check_class, "direction": check_direction,
+    "ownership": check_ownership, "stage": check_stage, "target": check_target, "negation": check_negation, "superlatives": check_superlatives, "named_terms": check_named_terms,
+    "setting": check_setting, "causation": check_causation,
 }
 
 
-def check(proposal: str, record: Record) -> list[Claim]:
-    found: list[Claim] = []
-    for name, run in CHECKS.items():
-        for item in run(proposal, record):
-            item.decided_by = f"rules/{name}"
-            found.append(item)
-    return found
+def check(line: str, record: Record) -> list[Claim]:
+    return amounts.run(CHECKS, line, record)
