@@ -1,4 +1,4 @@
-"""proofline run | diff | check"""
+"""proofline run | diff | keel | check | serve | export"""
 from __future__ import annotations
 
 import argparse
@@ -75,6 +75,33 @@ def cmd_diff(args: argparse.Namespace) -> int:
     return 1 if groups["regressed"] and args.fail_on_regression else 0
 
 
+def cmd_keel(args: argparse.Namespace) -> int:
+    from .keel_eval import evaluate
+    session = Session(make_provider(args.model, args.base_url), max_calls=args.max_calls, replay=not args.fresh)
+    result = evaluate(session, args.trials)
+    for name, title in (("model", "Model alone"), ("bound", "Model with Proofline binding")):
+        print(f"\n{title}, {result['cases']} cases, trial 1")
+        for key, cell in result["v2"][name].items():
+            print(f"  {key.replace('_', ' '):24} {show_rate(cell)}")
+        old = result["v1"][name]
+        print(f"  Keel v1 tool names       {show_rate(old['tool'])}\n  Keel v1 arguments        {show_rate(old['argument_subset'])},"
+              f" {old['cases_without_expected_arguments']} cases have none to check")
+    s = result["answer_summary"]
+    print(f"\nSentences about results: {s['false_sentences']} of {s['sentences']} were false. Caught {show_rate(s['false_caught'])}. True ones kept {show_rate(s['true_kept'])}")
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from .api import create_app
+    uvicorn.run(create_app(args.db), host=args.host, port=args.port)
+    return 0
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     evidence = {f"e{i}": text for i, text in enumerate(args.evidence, 1)}
     judge = SemanticJudge(Session(make_provider(args.model, args.base_url)), 1) if args.judge else None
@@ -108,6 +135,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("new")
     p.add_argument("--fail-on-regression", action="store_true")
     p.set_defaults(run=cmd_diff)
+
+    p = commands.add_parser("keel", help="score tool calls and answers for the Keel adapter")
+    p.add_argument("--trials", type=int, default=1)
+    p.add_argument("--max-calls", type=int, default=1000)
+    p.add_argument("--fresh", action="store_true")
+    p.add_argument("--out")
+    model_flags(p)
+    p.set_defaults(run=cmd_keel)
+
+    p = commands.add_parser("serve", help="start the HTTP interface")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--db", default="proofline.db")
+    p.set_defaults(run=cmd_serve)
 
     p = commands.add_parser("check", help="verify one sentence")
     p.add_argument("proposal")
