@@ -66,7 +66,7 @@ class RewriteIn(Grounded):
 
 
 class RunIn(Strict):
-    split: Literal["starter", "development", "validation"] = Field(description="The locked test split is not available over HTTP.")
+    split: Literal["starter", "development", "validation", "probe"] = Field(description="The locked test split is not available over HTTP.")
     dataset_version: str
     approach: str
     trial: int = Field(default=1, ge=1, le=10)

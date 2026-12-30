@@ -10,6 +10,7 @@ from typing import Any
 from .approaches import APPROACHES, SemanticJudge
 from .engine import verify
 from .llm import Session, make_provider
+from .runner import SPLITS
 from .stats import compare
 
 
@@ -135,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--base-url", help="OpenAI-compatible endpoint. The key comes from PROOFLINE_API_KEY.")
 
     p = commands.add_parser("run", help="score approaches on a benchmark split")
-    p.add_argument("--split", choices=("starter", "development", "validation", "test"), default="development")
+    p.add_argument("--split", choices=SPLITS, default="development")
     p.add_argument("--approach", default="A,C-no-judge", help=f"comma-separated: {', '.join(APPROACHES)}")
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--max-calls", type=int, default=1000, help="stop before making more model calls than this")

@@ -18,7 +18,7 @@ from .llm import Session
 from .stats import score
 
 ROOT = Path(__file__).resolve().parents[2]
-SPLITS = ("starter", "development", "validation", "test")
+SPLITS = ("starter", "development", "validation", "test", "probe")
 
 
 class LockedSplit(RuntimeError):

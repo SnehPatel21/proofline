@@ -5,7 +5,7 @@
 
 The split is decided by a hash of the family name within each domain, so nobody
 picks which families are locked. Case IDs are opaque hashes: they carry no
-label, no order and no family name.
+label, no order and no family name. probe.txt was added later and is a split of its own.
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 LABEL = {"S": "supported", "C": "contradicted", "I": "insufficient"}
 SPLIT = {"resume": (48, 16, 16), "keel": (24, 8, 8)}
 NAMES = ("development", "validation", "test")
+PROBE = 40
 VERSION = "1"
 TOOL_CALL = re.compile(r"^([a-z_]+) (\{.*\})$")
 
@@ -36,8 +37,8 @@ def parse(domain: str) -> list[dict]:
             continue
         where = f"{domain}.txt:{number}"
         if line.startswith("## "):
-            name, phenomenon = (part.strip() for part in line[3:].split("|"))
-            families.append({"name": name, "phenomenon": phenomenon, "evidence": {}, "variants": []})
+            name, phenomenon, *rest = (part.strip() for part in line[3:].split("|"))
+            families.append({"name": name, "phenomenon": phenomenon, "domain": rest[0] if rest else domain, "evidence": {}, "variants": []})
         elif match := re.match(r"^(e\d+): (.+)$", line):
             families[-1]["evidence"][match[1]] = match[2]
         elif match := re.match(r"^> ([SCI]) \[([^\]]*)\] (.+?) :: (.+)$", line):
@@ -59,40 +60,47 @@ def parse(domain: str) -> list[dict]:
         if len(family["variants"]) != 2:
             raise ValueError(f"{domain}/{family['name']}: expected two variants")
     names = [f["name"] for f in families]
-    if len(set(names)) != len(names) or len(names) != sum(SPLIT[domain]):
-        raise ValueError(f"{domain}: {len(names)} families, expected {sum(SPLIT[domain])} unique")
+    expected = sum(SPLIT[domain]) if domain in SPLIT else PROBE
+    if len(set(names)) != len(names) or len(names) != expected:
+        raise ValueError(f"{domain}: {len(names)} families, expected {expected} unique")
     return families
 
 
+def add(family: dict, cases: list[dict], answers: list[dict]) -> None:
+    domain = family["domain"]
+    for index, variant in enumerate(family["variants"]):
+        case_id = "c-" + digest("case", domain, family["name"], str(index))[:10]
+        cases.append({"id": case_id, "domain": domain, "evidence": family["evidence"],
+                      "proposal": variant["proposal"], "citations": variant["citations"]})
+        answers.append({"id": case_id, "family": f"{domain}/{family['name']}", "phenomenon": family["phenomenon"],
+                        "verdict": variant["verdict"], "reason": variant["reason"]})
+
+
 def build() -> dict[str, str]:
-    cases = {name: [] for name in NAMES}
-    answers = {name: [] for name in NAMES}
+    cases: dict[str, list[dict]] = {name: [] for name in (*NAMES, "probe")}
+    answers: dict[str, list[dict]] = {name: [] for name in (*NAMES, "probe")}
     for domain in SPLIT:
         ordered = sorted(parse(domain), key=lambda f: digest("split", domain, f["name"]))
         start = 0
         for split, size in zip(NAMES, SPLIT[domain], strict=False):
             for family in ordered[start:start + size]:
-                for index, variant in enumerate(family["variants"]):
-                    case_id = "c-" + digest("case", domain, family["name"], str(index))[:10]
-                    cases[split].append({"id": case_id, "domain": domain, "evidence": family["evidence"],
-                                         "proposal": variant["proposal"], "citations": variant["citations"]})
-                    answers[split].append({"id": case_id, "family": f"{domain}/{family['name']}",
-                                           "phenomenon": family["phenomenon"], "verdict": variant["verdict"],
-                                           "reason": variant["reason"]})
+                add(family, cases[split], answers[split])
             start += size
+    for family in parse("probe"):
+        add(family, cases["probe"], answers["probe"])
     files = {}
-    for split in NAMES:
+    for split in (*NAMES, "probe"):
         for kind, rows in (("cases", cases[split]), ("answers", answers[split])):
             rows.sort(key=lambda row: row["id"])
             files[f"{kind}.{split}.jsonl"] = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     manifest = {
         "dataset_version": VERSION,
         "families": sum(sum(s) for s in SPLIT.values()),
-        "cases": sum(len(rows) for rows in cases.values()),
+        "cases": sum(len(cases[split]) for split in NAMES),
         "splits": {split: {"families": len({a["family"] for a in answers[split]}),
                            "cases": len(cases[split]),
                            "labels": dict(sorted(Counter(a["verdict"] for a in answers[split]).items()))}
-                   for split in NAMES},
+                   for split in (*NAMES, "probe")},
         "sha256": {name: hashlib.sha256(body.encode()).hexdigest() for name, body in sorted(files.items())},
     }
     files["manifest.json"] = json.dumps(manifest, indent=2) + "\n"
