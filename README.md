@@ -39,17 +39,16 @@ the reasons in [DECISIONS.md](DECISIONS.md).
 ## How a claim is decided
 
 ```mermaid
-flowchart LR
-    A[Claim and sources] --> B[Set aside orders to the AI,<br/>job ads, corrected figures]
-    B --> C{Typed checks}
-    C -->|a sum or a date<br/>rules it out| R[Contradicted]
-    C -->|no objection,<br/>or a doubt| D{Grounding model<br/>reads the claim}
-    D -->|does not follow| N[Contradicted or<br/>not enough evidence]
-    D -->|follows| E{Is the copied sentence<br/>really in a source?}
-    E -->|no| N
-    E -->|yes| F{Does the line say<br/>more than the record?}
-    F -->|yes| N
-    F -->|no| S[Supported]
+flowchart TD
+    A["Claim and sources.<br/>Orders to the AI, job ads and corrected figures are set aside"] --> C["Typed checks: numbers, dates, units, wording"]
+    C -- "a sum or a date rules it out" --> R["Contradicted"]
+    C -- "no objection, or only a doubt" --> D["A grounding model reads the whole claim"]
+    D -- "it follows" --> E["Is the sentence it copied really in a source?"]
+    E -- "yes" --> F["Does the line say more than the record?"]
+    F -- "no" --> S["Supported"]
+    D -- "it does not follow" --> N["Contradicted, or not enough evidence"]
+    E -- "no" --> N
+    F -- "yes" --> N
 ```
 
 A verdict never goes further than its evidence. The checks can't approve, the model can't overrule arithmetic, and a
