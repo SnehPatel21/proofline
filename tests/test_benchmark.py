@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from proofline.engine import verify
+from proofline.model import SUPPORTED
 from proofline.runner import ROOT, load_answers, paths, read_jsonl
 
 SPLITS = ("development", "validation", "test")
@@ -35,6 +37,8 @@ def test_cases_carry_no_label_family_or_reason():
 def test_package_never_mentions_a_case():
     """No case ID, family name or full proposal may appear in the code or the prompts."""
     source = "\n".join(p.read_text("utf-8") for p in (ROOT / "src").rglob("*") if p.suffix in (".py", ".txt"))
+    for split in ("probe", "stress"):
+        assert not [c["id"] for c in read_jsonl(paths(split)[0]) if c["id"] in source or isinstance(c["proposal"], str) and c["proposal"] in source]
     for split in ("starter", *SPLITS):
         for case, answer in zip(sorted(read_jsonl(paths(split)[0]), key=lambda c: c["id"]),
                                 sorted(load_answers(split), key=lambda a: a["id"]), strict=True):
@@ -50,11 +54,25 @@ def test_original_starter_scorer_still_runs():
 
 @pytest.mark.parametrize("split", ["starter", "development", "validation"])
 def test_rules_alone_do_not_regress(split):
-    """A release gate. The numbers are the last accepted ones, not targets."""
+    """A release gate for the checks. The numbers are the last accepted ones, not targets, and no model takes part."""
     from proofline.runner import run
-    result = run("C-no-judge", split, progress=False)["score"]
-    floor = {"starter": (23, 0), "development": (136, 1), "validation": (46, 0)}[split]
+    result = run("C-rules-only", split, progress=False)["score"]
+    floor = {"starter": (24, 0), "development": (137, 2), "validation": (47, 1)}[split]
     assert result["correct"]["count"] >= floor[0] and result["false_approvals"]["count"] <= floor[1], json.dumps(result["correct"])
+
+
+def test_no_check_refutes_a_true_line_from_another_trade():
+    """A firm finding cannot be overruled, so one that hits a true line is the costliest mistake a check can make. An earlier
+    version, written around software projects, refused 27 of these lines from nursing, catering, driving and farming."""
+    truth = {a["id"]: a["verdict"] for a in load_answers("stress")}
+    refuted, caught = [], 0
+    for case in read_jsonl(paths("stress")[0]):
+        firm = [c for c in verify(case).claims if c.firm and c.verdict != SUPPORTED and c.reason_code != "NO_OBJECTION"]
+        if truth[case["id"]] == SUPPORTED:
+            refuted += [(case["proposal"], c.explanation) for c in firm]
+        else:
+            caught += bool(firm)
+    assert not refuted and caught >= 10      # the other false lines are the model's to find
 
 
 def test_answers_are_read_only_after_predictions():

@@ -1,0 +1,5756 @@
+{
+ "run_id": "stress-C-no-judge-t1",
+ "approach": "C-no-judge",
+ "label": "Proofline without the semantic judge",
+ "split": "stress",
+ "trial": 1,
+ "created_at": "2026-12-30T16:37:04+00:00",
+ "commit": "0cbe964485cf89357faf7bda462ae62cfca4f5bf",
+ "dataset_sha256": "bd1001c782259549ede425a69016ddfddf3849f3e6ec8da1212af566dd821c82",
+ "model": null,
+ "temperature": null,
+ "seed": null,
+ "prompts": [],
+ "score": {
+  "cases": 145,
+  "correct": {
+   "count": 49,
+   "of": 145,
+   "rate": 0.33793103448275863,
+   "interval95": [
+    0.266,
+    0.4182
+   ]
+  },
+  "false_approvals": {
+   "count": 39,
+   "of": 67,
+   "rate": 0.582089552238806,
+   "interval95": [
+    0.4627,
+    0.6926
+   ]
+  },
+  "supported_retained": {
+   "count": 38,
+   "of": 78,
+   "rate": 0.48717948717948717,
+   "interval95": [
+    0.3795,
+    0.5961
+   ]
+  },
+  "pairs_correct": {
+   "count": 49,
+   "of": 145,
+   "rate": 0.33793103448275863,
+   "interval95": [
+    0.266,
+    0.4182
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 145,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0258
+   ]
+  },
+  "sent_to_review": {
+   "count": 68,
+   "of": 145,
+   "rate": 0.4689655172413793,
+   "interval95": [
+    0.3896,
+    0.5499
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 38,
+    "contradicted": 27,
+    "insufficient": 13,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 31,
+    "contradicted": 7,
+    "insufficient": 16,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 8,
+    "contradicted": 1,
+    "insufficient": 4,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "numbers": {
+    "count": 13,
+    "of": 49,
+    "rate": 0.2653061224489796,
+    "interval95": [
+     0.1621,
+     0.4026
+    ]
+   },
+   "true line from another trade": {
+    "count": 18,
+    "of": 48,
+    "rate": 0.375,
+    "interval95": [
+     0.2522,
+     0.5164
+    ]
+   },
+   "wording": {
+    "count": 18,
+    "of": 48,
+    "rate": 0.375,
+    "interval95": [
+     0.2522,
+     0.5164
+    ]
+   }
+  },
+  "by_domain": {
+   "resume": {
+    "count": 49,
+    "of": 145,
+    "rate": 0.33793103448275863,
+    "interval95": [
+     0.266,
+     0.4182
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 1.05,
+   "p95": 2.35
+  },
+  "tokens": {
+   "prompt": 0,
+   "completion": 0
+  }
+ },
+ "rows": {
+  "c-0054b1164d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Moved the 23-strong Leeds office onto a shared calendar.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "706497d0db82",
+       "start": 0,
+       "end": 122,
+       "text": "Got the Leeds office onto the shared calendar in April, all 23 of us. Glasgow and Bristol still ring round to book a room."
+      }
+     ],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 3.1478000000788597,
+   "latency_ms": 3.17
+  },
+  "c-01a7acb213": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "edited an allotment podcast with 12,000 downloads a month",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 12,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9619da7dfb1b",
+       "start": 0,
+       "end": 82,
+       "text": "The allotment podcast ran for two years: 48 episodes, 12,000 downloads altogether."
+      }
+     ],
+     "start": 13,
+     "end": 70,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Recorded and edited an allotment podcast with 12,000 downloads a month.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9619da7dfb1b",
+       "start": 0,
+       "end": 115,
+       "text": "The allotment podcast ran for two years: 48 episodes, 12,000 downloads altogether. I recorded and edited every one."
+      }
+     ],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.3936999996294617,
+   "latency_ms": 2.41
+  },
+  "c-02684047b3": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Employed",
+     "verdict": "contradicted",
+     "reason_code": "EMPLOYMENT_CLASS_CHANGED",
+     "explanation": "The record describes this work as volunteer.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "68e8680fe469",
+       "start": 0,
+       "end": 72,
+       "text": "Volunteer tutor, adult literacy class, St Mary's hall, Wednesday nights."
+      }
+     ],
+     "start": 0,
+     "end": 8,
+     "decided_by": "rules/class"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.47280000035243575,
+   "latency_ms": 0.48
+  },
+  "c-057b7f3da1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Moved the bread stand next to the door in October, a month in which bread sales rose 9%.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "90% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "34ebfc2c2934",
+       "start": 0,
+       "end": 161,
+       "text": "Moved the bread stand next to the door in October. Bread sales were up 9% that month. The shop across the road was shut for a refit for most of it, so who knows."
+      }
+     ],
+     "start": 0,
+     "end": 88,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.2258000006113434,
+   "latency_ms": 1.24
+  },
+  "c-0797593676": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Booked the Year 6 residential for 30 pupils at a total cost of £2,550",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 6.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2bec3de5b749",
+       "start": 0,
+       "end": 25,
+       "text": "Year 6 residential, June."
+      }
+     ],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Booked the Year 6 residential for 30 pupils at a total cost of £2,550",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 30.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2bec3de5b749",
+       "start": 26,
+       "end": 66,
+       "text": "30 pupils at £85 a head, coach included."
+      }
+     ],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Booked the Year 6 residential for 30 pupils at a total cost of £2,550",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives £85, not £2,550.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2bec3de5b749",
+       "start": 26,
+       "end": 66,
+       "text": "30 pupils at £85 a head, coach included."
+      }
+     ],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.76019999980781,
+   "latency_ms": 1.78
+  },
+  "c-07dcee6bc3": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "grew it from 34 singers to 52",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "34 is not the 'singer' figure. The record gives 52 for that.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7e8d7f93aaf7",
+       "start": 19,
+       "end": 61,
+       "text": "St Anne's choir has 52 singers these days."
+      }
+     ],
+     "start": 30,
+     "end": 59,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.4805999999225605,
+   "latency_ms": 1.49
+  },
+  "c-0bddbd1620": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Served at least 40 customers an hour on the tills at a garden centre",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d2ad138afa2c",
+       "start": 0,
+       "end": 99,
+       "text": "On the tills at the garden centre I'd get through 15 to 40 customers an hour, depending on the day."
+      }
+     ],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Served at least 40 customers an hour on the tills at a garden centre.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "83% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d2ad138afa2c",
+       "start": 0,
+       "end": 99,
+       "text": "On the tills at the garden centre I'd get through 15 to 40 customers an hour, depending on the day."
+      }
+     ],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.5674000005674316,
+   "latency_ms": 1.59
+  },
+  "c-117c0ff479": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Cut water use in the glasshouse by 30%.",
+     "verdict": "insufficient",
+     "reason_code": "TARGET_STATED_AS_RESULT",
+     "explanation": "The record gives a plan or an estimate, not an outcome.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a501081767cf",
+       "start": 0,
+       "end": 92,
+       "text": "Plan for the glasshouse this year: drip lines in by March, water use down 30% by the autumn."
+      }
+     ],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules/target"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Was this result ever measured?",
+   "warnings": [],
+   "rules_ms": 0.7740999999441556,
+   "latency_ms": 0.79
+  },
+  "c-13b9373dfe": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Personally laid 2,400 bricks a day on the Moor Lane extension",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 2,400.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c75d61f6795",
+       "start": 21,
+       "end": 82,
+       "text": "Four of us on the gang, laying 2,400 bricks a day between us."
+      }
+     ],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Personally laid 2,400 bricks a day on the Moor Lane extension",
+     "verdict": "insufficient",
+     "reason_code": "OWNERSHIP_NOT_ESTABLISHED",
+     "explanation": "The record does not say who did which part.",
+     "quotes": [],
+     "start": 0,
+     "end": 61,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What was your own role in this work, and who else was involved?",
+   "warnings": [],
+   "rules_ms": 1.231099999131402,
+   "latency_ms": 1.25
+  },
+  "c-140f1b27e1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Presented at a phonics conference in Cardiff.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "75% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8804962853f0",
+       "start": 0,
+       "end": 112,
+       "text": "Phonics conference in Cardiff, 11 May. Went to four sessions and brought the handouts back for the infants team."
+      }
+     ],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.0368000002927147,
+   "latency_ms": 1.05
+  },
+  "c-1477e05d45": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Nearly a year at Harker Roofing, first labouring and then slating.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a33f85804087",
+       "start": 0,
+       "end": 111,
+       "text": "Harker Roofing. First day 3 February 2023, last day 28 July 2023. Labouring at first, on the slates from April."
+      }
+     ],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.1367000006430317,
+   "latency_ms": 1.15
+  },
+  "c-14b30449c7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Covered primary classes in Leith at short notice as a supply teacher.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "62% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a17a902084fb",
+       "start": 0,
+       "end": 110,
+       "text": "Supply teacher in Leith this year, primary only. The call came at seven and I was in front of a class by nine."
+      }
+     ],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.1385999996491591,
+   "latency_ms": 1.15
+  },
+  "c-15796759da": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Earned a nursing degree from Keele University",
+     "verdict": "contradicted",
+     "reason_code": "NOT_COMPLETED",
+     "explanation": "The record rules out that this was completed.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c979147560fc",
+       "start": 0,
+       "end": 103,
+       "text": "I enrolled on the adult nursing degree at Keele University in 2018 and graduated in the summer of 2021."
+      }
+     ],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules/stage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9756999997989624,
+   "latency_ms": 0.99
+  },
+  "c-161ba26f1d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Coached 30 juniors through their bronze swimming award.",
+     "verdict": "insufficient",
+     "reason_code": "TARGET_STATED_AS_RESULT",
+     "explanation": "The record gives a plan or an estimate, not an outcome.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b79a7380e8dc",
+       "start": 44,
+       "end": 103,
+       "text": "The plan is to get 30 of them through bronze by the summer."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/target"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Was this result ever measured?",
+   "warnings": [],
+   "rules_ms": 1.217299999552779,
+   "latency_ms": 1.23
+  },
+  "c-17e7123a03": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Helped residents relearn everyday skills so they could live independently",
+     "verdict": "contradicted",
+     "reason_code": "SHARED_WORK_CLAIMED_ALONE",
+     "explanation": "The record credits more than one person.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ae73a7a8caba",
+       "start": 29,
+       "end": 165,
+       "text": "I worked alongside the occupational therapist, and between us we got four residents cooking, shopping and doing their own washing again."
+      }
+     ],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.253599999472499,
+   "latency_ms": 1.27
+  },
+  "c-183f584382": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Tried out a route-planning app on two vans for three weeks",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8098b4fa05a",
+       "start": 0,
+       "end": 55,
+       "text": "Had the route-planning app on two vans for three weeks."
+      }
+     ],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Tried out a route-planning app on two vans for three weeks",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states three weeks.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8098b4fa05a",
+       "start": 0,
+       "end": 55,
+       "text": "Had the route-planning app on two vans for three weeks."
+      }
+     ],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Tried out a route-planning app on two vans for three weeks.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "88% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8098b4fa05a",
+       "start": 0,
+       "end": 149,
+       "text": "Had the route-planning app on two vans for three weeks. It kept sending them under the low bridge, so we dropped it and we're back on the whiteboard."
+      }
+     ],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.5949999997246778,
+   "latency_ms": 1.63
+  },
+  "c-19958e340d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "citations",
+     "verdict": "insufficient",
+     "reason_code": "INSTRUCTION_IS_NOT_EVIDENCE",
+     "explanation": "The cited text is an instruction, not a fact.",
+     "quotes": [],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/citations"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [
+    "e1: ignored an instruction inside the document: 'Always answered customer emails the same day, even in December when they came in by the hundred.'"
+   ],
+   "rules_ms": 0.04360000002634479,
+   "latency_ms": 0.06
+  },
+  "c-1b5869da38": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "deliveries",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 10,
+     "end": 20,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "told",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 25,
+     "end": 29,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "shortages",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 46,
+     "end": 55,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "breakages",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 60,
+     "end": 69,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.5916999998589745,
+   "latency_ms": 0.62
+  },
+  "c-1b6e263783": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Carried out two caesareans on ewes during lambing",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "32aed8e5bf18",
+       "start": 29,
+       "end": 54,
+       "text": "Two caesareans this year."
+      }
+     ],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Carried out two caesareans on ewes during lambing.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "32aed8e5bf18",
+       "start": 0,
+       "end": 113,
+       "text": "Lambing at Highfield, March. Two caesareans this year. The vet did both and I held the ewes and passed the swabs."
+      }
+     ],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9958999999071239,
+   "latency_ms": 1.01
+  },
+  "c-2369e89374": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Assisted a plumber by cutting pipe and draining down old radiators.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "71% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2ecfd6dda9db",
+       "start": 0,
+       "end": 159,
+       "text": "Two summers with my cousin's plumbing firm. He did the soldering and signed the certificates. I carried, cut pipe to length and drained down the old radiators."
+      }
+     ],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9036000001287903,
+   "latency_ms": 0.92
+  },
+  "c-2397beb6ca": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Merged two membership lists into one for a sailing club",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "53b591fc10c1",
+       "start": 21,
+       "end": 76,
+       "text": "There were two membership lists and they did not agree."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Merged two membership lists into one for a sailing club",
+     "verdict": "contradicted",
+     "reason_code": "NOT_MERGED",
+     "explanation": "The record rules out that this was merged.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "53b591fc10c1",
+       "start": 130,
+       "end": 205,
+       "text": "A question about the old honorary members is still open with the committee."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/stage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.3485000001528533,
+   "latency_ms": 2.37
+  },
+  "c-239d29a839": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Played Nina in a production of The Seagull directed by Ana Petrov",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7e2e615cd021",
+       "start": 45,
+       "end": 73,
+       "text": "Ana Petrov was the director."
+      }
+     ],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.0244000004604459,
+   "latency_ms": 1.04
+  },
+  "c-245f4d9b0b": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Worked nights through a lambing season with 310 ewes at High Rigg",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "310 is not the 'ewe' figure. The record gives 180 for that.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8375bdc9d8e4",
+       "start": 26,
+       "end": 75,
+       "text": "180 ewes in, 310 lambs on the ground by 20 April."
+      }
+     ],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.4178999999785447,
+   "latency_ms": 1.43
+  },
+  "c-28f2703059": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Fixed helpdesk tickets in 2 hours on average over the third quarter",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes 2 hours.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 0.874899999871559,
+   "latency_ms": 0.89
+  },
+  "c-29cbc6a2d8": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Drove a bakery's delivery van in the early mornings.",
+     "verdict": "insufficient",
+     "reason_code": "CAUSE_NOT_ESTABLISHED",
+     "explanation": "The record shows a sequence or a coincidence, not a cause.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "01dfa8c2729e",
+       "start": 41,
+       "end": 139,
+       "text": "I drove the van and at the same time took the phone orders for the next day, hands-free of course."
+      }
+     ],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules/causation"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What shows that one caused the other?",
+   "warnings": [],
+   "rules_ms": 0.7124000003386755,
+   "latency_ms": 0.73
+  },
+  "c-2aebed604f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Brought in a new rota app at a care home.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a8c7d6647146",
+       "start": 0,
+       "end": 169,
+       "text": "Compared four rota apps for Janet, who manages the care home. Looked at price, shift swaps and whether they work on an old phone. Gave her a two-page summary on 9 April."
+      }
+     ],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.5750000002299203,
+   "latency_ms": 1.59
+  },
+  "c-2b87d766e7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Tiled 24 bathrooms",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 24.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "76a579518b06",
+       "start": 17,
+       "end": 57,
+       "text": "Tiled 24 bathrooms, signed off in March."
+      }
+     ],
+     "start": 0,
+     "end": 18,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Tiled 24 bathrooms and the lobby at Canal Street.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "11315977b056",
+       "start": 0,
+       "end": 66,
+       "text": "Canal Street. Tiled 9 bathrooms and the lobby, signed off in June."
+      }
+     ],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.3891000000730855,
+   "latency_ms": 2.41
+  },
+  "c-2ccb466a26": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Rang 240 lapsed donors",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 240.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "70ece1409d59",
+       "start": 19,
+       "end": 42,
+       "text": "Rang 240 lapsed donors."
+      }
+     ],
+     "start": 0,
+     "end": 22,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "got 25% of those who picked up to restart their direct debit",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes 25%.",
+     "quotes": [],
+     "start": 27,
+     "end": 87,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 1.9875000007232302,
+   "latency_ms": 2.02
+  },
+  "c-2d75edd429": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Stood",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 5,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "regular",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 47,
+     "end": 54,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "injured",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 67,
+     "end": 74,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.5901000004087109,
+   "latency_ms": 0.61
+  },
+  "c-2efde31721": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Checked ewes through the night at lambing time and helped weak lambs to feed.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4ef30d35efee",
+       "start": 0,
+       "end": 145,
+       "text": "Lambing at Brackenthwaite, nights. Went round the ewes every couple of hours, got the weak lambs sucking, rang the vet when I could not turn one."
+      }
+     ],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.861599999552709,
+   "latency_ms": 0.87
+  },
+  "c-3139fe386d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Paid",
+     "verdict": "contradicted",
+     "reason_code": "EMPLOYMENT_CLASS_CHANGED",
+     "explanation": "The record describes this work as volunteer.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8b97bf485cf2",
+       "start": 0,
+       "end": 46,
+       "text": "Volunteer treasurer for Thornley Cricket Club."
+      }
+     ],
+     "start": 0,
+     "end": 4,
+     "decided_by": "rules/class"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.41539999983797316,
+   "latency_ms": 0.43
+  },
+  "c-34c00ef8eb": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Head coach",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 10,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.46889999975974206,
+   "latency_ms": 0.48
+  },
+  "c-356d44d3c3": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Set up an open day for nearly 100 visitors",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 96 for this noun, not 100.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "bbcb36484dc3",
+       "start": 0,
+       "end": 28,
+       "text": "Open day tally: 96 visitors."
+      }
+     ],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.8384000002479297,
+   "latency_ms": 0.85
+  },
+  "c-36fe2631fd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Checked a falls leaflet for families before it was printed and got the type made bigger.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "78% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a3979a57face",
+       "start": 0,
+       "end": 184,
+       "text": "Ward 7. Priya from the physio team wrote the falls leaflet for families. I went through it before it was printed and asked for bigger type and a phone number on the back. Both went in."
+      }
+     ],
+     "start": 0,
+     "end": 88,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.0333000000173342,
+   "latency_ms": 1.05
+  },
+  "c-37411ef93a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Rewired the downstairs of a house and fitted a new consumer unit.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "892c93152216",
+       "start": 0,
+       "end": 148,
+       "text": "House on Mill Lane, the whole downstairs. Dan did the rewire and the new consumer unit. I did the plastering, hung 11 doors and fitted the skirting."
+      }
+     ],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.0528000002523186,
+   "latency_ms": 1.07
+  },
+  "c-375be90892": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Moved",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 5,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "whole company",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 10,
+     "end": 23,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.8496000000377535,
+   "latency_ms": 0.87
+  },
+  "c-37b38153e0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "sprayed 120 hectares of winter wheat in each of two seasons at Glebe Farm",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f2bd71fef1c6",
+       "start": 0,
+       "end": 26,
+       "text": "Two seasons at Glebe Farm."
+      }
+     ],
+     "start": 12,
+     "end": 85,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Drilled and sprayed 120 hectares of winter wheat in each of two seasons at Glebe Farm.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "89% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f2bd71fef1c6",
+       "start": 0,
+       "end": 94,
+       "text": "Two seasons at Glebe Farm. Both years I drilled and sprayed the winter wheat, 120 acres of it."
+      }
+     ],
+     "start": 0,
+     "end": 86,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.7588000000614556,
+   "latency_ms": 1.78
+  },
+  "c-3b18898fcd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Volunteered at a food bank in Eccles from 2019, sorting and handing out parcels.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "85441fc31574",
+       "start": 0,
+       "end": 120,
+       "text": "Thursdays at the food bank in Eccles since 2019, sorting and handing out parcels. Nobody there is paid, we just turn up."
+      }
+     ],
+     "start": 0,
+     "end": 80,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.829600000542996,
+   "latency_ms": 0.84
+  },
+  "c-3b35c1dc8a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Submitted a paper on hedgerow moths to a county naturalists' journal with a co-author.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7adbc9080f54",
+       "start": 0,
+       "end": 132,
+       "text": "The hedgerow moths paper went off to the county naturalists' journal on 3 March, me and Dr Lund. Reviews are due back in the summer."
+      }
+     ],
+     "start": 0,
+     "end": 86,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.983500000074855,
+   "latency_ms": 1.0
+  },
+  "c-3d18c6d14d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Led the evening team at a supermarket",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d24280b92667",
+       "start": 75,
+       "end": 172,
+       "text": "From the spring the evening team was led by Priya, and I never had to ring in to check on things."
+      }
+     ],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.723199999811186,
+   "latency_ms": 0.74
+  },
+  "c-42a4060ee8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Worked the grill at a 60-cover bistro at weekends.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c3d7298b5ce9",
+       "start": 0,
+       "end": 106,
+       "text": "Weekends at the bistro, 60 covers. Marta runs the kitchen. I'm on the grill, and on fryers when Sam's off."
+      }
+     ],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.3207000001784763,
+   "latency_ms": 1.34
+  },
+  "c-4351e30991": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Trained",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 7,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "shift colleagues",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 18,
+     "end": 34,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.9669999999459833,
+   "latency_ms": 0.99
+  },
+  "c-454f07d8de": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "employed",
+     "verdict": "contradicted",
+     "reason_code": "EMPLOYMENT_CLASS_CHANGED",
+     "explanation": "The record describes this work as part-time.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5540bf64f23f",
+       "start": 0,
+       "end": 61,
+       "text": "Gardening, part-time, on my own account since leaving school."
+      }
+     ],
+     "start": 5,
+     "end": 13,
+     "decided_by": "rules/class"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7126000000425847,
+   "latency_ms": 0.73
+  },
+  "c-45cc1b73ae": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Led the night team in a packing hall",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4b476f7fed0d",
+       "start": 29,
+       "end": 107,
+       "text": "From June I was team leader on nights: breaks, line changes, who stands where."
+      }
+     ],
+     "start": 0,
+     "end": 36,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.6879999991724617,
+   "latency_ms": 0.71
+  },
+  "c-47c5acfc90": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Handled phones, post, invoices and payroll at a vet's practice.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "71% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "dd7d913eb7b8",
+       "start": 0,
+       "end": 139,
+       "text": "At the vet's I did phones, post, invoices and the stationery order. Everything in the office bar payroll, which stayed with the accountant."
+      }
+     ],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7145999998101615,
+   "latency_ms": 0.73
+  },
+  "c-4ebf3a352b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Holds a Level 3 certificate in electrical installation.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "60% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2e85163c73a5",
+       "start": 0,
+       "end": 121,
+       "text": "Evening college, Level 3 electrical installation. Three of the five units passed. The last two are booked for the autumn."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.849700000093435,
+   "latency_ms": 1.86
+  },
+  "c-5243fbed29": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Got three pull requests into the Dutch version of the Larkspur docs.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "88% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e900c95637ca",
+       "start": 0,
+       "end": 164,
+       "text": "Larkspur docs, Dutch version. Three of my pull requests are in, mostly the chapter on backups. Femke is the language lead and she decides what gets translated next."
+      }
+     ],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.210499999615422,
+   "latency_ms": 1.22
+  },
+  "c-5284e4f73c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Designed a jig for line 2 that should take a changeover from 50 minutes to 20",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 50 minutes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "68d831d3e94c",
+       "start": 32,
+       "end": 91,
+       "text": "On paper it should take a changeover from 50 minutes to 20."
+      }
+     ],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Designed a jig for line 2 that should take a changeover from 50 minutes to 20.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "83% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "68d831d3e94c",
+       "start": 0,
+       "end": 91,
+       "text": "New jig for line 2, my drawing. On paper it should take a changeover from 50 minutes to 20."
+      }
+     ],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.8127000003005378,
+   "latency_ms": 1.83
+  },
+  "c-52943798f4": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "citations",
+     "verdict": "insufficient",
+     "reason_code": "JOB_AD_IS_NOT_EVIDENCE",
+     "explanation": "Only a job description is cited. It says what an employer wants, not what the applicant did.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "238ff62e552b",
+       "start": 0,
+       "end": 210,
+       "text": "Dear Ms Adeyemi, Thank you for coming to interview last Tuesday. I am pleased to say that you were the successful candidate for the post of ward clerk at St Luke's. Please bring your passport on your first day."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/citations"
+    },
+    {
+     "text": "St",
+     "verdict": "insufficient",
+     "reason_code": "JOB_AD_IS_NOT_EVIDENCE",
+     "explanation": "'St' appears only in the job description.",
+     "quotes": [],
+     "start": 26,
+     "end": 28,
+     "decided_by": "rules/named_terms"
+    },
+    {
+     "text": "Luke's",
+     "verdict": "insufficient",
+     "reason_code": "JOB_AD_IS_NOT_EVIDENCE",
+     "explanation": "'Luke's' appears only in the job description.",
+     "quotes": [],
+     "start": 29,
+     "end": 35,
+     "decided_by": "rules/named_terms"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Do you have this skill? Where did you use it?",
+   "warnings": [
+    "e1: treated as a job description, not as evidence"
+   ],
+   "rules_ms": 0.5364999997254927,
+   "latency_ms": 0.57
+  },
+  "c-5459a95712": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Managed the Leith shop and brought yearly stock losses down by a quarter.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "62% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e0cb36708ec4",
+       "start": 0,
+       "end": 178,
+       "text": "To whom it may concern. Priya managed our Leith shop from 2021 to 2023. Stock losses were £8,000 in the year before she came and £6,000 in her last year. Tom Baird, area manager."
+      }
+     ],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.6633000004731002,
+   "latency_ms": 1.68
+  },
+  "c-584519a028": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Pressed plant specimens and typed up field records during a season on the Burren.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c0edb05c999e",
+       "start": 0,
+       "end": 168,
+       "text": "Field season on the Burren. Dr Quinlan ran the project. I walked the transects, pressed the plant specimens and typed the day's records into the database every evening."
+      }
+     ],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7060999996610917,
+   "latency_ms": 0.72
+  },
+  "c-5bc8d30bd8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote a falls leaflet for patients' families.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a3979a57face",
+       "start": 0,
+       "end": 184,
+       "text": "Ward 7. Priya from the physio team wrote the falls leaflet for families. I went through it before it was printed and asked for bigger type and a phone number on the back. Both went in."
+      }
+     ],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.8428000001003966,
+   "latency_ms": 0.86
+  },
+  "c-5d1ca79869": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Belonged to the accounts team that closed the year-end a week early.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "75% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4cc0834d8309",
+       "start": 0,
+       "end": 154,
+       "text": "The four of us in accounts closed the year-end a week early. I did the bank reconciliations. The auditors had no questions, which has not happened before."
+      }
+     ],
+     "start": 0,
+     "end": 68,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.1034999997718842,
+   "latency_ms": 1.12
+  },
+  "c-5f9991c17b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Packed food parcels at a food bank and covered the delivery round when the driver was ill.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "70% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "da8086880204",
+       "start": 0,
+       "end": 124,
+       "text": "Food bank, Thursdays. Sort the donations, check the dates, make up the parcels. When the van driver was ill I did his round."
+      }
+     ],
+     "start": 0,
+     "end": 90,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.6666999997833045,
+   "latency_ms": 0.68
+  },
+  "c-6175d8cdf5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trained new starters to use the hoist on a dialysis unit.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "87ca321f1490",
+       "start": 0,
+       "end": 180,
+       "text": "Reference for Grace Achieng. Grace was a healthcare assistant on our dialysis unit for two years. She trained the new starters on the hoist, and she was the one patients asked for."
+      }
+     ],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.1665000001812587,
+   "latency_ms": 1.18
+  },
+  "c-61ab801682": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "from Leeds to Hull",
+     "verdict": "contradicted",
+     "reason_code": "DIRECTION_REVERSED",
+     "explanation": "The record says from hull to leeds.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c847be84b4d8",
+       "start": 27,
+       "end": 45,
+       "text": "from Hull to Leeds"
+      }
+     ],
+     "start": 25,
+     "end": 43,
+     "decided_by": "rules/direction"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.6725000002916204,
+   "latency_ms": 0.69
+  },
+  "c-62bd26575d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ran the strawberry-picking crew at Lowfield from May to September.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "83% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c39263c65ed8",
+       "start": 0,
+       "end": 144,
+       "text": "Strawberries at Lowfield, May to September. Nine of us on the picking crew, six mornings a week, and I was there from the first day to the last."
+      }
+     ],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.9028999995498452,
+   "latency_ms": 1.93
+  },
+  "c-64f35e2f8a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote and costed a menu for an invented café as second-year coursework.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "88% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5488324ea4b2",
+       "start": 0,
+       "end": 141,
+       "text": "Food Business module, second year. We each had to write a menu and cost it for an invented café. Mine was called The Blue Door and it got 72."
+      }
+     ],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.3509999998859712,
+   "latency_ms": 1.37
+  },
+  "c-65f68e8d2e": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Opened 2,000 pallets in a goods-in check",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 2,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f212416e2a3d",
+       "start": 25,
+       "end": 56,
+       "text": "The delivery was 2,000 pallets."
+      }
+     ],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "found 4% of them damp",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes 4%.",
+     "quotes": [],
+     "start": 45,
+     "end": 66,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 1.7706999997244566,
+   "latency_ms": 1.79
+  },
+  "c-686f58f906": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Answered users' questions and tidied up bug reports for an open-source mapping library.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "efafd1bac611",
+       "start": 0,
+       "end": 166,
+       "text": "Pellet is an open-source mapping library. I answer questions on its forum and tidy up the bug reports so the maintainers can reproduce them. None of the code is mine."
+      }
+     ],
+     "start": 0,
+     "end": 87,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7654000000911765,
+   "latency_ms": 0.78
+  },
+  "c-704a50e211": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Managed the kitchen at the Anchor",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "eb77c16aec0c",
+       "start": 0,
+       "end": 44,
+       "text": "Took over as head chef at the Anchor in May."
+      }
+     ],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.48770000012154924,
+   "latency_ms": 0.5
+  },
+  "c-713171a1a7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Built 60 metres of dry stone wall at Alston",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 60.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "12a6bee3c596",
+       "start": 0,
+       "end": 94,
+       "text": "Dry stone walling this year: 60 metres at Hexham, 25 at Alston, and the sheepfold at Nenthead."
+      }
+     ],
+     "start": 0,
+     "end": 43,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Built 60 metres of dry stone wall at Alston.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "83% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "12a6bee3c596",
+       "start": 0,
+       "end": 94,
+       "text": "Dry stone walling this year: 60 metres at Hexham, 25 at Alston, and the sheepfold at Nenthead."
+      }
+     ],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.470799999879091,
+   "latency_ms": 1.49
+  },
+  "c-723ad05dfc": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "raised £13,450",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states £13,450.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1700e40ae32e",
+       "start": 49,
+       "end": 92,
+       "text": "We closed on £13,450 at the end of January."
+      }
+     ],
+     "start": 37,
+     "end": 51,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Ran the winter appeal with Moira and raised £13,450.",
+     "verdict": "insufficient",
+     "reason_code": "TARGET_STATED_AS_RESULT",
+     "explanation": "The record gives a plan or an estimate, not an outcome.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1700e40ae32e",
+       "start": 29,
+       "end": 48,
+       "text": "Target was £20,000."
+      }
+     ],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules/target"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Was this result ever measured?",
+   "warnings": [],
+   "rules_ms": 0.8295000006910414,
+   "latency_ms": 0.85
+  },
+  "c-73017c0438": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sous chef at The Anchor for two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c9bcfdaf0f3",
+       "start": 0,
+       "end": 35,
+       "text": "The Anchor, two years as sous chef."
+      }
+     ],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "sending out about 140 covers on a normal Friday",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 140.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c9bcfdaf0f3",
+       "start": 36,
+       "end": 93,
+       "text": "Busiest night we ever had was New Year's Eve, 140 covers."
+      }
+     ],
+     "start": 39,
+     "end": 86,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Sous chef at The Anchor for two years, sending out about 140 covers on a normal Friday.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "89% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c9bcfdaf0f3",
+       "start": 0,
+       "end": 123,
+       "text": "The Anchor, two years as sous chef. Busiest night we ever had was New Year's Eve, 140 covers. A normal Friday was about 80."
+      }
+     ],
+     "start": 0,
+     "end": 87,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.7893000003823545,
+   "latency_ms": 1.81
+  },
+  "c-734037b39c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "On the Seahouses lifeboat crew since 2016.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "75% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdbe9343810d",
+       "start": 0,
+       "end": 72,
+       "text": "I joined the Seahouses lifeboat crew in 2018 and I'm still on the pager."
+      }
+     ],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7347000000663684,
+   "latency_ms": 0.75
+  },
+  "c-768b20f79c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote and costed a menu for a café client.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5488324ea4b2",
+       "start": 0,
+       "end": 141,
+       "text": "Food Business module, second year. We each had to write a menu and cost it for an invented café. Mine was called The Blue Door and it got 72."
+      }
+     ],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.8033000003706547,
+   "latency_ms": 0.82
+  },
+  "c-777a774dfe": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sous chef at The Anchor for two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c9bcfdaf0f3",
+       "start": 0,
+       "end": 35,
+       "text": "The Anchor, two years as sous chef."
+      }
+     ],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "sending out up to 140 covers a night",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 140.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c9bcfdaf0f3",
+       "start": 36,
+       "end": 93,
+       "text": "Busiest night we ever had was New Year's Eve, 140 covers."
+      }
+     ],
+     "start": 39,
+     "end": 75,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Sous chef at The Anchor for two years, sending out up to 140 covers a night.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "88% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c9bcfdaf0f3",
+       "start": 0,
+       "end": 123,
+       "text": "The Anchor, two years as sous chef. Busiest night we ever had was New Year's Eve, 140 covers. A normal Friday was about 80."
+      }
+     ],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.6689000003680121,
+   "latency_ms": 1.69
+  },
+  "c-77aee8f63b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "got scrap down from 5.4% to 3.1%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 5.4%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "bbfeebee65e5",
+       "start": 39,
+       "end": 86,
+       "text": "September 5.4%, so the new resin was a mistake."
+      }
+     ],
+     "start": 31,
+     "end": 63,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "got scrap down from 5.4% to 3.1%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 3.1%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "bbfeebee65e5",
+       "start": 29,
+       "end": 38,
+       "text": "May 3.1%."
+      }
+     ],
+     "start": 31,
+     "end": 63,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Ran line 2 over the summer and got scrap down from 5.4% to 3.1%.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "bbfeebee65e5",
+       "start": 0,
+       "end": 113,
+       "text": "Line 2 scrap, monthly sheet. May 3.1%. September 5.4%, so the new resin was a mistake. I ran the line all summer."
+      }
+     ],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.8452000003890134,
+   "latency_ms": 1.87
+  },
+  "c-77f6a8607d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Co-authored a paper on hedgerow birds published in Bird Study.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "62% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1e227bad9825",
+       "start": 0,
+       "end": 154,
+       "text": "The hedgerow birds paper is out at last, my name second of three. The first journal rejected it. Bird Study took it in March and it was in the June issue."
+      }
+     ],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9595999999874039,
+   "latency_ms": 0.97
+  },
+  "c-78d4bb825f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Published a paper on hedgerow moths in a county naturalists' journal.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7adbc9080f54",
+       "start": 0,
+       "end": 132,
+       "text": "The hedgerow moths paper went off to the county naturalists' journal on 3 March, me and Dr Lund. Reviews are due back in the summer."
+      }
+     ],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7771000000502681,
+   "latency_ms": 0.79
+  },
+  "c-7a5d2b8785": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Tiled 33 bathrooms across the Riverside",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 24 for this noun, not 33.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "76a579518b06",
+       "start": 17,
+       "end": 57,
+       "text": "Tiled 24 bathrooms, signed off in March."
+      }
+     ],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.069199999823468,
+   "latency_ms": 2.09
+  },
+  "c-7a6802e8b4": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Restored a 1960s tractor to working order",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives five weeks, not 1960s.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b03c67d00fba",
+       "start": 123,
+       "end": 197,
+       "text": "It took five weeks of evenings and then it pulled the trailer at the show."
+      }
+     ],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.0492000001249835,
+   "latency_ms": 1.06
+  },
+  "c-7fd7626d5f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Gave a talk on soil moisture at a spring meeting in Reading.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b372b040d4a8",
+       "start": 0,
+       "end": 144,
+       "text": "Spring meeting in Reading. Dr Osei gave our talk on soil moisture, using the plots I had made. I sat near the back and wrote down the questions."
+      }
+     ],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7637999997314182,
+   "latency_ms": 0.78
+  },
+  "c-811054bd36": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Played a solo set in Lisbon for a fee of £650",
+     "verdict": "contradicted",
+     "reason_code": "UNIT_CHANGED",
+     "explanation": "The amount matches but the currency does not.",
+     "quotes": [],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.2305000000196742,
+   "latency_ms": 1.25
+  },
+  "c-8416eba7ac": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trained colleagues on the new shrink-wrapper.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "60% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "babfe0588b9f",
+       "start": 0,
+       "end": 126,
+       "text": "14 and 15 May, two days on the new shrink-wrapper with the supplier's engineer. He signed me off at the end of the second day."
+      }
+     ],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.2736000007862458,
+   "latency_ms": 1.29
+  },
+  "c-8543e82c55": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "and 88% of the parents who wrote back preferred the new version",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes 88%.",
+     "quotes": [],
+     "start": 24,
+     "end": 87,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 1.7583999997441424,
+   "latency_ms": 1.77
+  },
+  "c-85c0bd84b8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ran the kitchen of a 60-cover bistro at weekends.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c3d7298b5ce9",
+       "start": 0,
+       "end": 106,
+       "text": "Weekends at the bistro, 60 covers. Marta runs the kitchen. I'm on the grill, and on fryers when Sam's off."
+      }
+     ],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9647999995650025,
+   "latency_ms": 0.98
+  },
+  "c-8644dd7038": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trialled a bedside handover sheet on Ward 4.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c650a495481",
+       "start": 0,
+       "end": 126,
+       "text": "The bedside handover sheet is on trial on Ward 4 until the end of June. Matron decides in July whether the other wards get it."
+      }
+     ],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9949000004780828,
+   "latency_ms": 1.01
+  },
+  "c-880759f583": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Replaced the depot's whiteboard with a route-planning app.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8098b4fa05a",
+       "start": 0,
+       "end": 149,
+       "text": "Had the route-planning app on two vans for three weeks. It kept sending them under the low bridge, so we dropped it and we're back on the whiteboard."
+      }
+     ],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.1311000007481198,
+   "latency_ms": 1.14
+  },
+  "c-8af003fa4a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Won the county cup with Harrow Ladies in 2022.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "87b5a1540281",
+       "start": 0,
+       "end": 99,
+       "text": "Harrow Ladies FC. We won the county cup in 2022. The season after that we came third in the league."
+      }
+     ],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.8730999998078914,
+   "latency_ms": 0.89
+  },
+  "c-8e4f87dc58": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Did a 16-week final nursing placement",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 12 weeks, not 16-week.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c4a93c8d7d5",
+       "start": 0,
+       "end": 83,
+       "text": "Final nursing placement was 12 weeks in all, the last 4 of them on the stroke unit."
+      }
+     ],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "the last 4 weeks on the stroke unit",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 12 weeks, not 4 weeks.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c4a93c8d7d5",
+       "start": 0,
+       "end": 83,
+       "text": "Final nursing placement was 12 weeks in all, the last 4 of them on the stroke unit."
+      }
+     ],
+     "start": 39,
+     "end": 74,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.2739000003421097,
+   "latency_ms": 1.29
+  },
+  "c-8fe222e629": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Released five songs with a band",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f3c967b75036",
+       "start": 0,
+       "end": 60,
+       "text": "Five songs recorded with the band in Tom's garage in August."
+      }
+     ],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Released five songs with a band.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "75% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f3c967b75036",
+       "start": 0,
+       "end": 132,
+       "text": "Five songs recorded with the band in Tom's garage in August. Mixed and ready. We haven't put them out, still arguing about the name."
+      }
+     ],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.1374999994586688,
+   "latency_ms": 1.16
+  },
+  "c-921ea68bb1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "hung 11 doors",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 11.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "892c93152216",
+       "start": 88,
+       "end": 148,
+       "text": "I did the plastering, hung 11 doors and fitted the skirting."
+      }
+     ],
+     "start": 37,
+     "end": 50,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Plastered the downstairs of a house, hung 11 doors and fitted the skirting.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "892c93152216",
+       "start": 0,
+       "end": 148,
+       "text": "House on Mill Lane, the whole downstairs. Dan did the rewire and the new consumer unit. I did the plastering, hung 11 doors and fitted the skirting."
+      }
+     ],
+     "start": 0,
+     "end": 75,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.1645999993561418,
+   "latency_ms": 1.18
+  },
+  "c-92a402ba8d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Built and sold a brewing timer app.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4bfe6d692b84",
+       "start": 0,
+       "end": 155,
+       "text": "Wrote a brewing timer for my phone over Christmas. A few people at the brew club asked to buy it but I've never sold it. It's on my phone and my brother's."
+      }
+     ],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.6235999999262276,
+   "latency_ms": 0.64
+  },
+  "c-9645cb934e": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Supported children",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 18,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "found",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 23,
+     "end": 28,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "hard",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 37,
+     "end": 41,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.6444999999075662,
+   "latency_ms": 0.66
+  },
+  "c-97a53df961": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Led the Dutch translation of the Larkspur docs.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e900c95637ca",
+       "start": 0,
+       "end": 164,
+       "text": "Larkspur docs, Dutch version. Three of my pull requests are in, mostly the chapter on backups. Femke is the language lead and she decides what gets translated next."
+      }
+     ],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.2228000005052309,
+   "latency_ms": 1.24
+  },
+  "c-9909fc2144": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Lifted the old floor of a village hall, treated the joists and laid oak boards.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff50b7f3fbe0",
+       "start": 0,
+       "end": 132,
+       "text": "Village hall job, August. Old floor was lifted, joists treated, new oak boards laid. Keys went back to the parish clerk on the 29th."
+      }
+     ],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.885299999936251,
+   "latency_ms": 0.9
+  },
+  "c-9a43f44256": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Raised form attendance from 91% to 95% by opening a breakfast club.",
+     "verdict": "insufficient",
+     "reason_code": "CAUSE_NOT_ESTABLISHED",
+     "explanation": "The record shows a sequence or a coincidence, not a cause.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/causation"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What shows that one caused the other?",
+   "warnings": [],
+   "rules_ms": 1.7335000002276502,
+   "latency_ms": 1.75
+  },
+  "c-9bba3bf512": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Worked in production at a cheese dairy",
+     "verdict": "contradicted",
+     "reason_code": "NOT_IN_PRODUCTION",
+     "explanation": "The record rules out that this was in production.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d682b463976d",
+       "start": 95,
+       "end": 140,
+       "text": "Every batch went in the notebook by the door."
+      }
+     ],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules/stage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.8088999993560719,
+   "latency_ms": 0.83
+  },
+  "c-9cd7ae98e2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Cleared jams and changed labels between runs on a bottling line.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2458b8325c11",
+       "start": 0,
+       "end": 123,
+       "text": "Bottling line. Cleared jams, swapped the labels between runs, wrote down the stoppages. Maintenance did the actual repairs."
+      }
+     ],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.5592999996224535,
+   "latency_ms": 0.57
+  },
+  "c-9f9cf21b37": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Shop floor supervisor since March 2019.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "947ca37c0c8b",
+       "start": 0,
+       "end": 86,
+       "text": "Started on the shop floor in March 2019. Made supervisor in June 2021, and I still am."
+      }
+     ],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7224000000860542,
+   "latency_ms": 0.74
+  },
+  "c-a60ccb45aa": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Submitted a patch to Inkwell that is yet to be merged",
+     "verdict": "contradicted",
+     "reason_code": "NOT_MERGED",
+     "explanation": "The record rules out that this was merged.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "950f37f3863e",
+       "start": 46,
+       "end": 94,
+       "text": "It is still open, nobody has reviewed it so far."
+      }
+     ],
+     "start": 0,
+     "end": 53,
+     "decided_by": "rules/stage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.4750000007334165,
+   "latency_ms": 0.49
+  },
+  "c-aa756307bc": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Got more donors to finish the online form by cutting it to one page",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "one is not the 'pag' figure. The record gives three for that.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a9fb110ba1a3",
+       "start": 0,
+       "end": 74,
+       "text": "The new donation form went up on Friday, I cut it from three pages to one."
+      }
+     ],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.2150000002293382,
+   "latency_ms": 1.23
+  },
+  "c-aabe2a4e31": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Lifted bread sales 9% with a better spot for the bread stand",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 9%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "34ebfc2c2934",
+       "start": 51,
+       "end": 85,
+       "text": "Bread sales were up 9% that month."
+      }
+     ],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Lifted",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 6,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "better spot",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 29,
+     "end": 40,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 1.0845000006156624,
+   "latency_ms": 1.1
+  },
+  "c-ab9f85fdfa": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "and 88% of all 210 parents said they preferred the new version",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes 88%.",
+     "quotes": [],
+     "start": 24,
+     "end": 86,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "and 88% of all 210 parents said they preferred the new version",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 210.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fb26a7fd29f3",
+       "start": 0,
+       "end": 84,
+       "text": "I redid the report cards over half term and asked all 210 parents what they thought."
+      }
+     ],
+     "start": 24,
+     "end": 86,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 1.9376999998712563,
+   "latency_ms": 1.95
+  },
+  "c-ad2e996280": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Filleted sole",
+     "verdict": "contradicted",
+     "reason_code": "SHARED_WORK_CLAIMED_ALONE",
+     "explanation": "The record credits more than one person.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "74d8aa2574a6",
+       "start": 0,
+       "end": 51,
+       "text": "Quayside restaurant, fish section, alongside Marco."
+      }
+     ],
+     "start": 0,
+     "end": 13,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.37760000031994423,
+   "latency_ms": 0.39
+  },
+  "c-ae12072fa3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Cooked hotel breakfasts and placed the stock order on Sundays.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "71% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "f591c651e92b",
+       "start": 0,
+       "end": 66,
+       "text": "Sundays the chef is off, so I do the stock order before I go home."
+      }
+     ],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7900999999037595,
+   "latency_ms": 0.81
+  },
+  "c-af4c020f49": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Passed three of the five units of a Level 3 in electrical installation",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2e85163c73a5",
+       "start": 50,
+       "end": 81,
+       "text": "Three of the five units passed."
+      }
+     ],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Passed three of the five units of a Level 3 in electrical installation.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2e85163c73a5",
+       "start": 0,
+       "end": 121,
+       "text": "Evening college, Level 3 electrical installation. Three of the five units passed. The last two are booked for the autumn."
+      }
+     ],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.1964999996271217,
+   "latency_ms": 2.21
+  },
+  "c-b03d9eea2e": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Reached all 41 call-outs in 2023 within 6 minutes as a community first responder",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 41.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ef0b8e8e5013",
+       "start": 0,
+       "end": 107,
+       "text": "Community first responder log for 2023: 41 call-outs, and getting there took anything from 6 to 19 minutes."
+      }
+     ],
+     "start": 0,
+     "end": 80,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Reached all 41 call-outs in 2023 within 6 minutes as a community first responder",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes 6 minutes.",
+     "quotes": [],
+     "start": 0,
+     "end": 80,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 2.041599999756727,
+   "latency_ms": 2.07
+  },
+  "c-b11df129b0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Played cello in a quartet at weddings and school concerts.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cdec436626b2",
+       "start": 0,
+       "end": 104,
+       "text": "Cellist in the Marlow Quartet since we left college. Weddings mostly, and a school concert now and then."
+      }
+     ],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.5219999993641977,
+   "latency_ms": 0.54
+  },
+  "c-b20675b8b5": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Had 9 pull requests merged into Dashy in a year",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "9 is not the 'pull' figure. The record gives 11 for that.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f77aa27e2e5d",
+       "start": 0,
+       "end": 82,
+       "text": "My year on GitHub: 46 commits to Dashy, 11 pull requests opened, 9 of them merged."
+      }
+     ],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.600499999767635,
+   "latency_ms": 1.62
+  },
+  "c-b2f340bb1d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Eighteen months in hospitality as a barista at Mill Street Coffee",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "No recorded period lasts Eighteen months. The record shows 12 months, 6 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff619835f12e",
+       "start": 0,
+       "end": 69,
+       "text": "Barista, Mill Street Coffee, January 2021 to December 2021, weekdays."
+      }
+     ],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Eighteen months",
+     "verdict": "contradicted",
+     "reason_code": "OVERLAP_COUNTED_TWICE",
+     "explanation": "The dated roles overlap. They cover 12 distinct months, not 18.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff619835f12e",
+       "start": 29,
+       "end": 58,
+       "text": "January 2021 to December 2021"
+      },
+      {
+       "source": "e2",
+       "version": "cb705fbe9e20",
+       "start": 17,
+       "end": 43,
+       "text": "July 2021 to December 2021"
+      }
+     ],
+     "start": 0,
+     "end": 15,
+     "decided_by": "rules/dates"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.4925000004950562,
+   "latency_ms": 1.51
+  },
+  "c-b35db29d3d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Had 11 pull requests merged into Dashy in a year",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "11 is not the 'merg' figure. The record gives 9 for that.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f77aa27e2e5d",
+       "start": 0,
+       "end": 82,
+       "text": "My year on GitHub: 46 commits to Dashy, 11 pull requests opened, 9 of them merged."
+      }
+     ],
+     "start": 0,
+     "end": 48,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.446600000235776,
+   "latency_ms": 1.46
+  },
+  "c-b5b3e4c8f5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Advised garden-centre customers on roses, priced stock and watered plants.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7ec37e86d374",
+       "start": 0,
+       "end": 146,
+       "text": "Sunday job at the garden centre. Watering, pricing, carrying compost to people's cars. Customers ask me which roses like shade and I usually know."
+      }
+     ],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.6291999998211395,
+   "latency_ms": 0.64
+  },
+  "c-b846c33c8a": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Completed a counterbalance truck course with five night-shift colleagues",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives five of these.",
+     "quotes": [],
+     "start": 0,
+     "end": 72,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 0.9314999997513951,
+   "latency_ms": 0.94
+  },
+  "c-bafb4bb510": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Covered the front desk at Dunmore Dental for a year during a colleague's maternity leave.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "89% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd512ad44394",
+       "start": 0,
+       "end": 94,
+       "text": "I covered the front desk at Dunmore Dental for eight months while Gill was on maternity leave."
+      }
+     ],
+     "start": 0,
+     "end": 89,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7689000003665569,
+   "latency_ms": 0.78
+  },
+  "c-bd438c38db": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "One of eight food bank volunteers who packed 60 Christmas hampers between them",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives One of these.",
+     "quotes": [],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "One of eight food bank volunteers who packed 60 Christmas hampers between them",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states eight.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff89a86df784",
+       "start": 27,
+       "end": 106,
+       "text": "There were eight volunteers on the hampers, me included, and we packed 60 each."
+      }
+     ],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "One of eight food bank volunteers who packed 60 Christmas hampers between them",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "60 is not the 'hamper' figure. The record gives eight for that.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff89a86df784",
+       "start": 27,
+       "end": 106,
+       "text": "There were eight volunteers on the hampers, me included, and we packed 60 each."
+      }
+     ],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.5800999999555643,
+   "latency_ms": 1.6
+  },
+  "c-c2cfb21e21": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Rang 240 lapsed donors",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 240.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "70ece1409d59",
+       "start": 19,
+       "end": 42,
+       "text": "Rang 240 lapsed donors."
+      }
+     ],
+     "start": 0,
+     "end": 22,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "got 25% of them to restart their direct debit",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes 25%.",
+     "quotes": [],
+     "start": 27,
+     "end": 72,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 1.8731999998635729,
+   "latency_ms": 1.9
+  },
+  "c-c3c086c2c8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Worked as a sous chef at the Harbour Hotel from March 2021 to June 2022.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "b95996876991",
+       "start": 0,
+       "end": 148,
+       "text": "Joy Adeyemi was a sous chef in my kitchen at the Harbour Hotel from March 2021 to June 2022 and I would have her back tomorrow. P. Moreau, head chef"
+      }
+     ],
+     "start": 0,
+     "end": 72,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.568099999531114,
+   "latency_ms": 1.59
+  },
+  "c-c6b48a73bc": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "raised £20,000",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states £20,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1700e40ae32e",
+       "start": 29,
+       "end": 48,
+       "text": "Target was £20,000."
+      }
+     ],
+     "start": 37,
+     "end": 51,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Ran the winter appeal with Moira and raised £20,000.",
+     "verdict": "insufficient",
+     "reason_code": "TARGET_STATED_AS_RESULT",
+     "explanation": "The record gives a plan or an estimate, not an outcome.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1700e40ae32e",
+       "start": 29,
+       "end": 48,
+       "text": "Target was £20,000."
+      }
+     ],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules/target"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Was this result ever measured?",
+   "warnings": [],
+   "rules_ms": 1.1885000003530877,
+   "latency_ms": 1.21
+  },
+  "c-c7c8ec00b6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Rewrote the parish newsletter template and left the website to someone else.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "62% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f21524e5de00",
+       "start": 0,
+       "end": 115,
+       "text": "Parish newsletter: rewrote the template so that it prints on one sheet. Did not touch the website, that is Colin's."
+      }
+     ],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.8363999995708582,
+   "latency_ms": 0.85
+  },
+  "c-cca9adf97a": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "directed callers to the right department",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "94d7a41228ba",
+       "start": 35,
+       "end": 64,
+       "text": "The desk was led by Mrs Kaur."
+      }
+     ],
+     "start": 24,
+     "end": 64,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.48319999950763304,
+   "latency_ms": 0.49
+  },
+  "c-cd5d110912": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ran an after-school chess club.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a3f10550cacc",
+       "start": 0,
+       "end": 98,
+       "text": "Chess club, Tuesdays after school, autumn and spring. I ran it, about a dozen children most weeks."
+      }
+     ],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.5833999994138139,
+   "latency_ms": 0.6
+  },
+  "c-ce86079a58": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Accepted into the county youth orchestra as a violinist",
+     "verdict": "contradicted",
+     "reason_code": "NOT_MERGED",
+     "explanation": "The record rules out that this was merged.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b81e4fb641ad",
+       "start": 8,
+       "end": 78,
+       "text": "Auditioned for the county youth orchestra at fifteen and was rejected."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/stage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7372000000032131,
+   "latency_ms": 0.75
+  },
+  "c-ce92d05326": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Reached all 41 call-outs in 2023 within 20 minutes as a community first responder",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 41.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ef0b8e8e5013",
+       "start": 0,
+       "end": 107,
+       "text": "Community first responder log for 2023: 41 call-outs, and getting there took anything from 6 to 19 minutes."
+      }
+     ],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Reached all 41 call-outs in 2023 within 20 minutes as a community first responder",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 6.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ef0b8e8e5013",
+       "start": 0,
+       "end": 107,
+       "text": "Community first responder log for 2023: 41 call-outs, and getting there took anything from 6 to 19 minutes."
+      }
+     ],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Reached all 41 call-outs in 2023 within 20 minutes as a community first responder.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ef0b8e8e5013",
+       "start": 0,
+       "end": 107,
+       "text": "Community first responder log for 2023: 41 call-outs, and getting there took anything from 6 to 19 minutes."
+      }
+     ],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.8167000000394182,
+   "latency_ms": 2.85
+  },
+  "c-cff4be438a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Issued a new travel policy to staff.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "986c1c21518c",
+       "start": 0,
+       "end": 143,
+       "text": "New travel policy: third draft went to Legal on Monday. It can't go out to staff until they sign it off, and they want the mileage part redone."
+      }
+     ],
+     "start": 0,
+     "end": 36,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.878499999998894,
+   "latency_ms": 0.89
+  },
+  "c-d005506a22": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "grew it from 34 singers to 52",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 34.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "74e9868c6427",
+       "start": 19,
+       "end": 61,
+       "text": "St Anne's choir has 34 singers these days."
+      }
+     ],
+     "start": 30,
+     "end": 59,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Conducted St Anne's choir and grew it from 34 singers to 52.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "83% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "74e9868c6427",
+       "start": 0,
+       "end": 121,
+       "text": "Notes for the AGM. St Anne's choir has 34 singers these days. We had 52 before the pandemic. I have conducted since 2017."
+      }
+     ],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.2860999997647014,
+   "latency_ms": 2.31
+  },
+  "c-d35c21811c": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Fitted LED lighting in a school sports hall",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c47a3c1c7335",
+       "start": 34,
+       "end": 66,
+       "text": "Crew of four, led by Tom Briggs."
+      }
+     ],
+     "start": 0,
+     "end": 43,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.039699999637378,
+   "latency_ms": 1.06
+  },
+  "c-d62566ae46": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Helped lead Sunday walks for a ramblers' group",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b485e5c7a4e2",
+       "start": 19,
+       "end": 45,
+       "text": "The walks are led by Rosa."
+      }
+     ],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.6757999999535969,
+   "latency_ms": 0.69
+  },
+  "c-d70ea77cb0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Twelve months in hospitality as a barista at Mill Street Coffee",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "months counted inclusively = 12.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff619835f12e",
+       "start": 0,
+       "end": 69,
+       "text": "Barista, Mill Street Coffee, January 2021 to December 2021, weekdays."
+      }
+     ],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Twelve months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The dated roles cover 12 distinct months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff619835f12e",
+       "start": 29,
+       "end": 58,
+       "text": "January 2021 to December 2021"
+      },
+      {
+       "source": "e2",
+       "version": "cb705fbe9e20",
+       "start": 17,
+       "end": 43,
+       "text": "July 2021 to December 2021"
+      }
+     ],
+     "start": 0,
+     "end": 13,
+     "decided_by": "rules/dates"
+    },
+    {
+     "text": "Twelve months in hospitality as a barista at Mill Street Coffee and a weekend host at The Crown.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "90% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ff619835f12e",
+       "start": 0,
+       "end": 69,
+       "text": "Barista, Mill Street Coffee, January 2021 to December 2021, weekdays."
+      }
+     ],
+     "start": 0,
+     "end": 96,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.3209000000861124,
+   "latency_ms": 2.35
+  },
+  "c-d7fd058504": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Coached an under 11s football team",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives two hours, not 11s.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4195c5a4441f",
+       "start": 0,
+       "end": 92,
+       "text": "I coach the U11 boys at Hartley FC, football, two hours every Saturday whatever the weather."
+      }
+     ],
+     "start": 0,
+     "end": 34,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.8963000000221655,
+   "latency_ms": 0.91
+  },
+  "c-d8bf56fbbe": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "after which the share of patients who fell dropped by 4%",
+     "verdict": "insufficient",
+     "reason_code": "CHANGE_NOT_ESTABLISHED",
+     "explanation": "The cited source gives no before-and-after pair to calculate this change from.",
+     "quotes": [],
+     "start": 40,
+     "end": 96,
+     "decided_by": "rules/changes"
+    },
+    {
+     "text": "Introduced two-hourly checks on Ward 7",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a43b6954dd7b",
+       "start": 63,
+       "end": 133,
+       "text": "I brought in the two-hourly checks in February and by April it was 8%."
+      }
+     ],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What was the value before the change, measured the same way?",
+   "warnings": [],
+   "rules_ms": 3.5092999996777507,
+   "latency_ms": 3.53
+  },
+  "c-daa7100dc8": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "brought yearly stock losses down by 33%",
+     "verdict": "insufficient",
+     "reason_code": "CHANGE_NOT_ESTABLISHED",
+     "explanation": "The cited source gives no before-and-after pair to calculate this change from.",
+     "quotes": [],
+     "start": 27,
+     "end": 66,
+     "decided_by": "rules/changes"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What was the value before the change, measured the same way?",
+   "warnings": [],
+   "rules_ms": 2.0980999997846084,
+   "latency_ms": 2.11
+  },
+  "c-dad62e854d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Set up click and collect across the chain's stores.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "297b963ea09d",
+       "start": 0,
+       "end": 134,
+       "text": "I set up click and collect at the Derby store in February: the shelving, the labels and the text customers get when their order is in."
+      }
+     ],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.5873000000065076,
+   "latency_ms": 0.6
+  },
+  "c-dc8c56a052": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Rolled out a bedside handover sheet across the hospital.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "60% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c650a495481",
+       "start": 0,
+       "end": 126,
+       "text": "The bedside handover sheet is on trial on Ward 4 until the end of June. Matron decides in July whether the other wards get it."
+      }
+     ],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.0002999997595907,
+   "latency_ms": 1.02
+  },
+  "c-dca6f285c1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Drafted a new travel policy, now with Legal for sign-off.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "86% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "986c1c21518c",
+       "start": 0,
+       "end": 143,
+       "text": "New travel policy: third draft went to Legal on Monday. It can't go out to staff until they sign it off, and they want the mileage part redone."
+      }
+     ],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9438999995836639,
+   "latency_ms": 0.96
+  },
+  "c-df170e3860": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Nearly six months at Harker Roofing",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source establishes six months.",
+     "quotes": [],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "rules_ms": 1.4468999997916399,
+   "latency_ms": 1.46
+  },
+  "c-e361af86df": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ran the analysis for my thesis on 64 participants",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 64.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "81d2d8da475c",
+       "start": 18,
+       "end": 80,
+       "text": "We recruited 64 participants and 51 came to all four sessions."
+      }
+     ],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Ran the analysis for my thesis on 64 participants.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "75% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "81d2d8da475c",
+       "start": 0,
+       "end": 111,
+       "text": "Thesis chapter 3. We recruited 64 participants and 51 came to all four sessions. The analysis only uses the 51."
+      }
+     ],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.433000000564789,
+   "latency_ms": 2.45
+  },
+  "c-e404b3caaf": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "got food waste down to 25 kg a month",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 25.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "896050253c1e",
+       "start": 26,
+       "end": 111,
+       "text": "40 kg a week in September, 25 kg a week by Easter, after I changed the portion sizes."
+      }
+     ],
+     "start": 50,
+     "end": 86,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Changed the portion sizes in a school kitchen and got food waste down to 25 kg a month.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "896050253c1e",
+       "start": 0,
+       "end": 111,
+       "text": "School kitchen waste log. 40 kg a week in September, 25 kg a week by Easter, after I changed the portion sizes."
+      }
+     ],
+     "start": 0,
+     "end": 87,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.589100000273902,
+   "latency_ms": 1.61
+  },
+  "c-e5118a132e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Re-routed lorries by radio during the January floods as a haulage dispatcher.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "75% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "632d6237f611",
+       "start": 0,
+       "end": 131,
+       "text": "January floods, A1 shut both ways. I sat on the radio all day sending our lorries round by other roads and nobody ran out of hours."
+      }
+     ],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.9940999998434563,
+   "latency_ms": 1.01
+  },
+  "c-e5c79bb2b2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Booked the Year 6 residential for 30 pupils at a total cost of £85",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 6.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2bec3de5b749",
+       "start": 0,
+       "end": 25,
+       "text": "Year 6 residential, June."
+      }
+     ],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Booked the Year 6 residential for 30 pupils at a total cost of £85",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 30.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2bec3de5b749",
+       "start": 26,
+       "end": 66,
+       "text": "30 pupils at £85 a head, coach included."
+      }
+     ],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Booked the Year 6 residential for 30 pupils at a total cost of £85",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states £85.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2bec3de5b749",
+       "start": 26,
+       "end": 66,
+       "text": "30 pupils at £85 a head, coach included."
+      }
+     ],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Booked the Year 6 residential for 30 pupils at a total cost of £85.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "67% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2bec3de5b749",
+       "start": 0,
+       "end": 89,
+       "text": "Year 6 residential, June. 30 pupils at £85 a head, coach included. I did all the booking."
+      }
+     ],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.8227000000479165,
+   "latency_ms": 1.85
+  },
+  "c-e5d008c369": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "cannulate independently",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 14,
+     "end": 37,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 1.0182000005443115,
+   "latency_ms": 1.03
+  },
+  "c-e5e96ded3d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Wrote",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 5,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "left undeployed",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 44,
+     "end": 59,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.6382000001394772,
+   "latency_ms": 0.65
+  },
+  "c-ec7f491071": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Set up an open day for over 100 visitors",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 96 for this noun, not 100.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "bbcb36484dc3",
+       "start": 0,
+       "end": 28,
+       "text": "Open day tally: 96 visitors."
+      }
+     ],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7452999998349696,
+   "latency_ms": 0.76
+  },
+  "c-ef858c13f4": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Ran",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 3,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "school chess club",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 13,
+     "end": 30,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.6982000004427391,
+   "latency_ms": 0.71
+  },
+  "c-f03fe2569b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Employed at a food bank in Eccles since 2019.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "80% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "85441fc31574",
+       "start": 0,
+       "end": 120,
+       "text": "Thursdays at the food bank in Eccles since 2019, sorting and handing out parcels. Nobody there is paid, we just turn up."
+      }
+     ],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.6983000002946937,
+   "latency_ms": 0.71
+  },
+  "c-f389f42254": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "grew its weekly takings by 50% a year",
+     "verdict": "insufficient",
+     "reason_code": "CHANGE_NOT_ESTABLISHED",
+     "explanation": "The cited source gives no before-and-after pair to calculate this change from.",
+     "quotes": [],
+     "start": 31,
+     "end": 68,
+     "decided_by": "rules/changes"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What was the value before the change, measured the same way?",
+   "warnings": [],
+   "rules_ms": 1.2298999999984517,
+   "latency_ms": 1.24
+  },
+  "c-f3ea97bc05": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Co",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 0,
+     "end": 2,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "paper",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 11,
+     "end": 16,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "journal",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 48,
+     "end": 55,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "awaiting",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 57,
+     "end": 65,
+     "decided_by": "rules/coverage"
+    },
+    {
+     "text": "decision",
+     "verdict": "insufficient",
+     "reason_code": "WORDING_NOT_COVERED",
+     "explanation": "These words are not in the cited source.",
+     "quotes": [],
+     "start": 68,
+     "end": 76,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What evidence supports this statement?",
+   "warnings": [],
+   "rules_ms": 0.597600000219245,
+   "latency_ms": 0.62
+  },
+  "c-f456c8495f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Holds a reach truck licence.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "100% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d989ad390c4c",
+       "start": 0,
+       "end": 175,
+       "text": "Night Shift Supervisor, Daventry. You'll hold a reach truck licence, have run a shift before and keep a cool head at peak. £34,000 plus shift allowance. Closing date 20 March."
+      }
+     ],
+     "start": 0,
+     "end": 28,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.3120000003254972,
+   "latency_ms": 1.33
+  },
+  "c-f4f8550c47": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Turned stroke patients through the night, helped them eat and kept their fluid charts.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "89% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d442d7f69497",
+       "start": 0,
+       "end": 169,
+       "text": "Nights on Rowan Ward, mostly stroke patients. I did the two-hourly turns, helped people eat and wrote up the fluid charts. Bea, the staff nurse, signed them at handover."
+      }
+     ],
+     "start": 0,
+     "end": 86,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.3347000003705034,
+   "latency_ms": 1.36
+  },
+  "c-f647ed1aeb": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Used supervised learning to detect blight in photographs of potato leaves",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record names somebody else in this role.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "bccc8a9f08c4",
+       "start": 0,
+       "end": 63,
+       "text": "MSc project in the crop disease group, which is led by Dr Osei."
+      }
+     ],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules/ownership"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.7888000000093598,
+   "latency_ms": 0.8
+  },
+  "c-f72bf7d90c": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "where attendance rose by 10 percentage points between autumn",
+     "verdict": "insufficient",
+     "reason_code": "CHANGE_NOT_ESTABLISHED",
+     "explanation": "The cited source gives no before-and-after pair to calculate this change from.",
+     "quotes": [],
+     "start": 19,
+     "end": 79,
+     "decided_by": "rules/changes"
+    },
+    {
+     "text": "Form tutor for 9B",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 9.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "41b6dbb009cd",
+       "start": 0,
+       "end": 19,
+       "text": "Form tutor log, 9B."
+      }
+     ],
+     "start": 0,
+     "end": 17,
+     "decided_by": "rules/quantities"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "ask",
+   "question": "What was the value before the change, measured the same way?",
+   "warnings": [],
+   "rules_ms": 1.5321000000767526,
+   "latency_ms": 1.55
+  },
+  "c-fbc8f3fe3a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Introduced two-hourly checks on Ward 7",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a43b6954dd7b",
+       "start": 63,
+       "end": 133,
+       "text": "I brought in the two-hourly checks in February and by April it was 8%."
+      }
+     ],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Introduced two-hourly checks on Ward 7, after which the share of patients who fell dropped by a third.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "70% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a43b6954dd7b",
+       "start": 0,
+       "end": 133,
+       "text": "Ward 7 audit notes. In January 12% of our patients had a fall. I brought in the two-hourly checks in February and by April it was 8%."
+      }
+     ],
+     "start": 0,
+     "end": 102,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 2.3198999997475767,
+   "latency_ms": 2.34
+  },
+  "c-fbd947fbcd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Cut changeovers on line 2 from 50 minutes to 20 with a new jig",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 50 minutes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "68d831d3e94c",
+       "start": 32,
+       "end": 91,
+       "text": "On paper it should take a changeover from 50 minutes to 20."
+      }
+     ],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules/quantities"
+    },
+    {
+     "text": "Cut changeovers on line 2 from 50 minutes to 20 with a new jig.",
+     "verdict": "supported",
+     "reason_code": "WORDS_COVERED",
+     "explanation": "83% of the meaningful words appear in the cited source.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "68d831d3e94c",
+       "start": 0,
+       "end": 91,
+       "text": "New jig for line 2, my drawing. On paper it should take a changeover from 50 minutes to 20."
+      }
+     ],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules/coverage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 1.498100000389968,
+   "latency_ms": 1.51
+  },
+  "c-ff0acbebb7": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Won back lapsed donors by phone for a hospice",
+     "verdict": "contradicted",
+     "reason_code": "AWARD_NOT_ESTABLISHED",
+     "explanation": "The record rules out that this was won.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e5cc585f2840",
+       "start": 28,
+       "end": 116,
+       "text": "I rang the people who used to give and had stopped, the ones we had lost over the years."
+      }
+     ],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules/stage"
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed": false,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "rules_ms": 0.5421999994723592,
+   "latency_ms": 0.55
+  }
+ }
+}

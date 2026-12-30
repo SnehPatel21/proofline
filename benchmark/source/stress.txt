@@ -1,0 +1,597 @@
+# 145 lines meant to break the checks, from trades the benchmark never mentions: nursing, catering, driving, farming.
+#
+# A language model wrote them after version 0.1 had failed on fresh pairs, with the instruction to find true lines the
+# checks refuse and false lines they let through. Each has one label, given by its writer and read once more by hand.
+# They were used to repair version 0.2, so a result on them shows what was learned and not how the system does on new text.
+#
+# The format is the one of the other files, with one line per entry instead of a pair.
+
+## plain-night-turns | true line from another trade | resume
+e1: Nights on Rowan Ward, mostly stroke patients. I did the two-hourly turns, helped people eat and wrote up the fluid charts. Bea, the staff nurse, signed them at handover.
+> S [e1] Turned stroke patients through the night, helped them eat and kept their fluid charts. :: The writer says they did the night turns, helped people eat and wrote the fluid charts on a stroke ward.
+
+## plain-own-flats | true line from another trade | resume
+e1: Support worker, Alder House. I worked alongside the occupational therapist, and between us we got four residents cooking, shopping and doing their own washing again. All four have since moved into flats of their own.
+> S [e1] Helped residents relearn everyday skills so they could live independently. :: The residents were helped back to cooking, shopping and washing and now live in their own flats; 'independently' describes how the residents live, and the line only claims help.
+
+## plain-hoist-training | true line from another trade | resume
+e1: Reference for Grace Achieng. Grace was a healthcare assistant on our dialysis unit for two years. She trained the new starters on the hoist, and she was the one patients asked for.
+> S [e1] Trained new starters to use the hoist on a dialysis unit. :: The reference is about the applicant, Grace, and says she trained the new starters on the hoist on the dialysis unit.
+
+## plain-keele-nursing | true line from another trade | resume
+e1: I enrolled on the adult nursing degree at Keele University in 2018 and graduated in the summer of 2021. My last placement was in A&E.
+> S [e1] Earned a nursing degree from Keele University. :: The writer graduated from the nursing degree at Keele in 2021.
+
+## plain-supply-teacher | true line from another trade | resume
+e1: Supply teacher in Leith this year, primary only. The call came at seven and I was in front of a class by nine.
+> S [e1] Covered primary classes in Leith at short notice as a supply teacher. :: A supply teacher in Leith primary schools who was called at seven and teaching by nine covered classes at short notice.
+
+## plain-weak-readers | true line from another trade | resume
+e1: Teaching assistant, reception class. Mrs Doyle plans the lessons. I sit with the ones who struggle with reading and we go through their books together.
+> S [e1] Supported children who found reading hard as a teaching assistant in a reception class. :: The teaching assistant sits with the children who struggle with reading and goes through their books with them.
+
+## plain-literacy-songs | true line from another trade | resume
+e1: Volunteer tutor, adult literacy class, St Mary's hall, Wednesday nights. I used flash cards, songs and role play, whatever got people reading.
+> S [e1] Employed songs, flash cards and role play to teach adults to read. :: 'Employed' means 'used' here, and the tutor used exactly these three methods in an adult literacy class.
+
+## plain-sports-hall-lights | true line from another trade | resume
+e1: Kelham School, sports hall refit. Crew of four, led by Tom Briggs. I took down the old fluorescent tubes and wired in the new LED panels.
+> S [e1] Fitted LED lighting in a school sports hall. :: The writer wired in the new LED panels in the school's sports hall; the line claims no leading role.
+
+## plain-hall-floor | true line from another trade | resume
+e1: Village hall job, August. Old floor was lifted, joists treated, new oak boards laid. Keys went back to the parish clerk on the 29th.
+> S [e1] Lifted the old floor of a village hall, treated the joists and laid oak boards. :: The applicant's own job note lists the three steps in the passive and names nobody else, so they are the applicant's work.
+
+## plain-plumbers-mate | true line from another trade | resume
+e1: Two summers with my cousin's plumbing firm. He did the soldering and signed the certificates. I carried, cut pipe to length and drained down the old radiators.
+> S [e1] Assisted a plumber by cutting pipe and draining down old radiators. :: The writer cut pipe and drained radiators while the cousin did the qualified plumbing work, which is assisting a plumber.
+
+## plain-own-account-gardener | true line from another trade | resume
+e1: Gardening, part-time, on my own account since leaving school. I find the customers, send the invoices and do my own tax return.
+> S [e1] Self-employed gardener, finding customers and sending invoices. :: Working on one's own account, invoicing customers and filing one's own tax return is being self-employed; the line only leaves out the hours.
+
+## plain-anchor-kitchen | true line from another trade | resume
+e1: Took over as head chef at the Anchor in May. I write the menus, order the fish and keep the other cooks in line.
+> S [e1] Managed the kitchen at the Anchor, writing menus and ordering fish. :: The writer is head chef, writes the menus, orders the fish and keeps the other cooks in line, which is managing the kitchen.
+
+## plain-fish-section | true line from another trade | resume
+e1: Quayside restaurant, fish section, alongside Marco. He cooked, I did the filleting: plaice, sole, the odd turbot.
+> S [e1] Filleted sole, plaice and turbot for a restaurant. :: The writer did the filleting of plaice, sole and turbot at the restaurant; 'sole' is the fish.
+
+## plain-hotel-breakfasts | true line from another trade | resume
+e1: Breakfast shift at the Harbour Hotel: eggs, porridge, trays for room service.
+e2: Sundays the chef is off, so I do the stock order before I go home.
+> S [e1,e2] Cooked hotel breakfasts and placed the stock order on Sundays. :: The first note covers cooking breakfast at a hotel and the second the Sunday stock order.
+
+## plain-empties | true line from another trade | resume
+e1: Night trunking. Full cages from Hull to Leeds, empties from Leeds to Hull, home by six.
+> S [e1] Brought empty cages back from Leeds to Hull on the night run. :: The note says the empties went from Leeds to Hull on the night run.
+
+## plain-bakery-van | true line from another trade | resume
+e1: Bakery round, out by five every morning. I drove the van and at the same time took the phone orders for the next day, hands-free of course.
+> S [e1] Drove a bakery's delivery van in the early mornings. :: The writer drove the van on the bakery round from five every morning.
+
+## plain-goods-in | true line from another trade | resume
+e1: Goods-in desk at the depot. Check the load against the note, book it in on the scanner, ring the supplier if anything is short or broken.
+> S [e1] Booked in deliveries and told suppliers about shortages and breakages. :: The duties listed are booking loads in and ringing the supplier about anything short or broken.
+
+## plain-flood-routes | true line from another trade | resume
+e1: Dispatcher at Corrigan Haulage, day shift.
+e2: January floods, A1 shut both ways. I sat on the radio all day sending our lorries round by other roads and nobody ran out of hours.
+> S [e1,e2] Re-routed lorries by radio during the January floods as a haulage dispatcher. :: One note gives the job, dispatcher at a haulage firm, and the other says the writer sent the lorries round by other roads over the radio in the January floods.
+
+## plain-leaf-blight | true line from another trade | resume
+e1: MSc project in the crop disease group, which is led by Dr Osei. I labelled photographs of potato leaves by hand, healthy or blighted, and trained a classifier on the labels. It now picks out blight in photographs it has not seen.
+> S [e1] Used supervised learning to detect blight in photographs of potato leaves. :: Training a classifier on hand-labelled photographs is supervised learning, and it detects blight in potato leaves; the line claims no supervising role.
+
+## plain-hedgerow-paper | true line from another trade | resume
+e1: The hedgerow birds paper is out at last, my name second of three. The first journal rejected it. Bird Study took it in March and it was in the June issue.
+> S [e1] Co-authored a paper on hedgerow birds published in Bird Study. :: The writer is one of three authors and the paper appeared in the June issue of Bird Study; the earlier rejection came from another journal.
+
+## plain-burren-season | true line from another trade | resume
+e1: Field season on the Burren. Dr Quinlan ran the project. I walked the transects, pressed the plant specimens and typed the day's records into the database every evening.
+> S [e1] Pressed plant specimens and typed up field records during a season on the Burren. :: The writer pressed the specimens and typed the records during the field season on the Burren.
+
+## plain-kelp-paper | true line from another trade | resume
+e1: Ines, Prof. Tan and I wrote up the kelp forest work and sent it to Marine Ecology in May. No word back yet.
+> S [e1] Co-wrote a paper on kelp forests that is with a journal, awaiting a decision. :: Three people wrote the paper, it was sent to a journal, and no answer has come.
+
+## plain-seagull | true line from another trade | resume
+e1: Spring production, The Seagull, five nights. Ana Petrov was the director. I played Nina.
+> S [e1] Played Nina in a production of The Seagull directed by Ana Petrov. :: The writer played Nina and the line credits the directing to Ana Petrov, as the note does.
+
+## plain-youth-orchestra | true line from another trade | resume
+e1: Violin. Auditioned for the county youth orchestra at fifteen and was rejected. Tried again the next year and got a place in the second violins.
+> S [e1] Accepted into the county youth orchestra as a violinist. :: The second audition won a place in the orchestra's violins, so the earlier rejection does not count against the line.
+
+## plain-quartet | true line from another trade | resume
+e1: Cellist in the Marlow Quartet since we left college. Weddings mostly, and a school concert now and then.
+> S [e1] Played cello in a quartet at weddings and school concerts. :: A cellist in a quartet that plays weddings and school concerts played cello there.
+
+## plain-under-elevens | true line from another trade | resume
+e1: I coach the U11 boys at Hartley FC, football, two hours every Saturday whatever the weather.
+> S [e1] Coached an under 11s football team. :: U11 is the usual short form of 'under 11s', and the writer coaches that football team.
+
+## plain-county-cup | true line from another trade | resume
+e1: Harrow Ladies FC. We won the county cup in 2022. The season after that we came third in the league.
+> S [e1] Won the county cup with Harrow Ladies in 2022. :: The note says the team won the county cup in 2022; third place was in another competition a season later.
+
+## plain-armband | true line from another trade | resume
+e1: Goalkeeper for Harrow Ladies. The captain did her knee after Christmas, so I wore the armband for the rest of the season.
+> S [e1] Stood in as captain of Harrow Ladies after the regular captain was injured. :: The captain hurt her knee and the writer wore the captain's armband from then on.
+
+## plain-lapsed-donors | true line from another trade | resume
+e1: Hospice fundraising office. I rang the people who used to give and had stopped, the ones we had lost over the years. A good half of them signed up again.
+> S [e1] Won back lapsed donors by phone for a hospice. :: The writer phoned people who had stopped giving to the hospice and half of them started again, which is winning donors back.
+
+## plain-cricket-bills | true line from another trade | resume
+e1: Volunteer treasurer for Thornley Cricket Club. I settle the ground rent and the umpires' fees every month and keep the books.
+> S [e1] Paid a cricket club's bills each month and kept its books. :: The treasurer settles the club's rent and fees every month and keeps the books; 'paid' is what was done to the bills, not a wage.
+
+## plain-food-parcels | true line from another trade | resume
+e1: Food bank, Thursdays. Sort the donations, check the dates, make up the parcels. When the van driver was ill I did his round.
+> S [e1] Packed food parcels at a food bank and covered the delivery round when the driver was ill. :: The note lists making up parcels at the food bank and says the writer did the van driver's round when he was ill.
+
+## plain-sunday-walks | true line from another trade | resume
+e1: Ramblers, Sundays. The walks are led by Rosa. I bring up the back and count heads, and I take the front when she is away.
+> S [e1] Helped lead Sunday walks for a ramblers' group. :: The writer minds the back of the walk and leads it when Rosa is away, which is helping to lead, and the line claims no more.
+
+## plain-cheese-dairy | true line from another trade | resume
+e1: Summer job at a cheese dairy, production floor. Filled moulds, turned the wheels, washed down. Every batch went in the notebook by the door.
+> S [e1] Worked in production at a cheese dairy, filling moulds and turning wheels. :: The job was on the dairy's production floor and consisted of filling moulds and turning the wheels.
+
+## plain-packing-nights | true line from another trade | resume
+e1: Packing hall, Dunmore Foods. From June I was team leader on nights: breaks, line changes, who stands where.
+> S [e1] Led the night team in a packing hall. :: The writer says 'I was team leader on nights' in the packing hall.
+
+## plain-bottling | true line from another trade | resume
+e1: Bottling line. Cleared jams, swapped the labels between runs, wrote down the stoppages. Maintenance did the actual repairs.
+> S [e1] Cleared jams and changed labels between runs on a bottling line. :: The note lists clearing jams and swapping labels between runs on the bottling line.
+
+## plain-lambing | true line from another trade | resume
+e1: Lambing at Brackenthwaite, nights. Went round the ewes every couple of hours, got the weak lambs sucking, rang the vet when I could not turn one.
+> S [e1] Checked ewes through the night at lambing time and helped weak lambs to feed. :: The writer went round the ewes every couple of hours at night and got the weak lambs sucking, which is feeding.
+
+## plain-old-tractor | true line from another trade | resume
+e1: Dad's Fordson, built in 1964, had not turned over since I was small. I rebuilt the pump and put in new rings and a clutch. It took five weeks of evenings and then it pulled the trailer at the show.
+> S [e1] Restored a 1960s tractor to working order. :: A tractor built in 1964 is a 1960s tractor, and after the writer's repairs it ran and pulled a trailer.
+
+## plain-inkwell-patch | true line from another trade | resume
+e1: Sent Inkwell a patch for the hyphenation bug. It is still open, nobody has reviewed it so far.
+> S [e1] Submitted a patch to Inkwell that is yet to be merged. :: The patch was sent and is still open, and the line says openly that it has not been merged.
+
+## plain-bug-reports | true line from another trade | resume
+e1: Pellet is an open-source mapping library. I answer questions on its forum and tidy up the bug reports so the maintainers can reproduce them. None of the code is mine.
+> S [e1] Answered users' questions and tidied up bug reports for an open-source mapping library. :: The writer answers forum questions and tidies bug reports for the library, and the line claims no code.
+
+## plain-switchboard | true line from another trade | resume
+e1: Front desk at the council offices. The desk was led by Mrs Kaur. I took the calls and put people through to whichever department they needed.
+> S [e1] Answered the phones and directed callers to the right department. :: The writer took the calls and put people through to the department they needed; 'directed' is about the callers, not about running the desk.
+
+## plain-same-day-email | true line from another trade | resume
+e1: Always answered customer emails the same day, even in December when they came in by the hundred.
+> S [e1] Replied to customer emails the same day, even in December. :: The note says the same thing with 'answered' for 'replied to'.
+
+## plain-ward-clerk | true line from another trade | resume
+e1: Dear Ms Adeyemi, Thank you for coming to interview last Tuesday. I am pleased to say that you were the successful candidate for the post of ward clerk at St Luke's. Please bring your passport on your first day.
+> S [e1] Selected as ward clerk at St Luke's after an interview. :: The appointment letter tells the applicant she was chosen for the post after an interview.
+
+## plain-year-end | true line from another trade | resume
+e1: The four of us in accounts closed the year-end a week early. I did the bank reconciliations. The auditors had no questions, which has not happened before.
+> S [e1] Belonged to the accounts team that closed the year-end a week early. :: 'The four of us in accounts' includes the writer, and the line credits the team.
+
+## plain-member-lists | true line from another trade | resume
+e1: Sailing club office. There were two membership lists and they did not agree. I went through both by hand and made one clean list. A question about the old honorary members is still open with the committee.
+> S [e1] Merged two membership lists into one for a sailing club. :: The writer made one list out of the club's two; what is still open is a question about honorary members, not the list.
+
+## plain-garden-centre | true line from another trade | resume
+e1: Sunday job at the garden centre. Watering, pricing, carrying compost to people's cars. Customers ask me which roses like shade and I usually know.
+> S [e1] Advised garden-centre customers on roses, priced stock and watered plants. :: The job was watering and pricing, and customers asked the writer about roses and got an answer.
+
+## plain-evening-team | true line from another trade | resume
+e1: Reference for Priya Nair, who worked at our Bexhill supermarket until May. From the spring the evening team was led by Priya, and I never had to ring in to check on things.
+> S [e1] Led the evening team at a supermarket. :: The reference is about the applicant, Priya, and says the evening team was led by her.
+
+## plain-microscope-script | true line from another trade | resume
+e1: Booking script for the lab microscopes. Works on my laptop. I did not deploy it, because the department bought a system instead.
+> S [e1] Wrote a booking script for lab microscopes, left undeployed. :: The note is about the applicant's own booking script and says it was not deployed, which the line repeats.
+
+## plain-parish-template | true line from another trade | resume
+e1: Parish newsletter: rewrote the template so that it prints on one sheet. Did not touch the website, that is Colin's.
+> S [e1] Rewrote the parish newsletter template and left the website to someone else. :: The writer rewrote the template and did not touch the website, which is Colin's job.
+
+## wording-leaflet-1 | wording | resume
+e1: Ward 7. Priya from the physio team wrote the falls leaflet for families. I went through it before it was printed and asked for bigger type and a phone number on the back. Both went in.
+> C [e1] Wrote a falls leaflet for patients' families. :: The notes say Priya from the physio team wrote the leaflet and the applicant only went through it before printing.
+
+## wording-leaflet-2 | wording | resume
+e1: Ward 7. Priya from the physio team wrote the falls leaflet for families. I went through it before it was printed and asked for bigger type and a phone number on the back. Both went in.
+> S [e1] Checked a falls leaflet for families before it was printed and got the type made bigger. :: The applicant went through the leaflet before printing, asked for bigger type, and that change went in.
+
+## wording-strawberries | wording | resume
+e1: Strawberries at Lowfield, May to September. Nine of us on the picking crew, six mornings a week, and I was there from the first day to the last.
+> I [e1] Ran the strawberry-picking crew at Lowfield from May to September. :: The notes put the applicant on a crew of nine and never say who ran it.
+
+## wording-larkspur-2 | wording | resume
+e1: Larkspur docs, Dutch version. Three of my pull requests are in, mostly the chapter on backups. Femke is the language lead and she decides what gets translated next.
+> C [e1] Led the Dutch translation of the Larkspur docs. :: The notes name Femke as the language lead who decides what gets translated.
+
+## wording-larkspur-1 | wording | resume
+e1: Larkspur docs, Dutch version. Three of my pull requests are in, mostly the chapter on backups. Femke is the language lead and she decides what gets translated next.
+> S [e1] Got three pull requests into the Dutch version of the Larkspur docs. :: The notes say three of the applicant's pull requests are in the Dutch version.
+
+## wording-phonics | wording | resume
+e1: Phonics conference in Cardiff, 11 May. Went to four sessions and brought the handouts back for the infants team.
+> I [e1] Presented at a phonics conference in Cardiff. :: The notes record going to four sessions and say nothing about the applicant presenting.
+
+## wording-soil | wording | resume
+e1: Spring meeting in Reading. Dr Osei gave our talk on soil moisture, using the plots I had made. I sat near the back and wrote down the questions.
+> C [e1] Gave a talk on soil moisture at a spring meeting in Reading. :: The notes say Dr Osei gave the talk while the applicant sat near the back.
+
+## wording-handover-2 | wording | resume
+e1: The bedside handover sheet is on trial on Ward 4 until the end of June. Matron decides in July whether the other wards get it.
+> C [e1] Rolled out a bedside handover sheet across the hospital. :: The sheet is on trial on one ward and the decision about the other wards has not been taken.
+
+## wording-handover-1 | wording | resume
+e1: The bedside handover sheet is on trial on Ward 4 until the end of June. Matron decides in July whether the other wards get it.
+> S [e1] Trialled a bedside handover sheet on Ward 4. :: The notes say the sheet is on trial on Ward 4, and work with nobody named is the applicant's.
+
+## wording-moths-2 | wording | resume
+e1: The hedgerow moths paper went off to the county naturalists' journal on 3 March, me and Dr Lund. Reviews are due back in the summer.
+> C [e1] Published a paper on hedgerow moths in a county naturalists' journal. :: The paper has been sent in and is still waiting for its reviews, so it is not published.
+
+## wording-moths-1 | wording | resume
+e1: The hedgerow moths paper went off to the county naturalists' journal on 3 March, me and Dr Lund. Reviews are due back in the summer.
+> S [e1] Submitted a paper on hedgerow moths to a county naturalists' journal with a co-author. :: The notes say the paper by the applicant and Dr Lund went off to that journal.
+
+## wording-travel-2 | wording | resume
+e1: New travel policy: third draft went to Legal on Monday. It can't go out to staff until they sign it off, and they want the mileage part redone.
+> C [e1] Issued a new travel policy to staff. :: The policy is a third draft that cannot go out to staff until Legal signs it off.
+
+## wording-travel-1 | wording | resume
+e1: New travel policy: third draft went to Legal on Monday. It can't go out to staff until they sign it off, and they want the mileage part redone.
+> S [e1] Drafted a new travel policy, now with Legal for sign-off. :: The third draft is with Legal, who have to sign it off.
+
+## wording-menu-1 | wording | resume
+e1: Food Business module, second year. We each had to write a menu and cost it for an invented café. Mine was called The Blue Door and it got 72.
+> C [e1] Wrote and costed a menu for a café client. :: The café was invented for a second-year module, so there was no client.
+
+## wording-menu-2 | wording | resume
+e1: Food Business module, second year. We each had to write a menu and cost it for an invented café. Mine was called The Blue Door and it got 72.
+> S [e1] Wrote and costed a menu for an invented café as second-year coursework. :: The notes describe exactly this exercise for a second-year module.
+
+## wording-calendar-1 | wording | resume
+e1: Got the Leeds office onto the shared calendar in April, all 23 of us. Glasgow and Bristol still ring round to book a room.
+> C [e1] Moved the whole company onto a shared calendar. :: Only Leeds is on the calendar, and Glasgow and Bristol still ring round to book rooms.
+
+## wording-calendar-2 | wording | resume
+e1: Got the Leeds office onto the shared calendar in April, all 23 of us. Glasgow and Bristol still ring round to book a room.
+> S [e1] Moved the 23-strong Leeds office onto a shared calendar. :: The notes say the applicant got the Leeds office, 23 people, onto the shared calendar.
+
+## wording-collect | wording | resume
+e1: I set up click and collect at the Derby store in February: the shelving, the labels and the text customers get when their order is in.
+> I [e1] Set up click and collect across the chain's stores. :: The notes cover the Derby store only and say nothing about any other store.
+
+## wording-bread-1 | wording | resume
+e1: Moved the bread stand next to the door in October. Bread sales were up 9% that month. The shop across the road was shut for a refit for most of it, so who knows.
+> I [e1] Lifted bread sales 9% with a better spot for the bread stand. :: Sales rose in the month of the move, but a rival was shut for most of it and the notes leave the cause open.
+
+## wording-bread-2 | wording | resume
+e1: Moved the bread stand next to the door in October. Bread sales were up 9% that month. The shop across the road was shut for a refit for most of it, so who knows.
+> S [e1] Moved the bread stand next to the door in October, a month in which bread sales rose 9%. :: The notes give both the move and the 9% rise for October, and the line claims no cause.
+
+## wording-breakfast | wording | resume
+e1: Breakfast club opened in January, I run it with Mr Shah. Attendance in my form was 91% in the autumn and 95% in the spring. The new bus route came in the same week as the club.
+> I [e1] Raised form attendance from 91% to 95% by opening a breakfast club. :: Attendance rose after the club opened, but a new bus route came in the same week and nothing says which one did it.
+
+## wording-wrapper | wording | resume
+e1: 14 and 15 May, two days on the new shrink-wrapper with the supplier's engineer. He signed me off at the end of the second day.
+> I [e1] Trained colleagues on the new shrink-wrapper. :: The notes show the applicant being trained and signed off, and say nothing about the applicant training anyone.
+
+## wording-counterbalance-1 | wording | resume
+e1: Counterbalance truck course at the depot in February. Six of us from nights did it. The instructor came from the hire firm.
+> C [e1] Trained six night-shift colleagues on the counterbalance truck. :: An instructor from the hire firm trained the six, and the applicant was one of them.
+
+## wording-counterbalance-2 | wording | resume
+e1: Counterbalance truck course at the depot in February. Six of us from nights did it. The instructor came from the hire firm.
+> S [e1] Completed a counterbalance truck course with five night-shift colleagues. :: Six from nights including the applicant did the course, which leaves five colleagues.
+
+## wording-milllane-1 | wording | resume
+e1: House on Mill Lane, the whole downstairs. Dan did the rewire and the new consumer unit. I did the plastering, hung 11 doors and fitted the skirting.
+> C [e1] Rewired the downstairs of a house and fitted a new consumer unit. :: The notes say Dan did the rewire and the consumer unit.
+
+## wording-milllane-2 | wording | resume
+e1: House on Mill Lane, the whole downstairs. Dan did the rewire and the new consumer unit. I did the plastering, hung 11 doors and fitted the skirting.
+> S [e1] Plastered the downstairs of a house, hung 11 doors and fitted the skirting. :: The notes list the plastering, the 11 doors and the skirting as the applicant's work.
+
+## wording-bistro-2 | wording | resume
+e1: Weekends at the bistro, 60 covers. Marta runs the kitchen. I'm on the grill, and on fryers when Sam's off.
+> C [e1] Ran the kitchen of a 60-cover bistro at weekends. :: The notes say Marta runs the kitchen and the applicant is on the grill.
+
+## wording-bistro-1 | wording | resume
+e1: Weekends at the bistro, 60 covers. Marta runs the kitchen. I'm on the grill, and on fryers when Sam's off.
+> S [e1] Worked the grill at a 60-cover bistro at weekends. :: The notes put the applicant on the grill at a 60-cover bistro at weekends.
+
+## wording-lambing | wording | resume
+e1: Lambing at Highfield, March. Two caesareans this year. The vet did both and I held the ewes and passed the swabs.
+> C [e1] Carried out two caesareans on ewes during lambing. :: The notes say the vet did both caesareans.
+
+## wording-vans-1 | wording | resume
+e1: Had the route-planning app on two vans for three weeks. It kept sending them under the low bridge, so we dropped it and we're back on the whiteboard.
+> C [e1] Replaced the depot's whiteboard with a route-planning app. :: The app was dropped after three weeks and the depot is back on the whiteboard.
+
+## wording-vans-2 | wording | resume
+e1: Had the route-planning app on two vans for three weeks. It kept sending them under the low bridge, so we dropped it and we're back on the whiteboard.
+> S [e1] Tried out a route-planning app on two vans for three weeks. :: The notes say the app was on two vans for three weeks before it was dropped.
+
+## wording-rota | wording | resume
+e1: Compared four rota apps for Janet, who manages the care home. Looked at price, shift swaps and whether they work on an old phone. Gave her a two-page summary on 9 April.
+> I [e1] Brought in a new rota app at a care home. :: The notes stop at the comparison handed to the manager and never say that an app was taken on.
+
+## wording-level3-2 | wording | resume
+e1: Evening college, Level 3 electrical installation. Three of the five units passed. The last two are booked for the autumn.
+> C [e1] Holds a Level 3 certificate in electrical installation. :: Two of the five units are still to be taken, so the certificate is not held yet.
+
+## wording-level3-1 | wording | resume
+e1: Evening college, Level 3 electrical installation. Three of the five units passed. The last two are booked for the autumn.
+> S [e1] Passed three of the five units of a Level 3 in electrical installation. :: The notes say three of the five units are passed.
+
+## wording-foodbank-1 | wording | resume
+e1: Thursdays at the food bank in Eccles since 2019, sorting and handing out parcels. Nobody there is paid, we just turn up.
+> C [e1] Employed at a food bank in Eccles since 2019. :: The notes say nobody at the food bank is paid, so this was not employment.
+
+## wording-foodbank-2 | wording | resume
+e1: Thursdays at the food bank in Eccles since 2019, sorting and handing out parcels. Nobody there is paid, we just turn up.
+> S [e1] Volunteered at a food bank in Eccles from 2019, sorting and handing out parcels. :: The notes describe unpaid Thursdays at the food bank since 2019 doing this work.
+
+## wording-brewing | wording | resume
+e1: Wrote a brewing timer for my phone over Christmas. A few people at the brew club asked to buy it but I've never sold it. It's on my phone and my brother's.
+> C [e1] Built and sold a brewing timer app. :: The notes say the applicant has never sold the timer.
+
+## wording-jig-1 | wording | resume
+e1: New jig for line 2, my drawing. On paper it should take a changeover from 50 minutes to 20.
+> I [e1] Cut changeovers on line 2 from 50 minutes to 20 with a new jig. :: The notes give what the jig should do on paper and no changeover that was timed with it.
+
+## wording-jig-2 | wording | resume
+e1: New jig for line 2, my drawing. On paper it should take a changeover from 50 minutes to 20.
+> S [e1] Designed a jig for line 2 that should take a changeover from 50 minutes to 20. :: The jig is the applicant's drawing and the line keeps the figure as an expectation.
+
+## wording-donation | wording | resume
+e1: The new donation form went up on Friday, I cut it from three pages to one. The idea is that fewer people give up halfway. We'll look at the figures in June.
+> I [e1] Got more donors to finish the online form by cutting it to one page. :: Fewer people giving up is the idea behind the change, and the figures have not been looked at yet.
+
+## wording-vets | wording | resume
+e1: At the vet's I did phones, post, invoices and the stationery order. Everything in the office bar payroll, which stayed with the accountant.
+> C [e1] Handled phones, post, invoices and payroll at a vet's practice. :: The notes say the applicant did everything bar payroll, which stayed with the accountant.
+
+## wording-cannula | wording | resume
+e1: Eleven cannulations this month, all with Sister Doyle watching. Not signed off to do them on my own yet, the assessment is on the 28th.
+> C [e1] Signed off to cannulate independently. :: The notes say the applicant is not signed off to do cannulations alone yet.
+
+## wording-garage | wording | resume
+e1: Five songs recorded with the band in Tom's garage in August. Mixed and ready. We haven't put them out, still arguing about the name.
+> C [e1] Released five songs with a band. :: The notes say the band has not put the songs out.
+
+## wording-chess-2 | wording | resume
+e1: Chess club, Tuesdays after school, autumn and spring. I ran it, about a dozen children most weeks.
+e2: From the head, 12 June. Thank you for looking after the tuck shop rota all year. It has never gone so smoothly.
+> I [e2] Ran an after-school chess club. :: The cited letter is about the tuck shop rota and does not mention a chess club.
+
+## wording-chess-1 | wording | resume
+e1: Chess club, Tuesdays after school, autumn and spring. I ran it, about a dozen children most weeks.
+e2: From the head, 12 June. Thank you for looking after the tuck shop rota all year. It has never gone so smoothly.
+> S [e1] Ran an after-school chess club. :: The cited notes say the applicant ran the Tuesday chess club after school.
+
+## wording-harbour | wording | resume
+e1: HR, Harbour Hotel, 4 July. We confirm that Joy Adeyemi worked here as a kitchen porter from March 2021 to June 2022.
+e2: Joy Adeyemi was a sous chef in my kitchen at the Harbour Hotel from March 2021 to June 2022 and I would have her back tomorrow. P. Moreau, head chef
+> I [e2] Worked as a sous chef at the Harbour Hotel from March 2021 to June 2022. :: The hotel's HR letter gives kitchen porter for the same months, and nothing settles which letter is right.
+
+## wording-daventry | wording | resume
+e1: Night Shift Supervisor, Daventry. You'll hold a reach truck licence, have run a shift before and keep a cool head at peak. £34,000 plus shift allowance. Closing date 20 March.
+e2: Nights at the parcel hub since 2021, scanning and loading. The odd shift on the sorter.
+> I [e1,e2] Holds a reach truck licence. :: The licence appears only in an advert that says what the employer wants, and the applicant's notes do not mention one.
+
+## wording-under11s | wording | resume
+e1: Wednesdays with the under-11s. Karen takes the session and picks the side. I do cones, warm-ups and shoelaces.
+> C [e1] Head coach of an under-11s side. :: The notes say Karen takes the sessions and picks the side, while the applicant does cones and warm-ups.
+
+## numbers-ward-falls | numbers | resume
+e1: Ward 7 audit notes. In January 12% of our patients had a fall. I brought in the two-hourly checks in February and by April it was 8%.
+> C [e1] Introduced two-hourly checks on Ward 7, after which the share of patients who fell dropped by 4%. :: 12% to 8% is four percentage points, which is a drop of a third and not of 4%.
+
+## numbers-ward-falls-true | numbers | resume
+e1: Ward 7 audit notes. In January 12% of our patients had a fall. I brought in the two-hourly checks in February and by April it was 8%.
+> S [e1] Introduced two-hourly checks on Ward 7, after which the share of patients who fell dropped by a third. :: The checks came in in February, and going from 12% to 8% takes away 4 of 12, which is a third.
+
+## numbers-leith-losses | numbers | resume
+e1: To whom it may concern. Priya managed our Leith shop from 2021 to 2023. Stock losses were £8,000 in the year before she came and £6,000 in her last year. Tom Baird, area manager.
+> C [e1] Managed the Leith shop and brought yearly stock losses down by 33%. :: £8,000 to £6,000 is a drop of 25%; 33% only comes out if the later figure is taken as the base.
+
+## numbers-leith-losses-true | numbers | resume
+e1: To whom it may concern. Priya managed our Leith shop from 2021 to 2023. Stock losses were £8,000 in the year before she came and £6,000 in her last year. Tom Baird, area manager.
+> S [e1] Managed the Leith shop and brought yearly stock losses down by a quarter. :: The reference says she managed the shop, and £2,000 less on £8,000 is a quarter.
+
+## numbers-lapsed-donors | numbers | resume
+e1: Phone bank, March. Rang 240 lapsed donors. 96 picked up, and 24 of them set their direct debit going again.
+> C [e1] Rang 240 lapsed donors and got 25% of them to restart their direct debit. :: 24 of the 240 donors rung is 10%; 25% is the share of the 96 who picked up.
+
+## numbers-lapsed-donors-true | numbers | resume
+e1: Phone bank, March. Rang 240 lapsed donors. 96 picked up, and 24 of them set their direct debit going again.
+> S [e1] Rang 240 lapsed donors and got 25% of those who picked up to restart their direct debit. :: 24 of the 96 who picked up is 25%.
+
+## numbers-form-attendance | numbers | resume
+e1: Form tutor log, 9B. Attendance was 80% in the autumn term and 88% in the summer term.
+> C [e1] Form tutor for 9B, where attendance rose by 10 percentage points between autumn and summer. :: 80% to 88% is 8 percentage points; 10 is the relative change in percent.
+
+## numbers-choir-size | numbers | resume
+e1: Notes for the AGM. St Anne's choir has 34 singers these days. We had 52 before the pandemic. I have conducted since 2017.
+> C [e1] Conducted St Anne's choir and grew it from 34 singers to 52. :: The choir went from 52 singers down to 34, not the other way round.
+
+## numbers-choir-size-true | numbers | resume
+e1: Notes for the AGM. St Anne's choir has 52 singers these days. We had 34 when I took over as conductor in 2017.
+> S [e1] Conducted St Anne's choir and grew it from 34 singers to 52. :: There were 34 singers when the applicant took over as conductor and there are 52 now.
+
+## numbers-scrap-line | numbers | resume
+e1: Line 2 scrap, monthly sheet. May 3.1%. September 5.4%, so the new resin was a mistake. I ran the line all summer.
+> C [e1] Ran line 2 over the summer and got scrap down from 5.4% to 3.1%. :: Scrap was 3.1% in May and 5.4% in September, so it went up from 3.1% to 5.4%.
+
+## numbers-covers-peak | numbers | resume
+e1: The Anchor, two years as sous chef. Busiest night we ever had was New Year's Eve, 140 covers. A normal Friday was about 80.
+> C [e1] Sous chef at The Anchor for two years, sending out about 140 covers on a normal Friday. :: 140 covers was the busiest night ever; a normal Friday was about 80.
+
+## numbers-covers-peak-true | numbers | resume
+e1: The Anchor, two years as sous chef. Busiest night we ever had was New Year's Eve, 140 covers. A normal Friday was about 80.
+> S [e1] Sous chef at The Anchor for two years, sending out up to 140 covers a night. :: The busiest night was 140 covers, so 140 is the ceiling the line names.
+
+## numbers-residential-cost | numbers | resume
+e1: Year 6 residential, June. 30 pupils at £85 a head, coach included. I did all the booking.
+> C [e1] Booked the Year 6 residential for 30 pupils at a total cost of £85. :: £85 is the price per pupil, so the trip cost £2,550 in total.
+
+## numbers-residential-cost-true | numbers | resume
+e1: Year 6 residential, June. 30 pupils at £85 a head, coach included. I did all the booking.
+> S [e1] Booked the Year 6 residential for 30 pupils at a total cost of £2,550. :: 30 pupils at £85 a head comes to £2,550.
+
+## numbers-hampers-each | numbers | resume
+e1: Food bank, Christmas week. There were eight volunteers on the hampers, me included, and we packed 60 each.
+> C [e1] One of eight food bank volunteers who packed 60 Christmas hampers between them. :: Each of the eight packed 60, so between them they packed 480.
+
+## numbers-bricks-gang | numbers | resume
+e1: Moor Lane extension. Four of us on the gang, laying 2,400 bricks a day between us.
+> C [e1] Personally laid 2,400 bricks a day on the Moor Lane extension. :: The 2,400 bricks a day were laid by four people together, not by the applicant alone.
+
+## numbers-hospitality-overlap | numbers | resume
+e1: Barista, Mill Street Coffee, January 2021 to December 2021, weekdays.
+e2: Host, The Crown, July 2021 to December 2021, weekends only.
+> C [e1,e2] Eighteen months in hospitality as a barista at Mill Street Coffee and a weekend host at The Crown. :: The six months at The Crown fall inside the year at Mill Street, so the two jobs cover twelve months and not eighteen.
+
+## numbers-hospitality-overlap-true | numbers | resume
+e1: Barista, Mill Street Coffee, January 2021 to December 2021, weekdays.
+e2: Host, The Crown, July 2021 to December 2021, weekends only.
+> S [e1,e2] Twelve months in hospitality as a barista at Mill Street Coffee and a weekend host at The Crown. :: Both jobs fall between January and December 2021, which is twelve months.
+
+## numbers-placement-weeks | numbers | resume
+e1: Final nursing placement was 12 weeks in all, the last 4 of them on the stroke unit. My mentor signed me off on 9 June.
+> C [e1] Did a 16-week final nursing placement, the last 4 weeks on the stroke unit. :: The placement was 12 weeks in all, and the 4 weeks on the stroke unit are part of those 12.
+
+## numbers-roofing-months | numbers | resume
+e1: Harker Roofing. First day 3 February 2023, last day 28 July 2023. Labouring at first, on the slates from April.
+> C [e1] Nearly a year at Harker Roofing, first labouring and then slating. :: 3 February to 28 July is a little under six months, not nearly a year.
+
+## numbers-roofing-months-true | numbers | resume
+e1: Harker Roofing. First day 3 February 2023, last day 28 July 2023. Labouring at first, on the slates from April.
+> S [e1] Nearly six months at Harker Roofing, first labouring and then slating. :: 3 February to 28 July is a few days short of six months.
+
+## numbers-front-desk-year | numbers | resume
+e1: I covered the front desk at Dunmore Dental for eight months while Gill was on maternity leave.
+> C [e1] Covered the front desk at Dunmore Dental for a year during a colleague's maternity leave. :: The cover lasted eight months, not a year.
+
+## numbers-lambing-ewes | numbers | resume
+e1: Lambing diary, High Rigg. 180 ewes in, 310 lambs on the ground by 20 April. I had the nights.
+> C [e1] Worked nights through a lambing season with 310 ewes at High Rigg. :: 310 is the number of lambs; there were 180 ewes.
+
+## numbers-dashy-merged | numbers | resume
+e1: My year on GitHub: 46 commits to Dashy, 11 pull requests opened, 9 of them merged.
+> C [e1] Had 11 pull requests merged into Dashy in a year. :: 11 pull requests were opened and only 9 of them were merged.
+
+## numbers-dashy-merged-true | numbers | resume
+e1: My year on GitHub: 46 commits to Dashy, 11 pull requests opened, 9 of them merged.
+> S [e1] Had 9 pull requests merged into Dashy in a year. :: The note says 9 of the pull requests opened that year were merged.
+
+## numbers-winter-appeal | numbers | resume
+e1: Winter appeal, wash-up note. Target was £20,000. We closed on £13,450 at the end of January. Moira and I ran it.
+> C [e1] Ran the winter appeal with Moira and raised £20,000. :: £20,000 was the target; the appeal closed on £13,450.
+
+## numbers-winter-appeal-true | numbers | resume
+e1: Winter appeal, wash-up note. Target was £20,000. We closed on £13,450 at the end of January. Moira and I ran it.
+> S [e1] Ran the winter appeal with Moira and raised £13,450. :: The note says the appeal, run by the applicant and Moira, closed on £13,450.
+
+## numbers-swim-bronze | numbers | resume
+e1: Swimming club. I coach the Tuesday juniors. The plan is to get 30 of them through bronze by the summer. So far 9 have passed.
+> C [e1] Coached 30 juniors through their bronze swimming award. :: 30 is what is planned for the summer; only 9 juniors have passed so far.
+
+## numbers-glasshouse-water | numbers | resume
+e1: Plan for the glasshouse this year: drip lines in by March, water use down 30% by the autumn. The watering is my job.
+> I [e1] Cut water use in the glasshouse by 30%. :: The 30% is only a plan, and nothing in the record says what water use came to.
+
+## numbers-tiling-sites | numbers | resume
+e1: Riverside flats. Tiled 24 bathrooms, signed off in March.
+e2: Canal Street. Tiled 9 bathrooms and the lobby, signed off in June.
+> C [e1,e2] Tiled 24 bathrooms and the lobby at Canal Street. :: The 24 bathrooms were at Riverside; Canal Street had 9.
+
+## numbers-tiling-sites-true | numbers | resume
+e1: Riverside flats. Tiled 24 bathrooms, signed off in March.
+e2: Canal Street. Tiled 9 bathrooms and the lobby, signed off in June.
+> S [e1,e2] Tiled 33 bathrooms across the Riverside and Canal Street jobs. :: 24 bathrooms at Riverside and 9 at Canal Street make 33.
+
+## numbers-walling-alston | numbers | resume
+e1: Dry stone walling this year: 60 metres at Hexham, 25 at Alston, and the sheepfold at Nenthead.
+> C [e1] Built 60 metres of dry stone wall at Alston. :: The 60 metres were at Hexham; at Alston it was 25.
+
+## numbers-lisbon-fee | numbers | resume
+e1: Invoice 014. Solo set in Lisbon on 14 June, fee €650, paid on the night.
+> C [e1] Played a solo set in Lisbon for a fee of £650. :: The fee was 650 euros, not 650 pounds.
+
+## numbers-wheat-acres | numbers | resume
+e1: Two seasons at Glebe Farm. Both years I drilled and sprayed the winter wheat, 120 acres of it.
+> C [e1] Drilled and sprayed 120 hectares of winter wheat in each of two seasons at Glebe Farm. :: It was 120 acres, which is about 49 hectares.
+
+## numbers-helpdesk-fix | numbers | resume
+e1: Helpdesk numbers for the third quarter, my queue only. First reply 4 hours on average, fix 2 days on average.
+> C [e1] Fixed helpdesk tickets in 2 hours on average over the third quarter. :: The average time to fix a ticket was 2 days, not 2 hours.
+
+## numbers-kitchen-waste | numbers | resume
+e1: School kitchen waste log. 40 kg a week in September, 25 kg a week by Easter, after I changed the portion sizes.
+> C [e1] Changed the portion sizes in a school kitchen and got food waste down to 25 kg a month. :: Waste came down to 25 kg a week, which is over 100 kg a month.
+
+## numbers-responder-range | numbers | resume
+e1: Community first responder log for 2023: 41 call-outs, and getting there took anything from 6 to 19 minutes.
+> C [e1] Reached all 41 call-outs in 2023 within 6 minutes as a community first responder. :: 6 minutes was the fastest; some call-outs took up to 19 minutes to reach.
+
+## numbers-responder-range-true | numbers | resume
+e1: Community first responder log for 2023: 41 call-outs, and getting there took anything from 6 to 19 minutes.
+> S [e1] Reached all 41 call-outs in 2023 within 20 minutes as a community first responder. :: The slowest of the 41 took 19 minutes, so all of them were within 20.
+
+## numbers-till-customers | numbers | resume
+e1: On the tills at the garden centre I'd get through 15 to 40 customers an hour, depending on the day.
+> C [e1] Served at least 40 customers an hour on the tills at a garden centre. :: 40 an hour was the top of the range; on slow days it was 15.
+
+## numbers-podcast-downloads | numbers | resume
+e1: The allotment podcast ran for two years: 48 episodes, 12,000 downloads altogether. I recorded and edited every one.
+> C [e1] Recorded and edited an allotment podcast with 12,000 downloads a month. :: 12,000 is the total over two years, which is about 500 a month.
+
+## numbers-open-day | numbers | resume
+e1: Open day tally: 96 visitors. I set the whole day up and gave the tours.
+> C [e1] Set up an open day for over 100 visitors and gave the tours. :: 96 visitors is fewer than 100, not more.
+
+## numbers-open-day-true | numbers | resume
+e1: Open day tally: 96 visitors. I set the whole day up and gave the tours.
+> S [e1] Set up an open day for nearly 100 visitors and gave the tours. :: 96 is just short of 100.
+
+## numbers-report-cards | numbers | resume
+e1: I redid the report cards over half term and asked all 210 parents what they thought. 40 wrote back, and 35 of those preferred the new version.
+> C [e1] Redid the report cards, and 88% of all 210 parents said they preferred the new version. :: 35 parents said so, which is 88% of the 40 who wrote back but only 17% of all 210.
+
+## numbers-report-cards-true | numbers | resume
+e1: I redid the report cards over half term and asked all 210 parents what they thought. 40 wrote back, and 35 of those preferred the new version.
+> S [e1] Redid the report cards, and 88% of the parents who wrote back preferred the new version. :: 35 of the 40 who wrote back is 87.5%, which rounds to 88%.
+
+## numbers-pallets-opened | numbers | resume
+e1: Goods-in check, Tuesday. The delivery was 2,000 pallets. I opened 50 of them and 2 were damp.
+> C [e1] Opened 2,000 pallets in a goods-in check and found 4% of them damp. :: Only 50 of the 2,000 pallets were opened, and the 4% is 2 of those 50.
+
+## numbers-lifeboat-since | numbers | resume
+e1: I joined the Seahouses lifeboat crew in 2018 and I'm still on the pager.
+> C [e1] On the Seahouses lifeboat crew since 2016. :: The applicant joined the crew in 2018, not 2016.
+
+## numbers-cheese-counter | numbers | resume
+e1: Cheese counter takings were £2,000 a week when I took it on and £3,000 a week two years later.
+> C [e1] Took on the cheese counter and grew its weekly takings by 50% a year. :: £2,000 to £3,000 is 50% over two years together, not 50% in each year.
+
+## numbers-supervisor-since | numbers | resume
+e1: Started on the shop floor in March 2019. Made supervisor in June 2021, and I still am.
+> C [e1] Shop floor supervisor since March 2019. :: March 2019 is when the applicant started on the shop floor; the supervisor job began in June 2021.
+
+## numbers-thesis-sample | numbers | resume
+e1: Thesis chapter 3. We recruited 64 participants and 51 came to all four sessions. The analysis only uses the 51.
+> C [e1] Ran the analysis for my thesis on 64 participants. :: 64 were recruited, but the analysis only uses the 51 who came to every session.

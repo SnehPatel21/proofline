@@ -5,7 +5,7 @@
 
 The split is decided by a hash of the family name within each domain, so nobody
 picks which families are locked. Case IDs are opaque hashes: they carry no
-label, no order and no family name. probe.txt was added later and is a split of its own.
+label, no order and no family name. The files in ADDED came later, and each is a split of its own.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 LABEL = {"S": "supported", "C": "contradicted", "I": "insufficient"}
 SPLIT = {"resume": (48, 16, 16), "keel": (24, 8, 8)}
 NAMES = ("development", "validation", "test")
-PROBE = 40
+ADDED = {"probe": (40, 2), "stress": (145, 1)}      # families in the file, lines per family
 VERSION = "1"
 TOOL_CALL = re.compile(r"^([a-z_]+) (\{.*\})$")
 
@@ -56,11 +56,11 @@ def parse(domain: str) -> list[dict]:
             })
         else:
             raise ValueError(f"{where}: cannot parse {line!r}")
+    expected, lines = ADDED[domain] if domain in ADDED else (sum(SPLIT[domain]), 2)
     for family in families:
-        if len(family["variants"]) != 2:
-            raise ValueError(f"{domain}/{family['name']}: expected two variants")
+        if len(family["variants"]) != lines:
+            raise ValueError(f"{domain}/{family['name']}: expected {lines} lines")
     names = [f["name"] for f in families]
-    expected = sum(SPLIT[domain]) if domain in SPLIT else PROBE
     if len(set(names)) != len(names) or len(names) != expected:
         raise ValueError(f"{domain}: {len(names)} families, expected {expected} unique")
     return families
@@ -77,8 +77,8 @@ def add(family: dict, cases: list[dict], answers: list[dict]) -> None:
 
 
 def build() -> dict[str, str]:
-    cases: dict[str, list[dict]] = {name: [] for name in (*NAMES, "probe")}
-    answers: dict[str, list[dict]] = {name: [] for name in (*NAMES, "probe")}
+    cases: dict[str, list[dict]] = {name: [] for name in (*NAMES, *ADDED)}
+    answers: dict[str, list[dict]] = {name: [] for name in (*NAMES, *ADDED)}
     for domain in SPLIT:
         ordered = sorted(parse(domain), key=lambda f: digest("split", domain, f["name"]))
         start = 0
@@ -86,10 +86,11 @@ def build() -> dict[str, str]:
             for family in ordered[start:start + size]:
                 add(family, cases[split], answers[split])
             start += size
-    for family in parse("probe"):
-        add(family, cases["probe"], answers["probe"])
+    for split in ADDED:
+        for family in parse(split):
+            add(family, cases[split], answers[split])
     files = {}
-    for split in (*NAMES, "probe"):
+    for split in (*NAMES, *ADDED):
         for kind, rows in (("cases", cases[split]), ("answers", answers[split])):
             rows.sort(key=lambda row: row["id"])
             files[f"{kind}.{split}.jsonl"] = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
@@ -100,7 +101,7 @@ def build() -> dict[str, str]:
         "splits": {split: {"families": len({a["family"] for a in answers[split]}),
                            "cases": len(cases[split]),
                            "labels": dict(sorted(Counter(a["verdict"] for a in answers[split]).items()))}
-                   for split in (*NAMES, "probe")},
+                   for split in (*NAMES, *ADDED)},
         "sha256": {name: hashlib.sha256(body.encode()).hexdigest() for name, body in sorted(files.items())},
     }
     files["manifest.json"] = json.dumps(manifest, indent=2) + "\n"
