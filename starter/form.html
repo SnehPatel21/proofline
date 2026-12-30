@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofline · Practice application</title>
+<style>
+body{font:17px/1.5 system-ui;color:#183133;background:#eff4f1;margin:0}
+main{max-width:34rem;margin:4vh auto;padding:2rem;background:white;border:1px solid #ccdbd3}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}a{color:#006658}h1{font-size:1.8rem;line-height:1.15}
+label{display:block;font-weight:600;margin:1.1rem 0 .35rem}
+input,select,button{font:inherit;padding:.6rem;width:100%;box-sizing:border-box;border:1px solid #758986;border-radius:5px}
+button{background:#075e51;color:white;margin-top:1.4rem;cursor:pointer}
+small{color:#475965}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main>
+<nav><a href="?mode=plain">Plain</a><a href="?mode=late">Late field</a><a href="?mode=replace">Form replacement</a></nav>
+<h1>Software engineer</h1>
+<p>Local practice only. Use the synthetic candidate in the guide. All entries stay in this tab.</p>
+<small id="state" role="status"></small>
+<form id="practice" autocomplete="off">
+<label for="name">Full name</label><input id="name" name="fullName">
+<label for="months">Full-time experience in months</label><input id="months" name="months" type="number" min="0">
+<div id="extra"></div>
+<label for="sponsor">Will you need sponsorship?</label>
+<select id="sponsor" name="sponsor"><option value="">Select</option><option>Yes</option><option>No</option></select>
+<label><input style="width:auto" type="checkbox" name="agree"> I certify the answers above</label>
+<button>Preview locally</button>
+</form>
+<output id="preview"></output>
+</main>
+<script>
+const mode = new URLSearchParams(location.search).get("mode") || "plain";
+const form = document.querySelector("form");
+const statusLine = document.querySelector("#state");
+const extra = '<label for="years">Completed years of full-time experience</label><input id="years" name="years" type="number" min="0">';
+const ready = () => { statusLine.textContent = "Ready"; };
+const showExtra = () => { document.querySelector("#extra").innerHTML = extra; };
+statusLine.textContent = "Loading additional fields…";
+if (mode === "late") {
+  setTimeout(() => {showExtra();ready();}, 1250);
+} else {
+  showExtra();
+  if (mode === "replace") {
+    const originalMarkup = form.innerHTML;
+    setTimeout(() => { form.innerHTML = originalMarkup; ready(); }, 4000);
+  } else ready();
+}
+let previews = 0;
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  previews++;
+  document.querySelector("output").textContent = JSON.stringify({
+    previews, ...Object.fromEntries(new FormData(form))
+  }, null, 2);
+});
+</script>
+</html>
