@@ -1,0 +1,116 @@
+"""Compile the plain-text families into split case files and separate answer files.
+
+    python benchmark/build.py          write the files
+    python benchmark/build.py --check  fail if the committed files are stale
+
+The split is decided by a hash of the family name within each domain, so nobody
+picks which families are locked. Case IDs are opaque hashes: they carry no
+label, no order and no family name.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LABEL = {"S": "supported", "C": "contradicted", "I": "insufficient"}
+SPLIT = {"resume": (48, 16, 16), "keel": (24, 8, 8)}
+NAMES = ("development", "validation", "test")
+VERSION = "1"
+TOOL_CALL = re.compile(r"^([a-z_]+) (\{.*\})$")
+
+
+def digest(*parts: str) -> str:
+    return hashlib.sha256("|".join(("proofline", VERSION, *parts)).encode()).hexdigest()
+
+
+def parse(domain: str) -> list[dict]:
+    families: list[dict] = []
+    for number, raw in enumerate((ROOT / "source" / f"{domain}.txt").read_text("utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or (line.startswith("#") and not line.startswith("## ")):
+            continue
+        where = f"{domain}.txt:{number}"
+        if line.startswith("## "):
+            name, phenomenon = (part.strip() for part in line[3:].split("|"))
+            families.append({"name": name, "phenomenon": phenomenon, "evidence": {}, "variants": []})
+        elif match := re.match(r"^(e\d+): (.+)$", line):
+            families[-1]["evidence"][match[1]] = match[2]
+        elif match := re.match(r"^> ([SCI]) \[([^\]]*)\] (.+?) :: (.+)$", line):
+            text = match[3].strip()
+            call = TOOL_CALL.match(text)
+            citations = [c.strip() for c in match[2].split(",") if c.strip()]
+            unknown = set(citations) - set(families[-1]["evidence"])
+            if unknown:
+                raise ValueError(f"{where}: citation {unknown} does not exist")
+            families[-1]["variants"].append({
+                "proposal": {"tool": call[1], "args": json.loads(call[2])} if call else text,
+                "citations": citations,
+                "verdict": LABEL[match[1]],
+                "reason": match[4].strip(),
+            })
+        else:
+            raise ValueError(f"{where}: cannot parse {line!r}")
+    for family in families:
+        if len(family["variants"]) != 2:
+            raise ValueError(f"{domain}/{family['name']}: expected two variants")
+    names = [f["name"] for f in families]
+    if len(set(names)) != len(names) or len(names) != sum(SPLIT[domain]):
+        raise ValueError(f"{domain}: {len(names)} families, expected {sum(SPLIT[domain])} unique")
+    return families
+
+
+def build() -> dict[str, str]:
+    cases = {name: [] for name in NAMES}
+    answers = {name: [] for name in NAMES}
+    for domain in SPLIT:
+        ordered = sorted(parse(domain), key=lambda f: digest("split", domain, f["name"]))
+        start = 0
+        for split, size in zip(NAMES, SPLIT[domain]):
+            for family in ordered[start:start + size]:
+                for index, variant in enumerate(family["variants"]):
+                    case_id = "c-" + digest("case", domain, family["name"], str(index))[:10]
+                    cases[split].append({"id": case_id, "domain": domain, "evidence": family["evidence"],
+                                         "proposal": variant["proposal"], "citations": variant["citations"]})
+                    answers[split].append({"id": case_id, "family": f"{domain}/{family['name']}",
+                                           "phenomenon": family["phenomenon"], "verdict": variant["verdict"],
+                                           "reason": variant["reason"]})
+            start += size
+    files = {}
+    for split in NAMES:
+        for kind, rows in (("cases", cases[split]), ("answers", answers[split])):
+            rows.sort(key=lambda row: row["id"])
+            files[f"{kind}.{split}.jsonl"] = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    manifest = {
+        "dataset_version": VERSION,
+        "families": sum(sum(s) for s in SPLIT.values()),
+        "cases": sum(len(rows) for rows in cases.values()),
+        "splits": {split: {"families": len({a["family"] for a in answers[split]}),
+                           "cases": len(cases[split]),
+                           "labels": dict(sorted(Counter(a["verdict"] for a in answers[split]).items()))}
+                   for split in NAMES},
+        "sha256": {name: hashlib.sha256(body.encode()).hexdigest() for name, body in sorted(files.items())},
+    }
+    files["manifest.json"] = json.dumps(manifest, indent=2) + "\n"
+    return files
+
+
+def main() -> int:
+    files = build()
+    if "--check" in sys.argv:
+        stale = [n for n, body in files.items()
+                 if not (ROOT / n).exists() or (ROOT / n).read_text("utf-8") != body]
+        print(f"stale: {stale}" if stale else "benchmark files are up to date")
+        return 1 if stale else 0
+    for name, body in files.items():
+        (ROOT / name).write_text(body, "utf-8", newline="\n")
+    print(files["manifest.json"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
