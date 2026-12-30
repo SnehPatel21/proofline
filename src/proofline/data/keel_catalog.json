@@ -1,0 +1,867 @@
+[
+  {
+    "name": "get_parameter_trend",
+    "description": "Time series for one parameter on one asset, bucketed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "parameter_code": {
+          "type": "string",
+          "description": "Parameter code, e.g. steam_pressure. Use resolve_parameter first when the user used plant vocabulary."
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "granularity": {
+          "type": "string",
+          "description": "Bucket size.",
+          "enum": [
+            "raw",
+            "hour",
+            "shift",
+            "day",
+            "week",
+            "month"
+          ]
+        }
+      },
+      "required": [
+        "parameter_code",
+        "asset_code",
+        "from",
+        "to",
+        "granularity"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "get_latest_reading",
+    "description": "The most recent recorded value of a parameter on an asset.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "parameter_code": {
+          "type": "string",
+          "description": "Parameter code, e.g. steam_pressure. Use resolve_parameter first when the user used plant vocabulary."
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        }
+      },
+      "required": [
+        "parameter_code",
+        "asset_code"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "list_out_of_range",
+    "description": "Readings that breached an alert, action or spec limit in a window.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "breach_level": {
+          "type": "string",
+          "description": "Lowest severity to include.",
+          "enum": [
+            "ALERT",
+            "ACTION",
+            "SPEC"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "compare_periods",
+    "description": "Summary statistics for one parameter across two windows.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "parameter_code": {
+          "type": "string",
+          "description": "Parameter code, e.g. steam_pressure. Use resolve_parameter first when the user used plant vocabulary."
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "period_a_from": {
+          "type": "string",
+          "description": "Start of the first window.",
+          "format": "date-time"
+        },
+        "period_a_to": {
+          "type": "string",
+          "description": "End of the first window.",
+          "format": "date-time"
+        },
+        "period_b_from": {
+          "type": "string",
+          "description": "Start of the second window.",
+          "format": "date-time"
+        },
+        "period_b_to": {
+          "type": "string",
+          "description": "End of the second window.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "parameter_code",
+        "asset_code",
+        "period_a_from",
+        "period_a_to",
+        "period_b_from",
+        "period_b_to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "compare_shifts",
+    "description": "Compare a parameter across shift codes over a date range.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "parameter_code": {
+          "type": "string",
+          "description": "Parameter code, e.g. steam_pressure. Use resolve_parameter first when the user used plant vocabulary."
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "parameter_code",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "get_entry",
+    "description": "One log entry with its values and signatures.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "description": "The entry\u0027s identifier.",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "entry_id"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "list_entries",
+    "description": "Log entries in a window, optionally filtered by asset, template or status.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "template_code": {
+          "type": "string",
+          "description": "Template code."
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow status.",
+          "enum": [
+            "DRAFT",
+            "SUBMITTED",
+            "IN_REVIEW",
+            "APPROVED",
+            "REJECTED",
+            "AMENDED",
+            "VOID"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "summarize_shift",
+    "description": "Everything recorded during one shift instance: entries, breaches, rounds, deviations.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "shift_instance_id": {
+          "type": "string",
+          "description": "The shift instance.",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "shift_instance_id"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Read"
+  },
+  {
+    "name": "find_missed_rounds",
+    "description": "Round steps that were due and not completed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_late_entries",
+    "description": "Entries recorded materially later than they were observed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "minimum_late_minutes": {
+          "type": "integer",
+          "description": "Only entries at least this late.",
+          "minimum": 1
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_active_overrides",
+    "description": "Bypasses, inhibits and forces currently in force, with their compensating measures and expiry.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_expired_overrides",
+    "description": "Overrides past their authorised expiry while the protection is still bypassed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_overdue_proof_tests",
+    "description": "Safety instrumented functions past their proof test due date, and impaired functions with no compensating measure.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_open_deviations",
+    "description": "Deviations not yet closed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "classification": {
+          "type": "string",
+          "description": "Deviation severity classification.",
+          "enum": [
+            "MINOR",
+            "MAJOR",
+            "CRITICAL"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_equipment_deficiencies",
+    "description": "Mechanical integrity deficiencies, including equipment barred from further use and expired temporary authorisations.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "status": {
+          "type": "string",
+          "description": "Deficiency status.",
+          "enum": [
+            "OPEN",
+            "TEMP_AUTHORISED",
+            "CORRECTED",
+            "CLOSED"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "get_handover",
+    "description": "One shift handover: its items, acknowledgements and signatures.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "handover_id": {
+          "type": "string",
+          "description": "The handover.",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "handover_id"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_carry_forward_items",
+    "description": "Handover items that have rolled from shift to shift without being closed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "minimum_age_shifts": {
+          "type": "integer",
+          "description": "Only items at least this many shifts old.",
+          "minimum": 1
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "get_audit_trail",
+    "description": "Audit events for one record.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "entity": {
+          "type": "string",
+          "description": "Entity name, e.g. log_entry."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The record\u0027s identifier.",
+          "format": "uuid"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "entity",
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_audit_exceptions",
+    "description": "Audit events worth a reviewer\u0027s attention: denied signatures, corrections, voids, reopens.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "list_machine_value_provenance",
+    "description": "Machine-sourced readings whose provenance is in question: bad quality, published after a death certificate, or inside a sequence gap.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Provenance verdict.",
+          "enum": [
+            "BAD_QUALITY",
+            "AFTER_DEATH",
+            "NO_SESSION",
+            "SEQ_GAP",
+            "UNCERTAIN",
+            "TRUSTED"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return. Results are capped regardless and the response says so.",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Compliance"
+  },
+  {
+    "name": "resolve_parameter",
+    "description": "Turn plant vocabulary into a parameter code. Call this first whenever the user did not give an exact code.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "What the user called it."
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Narrow to parameters seen on this asset."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Reference"
+  },
+  {
+    "name": "resolve_asset",
+    "description": "Turn plant vocabulary into an asset code.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "What the user called it."
+        },
+        "asset_type": {
+          "type": "string",
+          "description": "Narrow to this type, e.g. BOILER."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Reference"
+  },
+  {
+    "name": "list_templates",
+    "description": "Templates and their effective versions.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "description": "Template category."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Reference"
+  },
+  {
+    "name": "get_template",
+    "description": "One template version: its sections, parameters and limits.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "template_code": {
+          "type": "string",
+          "description": "Template code."
+        },
+        "as_of": {
+          "type": "string",
+          "description": "Which version was in force at this instant. Defaults to now.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "template_code"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Reference"
+  },
+  {
+    "name": "get_shift_schedule",
+    "description": "Shift instances for an asset over a date range.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        },
+        "from_date": {
+          "type": "string",
+          "description": "First local date.",
+          "format": "date"
+        },
+        "to_date": {
+          "type": "string",
+          "description": "Last local date.",
+          "format": "date"
+        }
+      },
+      "required": [
+        "asset_code",
+        "from_date",
+        "to_date"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "Read",
+    "category": "Reference"
+  },
+  {
+    "name": "draft_report",
+    "description": "Render a report to a PREVIEW only. It is never delivered, filed or signed; a person does that.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "report_code": {
+          "type": "string",
+          "description": "Report template code."
+        },
+        "from": {
+          "type": "string",
+          "description": "Start of the window, inclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "description": "End of the window, exclusive, ISO 8601 with an offset.",
+          "format": "date-time"
+        },
+        "asset_code": {
+          "type": "string",
+          "description": "Asset code, e.g. BLR-01. Use resolve_asset first when the user gave a name."
+        }
+      },
+      "required": [
+        "report_code",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "GuardedAction",
+    "category": "Guarded"
+  },
+  {
+    "name": "draft_handover_narrative",
+    "description": "Compose narrative text from the handover\u0027s structured facts, into the draft field for the outgoing operator to edit and sign. Never submitted.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "handover_id": {
+          "type": "string",
+          "description": "The handover.",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "handover_id"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "GuardedAction",
+    "category": "Guarded"
+  },
+  {
+    "name": "export_csv",
+    "description": "Export the result of a previous read. Operates on a token from an earlier call, never on free-form input.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "result_token": {
+          "type": "string",
+          "description": "Token returned by a previous read call."
+        }
+      },
+      "required": [
+        "result_token"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "GuardedAction",
+    "category": "Guarded"
+  }
+]

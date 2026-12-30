@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proofline"
+version = "0.1.0"
+description = "Checks whether an assistant can defend each fact it rewrites, each argument it sends to a tool and each value it puts into a form."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Sneh Patel" }]
+# The verifier core uses the standard library only, so it also runs in the browser.
+dependencies = []
+
+[project.optional-dependencies]
+server = ["fastapi>=0.115", "pydantic>=2.9", "uvicorn>=0.30"]
+forms = ["playwright>=1.48"]
+pdf = ["pymupdf>=1.24"]
+dev = ["pytest>=8", "httpx>=0.27", "hypothesis>=6.100", "ruff>=0.6", "tzdata", "build"]
+
+[project.scripts]
+proofline = "proofline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+proofline = ["data/*.json", "prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["browser: drives a real browser", "dotnet: needs the .NET SDK and the pinned Keel checkout"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+extend-exclude = ["starter", ".keel"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "SIM108"]
