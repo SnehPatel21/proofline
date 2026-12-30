@@ -23,6 +23,8 @@ Since then:
 - Another set comes from other people. VitaminC holds claims about Wikipedia that strangers wrote and labelled.
 - A set is fresh once. After that it is development data, and the report says so.
 
+How v0.2 did under these rules is in decision 14.
+
 ## 2. A check may object. Only a number check may refute. None may approve
 
 Checks that match wording understood the trades their author knew. On 78 true lines from kitchens, farms, wards and
@@ -135,3 +137,22 @@ its own column. Language models get three repeats with different seeds. A figure
 The HTTP service stores runs and nothing that a person types: not in the database, not in the reply cache, not in the log.
 The command line keeps model replies on disk, so that a run can be repeated for free. The examples are invented, and real
 documents should stay out of a development tool.
+
+## 14. v0.2 is published with its mistakes
+
+After it was frozen, v0.2 met 80 new cases and 200 claims by other people. On the first 80 fresh cases, whose failures
+had shaped it, it gets 78 right. On the new 80, written on the same plan, it got 66.
+
+It did better than the single prompt, mostly because it keeps more true claims. The harder comparison is the grounding
+model alone, asked one question. That got 62 of the 80 right, against 66 for the whole system, and 163 of the 200,
+against 160. On claims about Wikipedia the checks around the model added nothing.
+
+They stay for three reasons. On the résumé and plant pairs there were 2 false approvals with them and 5 without. What
+they refute can be worked out again by hand. And they are the only part that runs in a browser without a model.
+
+*This would change if* the next fresh set showed no gain on résumé lines either. Then they should go.
+
+Five mistakes from the two sets are open in the failure log. With them fixed, the published figures would describe
+another program than the one in this repository, so they are the work list of the next version. The first item: where
+code has compared two figures, a model must not compare them again. The grounding model wrote that one DVD "directly
+contradicts" less than two.

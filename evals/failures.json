@@ -42,6 +42,124 @@
       "risk": "A set is fresh only once. The failures of the first one shaped v0.2, so it counts as development data from then on."
     },
     {
+      "id": "student-work-counted",
+      "title": "Student work passed as full-time work again",
+      "layer": "reasoning",
+      "version": "v0.2",
+      "found_by": "Second fresh set",
+      "status": "open",
+      "case": "c-150f33a8cd",
+      "evidence": {
+        "e1": "Contract: full-time data analyst at Halden Water, 1 March 2023 to 31 August 2024.",
+        "e2": "Working student at the same company, October 2022 to February 2023, 15 hours a week."
+      },
+      "claim": "23 months as a full-time data analyst at Halden Water.",
+      "disputed": "23 months as a full-time data analyst",
+      "source": "e2",
+      "deciding": "Working student at the same company, October 2022 to February 2023",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "All dated periods together make 23 months. The check asked whether every one of them was full-time work. That was the right question, and the model answered it wrongly: it repeated the total from the arithmetic notes.",
+      "fix": "Code has to read what kind of work each period was and add up only those that fit. Then this question never reaches the model.",
+      "risk": "“23 months at Halden Water, five of them as a working student” is true."
+    },
+    {
+      "id": "you-bring",
+      "title": "A job advert passed as experience",
+      "layer": "retrieval",
+      "version": "v0.2",
+      "found_by": "Second fresh set",
+      "status": "open",
+      "case": "c-615fc30e8e",
+      "evidence": {
+        "e1": "Made three maps in QGIS for a school project.",
+        "e2": "You bring at least three years of experience with QGIS."
+      },
+      "claim": "Three years of experience with QGIS.",
+      "disputed": "Three years of experience",
+      "source": "e2",
+      "deciding": "You bring at least three years of experience with QGIS.",
+      "said": "supported",
+      "should": "insufficient",
+      "cause": "Adverts are recognised by their usual phrases, and “You bring” was not one of them. So the sentence counted as evidence, and the model took “you” to be the applicant.",
+      "fix": "Recognise an advert by whom it speaks to, and not by a list of phrases.",
+      "risk": "“You brought the project in on time” in a reference is about the applicant."
+    },
+    {
+      "id": "an-hour",
+      "title": "A true line refuted because “an hour” is not a number",
+      "layer": "extraction",
+      "version": "v0.2",
+      "found_by": "Second fresh set",
+      "status": "open",
+      "case": "c-385e9285e9",
+      "evidence": {
+        "e1": "Loading the lorry used to take 90 minutes. With my new order of pallets it takes an hour."
+      },
+      "claim": "Made loading a lorry 30 minutes faster.",
+      "disputed": "30 minutes faster",
+      "source": "e1",
+      "deciding": "it takes an hour",
+      "said": "contradicted",
+      "should": "supported",
+      "cause": "The number reader found 90 minutes and nothing else, so it took 90 for the only duration on record and refuted 30. No model may overrule a refutation.",
+      "fix": "Read “an hour”, “a day” and “half a year” as amounts, and never refute from a sentence that holds a length of time the reader could not parse.",
+      "risk": "“An hour later” is a point in time and not a length."
+    },
+    {
+      "id": "one-is-less-than-two",
+      "title": "The model says that one is not less than two",
+      "layer": "reasoning",
+      "version": "v0.2",
+      "found_by": "200 fresh claims by other people",
+      "status": "open",
+      "case": "v-2161f76889",
+      "evidence": {
+        "e1": "The band has released seven studio albums and one DVD."
+      },
+      "claim": "The band Killswitch Engage has released less than two DVDs/Blu-Ray.",
+      "disputed": "less than two DVDs",
+      "source": "e1",
+      "deciding": "one DVD",
+      "said": "contradicted",
+      "should": "supported",
+      "cause": "The number check compared one with two and agreed. The model wrote that one DVD “directly contradicts” less than two, and a refusal by the model stands whatever a check has found. It said the same about 54 cases and “under 55”, and about $30.5 million and “more than $30.45 million”.",
+      "fix": "Where code has compared two figures, put the figure from the record into the claim before the model reads it. Then the model never has to compare.",
+      "risk": "If the check picked the wrong figure, the model is handed a wrong sentence to approve. “$2.3 M” shows how that happens."
+    },
+    {
+      "id": "two-dollars",
+      "title": "“$2.3 M” was read as two dollars",
+      "layer": "extraction",
+      "version": "v0.2",
+      "found_by": "200 fresh claims by other people",
+      "status": "open",
+      "case": "v-97b457f3c0",
+      "evidence": {
+        "e1": "The House That Jack Built has grossed $259,017 in the United States, and $2,287,974 in other territories, for a worldwide total of $2,546,991."
+      },
+      "claim": "The film earned more than $2.3 M in other territories and over $2.55 M worldwide.",
+      "disputed": "more than $2.3 M",
+      "source": "e1",
+      "deciding": "$2,287,974 in other territories",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "The claim has a space before the M. The number reader stopped there, took the amount for two dollars and thirty cents, and found that the film had earned more. The model then wrote that $2,287,974 “is indeed more than $2.3 million”.",
+      "fix": "Read a lone M, k or bn after an amount of money as part of the number.",
+      "risk": "“$2 M&M's” is not two million dollars, and “12 m” is a length."
+    },
+    {
+      "id": "grader-and-celsius",
+      "title": "The grader called a true sentence false",
+      "layer": "evaluation",
+      "version": "v0.2",
+      "found_by": "Reading all 36 sentences",
+      "status": "fixed",
+      "cause": "A small function decides whether a sentence the model wrote about a tool result is true, so that the check can be scored against it. It knew “°C” and “degC” but not the words. So “The average steam temperature on BLR-01 was 398 degrees Celsius” counted as false, and Proofline's correct approval as a miss.",
+      "fix": "The grader reads the words too. All 36 sentences were compared with their tool results one by one, and the other 35 had been judged correctly.",
+      "risk": "The grader and the checker read numbers with the same code, so a mistake there can hide in both. The checker itself still can't read “degrees Celsius”."
+    },
+    {
       "id": "won-back",
       "title": "The checks knew only the trades their author knew",
       "layer": "reasoning",

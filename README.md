@@ -18,9 +18,8 @@ The rules had been fitted to the way their author writes. Where no rule objected
 backend in Go."
 
 In version 0.2 nothing approves by matching words. Checks can object, a model trained to compare a text with its
-documents has to read the whole claim, and it has to copy the sentence that proves it. How much that helps has to be measured on
-two sets that this version has never seen, the second written and labelled by other people. **Those runs are still to
-come**, so the table is empty:
+documents has to read the whole claim, and it has to copy the sentence that proves it. After it was frozen, it met two
+sets that no version had seen. Other people wrote and labelled the second:
 
 <!-- results: written by `proofline report` -->
 |  | Fresh pairs, second set: right verdict | false approved | true kept | Claims by other people: right verdict | false approved | true kept |
@@ -31,11 +30,19 @@ come**, so the table is empty:
 | Citation exists | N/A | N/A | N/A | N/A | N/A | N/A |
 <!-- /results -->
 
-N/A means that nobody has measured it. Version 0.1 could only check lines about an applicant.
+N/A: version 0.1 knew only résumé lines and plant tools.
 
-The full tables, with intervals, repeats, timings and what each part contributes, are in the
-[benchmark report](docs/REPORT.md). The mistakes behind each change are in the [failure log](evals/failures.json), and
-the reasons in [DECISIONS.md](DECISIONS.md).
+- **Version 0.2 approved 2 false claims where version 0.1 approved 12**, on the same cases.
+- **It keeps more true claims than the single prompt.** On the larger set that is more than luck. Its lead in right
+  verdicts may still be luck.
+- **Most of the gain comes from the grounding model, and little from the checks around it.** On claims by other people
+  the model does as well alone. On the pairs the checks and the extra questions stopped 3 of its 5 false approvals, and
+  80 cases are too few to be sure of that.
+- **It misses its own targets**: both halves right in 85% of the pairs, 90% of true claims kept, and no false approval.
+
+The [benchmark report](docs/REPORT.md) has the intervals, the repeats, the timings and what each part contributes. The
+mistakes, and the ones that are still open, are in the [failure log](evals/failures.json). The reasons are in
+[DECISIONS.md](DECISIONS.md).
 
 ## How a claim is decided
 
@@ -54,8 +61,8 @@ flowchart TD
     G -- "no" --> N
 ```
 
-A verdict never goes further than its evidence. The checks can't approve, the model can't overrule arithmetic, and a
-claim nobody can settle becomes a question to the person.
+A verdict never goes further than its evidence. The checks can't approve, the model can't approve what a sum rules out,
+and a claim nobody can settle becomes a question to the person.
 
 ## Try it
 
@@ -86,8 +93,8 @@ Or with Docker, where the models stay in Ollama on your computer: the two comman
 **Repeat the measurements.** `--fresh` ignores stored answers, and `--max-calls` is a spending limit.
 
 ```sh
-proofline run --split probe --approach A,B,C --trials 3 --fresh --out runs/mine
-proofline diff runs/v0.1/probe-C-t1.json runs/mine/probe-C-t1.json
+proofline run --split probe2 --approach A,B,C --trials 3 --fresh --out runs/mine
+proofline diff runs/v0.2/probe2-C-t1.json runs/mine/probe2-C-t1.json
 proofline report && proofline gate
 ```
 
@@ -107,8 +114,8 @@ proofline report && proofline gate
 - **It cannot find out whether the notes are true.** It compares a claim with the evidence it is given.
 - **The labels have one author.** An AI assistant drafted the cases and labelled them, and no second person has checked
   them. Blind sheets for that are in [review](review). Only the VitaminC claims were labelled by other people.
-- **On claims by other people it is about as good as one careful prompt**: 95 right against 97 of the 120 used during
-  development. What it adds is the evidence behind each verdict, and arithmetic that does not depend on a model.
+- **It still approves false claims**, 2 of 41 and 8 of 100 in the table above. Read the sentence it points to before you
+  rely on a claim.
 - **A refusal is more reliable than its kind.** Whether a record contradicts a claim or is only silent is often a matter
   of opinion, and the model behind that choice is small.
 - The résumés, forms and plant data are invented. Nothing here has met a real applicant or a real plant.
