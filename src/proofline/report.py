@@ -137,11 +137,11 @@ def targets() -> str:
     return table(["Target", "Measured", "Met"], rows, 3)
 
 
-def stability() -> str:
+def stability(version: str = CURRENT, splits: tuple[str, ...] = FRESH) -> str:
     rows = []
-    for split in FRESH:
-        for approach, name in (("C", "Proofline v0.2"), ("B", "One careful prompt")):
-            runs = trials(CURRENT, split, approach)
+    for split in splits:
+        for approach, name in (("C", f"Proofline {version}"), ("B", "One careful prompt")):
+            runs = trials(version, split, approach)
             if len(runs) > 1:
                 rows.append([SETS[split], name, ", ".join(str(r["score"]["correct"]["count"]) for r in runs), ", ".join(str(r["score"]["false_approvals"]["count"]) for r in runs), str(moved(runs))])
     return table(["Set", "System", "Right verdicts in each repeat", "False claims approved", "Cases whose verdict changed"], rows, 2) if rows else ""
@@ -151,7 +151,7 @@ def older() -> str:
     rows = []
     for split in ("probe", "test", "stress", "validation", "development", "starter"):
         old, new = run(BEFORE, split, "C"), run(CURRENT, split, "C")
-        if new:
+        if old or new:
             rows.append([SETS[split], *(x for r in (old, new) for x in ((cell(r["score"]["correct"]), cell(r["score"]["false_approvals"])) if r else ("not run", "not run"))), WHAT[split]])
     return "| Set | v0.1: right | v0.1: false approved | v0.2: right | v0.2: false approved | What it was used for |\n| --- | ---: | ---: | ---: | ---: | --- |\n" + "\n".join("| " + " | ".join(r) + " |" for r in rows)
 
@@ -187,20 +187,23 @@ def rewriting() -> str:
 
 def compose() -> str:
     current = run(CURRENT, "probe2", "C") or run(CURRENT, "probe", "C")
+    met = [s for s in FRESH if run(CURRENT, s, "C")]
     parts = [
         "# Benchmark report", "<!-- Written by `proofline report` from the run files. Do not edit it by hand. -->",
         f"Proofline {CURRENT} at commit `{current['commit'][:7]}`, with {', '.join(f'`{m}`' for m in current['models'])}, on one desktop graphics card with 8 GB. Open models, so no fees: 100 checks cost electricity and time." if current else "",
         "## Fresh data",
-        "*Not approved* means refuted or left to a person. *No usable answer* means an unreadable reply or a timeout, and it counts as wrong. Intervals come from the first run only, because a repeat is not a new case."]
-    for split in FRESH:
-        if run(CURRENT, split, "C"):
-            parts += [f"**{SETS[split]}** ({run(CURRENT, split, 'C')['score']['cases']} cases): {WHAT[split]}.", results(split, SYSTEMS), kinds(split)]
+        "*Not approved* means refuted or left to a person. *No usable answer* means an unreadable reply or a timeout, and it counts as wrong. Intervals come from the first run only, because a repeat is not a new case."
+        if met else f"N/A. {CURRENT} has not been run on a set it has never seen."]
+    for split in met:
+        parts += [f"**{SETS[split]}** ({run(CURRENT, split, 'C')['score']['cases']} cases): {WHAT[split]}.", results(split, SYSTEMS), kinds(split)]
     parts += ["Repeats, each with its own seed and no stored replies:", stability()] if stability() else []
     studied = [s for s in FRESH if run(CURRENT, s, "C-reader-only")]
     parts += ["## Which part does the work?", "One run each."] if studied else []
     for split in studied:
         parts += [f"**{SETS[split]}**", results(split, PARTS)]
-    parts += ["## Targets", targets(), "## Older sets", "The system was built on these, so read them as a regression test and not as a score.", older(),
+    parts += ["## Targets", targets()]
+    parts += [f"## Why there is a {CURRENT}", f"{BEFORE} did well on its locked test and then lost to a prompt on pairs that were written after it was frozen.", before] if (before := stability(BEFORE, ("test", "probe"))) else []
+    parts += ["## Older sets", "The system was built on these, so read them as a regression test and not as a score.", older(),
               "## Plant tools", keel(), "## Forms", forms(), "## Rewriting", rewriting(),
               "## What nobody has measured yet", "\n".join([
                   "- Agreement between two people on the labels. One author wrote the résumé and plant cases with the help of an AI assistant and labelled them alone. `proofline review sheets` writes blind sheets for a second person.",

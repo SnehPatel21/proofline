@@ -18,8 +18,9 @@ The rules had been fitted to the way their author writes. Where no rule objected
 backend in Go."
 
 In version 0.2 nothing approves by matching words. Checks can object, a model trained to compare a text with its
-documents has to read the whole claim, and it has to copy the sentence that proves it. Then the new version met two sets
-it had never seen. The second was written and labelled by other people:
+documents has to read the whole claim, and it has to copy the sentence that proves it. How much that helps has to be measured on
+two sets that this version has never seen, the second written and labelled by other people. **Those runs are still to
+come**, so the table is empty:
 
 <!-- results: written by `proofline report` -->
 |  | Fresh pairs, second set: right verdict | false approved | true kept | Claims by other people: right verdict | false approved | true kept |
@@ -83,8 +84,8 @@ Or with Docker, where the models stay in Ollama on your computer: the two comman
 **Repeat the measurements.** `--fresh` ignores stored answers, and `--max-calls` is a spending limit.
 
 ```sh
-proofline run --split probe2 --approach A,B,C --trials 3 --fresh --out runs/mine
-proofline diff runs/v0.2/probe2-C-t1.json runs/mine/probe2-C-t1.json
+proofline run --split probe --approach A,B,C --trials 3 --fresh --out runs/mine
+proofline diff runs/v0.1/probe-C-t1.json runs/mine/probe-C-t1.json
 proofline report && proofline gate
 ```
 

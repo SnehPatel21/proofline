@@ -56,6 +56,16 @@ def test_an_older_baseline_stands_in_only_where_nothing_changed(publish):
     assert report.run("v0.2", "probe", "B") and not report.run("v0.2", "probe", "C")
 
 
+def test_what_the_last_version_scored_shows_before_the_new_one_has_run(publish):
+    for trial in (1, 2):
+        publish("v0.1", "probe", "C", "supported", "supported", "supported", "insufficient", trial=trial)
+        publish("v0.1", "probe", "B", "supported", "contradicted", "supported", "insufficient", trial=trial)
+    text = report.compose()
+    assert "N/A. v0.2 has not been run on a set it has never seen." in text and "*Not approved*" not in text
+    assert "| Fresh pairs, first set | Proofline v0.1 | 3, 3 | 1, 1 | 0 |" in text and "| Fresh pairs, first set | One careful prompt | 4, 4 | 0, 0 | 0 |" in text
+    assert "| Fresh pairs, first set | 3/4 | 1/2 | not run | not run |" in text
+
+
 def test_repeats_show_every_count_and_how_many_cases_moved(publish):
     for trial, last in enumerate(("insufficient", "supported", "insufficient"), 1):
         publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", last, trial=trial)
