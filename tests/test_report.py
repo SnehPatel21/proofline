@@ -28,10 +28,10 @@ def test_the_tables_hold_the_counts_of_the_run_files(publish):
     publish("v0.2", "probe2", "B", "supported", "supported", "supported", "failed")
     text = report.compose()
     [ours] = [line for line in text.splitlines() if line.startswith("| **Proofline v0.2** ")]
-    assert ours.strip("| ").split(" | ")[1:] == ["2/4", "0/2 (0% to 66%)", "1/2 (9% to 91%)", "1/2", "0/4", "1.5 s / 1.5 s", "10,000"]
+    assert ours.strip("| ").split(" | ")[1:] == ["2/4", "0/2 (0% to 66%)", "1/2 (9% to 91%)", "1/2", "3/4", "0/4", "1.5 s / 1.5 s", "10,000"]
     assert "refused 2 false claims here, and for 1 of them" in text
     [prompt] = [line for line in text.splitlines() if line.startswith("| One careful prompt |") and "95%" not in line and " s / " in line]
-    assert [prompt.split(" | ")[i] for i in (1, 5)] == ["2/4", "1/4"]       # the failed answer is wrong, though its placeholder says "insufficient"
+    assert [prompt.split(" | ")[i] for i in (1, 6)] == ["2/4", "1/4"]       # the failed answer is wrong, though its placeholder says "insufficient"
     assert "commit `abcdef1`" in text and "`ollama/some-model`" in text
 
 

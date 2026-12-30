@@ -75,9 +75,9 @@ def results(split: str, systems: list[tuple[str, str, str]]) -> str:
         if r:
             s = r["score"]
             tokens = sum(s["tokens"].values())
-            rows.append([name, cell(s["correct"]), cell(s["false_approvals"], True), cell(s["supported_retained"], True), cell(s["pairs_correct"]), cell(s["invalid_responses"]),
+            rows.append([name, cell(s["correct"]), cell(s["false_approvals"], True), cell(s["supported_retained"], True), cell(s["pairs_correct"]), cell(s["sent_to_review"]), cell(s["invalid_responses"]),
                          f"{seconds(s['latency_ms']['p50'])} / {seconds(s['latency_ms']['p95'])}", f"{tokens / s['cases'] * 100:,.0f}"])
-    return table(["System", "Right verdict", "False claims approved (95% interval)", "True claims kept (95% interval)", "Both halves of a pair", "No usable answer", "Median / 95th percentile", "Tokens per 100 checks"], rows)
+    return table(["System", "Right verdict", "False claims approved (95% interval)", "True claims kept (95% interval)", "Both halves of a pair", "Not approved", "No usable answer", "Median / 95th percentile", "Tokens per 100 checks"], rows)
 
 
 def moved(runs: list[dict[str, Any]]) -> int:

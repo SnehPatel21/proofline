@@ -8,7 +8,8 @@ export const metadata: Metadata = { title: "Evidence", description: "Every bench
 export default function EvidencePage() {
   const entries: Entry[] = [...allCases().values()].flatMap((c) => {
     const row = currentRow(c.id)?.row;
-    return row ? [{ id: c.id, text: proposalText(c.proposal), call: typeof c.proposal !== "string", split: c.split, kind: c.phenomenon, label: c.verdict, said: row.error ? "invalid" as const : row.verdict }] : [];
+    return row ? [{ id: c.id, text: proposalText(c.proposal), call: typeof c.proposal !== "string", split: c.split, kind: c.phenomenon, label: c.verdict, said: row.error ? "invalid" as const : row.verdict,
+      asks: row.error ? "The model gave no usable answer, so somebody has to read this one." : row.verdict === "insufficient" ? row.question ?? "What record shows this?" : "" }] : [];
   });
   const present = new Set(entries.map((e) => e.split));
   return (

@@ -130,6 +130,19 @@ def test_the_dashboard_shows_what_the_run_files_say(visit):
         assert cells[1:4] == [f"{score[k]['count']}/{score[k]['of']}" for k in ("correct", "false_approvals", "supported_retained")], split
 
 
+def test_the_review_queue_holds_every_open_question_from_both_domains(visit):
+    page = visit("/evidence/")
+    page.get_by_role("combobox", name="Proofline").select_option("asked")
+    open_cases = 0
+    for split in page.get_by_role("combobox", name="Cases").locator("option").evaluate_all("options => options.map(o => o.value).filter(Boolean)"):
+        newest = next(file for version in ("v0.2", "v0.1") if (file := ROOT / f"runs/{version}/{split}-C-t1.json").exists())
+        open_cases += sum(row["verdict"] == "insufficient" or bool(row["error"]) for row in json.loads(newest.read_text("utf-8"))["rows"].values())
+    expect(page.get_by_text(re.compile(rf"^{open_cases} cases$"))).to_be_visible()
+    expect(page.locator(".case-meta").first).to_contain_text("?")
+    page.get_by_label("Search").fill("asset_code")
+    expect(page.locator(".case").first).to_be_visible()
+
+
 def test_two_runs_are_compared_as_the_command_line_compares_them(visit):
     page = visit("/compare/")
     choose = page.get_by_label("Cases", exact=True)
