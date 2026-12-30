@@ -1,9 +1,9 @@
 """Typed checks for résumé claims.
 
 Numbers, units and dates are settled in `amounts`, which may refute a line. The checks in this file match wording, and
-wording is where they go wrong: written by one person about software projects, they once refuted 27 of 48 true lines from
-nursing, catering, driving and farming. So here a check only raises a doubt. It says what looks off and which question
-would settle it, and the reader decides.
+wording is where they go wrong: written by one person about software projects, the checks of v0.1 refused 40 of 78 true
+lines from kitchens, farms, wards and choirs. So here a check only raises a doubt. It says what looks off and which
+question would settle it, and the reader decides.
 """
 from __future__ import annotations
 
