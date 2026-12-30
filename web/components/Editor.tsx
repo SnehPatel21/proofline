@@ -18,13 +18,15 @@ const STATUS: Record<Version["status"], React.ReactNode> = {
 const isJob = (source: string) => source.startsWith("job");
 const label = (source: string) => (source === "notes" ? "Your notes" : isJob(source) ? "The job description, which never counts as evidence" : source);
 
-/** Every addition is a button that shows the sentence it rests on. */
+/** Every addition works like a button and shows the sentence it rests on. A real <button> cannot wrap inside a sentence, so these are spans. */
 function Marked({ text, additions }: { text: string; additions: Addition[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const parts: React.ReactNode[] = [];
   let at = 0;
   additions.forEach((a, i) => {
-    parts.push(slice(text, at, a.start), <button key={i} type="button" className={`span ${a.quote ? "supported" : "insufficient"} ${open === i ? "on" : ""}`} aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{slice(text, a.start, a.end)}</button>);
+    const toggle = () => setOpen(open === i ? null : i);
+    parts.push(slice(text, at, a.start), <span key={i} role="button" tabIndex={0} className={`span ${a.quote ? "supported" : "insufficient"} ${open === i ? "on" : ""}`} aria-expanded={open === i} onClick={toggle}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>{slice(text, a.start, a.end)}</span>);
     at = a.end;
   });
   const chosen = open === null ? undefined : additions[open];

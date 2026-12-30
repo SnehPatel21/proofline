@@ -59,6 +59,7 @@ export default function Home() {
       <section className="panel" aria-label="Guess before the machine does"><GuessFirst items={guesses} /></section>
       <section className="stack">
         <h2>How well does it work?</h2>
+        <p className="prose">Much better than version 0.1, and not well enough to work alone. Most of the gain comes from the grounding model: on claims by other people, it does as well without the checks. Version 0.2 misses its targets, which were both halves right in 85% of the pairs, 90% of true claims kept, and no false approval.</p>
         <Results boards={boards} />
         <p className="note">Everything runs on one desktop graphics card with open models, so 100 checks cost nothing in fees. <Link href="/compare/">Compare any two runs case by case</Link>, or read <Link href="/failures/">what went wrong and why</Link>.</p>
       </section>
@@ -67,8 +68,8 @@ export default function Home() {
         <Scroll label="Results by kind of mistake">
           <table className="narrow">
             <caption>Proofline {current.version}, {boards[0]!.name.toLowerCase()}. The weakest kinds come first.</caption>
-            <thead><tr><th scope="col">Kind</th><th scope="col" className="num">Right verdict</th><th scope="col" className="num">Share</th></tr></thead>
-            <tbody>{kinds.map(([kind, r]) => <tr key={kind}><td>{phenomenon(kind)}</td><td className="num">{r.count}/{r.of}</td><td className="num">{Math.round((r.rate ?? 0) * 100)}%</td></tr>)}</tbody>
+            <thead><tr><th scope="col">Kind</th><th scope="col" className="num">Right verdict</th></tr></thead>
+            <tbody>{kinds.map(([kind, r]) => <tr key={kind}><td>{phenomenon(kind)}</td><td className="num">{r.count}/{r.of}</td></tr>)}</tbody>
           </table>
         </Scroll>
       </section>

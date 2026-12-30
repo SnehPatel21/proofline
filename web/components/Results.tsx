@@ -38,9 +38,9 @@ export function Results({ boards }: { boards: Board[] }) {
           <Bars bars={bars((l) => l.kept)} label="True claims kept" />
         </figure>
       </div>
+      <p className="note">The whiskers show 95% intervals. All figures come from the first of the repeats, except in the last column.</p>
       <Scroll label="All figures">
         <table>
-          <caption>First of the repeats, with counts. Whiskers above show 95% intervals.</caption>
           <thead><tr><th scope="col">System</th><th scope="col" className="num">Right verdict</th><th scope="col" className="num">False approved</th><th scope="col" className="num">True kept</th>
             <th scope="col" className="num">Both halves of a pair</th><th scope="col" className="num">No usable answer</th><th scope="col" className="num">Median time</th><th scope="col" className="num">95th percentile</th>
             <th scope="col" className="num">Tokens per 100</th><th scope="col">Right in each repeat</th></tr></thead>

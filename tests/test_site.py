@@ -233,6 +233,15 @@ def test_changing_the_notes_expires_the_verdict_and_the_original_line_is_kept(vi
     expect(page.locator(".chosen .version-text")).to_have_text(original)
 
 
+def test_new_words_wrap_with_their_line_and_show_their_source_to_the_keyboard(visit):
+    page = visit("/editor/")
+    marks = page.locator(".version-text .span")
+    assert set(marks.evaluate_all("all => all.map(e => getComputedStyle(e).display)")) == {"inline"}      # a real <button> pushes the rest of the line down
+    marks.first.focus()
+    page.keyboard.press("Enter")
+    expect(page.get_by_text("From your notes:").first).to_be_visible()
+
+
 def test_a_claim_can_be_picked_with_the_keyboard(visit, a_case):
     page = visit(a_case, width=1280, height=900)
     page.get_by_role("button", name="Just show me").press("Enter")
