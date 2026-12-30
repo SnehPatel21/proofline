@@ -7,7 +7,13 @@ from dataclasses import dataclass
 WORD = re.compile(r"[A-Za-z]+(?:[.'’][A-Za-z]+)*[+#]*|\d+(?:[.,]\d+)*", re.UNICODE)
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“])")
 
-STOP = frozenset(["a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "by", "for", "from", "with", "without", "into", "onto", "over", "under", "up", "down", "as", "is", "are", "was", "were", "be", "been", "being", "it", "its", "this", "that", "these", "those", "there", "their", "them", "they", "he", "she", "his", "her", "my", "our", "your", "i", "we", "you", "who", "whom", "which", "what", "when", "where", "how", "than", "then", "so", "such", "both", "each", "every", "all", "any", "some", "no", "not", "nor", "do", "does", "did", "done", "has", "have", "had", "having", "will", "would", "can", "could", "should", "may", "might", "must", "also", "more", "most", "about", "after", "before", "during", "between", "through", "across", "per", "via", "within", "while", "if", "because", "plus", "out", "off", "only", "own", "same", "other", "another", "s", "t"])
+STOP = frozenset("""
+a an the and or but of to in on at by for from with without into onto over under up down as is are was were be
+been being it its this that these those there their them they he she his her my our your i we you who whom
+which what when where how than then so such both each every all any some no not nor do does did done has have
+had having will would can could should may might must also more most about after before during between through
+across per via within while if because plus out off only own same other another s t least
+""".split())  # noqa: SIM905
 
 # Equivalences that hold in any domain. Kept short on purpose: anything subtler belongs to the semantic judge.
 SYNONYMS = [

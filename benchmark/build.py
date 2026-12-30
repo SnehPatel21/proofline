@@ -70,7 +70,7 @@ def build() -> dict[str, str]:
     for domain in SPLIT:
         ordered = sorted(parse(domain), key=lambda f: digest("split", domain, f["name"]))
         start = 0
-        for split, size in zip(NAMES, SPLIT[domain]):
+        for split, size in zip(NAMES, SPLIT[domain], strict=False):
             for family in ordered[start:start + size]:
                 for index, variant in enumerate(family["variants"]):
                     case_id = "c-" + digest("case", domain, family["name"], str(index))[:10]

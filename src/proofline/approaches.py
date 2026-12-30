@@ -81,9 +81,9 @@ def _row(verdict: str, reply: Reply | None, **extra: Any) -> dict[str, Any]:
 class SemanticJudge:
     """Approach C's model step. Keeps its last reply so the run can store the raw output."""
 
-    def __init__(self, session: Session, seed: int, whole: str | None = None) -> None:
+    def __init__(self, session: Session, seed: int, whole: str | None = None, wording: str = "residual-v1") -> None:
         # `whole` names a prompt that judges the entire proposal. By default only the unsettled words are judged.
-        self.session, self.seed, self.whole = session, seed, whole
+        self.session, self.seed, self.whole, self.wording = session, seed, whole, wording
         self.reply: Reply | None = None
 
     def _ask(self, name: str, user: str, schema: dict[str, Any]) -> dict[str, Any]:
@@ -137,7 +137,7 @@ class SemanticJudge:
                     "relation": {"type": "string", "enum": list(RELATIONS)}}} for phrase in items}}}}
         user = ("RECORD\n" + "\n".join(f"[{s}] {body.strip()}" for s, body in record.cited.items())
                 + f"\n\nLINE\n{proposal}\n\nITEMS\n" + "\n".join(f"- {phrase}" for phrase in items))
-        reply = self._ask("residual-v1", user, schema).get("items", {})
+        reply = self._ask(self.wording, user, schema).get("items", {})
         out = []
         for phrase, (a, b) in items.items():
             answer = reply.get(phrase)
@@ -173,9 +173,9 @@ class SemanticJudge:
         return out
 
 
-def proofline(session: Session | None, seed: int, options: Options = Options(), whole: str | None = None) -> Callable[[dict[str, Any]], dict[str, Any]]:
+def proofline(session: Session | None, seed: int, options: Options, whole: str | None = None, wording: str = "residual-v1") -> Callable[[dict[str, Any]], dict[str, Any]]:
     """Approach C and its ablations."""
-    judge = SemanticJudge(session, seed, whole) if session and options.judge else None
+    judge = SemanticJudge(session, seed, whole, wording) if session and options.judge else None
 
     def run(case: dict[str, Any]) -> dict[str, Any]:
         if judge:
@@ -197,6 +197,7 @@ APPROACHES = {
     "C-no-quote-audit": "Proofline without quote verification",
     "C-judge-v1": "Earlier design: judge reads the whole proposal, prompt v1",
     "C-judge-v2": "Earlier design: judge reads the whole proposal, prompt v2",
+    "C-wording-v2": "Rejected change: longer wording prompt, no measurable gain",
 }
 
 
@@ -209,9 +210,10 @@ def make(name: str, session: Session | None, seed: int) -> Callable[[dict[str, A
     if name == "B":
         return direct(session, seed)
     options = {"C": Options(), "C-no-judge": Options(judge=False), "C-no-rules": Options(rules=False), "C-no-quote-audit": Options(quotes=False)}
-    return proofline(session if name != "C-no-judge" else None, seed, options.get(name, Options(whole_judge=name in WHOLE_JUDGE)), WHOLE_JUDGE.get(name))
+    return proofline(session if name != "C-no-judge" else None, seed, options.get(name, Options(whole_judge=name in WHOLE_JUDGE)), WHOLE_JUDGE.get(name),
+                     "residual-v2" if name == "C-wording-v2" else "residual-v1")
 
 
 def prompts_used(name: str) -> list[str]:
     return {"A": [], "B": [prompt_id("direct-v1")], "C-no-judge": []}.get(
-        name, [prompt_id(WHOLE_JUDGE.get(name, "residual-v1")), prompt_id("slots-v1")])
+        name, [prompt_id(WHOLE_JUDGE.get(name, "residual-v2" if name == "C-wording-v2" else "residual-v1")), prompt_id("slots-v1")])

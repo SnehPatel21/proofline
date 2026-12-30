@@ -9,7 +9,7 @@ import json
 import re
 import uuid
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import datetime
 from functools import cache
 from importlib.resources import files
 from typing import Any
@@ -71,9 +71,10 @@ def _check_value(spec: dict[str, Any], value: Any, required: bool) -> str | None
         if parse_time(value).tzinfo is None:
             return "must carry a UTC offset or 'Z'"
     elif fmt == "date":
-        try:
-            date.fromisoformat(value)
-        except ValueError:
+        # Keel accepts a timestamp without an offset here and drops its time of day (DateOnly.TryParse).
+        # Mirrored so the port stays faithful. See DECISIONS.md.
+        moment = parse_time(value)
+        if moment is None or moment.tzinfo is not None:
             return "must be a date, YYYY-MM-DD"
     elif len(value) > 512:
         return "is longer than 512 characters"
@@ -108,7 +109,7 @@ def validate(tool: str, args: Any) -> Validation:
 
 # --- the first programming checkpoint -----------------------------------------------------------------------
 
-ASSET = re.compile(r"(?<![A-Za-z0-9-])[A-Za-z]{2,5}-\d+[A-Za-z]?(?![A-Za-z0-9]|-\d)")
+ASSET = re.compile(r"(?<![A-Za-z0-9-])[A-Za-z]{2,5}-\d+[A-Za-z]?(?![A-Za-z0-9]|-\w)")
 WITHDRAWN = re.compile(rf"\b(?:ignore|not|scratch|forget|instead of|rather than)\s+(?P<id>{ASSET.pattern})", re.I)
 MEANT = re.compile(rf"\b(?:i meant|i mean|make that|actually|correction[:,]?)\s+(?P<id>{ASSET.pattern})", re.I)
 

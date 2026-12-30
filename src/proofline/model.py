@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -32,6 +33,8 @@ class Quote:
     @classmethod
     def find(cls, evidence: dict[str, str], text: str, sources: list[str] | None = None) -> Quote | None:
         """Locate a quoted string in the evidence. None means the quote is not genuine."""
+        # Models often copy the source label along with the passage: "[e1] Built a cache."
+        text = re.sub(r"^\s*[\"'“]?\s*\[?e\d+\]?\s*[:.-]?\s+", "", text)
         wanted = " ".join(text.split()).strip(" \"'“”")
         if not wanted:
             return None

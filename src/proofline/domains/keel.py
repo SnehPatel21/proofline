@@ -48,7 +48,7 @@ class Site:
                     site.aliases.setdefault(m["alias"].lower().removeprefix("the "), set()).add(m["id"].upper())
                 if m := RESPECTIVE.search(line):
                     names, ids = m["names"].split(" and "), [i.group().upper() for i in ASSET.finditer(m["ids"])]
-                    for name, code in zip(names, ids):
+                    for name, code in zip(names, ids, strict=False):
                         site.aliases.setdefault(name.strip().lower(), set()).add(code)
                 if m := ONLY_ASSET.search(line):
                     site.only_asset = m["id"].upper()
@@ -294,7 +294,7 @@ def check_sentence(proposal: str, record: Record) -> list[Claim]:
         out.append(aggregate)
     elif measured and rows:
         out += _match_rows(proposal, rows, named, measured, record)
-    out += [c for c in resume.check_conflicts(proposal, record)] or _sensor_conflict(proposal, record)
+    out += _sensor_conflict(proposal, record)
     out += resume.check_causation(proposal, record)
     out += resume.check_superseded(proposal, record)
     return out
@@ -352,7 +352,7 @@ def _match_rows(proposal: str, rows: list[Row], named: list[str], measured: list
         owner = named[0] if len(set(named)) == 1 else (after[0] if after else (named[-1] if named else ""))
         mine = [r for r in rows if not owner or r.asset in ("", owner)]
         same = [(r, v) for r in mine for v in r.values if v.dimension == q.dimension]
-        hits = [(r, v) for r, v in same if qty.satisfies(q, v.value)]
+        hits = [(r, v) for r, v in same if qty.satisfies(q, v)]
         moved = [(r, c) for r in mine for c in qty.changes(r.text) if qty.close(abs(c.after.value - c.before.value), q.value, 0.02)]
         if hits or moved:
             row = (hits or moved)[0][0]

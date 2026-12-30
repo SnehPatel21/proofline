@@ -107,7 +107,8 @@ def coverage(proposal: Any, record: Record, claims: list[Claim], unbound: set[st
             for a, b in spans]
 
 
-def verify(case: dict[str, Any], judge: Judge | None = None, options: Options = Options()) -> Decision:
+def verify(case: dict[str, Any], judge: Judge | None = None, options: Options | None = None) -> Decision:
+    options = options or Options()
     proposal, evidence = case["proposal"], case["evidence"]
     domain = case.get("domain", "resume")
     record = read(evidence, case.get("citations", []))

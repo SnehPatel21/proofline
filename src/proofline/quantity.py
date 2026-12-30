@@ -36,7 +36,7 @@ MONEY = {"usd", "inr", "eur", "gbp"}
 
 UNIT_PATTERN = "|".join(re.escape(u) for u in sorted(UNITS, key=len, reverse=True))
 NUMBER = re.compile(
-    rf"(?P<cur>[$₹€£])?(?<![\w.-])(?:(?P<digits>\d[\d,]*(?:\.\d+)?)(?P<k>k\b)?|(?P<words>\b(?:{WORDS})(?:[ -](?:{WORDS}|hundred|thousand|million))*\b))",
+    rf"(?P<cur>[$₹€£])?(?<![\w.-])(?:(?P<digits>\d+(?:,\d{{3}})*(?:\.\d+)?)(?P<k>k\b)?|(?P<words>\b(?:{WORDS})(?:[ -](?:{WORDS}|hundred|thousand|million))*\b))",
     re.I)
 AFTER = re.compile(rf"\s*[- ]?\s*(?:(?:additional|further|more|extra|full|whole|consecutive|straight)\s+)?(?P<unit>%|percentage points?\b|percent\b|pp\b|(?:{UNIT_PATTERN})(?![\w/]))", re.I)
 BOUND = [
@@ -63,6 +63,8 @@ class Quantity:
     source: str = ""
     rate: str = ""            # "month", "year", "week"
     derivation: str = ""      # human-readable arithmetic, empty when read directly
+    low: float | None = None  # set on both ends of "between 60% and 85%"
+    high: float | None = None
 
     @property
     def shown(self) -> str:
@@ -104,6 +106,12 @@ def _head(words: list[str]) -> str:
     return stem(words[-1]) if words else ""
 
 
+def _is_year(number: str, following: list[str]) -> bool:
+    """2023 is a year, but "2000 users" is a count, and a count that slips past is a claim nobody checked."""
+    counted = any(w.lower().endswith("s") and not w.lower().endswith(("ss", "us", "is")) or stem(w) in PEOPLE for w in following)
+    return bool(re.fullmatch(r"(?:19|20)\d\d", number)) and not counted
+
+
 def extract(text: str, source: str = "") -> list[Quantity]:
     found: list[Quantity] = []
     spans = sentences(text)
@@ -139,7 +147,7 @@ def extract(text: str, source: str = "") -> list[Quantity]:
                 quantity = Quantity(value * factor, dimension, nouns=tuple(stem(w) for w in _noun_phrase(text, end, s_end)), **base)
         elif re.match(r"\s*times\b", text[end:], re.I):
             quantity = Quantity(value, "times", **base)
-        elif re.fullmatch(r"(?:19|20)\d\d", match.group()) or re.search(
+        elif _is_year(match.group(), _noun_phrase(text, end, s_end)) or re.search(
                 r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s*$", before
                 ) or re.match(r"\s*(?:January|February|March|April|May|June|July|August|September|October|November|December)\b", text[end:]):
             continue  # calendar dates
@@ -164,7 +172,21 @@ def extract(text: str, source: str = "") -> list[Quantity]:
             bound = ">" if match.group().lower().startswith(("over", "more")) else "="
             found.append(Quantity(value, dimension, bound=bound, start=match.start(), end=match.end(), text=match.group(),
                                   sentence=text, source=source))
-    return sorted(found, key=lambda q: q.start)
+    return _pairs(sorted(found, key=lambda q: q.start), text)
+
+
+def _pairs(found: list[Quantity], text: str) -> list[Quantity]:
+    """"40 to 10 minutes" shares one unit, and "between 60% and 85%" is a range rather than two facts."""
+    for i in range(len(found) - 1):
+        a, b = found[i], found[i + 1]
+        if not re.fullmatch(r"\s*(?:to|and|or|-|–)\s*", text[a.end:b.start]):
+            continue
+        if a.dimension == "count" and not a.noun and b.dimension not in ("count", "times") and leading_number(b):
+            found[i] = a = replace(a, dimension=b.dimension, value=a.value * b.value / leading_number(b))
+        if a.dimension == b.dimension and re.search(r"\bbetween\s*$", text[:a.start], re.I):
+            low, high = sorted((a.value, b.value))
+            found[i], found[i + 1] = replace(a, low=low, high=high), replace(b, low=low, high=high)
+    return found
 
 
 @dataclass(frozen=True)
@@ -187,20 +209,12 @@ class Change:
 
 def changes(text: str, source: str = "") -> list[Change]:
     found, quantities = [], extract(text, source)
-    for before, after in zip(quantities, quantities[1:]):
+    for before, after in zip(quantities, quantities[1:], strict=False):
         lead, gap = text[max(0, before.start - 8):before.start], text[before.end:after.start]
         explicit = re.search(r"\bfrom\s*$", lead) and re.fullmatch(r"[\w ]{0,20}\bto\s*", gap)
         named = before.noun == after.noun or before.dimension == after.dimension != "count"
         dated = re.fullmatch(r"[\w ]{0,14}\bin \w+ and\s*", gap)
-        dims = before.dimension == after.dimension or "count" in (before.dimension, after.dimension)
-        if dims and (explicit or (dated and named)):
-            if before.dimension != after.dimension:  # "from 40 to 10 minutes"
-                known = after if before.dimension == "count" else before
-                factor = known.value / float(re.sub(r"[^\d.]", "", known.text.split()[0]) or 1) if known.text[0].isdigit() else 1
-                if before.dimension == "count":
-                    before = replace(before, value=before.value * factor, dimension=after.dimension)
-                else:
-                    after = replace(after, value=after.value * factor, dimension=before.dimension)
+        if before.dimension == after.dimension and (explicit or (dated and named)):
             found.append(Change(before, after, source, before.start, after.end))
     return found
 
@@ -229,7 +243,15 @@ def close(a: float, b: float, tolerance: float = 0.006) -> bool:
     return abs(a - b) <= max(abs(a), abs(b), 1e-9) * tolerance
 
 
-def satisfies(claimed: Quantity, actual: float) -> bool:
+def satisfies(claimed: Quantity, actual: Quantity | float) -> bool:
+    if isinstance(actual, Quantity):
+        if actual.low is not None and actual.high is not None:
+            if claimed.bound == "=":
+                return claimed.low is not None and close(claimed.low, actual.low) and close(claimed.high or 0, actual.high)
+            # A floor has to hold at the bottom of the range, a ceiling at the top.
+            actual = actual.low if claimed.bound in (">", ">=") else actual.high
+        else:
+            actual = actual.value
     if claimed.bound == ">=":
         return actual >= claimed.value or close(actual, claimed.value)
     if claimed.bound == ">":

@@ -140,7 +140,7 @@ def check_quantities(proposal: str, record: Record) -> list[Claim]:
         if q.dimension == "calendar" and kind:
             same = [e for e in same if _classes(e.sentence) & kind] or same
         named = [e for e in same if q.dimension != "count" or e.noun == "*" or qty.same_noun(q, e)]
-        exact = [e for e in named if qty.satisfies(q, e.value)]
+        exact = [e for e in named if qty.satisfies(q, e)]
         direct_noun = [e for e in same if q.dimension == "count" and e.noun != "*" and qty.same_noun(q, e)]
 
         if q.dimension == "calendar" and exact and kind:
@@ -152,9 +152,15 @@ def check_quantities(proposal: str, record: Record) -> list[Claim]:
                                  f"The record describes this period as {' and '.join(sorted(recorded))}.",
                                  quote_sentence(record, other[0].source, other[0].start)))
                 continue
+        if q.dimension == "count" and (label := _label_moved(q, same, record)):
+            matched, owner, word = label
+            out.append(claim(proposal, *clause, CONTRADICTED, "COUNTED_UNIT_CHANGED",
+                             f"{matched.shown} is not the '{word}' figure. The record gives {owner.shown} for that.",
+                             quote_sentence(record, owner.source, owner.start)))
+            continue
         # A true count of the noun outranks a coincidental product: 45 runs do not make 45 scenarios.
         shares = [e for e in direct_noun if qty.per_unit(e, record.trusted[e.source])]
-        if direct_noun and not any(qty.satisfies(q, e.value) for e in direct_noun) and not (shares and exact):
+        if direct_noun and not any(qty.satisfies(q, e) for e in direct_noun) and not (shares and exact):
             wrong = direct_noun[0]
             twin = [e for e in cited if e.dimension == "count" and qty.close(e.value, q.value)]
             changed = f" {q.value:g} belongs to {twin[0].derivation or twin[0].sentence!r}." if twin else ""
@@ -176,11 +182,11 @@ def check_quantities(proposal: str, record: Record) -> list[Claim]:
             out.append(claim(proposal, *clause, SUPPORTED, "QUANTITY_AGREES", how, quote_sentence(record, hit.source, hit.start)))
             continue
         if q.dimension == "count":
-            relabelled = [e for e in cited if e.dimension == "count" and qty.satisfies(q, e.value) and e.noun != "*"]
+            relabelled = [e for e in cited if e.dimension == "count" and qty.satisfies(q, e) and e.noun != "*"]
             if relabelled:
                 continue  # same number, unfamiliar noun: a question of meaning, left to the judge
         elsewhere = [e for e in everything if e.source not in record.citations and e.dimension == q.dimension
-                     and qty.satisfies(q, e.value) and (q.dimension != "count" or qty.same_noun(q, e))]
+                     and qty.satisfies(q, e) and (q.dimension != "count" or qty.same_noun(q, e))]
         if elsewhere:
             out.append(claim(proposal, *clause, INSUFFICIENT, "CITATION_DOES_NOT_COVER",
                              f"{elsewhere[0].source} states this, but it is not cited.",
@@ -192,7 +198,7 @@ def check_quantities(proposal: str, record: Record) -> list[Claim]:
             verdict, code, why = CONTRADICTED, "UNIT_CHANGED", "The amount matches but the currency does not."
         elif q.dimension in qty.MONEY and any(e.dimension == q.dimension and qty.close(e.value, q.value) and e.rate != q.rate for e in cited):
             verdict, code, why = CONTRADICTED, "UNIT_CHANGED", "The amount matches but the period does not."
-        elif len([e for e in same if not e.derivation]) == 1:
+        elif len({(e.value if e.low is None else e.low) for e in same if not e.derivation}) == 1:
             verdict, code, why = CONTRADICTED, "VALUE_MISMATCH", f"The record gives {same[0].shown}, not {q.shown}."
         elif q.dimension == "calendar" and same:
             verdict, code, why = CONTRADICTED, "VALUE_MISMATCH", (
@@ -230,6 +236,28 @@ def _metric_changed(proposal: str, q: qty.Quantity, exact: list[qty.Quantity], s
     return INSUFFICIENT, "METRIC_CHANGED", f"{q.shown} is {' '.join(recorded[home])}, and {' '.join(claimed)} is not recorded.", quotes
 
 
+def _segment(q: qty.Quantity, body: str) -> set[str]:
+    """Words attached to a number: from the number to the next clause break or the next number."""
+    rest = re.split(r"[,.;:()]|\s\d", body[q.end:q.end + 60])[0]
+    return {concept(t.text) for t in tokens(rest) if t.low not in STOP}
+
+
+def _label_moved(q: qty.Quantity, same: list[qty.Quantity], record: Record) -> tuple[qty.Quantity, qty.Quantity, str] | None:
+    """"5,000 registered, 600 active" turned into "5,000 active": the number kept, its label swapped."""
+    direct = [(e, _segment(e, record.trusted[e.source])) for e in same if not e.derivation and e.source in record.trusted]
+    matched = [(e, words) for e, words in direct if qty.satisfies(q, e)]
+    if not matched or q.bound != "=":
+        return None
+    for noun in q.nouns:
+        word = concept(noun)
+        if any(word in words for _, words in matched):
+            continue
+        for e, words in direct:
+            if word in words and not qty.satisfies(q, e):
+                return matched[0][0], e, noun
+    return None
+
+
 def _better_source(proposal: str, q: qty.Quantity, record: Record) -> qty.Quantity | None:
     """A source outside the citations that is clearly about the same item and gives another value."""
     wanted = content(proposal)
@@ -238,7 +266,7 @@ def _better_source(proposal: str, q: qty.Quantity, record: Record) -> qty.Quanti
     for source, matched in fit.items():
         if source not in record.citations and matched > cited:
             for e in qty.extract(record.trusted[source], source):
-                if e.dimension == q.dimension == "count" and qty.same_noun(q, e) and not qty.satisfies(q, e.value):
+                if e.dimension == q.dimension == "count" and qty.same_noun(q, e) and not qty.satisfies(q, e):
                     return e
     return None
 
@@ -544,7 +572,7 @@ def check_conflicts(proposal: str, record: Record) -> list[Claim]:
                         return out
             titles = [re.search(r"\b(?:job )?(?:title|role|status) is ([^.]+)", t, re.I) for t in (text_a, text_b)]
             if all(titles) and titles[0][1].strip().lower() != titles[1][1].strip().lower():
-                spans = [(s, m.start(1), m.end(1)) for s, m in zip((a, b), titles)]
+                spans = [(s, m.start(1), m.end(1)) for s, m in zip((a, b), titles, strict=True)]
                 if any(m[1].strip().lower() in proposal.lower() for m in titles):
                     out.append(claim(proposal, 0, len(proposal), INSUFFICIENT, "SOURCES_DISAGREE",
                                      "Two records give different values and neither replaces the other.",
