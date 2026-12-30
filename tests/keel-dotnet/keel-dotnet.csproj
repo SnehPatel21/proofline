@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests Keel's own validator, compiled from its source at the pinned revision. Nothing of Keel is copied here. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Proofline.Keel.Tests</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <Repository>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</Repository>
+    <KeelSource Condition="'$(KeelSource)' == ''">$(Repository).keel</KeelSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Compile Include="$(KeelSource)/src/Keel.Ai/*.cs" LinkBase="Keel" />
+    <Content Include="$(Repository)tests/data/*.jsonl" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(Repository)evals/keel/tool-selection-v2.json" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(Repository)src/proofline/data/keel_catalog.json" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="NeedsKeel" BeforeTargets="CoreCompile" Condition="!Exists('$(KeelSource)/src/Keel.Ai/ToolValidator.cs')">
+    <Error Text="Keel's source is not at $(KeelSource). See tools/keel-fixture/record.py for how to fetch it." />
+  </Target>
+</Project>
