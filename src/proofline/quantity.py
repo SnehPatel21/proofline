@@ -13,8 +13,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, replace
+from decimal import Decimal
 
+from . import bounds
 from .dates import MONTH, MONTHS, WEEKDAY
+from .model import CONTRADICTED, INSUFFICIENT, SUPPORTED
 from .text import STOP, WORD, concept, sentence_at, sentences, stem, tokens
 
 SMALL = {w: i for i, w in enumerate(
@@ -55,8 +58,10 @@ PLUS = re.compile(r"\+(?!\d)")
 SUFFIX_BOUND = [(re.compile(rf"[^.;,]{{0,24}}?\b{words}\b", re.I), sign) for words, sign in [
     (r"or (?:more|above|over|higher|longer|greater|older)|and (?:above|over|up|older|upwards)", ">="),
     (r"or (?:less|fewer|under|below|lower|shorter|younger)|and (?:under|below|younger)|at (?:the )?most|max(?:imum)?|tops", "<=")]]
-NOT_A_BOUND = re.compile(r"\b(?:t(?:ook|ake|aken|akes|aking)|hand(?:ed|ing)?|carried|turn(?:ed)?|switched|moved|won)\s+over\s*$"
-                         r"|\b(?:work|studi|train|serv|play|coach|apprentic)\w*\s+(?:for \w+ )?under\s*$|\bover the\s*$", re.I)
+NOT_A_BOUND = re.compile(r"\b(?:t(?:ook|ake|aken|akes|aking)|hand(?:ed|ing)?|carried|turn(?:ed)?|switched|moved|won)\s+over\s*$|\bover the\s*$", re.I)
+UNDER_A_PERSON = re.compile(r"\b(?:work|studi|train|serv|play|coach|apprentic)\w*\s+(?:for \w+ )?under\s*$", re.I)      # "worked under two head chefs", but not "trained under 40 volunteers"
+LEADERS = re.compile(r"[ -](?:[\w'’-]+ ){0,3}?(?:chefs?|professors?|teachers?|tutors?|coach(?:es)?|trainers?|managers?|directors?|commanders?|supervisors?|captains?|conductors?|mentors?|masters?|boss(?:es)?|leads?|leaders?|heads?|"
+                     r"editors?|surgeons?|consultants?|sergeants?|officers?|judges?|principals?|foremen|partners?|doctors?|instructors?|presidents?|chairs?|producers?|architects?)\b", re.I)
 TOOK_OVER = re.compile(r"\bt(?:ook|akes?|aken|aking)\s+over\s*$", re.I)
 BOUND = [(re.compile(rf"(?:{words})\s*(?:(?:the|an?|US|U\.S\.|AU|CA|NZ|HK)\s*)*[$₹€£]?$", re.I), sign) for words, sign in [
     (r"\b(?:no|not|never) (?:more than|over|above|exceed(?:ed|ing)?|longer than|later than)|\bnot exceed(?:ing)?|\bat (?:the )?most|\bup to|\bmaximum of|<=|≤|\bwithin", "<="),
@@ -67,7 +72,8 @@ BOUND = [(re.compile(rf"(?:{words})\s*(?:(?:the|an?|US|U\.S\.|AU|CA|NZ|HK)\s*)*[
     (r"\b(?:more|higher|greater|bigger|larger|longer|older|taller|heavier|wider|deeper) tha[nt]|\bover|\babove|\bexceed(?:s|ed|ing)?|\bupwards of|\bpast|>", ">"),
     (r"\b(?:less|fewer|lower|smaller|shorter|younger|cheaper|lighter) tha[nt]|\bunder|\bbelow|\binside|<", "<"),
 ]]
-ROUGHLY = {"~": (0.9, 1.1), "~<": (0.85, 1.0), "~>": (1.0, 1.15)}   # how far an actual value may sit from "about", "nearly" and "just over"
+EXACTLY = re.compile(r"\b(?:exactly|precisely)\s+$", re.I)
+ROUGHLY = {"~": (1, 1), "~<": (1, 0), "~>": (0, 1)}   # "about", "nearly" and "just over": do they reach below the number, and above it?
 NOUN_STOP = STOP | set(["was", "were", "is", "are", "containing", "contained", "raised", "using", "used", "among", "served", "serves", "sent", "opened", "ran", "fixed", "total", "long", "each", "apiece", "altogether", "including", "named", "called", "today", "who", "whose", "times", "time", "later", "earlier", "ago", "old", "or", "tops", "came", "went", "took", "had", "wrote", "made"])
 FRACTIONS = {"half": 50, "a third": 100 / 3, "one third": 100 / 3, "two thirds": 200 / 3, "a quarter": 25, "one quarter": 25, "three quarters": 75, "a fifth": 20, "a tenth": 10}
 # "By a third" is a share. "By a third party" is not, so a word that could be the noun ends the match.
@@ -84,6 +90,8 @@ RANKS = {w: i for i, w in enumerate(["first", "second", "third", "fourth", "fift
 _RANK = rf"(?:\d+(?:st|nd|rd|th)|{'|'.join(RANKS)})"
 RANK = re.compile(rf"\b(?:came|rank(?:ed|s)?|placed|places|finished|finishing|placing|position(?:ed)?)\s+(?:in\s+)?(?:joint\s+)?(?P<a>{_RANK})\b(?!\s+(?:in the year|year|half|phase|stage|draft|course|part|term|semester))"
                   rf"|\b(?P<b>{_RANK})(?=\s+(?:place|prize)\b)(?<!the first)|\b(?P<c>{_RANK})(?=\s+out of\s+(?:the\s+)?\d|\s+(?:out\s+)?of\s+(?:the\s+)?(?:\d+|{WORDS})(?:\s+(?:teams?|clubs?|schools?|players?|runners?|riders?|entries|entrants|competitors|contestants|participants|candidates)\b|\s*(?:[.,;)]|$|(?:in|last|this|at|on)\b)))", re.I)
+# "Finished in the top 10" is a place no lower than tenth. "Our top three priorities" is a count.
+TOP = re.compile(rf"\btop[- ](?P<n>\d{{1,3}}|{WORDS})\b(?=\s*(?:[.,;:!?)]|$)|\s+(?:of|in|at|on|nationally|worldwide|overall|finish\w*|places?|spots?|rankings?|singles?|songs?|hits?|albums?)\b)", re.I)
 PEOPLE = {stem(w) for w in ["people", "person", "engineer", "member", "developer", "contributor", "teammate", "colleague"]}
 OTHERS = re.compile(rf"\bwith (?P<n>\d+|{WORDS}) (?:others|(?:other )?(?:classmates|colleagues|teammates|friends|coworkers|co-workers)|other (?:people|students|engineers|developers|volunteers|interns|members|"
                     r"nurses|carers|drivers|cooks|teachers|designers|analysts|researchers|players|musicians|singers|actors|parents|staff|trainees|apprentices))\b", re.I)
@@ -133,6 +141,7 @@ class Quantity:
     unit: str = ""            # as written: "minutes", "MB", "$"
     guessed: bool = False     # the noun is borrowed from elsewhere in the text, or may be another kind of word: "6 rating it negative"
     base: float = 0.0         # for a share worked out from counts: what it is a share of
+    exact: bool = False       # "exactly 40", which may not stand for a rounded 41
 
     @property
     def shown(self) -> str:
@@ -254,10 +263,15 @@ def _read(text: str, first: set[int]) -> list[_Read]:
     return kept
 
 
+LINKS = "a|an|the|and|or|but|in|at|on|to|of|for|from|by|with|as|against|over|under|after|before|when|while|until|was|were|is|are|has|had"
+
+
 def _range_after(text: str, end: int) -> bool:
-    """"3-5 years", "10–20 users" and "$15–25" are ranges. "2019-2021" and "12-34" on their own are not read."""
-    money = re.search(r"[$₹€£]\s?\d[\d.,]*$", text[max(0, end - LOOK_BACK):end])
-    return bool(re.match(rf"\s?[-–]\s?\d[\d,.]*\s*-?(?:%|(?:{UNIT_PATTERN}|{_SCALES}|k|bn|mn|people)\b|[a-z]{{3,}}s\b)", text[end:], re.I) or money and re.match(r"\s?[-–]\s?[$₹€£]?\d", text[end:]))
+    """"3-5 years", "10–20 users", "40-60 support tickets" and "$15–25" are ranges. "2019-2021", "12-34" and "won 1-3 in the finals" are not."""
+    begin = max(0, end - LOOK_BACK)
+    money, year = re.search(r"[$₹€£]\s?\d[\d.,]*$", text[begin:end]), re.search(r"\b(?:19|20)\d\d$", text[begin:end])
+    between = "" if year else rf"(?:(?!(?:{LINKS})\b)[a-z-]+\s+){{0,2}}"
+    return bool(re.match(rf"\s?[-–]\s?\d[\d,.]*\s*-?(?:%|(?:{UNIT_PATTERN}|{_SCALES}|k|bn|mn|people)\b|{between}[a-z]{{3,}}s\b)", text[end:], re.I) or money and re.match(r"\s?[-–]\s?[$₹€£]?\d", text[end:]))
 
 
 def noun_phrase(text: str, at: int, sentence_end: int) -> list[str]:
@@ -322,7 +336,7 @@ def _lasts(text: str, end: int) -> bool:
 
 def _bound(text: str, start: int, end: int) -> str:
     before = text[max(0, start - 28):start]
-    if NOT_A_BOUND.search(before) and not (TOOK_OVER.search(before) and _lasts(text, end)):
+    if NOT_A_BOUND.search(before) and not (TOOK_OVER.search(before) and _lasts(text, end)) or UNDER_A_PERSON.search(before) and LEADERS.match(text, end):
         return "="
     if sign := next((sign for pattern, sign in BOUND if pattern.search(before)), ""):
         return sign
@@ -380,6 +394,9 @@ def _extract(text: str) -> list[Quantity]:
         name = next(n for n in ("a", "b", "c") if m[n])
         said = m[name].lower()
         special.append((m, "rank", float(RANKS.get(said) or re.match(r"\d+", said)[0]), m.start(name), m.end(name)))
+    for m in TOP.finditer(text):
+        place = float(m["n"]) if m["n"].isdigit() else number_from_words(m["n"])
+        found.append(Quantity(place, "rank", bound="<=", start=m.start(), end=m.end(), text=m.group(), amount=place, sentence=around(m.start())))
     for _, dimension, value, start, end in special:
         found.append(Quantity(value, dimension, unit="%" if dimension == "percent" else "", start=start, end=end, text=text[start:end], amount=value,
                               sentence=around(start), bound=_bound(text, start, end) if dimension == "percent" else "="))
@@ -393,7 +410,7 @@ def _extract(text: str) -> list[Quantity]:
         if (half := AND_A_HALF.match(text, end)) and step == 1:
             value, end, step = value + 0.5, half.end(), 0.5
         before = text[max(0, read.start - 24):read.start]
-        base = {"start": read.start, "sentence": sentence, "bound": read.bound or _bound(text, read.start, end), "amount": value, "loose": read.loose, "step": step}
+        base = {"start": read.start, "sentence": sentence, "bound": read.bound or _bound(text, read.start, end), "amount": value, "loose": read.loose, "step": step, "exact": bool(EXACTLY.search(before))}
         after = end + (1 if PLUS.match(text, end) else 0)
         unit, phrase_end = AFTER.match(text, after), after
         if unit and unit["unit"].lower() == "bar" and re.match(r"\s+(?!and\b|or\b|at\b|on\b|in\b|to\b|for\b|after\b|before\b|above\b|below\b|when\b|while\b|with\b|from\b|gauge\b|absolute\b|by\b|during\b|is\b|was\b|yesterday\b|today\b)[a-z]{3,}", text[unit.end():]):
@@ -561,7 +578,8 @@ def _pairs(found: list[Quantity], text: str) -> list[Quantity]:
         # "from $2 to $3 million", "from 2 to 3 million users"
         if joint["word"] in ("to", "-", "–", "and") and a.dimension == b.dimension and a.value < 1000 <= b.value and a.step <= 1 and (scale := _scale_word(b.text)):
             found[i] = a = replace(a, value=a.value * scale, amount=a.amount * scale, step=a.step * scale, noun=a.noun or b.noun, text=a.text + _scale_text(b.text))
-        plain = joint["word"] == "to" and a.value < b.value and not re.search(r"\bfrom\s+(?:[\w ]{0,20})?$", lead, re.I) and not CHANGED.search(lead[-24:])
+        collected = a.dimension in MONEY and re.search(r"\brais(?:ed|es?|ing)\s+$", lead, re.I)       # "raised £20 to £40": nobody raised it from the one to the other
+        plain = joint["word"] == "to" and a.value < b.value and not re.search(r"\bfrom\s+(?:[\w ]{0,20})?$", lead, re.I) and (collected or not CHANGED.search(lead[-24:]))
         between = joint["word"] in ("-", "–") or plain or re.search(r"\bbetween\s*$", lead, re.I) or re.search(
             r"\b(?:rang\w+|var(?:y|ied|ies|ying)|aged?|ages|anywhere|anything|run(?:s|ning)?|prices?|priced|costs?|costing|scores?)\b[\w ]{0,14}\bfrom\s*$", lead, re.I)
         if a.dimension == b.dimension and between:
@@ -908,70 +926,70 @@ def rounds_to(claimed: Quantity, actual: float) -> bool:
     return whole % 10 == 0 and gap <= size * 0.006                          # 1,000 for 1,004
 
 
-def span(q: Quantity) -> tuple[float, float]:
-    """Everything the wording allows, as a closed interval."""
+def allowed(q: Quantity) -> bounds.Values:
+    """Every value the wording leaves open. "At least 40" is [40, ∞), "more than 40" is (40, ∞), and "40 to 60" holds both its ends."""
     if q.low is not None and q.high is not None:
-        return q.low, q.high
-    if q.bound in ROUGHLY:
-        a, b = (q.value * x for x in ROUGHLY[q.bound])
-        return min(a, b), max(a, b)
-    if q.bound in (">", ">="):
-        return q.value, float("inf")
-    if q.bound in ("<", "<="):
-        return float("-inf"), q.value
-    return q.value, q.value
+        return bounds.Values(_tidy(q.low), _tidy(q.high))
+    if q.bound in ROUGHLY:      # the number itself belongs to all three: "nearly 40" is no lie about 40
+        below, above = (_tidy(_reach(q) * side) for side in ROUGHLY[q.bound])
+        return bounds.Values(_tidy(q.value - below), _tidy(q.value + above))
+    return bounds.stated(q.bound, _tidy(q.value))
+
+
+def _reach(q: Quantity) -> float:
+    """How far "about" reaches is a convention: a tenth, so about 40 is 36 to 44. A number told to three digits or more says how exact it
+    is. "About 6,172" is not 5,600, so there it is half a step of the last digit."""
+    written = Decimal(f"{abs(q.amount or q.value):.12g}").normalize().as_tuple()
+    tenth, size = abs(q.value) / 10, abs(q.value / q.amount) if q.amount else 1.0
+    step = (5 if written.digits[-1] == 5 else 1) * 10.0 ** int(written.exponent)
+    return min(tenth, step / 2 * size) if len(written.digits) >= 3 else tenth
+
+
+def _tidy(value: float) -> float:
+    """0.1 + 0.2 is 0.3. Without this, a sum or a change of units could move an end past the number it should meet."""
+    return float(f"{value:.12g}")
+
+
+def _comes_whole(q: Quantity) -> bool:
+    """Forty people are forty, and more than forty are at least 41. A rate, an average or half a loaf is not counted in whole things."""
+    return q.dimension == "count" and not q.rate and float(q.value).is_integer() and not re.search(r"\baverag\w*|\bmean\b|\bper\b", q.sentence, re.I)
+
+
+def relation(claimed: Quantity, actual: Quantity | float) -> str:
+    """What the record says about a claimed amount: supported, contradicted or insufficient.
+
+    Both are sets of values, and `bounds.relation` compares them. One thing comes on top, for two plain numbers: a line may
+    tell the recorded number with fewer digits, 1.5 million for 1,486,000. Told with more digits than the record has, it is
+    neither right nor wrong. A limit is not rounded, and neither is a number that somebody calls exact.
+    """
+    if not isinstance(actual, Quantity):
+        actual = Quantity(float(actual), claimed.dimension)
+    source, claim = allowed(actual), allowed(claimed)
+    if _comes_whole(claimed) and _comes_whole(actual):
+        source, claim = source.whole(), claim.whole()
+    found = bounds.relation(source, claim)
+    if found == CONTRADICTED and claimed.bound == actual.bound == "=" and claimed.low is None and actual.low is None and not claimed.exact:
+        return SUPPORTED if rounds_to(claimed, actual.value) else INSUFFICIENT if rounds_to(actual, claimed.value) else found
+    return found
 
 
 def satisfies(claimed: Quantity, actual: Quantity | float) -> bool:
-    """Does what is recorded make the claimed amount true?"""
-    if not isinstance(actual, Quantity):
-        actual = Quantity(float(actual), claimed.dimension)
-    if actual.low is not None and actual.high is not None:
-        if claimed.bound in ROUGHLY:
-            return actual.low * 0.9 <= claimed.value <= actual.high * 1.1
-        if claimed.bound == "=":
-            return claimed.low is not None and close(claimed.low, actual.low) and close(claimed.high or 0, actual.high)
-        # A floor has to hold at the bottom of the range, a ceiling at the top.
-        return actual.low >= claimed.value if claimed.bound in (">", ">=") else actual.high <= claimed.value
-    if actual.bound in (">", ">="):     # the record itself only gives a floor
-        if claimed.bound in ("<", "<="):
-            return False
-        return actual.value >= claimed.value or rounds_to(claimed, actual.value)
-    if actual.bound in ("<", "<="):
-        if claimed.bound in ("<", "<="):
-            return actual.value <= claimed.value or rounds_to(claimed, actual.value)
-        return False
-    if claimed.bound in ROUGHLY:
-        low, high = span(claimed)
-        return low <= actual.value <= high or rounds_to(claimed, actual.value)
-    same = rounds_to(claimed, actual.value)
-    if claimed.bound == ">=":
-        return actual.value >= claimed.value or same
-    if claimed.bound == ">":
-        return actual.value > claimed.value or (actual.bound in ROUGHLY and same)
-    if claimed.bound == "<=":
-        return actual.value <= claimed.value or same
-    if claimed.bound == "<":
-        return actual.value < claimed.value or (actual.bound in ROUGHLY and same)
-    return same
+    """Does the record bear the claimed amount out? To leave out an "about" is how people tell a number and no new claim, unless the line says "exactly"."""
+    if relation(claimed, actual) == SUPPORTED:
+        return True
+    return isinstance(actual, Quantity) and actual.bound in ROUGHLY and claimed.bound == "=" and claimed.low is None and not claimed.exact and rounds_to(claimed, actual.value)
 
 
 def completed(claimed: Quantity, months: float) -> bool:
     """"Three years" for 38 months: whole years are counted when they are full, as in an age. Months are exact, and so is "exactly three years"."""
-    if claimed.dimension != "calendar" or claimed.bound != "=" or claimed.low is not None or not re.search(r"years?\b", claimed.text, re.I) or re.search(rf"\b(?:exactly|precisely)\s+{re.escape(claimed.text)}", claimed.sentence, re.I):
+    if claimed.dimension != "calendar" or claimed.bound != "=" or claimed.low is not None or claimed.exact or not re.search(r"years?\b", claimed.text, re.I):
         return False
     return 0 <= months - claimed.value < (12 if claimed.value % 12 == 0 else 6)
 
 
 def rules_out(claimed: Quantity, actual: Quantity) -> bool:
-    """Can the two not both be true? A record that only gives a floor leaves room, so it is not a contradiction."""
-    if claimed.loose or actual.loose or satisfies(claimed, actual):
-        return False
-    a, b = span(claimed), span(actual)
-    if claimed.bound == "=" and actual.bound in ("<", "<="):
-        return claimed.value >= actual.value if actual.bound == "<" else claimed.value > actual.value
-    return a[1] < b[0] or b[1] < a[0] or (claimed.bound in (">", "<") and claimed.value == actual.value and actual.bound == "=") or (
-        a[1] == b[0] or b[1] == a[0]) and ">" in claimed.bound + actual.bound and "<" in claimed.bound + actual.bound
+    """Can the two not both be true? "Thousands of" is too vague to rule anything out."""
+    return not claimed.loose and not actual.loose and relation(claimed, actual) == CONTRADICTED
 
 
 def per_unit(q: Quantity, body: str) -> bool:

@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from . import quantity as qty
 from .dates import NOW_IS, WEEKDAY, gap_months, intervals, union_months
 from .evidence import AMENDED
+from .model import INSUFFICIENT, SUPPORTED
 from .text import content, sentences
 
 SCALES = {
@@ -59,7 +60,7 @@ def as_share(part: float, whole: float) -> str:
     return percent(value) + (f", about {rounded}%" if percent(value) != f"{rounded}%" and 1 <= rounded < 100 else "")
 
 
-def _show(value: float, like: qty.Quantity) -> str:
+def show(value: float, like: qty.Quantity) -> str:
     """A base-unit value in the unit its neighbour was written in."""
     if like.dimension == "count" or not like.unit:
         return number(value)
@@ -83,7 +84,7 @@ def _pair(a: qty.Quantity, b: qty.Quantity) -> str:
     like = a if a.amount and b.amount and abs(move) < b.value / b.amount and a.value / a.amount < b.value / b.amount else b      # 90 minutes to an hour is 30 minutes, not half an hour
     way = "an increase" if move > 0 else "a decrease"
     if a.dimension in ("temperature", "fahrenheit") or a.value <= 0 or b.value <= 0:   # twice as many degrees is not twice as hot
-        size = f"{number(abs(move))} percentage points" if a.dimension == "percent" else _show(abs(move), b)
+        size = f"{number(abs(move))} percentage points" if a.dimension == "percent" else show(abs(move), b)
         return f"From {a.shown} to {b.shown} is {'a rise' if move > 0 else 'a fall'} of {size}."
     share, left = abs(move / a.value) * 100, b.value / a.value * 100
     if a.dimension == "percent":
@@ -97,17 +98,17 @@ def _pair(a: qty.Quantity, b: qty.Quantity) -> str:
         times = f" Something that takes {b.shown} instead of {a.shown} is {number(factor)} times as {'slow' if move > 0 else 'fast'}."
     elif move > 0:
         times = f" {b.shown[0].upper()}{b.shown[1:]} is {number(factor)} times {a.shown}."
-    return (f"From {a.shown} to {b.shown} is {way} of {_show(abs(move), like)}, which is {number(share)}%{part}. "
+    return (f"From {a.shown} to {b.shown} is {way} of {show(abs(move), like)}, which is {number(share)}%{part}. "
             f"{b.shown[0].upper()}{b.shown[1:]} is {number(left)}% of {a.shown}{rest}.{times}")
 
 
 def _series(group: list[qty.Quantity], lead: str = "") -> str:
     values, like = [q.value for q in group], group[-1]
     exact = sum(values) / len(values)
-    mean = _show(exact, like)
-    rounded = _show(float(f"{exact:.3g}"), like)
+    mean = show(exact, like)
+    rounded = show(float(f"{exact:.3g}"), like)
     return (f"{lead or 'The'} {len(values)} values {', '.join(q.shown for q in group)} have an average of {mean}{'' if mean == rounded else f' (about {rounded})'}, "
-            f"a highest value of {_show(max(values), like)} and a lowest value of {_show(min(values), like)}.")
+            f"a highest value of {show(max(values), like)} and a lowest value of {show(min(values), like)}.")
 
 
 def amended(body: str) -> set[float]:
@@ -132,8 +133,10 @@ COMPARISON = {">": "more than", ">=": "at least", "<": "less than", "<=": "at mo
 
 def told(q: qty.Quantity) -> str:
     """The number with its bound: "at most 20 minutes"."""
+    if q.dimension == "rank":        # "fourth", "top 10"
+        return q.shown
     shown = q.shown[:1].lower() + q.shown[1:] if re.match(rf"(?:{qty.WORDS}|an?|half)\b", q.shown, re.I) else q.shown         # "Two years" may stand at the start of a line
-    return shown if q.bound == "=" else f"{COMPARISON[q.bound]} {shown}"
+    return f"{COMPARISON[q.bound]} {shown}" if q.bound != "=" else f"exactly {shown}" if q.exact else shown
 
 
 WEEKLY = re.compile(rf"\b(?:every|each) (?P<day>{WEEKDAY})\b|\b(?:daily|weekly|fortnightly|monthly|quarterly|yearly|annual|(?:every|each|once a) (?:day|week|fortnight|month|quarter|year))\b", re.I)
@@ -164,7 +167,7 @@ def compare(claim: str, docs: dict[str, str]) -> list[Fact]:
                         out.append(Fact(f"{part.shown} of {whole.shown} is {as_share(part.value, whole.value)}.", x.source, x.start, y.end))
         if said.dimension in ("length", "mass", "volume") and said.amount:
             size = said.value / said.amount
-            out += [Fact(f"{q.shown} is {_show(q.value, said)}.", q.source, q.start, q.end) for q in recorded if q.dimension == said.dimension and q.amount and not qty.close(q.value / q.amount, size)][:4]
+            out += [Fact(f"{q.shown} is {show(q.value, said)}.", q.source, q.start, q.end) for q in recorded if q.dimension == said.dimension and q.amount and not qty.close(q.value / q.amount, size)][:4]
         if said.bound == "=" or said.loose:
             continue
         alike = [(source, q) for source, body in docs.items() for q in qty.extract(body, source)
@@ -174,8 +177,11 @@ def compare(claim: str, docs: dict[str, str]) -> list[Fact]:
             alike = [(source, q) for source, q in alike if q.noun and not q.guessed or q.dimension != "count"]
         about = [(source, q) for source, q in alike if content(q.sentence) & wanted]
         for source, q in (about or (alike if len(alike) == 1 else []))[:6]:
-            shown = q.shown if q.low is None else f"{_show(q.low, q)} to {_show(q.high or q.low, q)}"
-            out.append(Fact(f"{shown} is {'' if qty.satisfies(said, q) else 'not '}{'always ' if q.low is not None else ''}{COMPARISON[said.bound]} {said.shown}.", source, q.start, q.end))
+            ranged, answer = q.low is not None, qty.relation(said, q)
+            if answer == INSUFFICIENT and not ranged:        # "about 40" may or may not be more than 38, so there is nothing to note
+                continue
+            shown = f"{show(q.low, q)} to {show(q.high or q.low, q)}" if ranged else q.shown if q.bound == "=" else told(q)
+            out.append(Fact(f"{shown} is {'' if answer == SUPPORTED else 'not '}{'always ' if ranged else ''}{COMPARISON[said.bound]} {said.shown}.", source, q.start, q.end))
     return list({f.text: f for f in reversed(out)}.values())[::-1][:6]
 
 
@@ -290,12 +296,12 @@ def work_out(docs: dict[str, str]) -> list[Fact]:
             elif q.noun == "team-size":
                 add(f"{q.derivation[0].upper()}{q.derivation[1:]} are {number(q.value)} people.", source, q.start, q.end)
             elif " a " in q.derivation and " x " in q.derivation:
-                how_much = _show(q.value, q) if q.dimension != "count" else f"{number(q.value)} {counted}".strip()
+                how_much = show(q.value, q) if q.dimension != "count" else f"{number(q.value)} {counted}".strip()
                 add(f"{q.derivation.replace(' x ', ' for ')} is {how_much}{f' a {q.rate}' if q.rate else ''}.", source, q.start, q.end)
             elif q.rate == "year":
-                add(f"{q.derivation} is {_show(q.value, q)} a year.", source, q.start, q.end)
+                add(f"{q.derivation} is {show(q.value, q)} a year.", source, q.start, q.end)
             elif q.dimension != "count":
-                add(f"{q.derivation} is {_show(q.value, q)} in total.", source, q.start, q.end)
+                add(f"{q.derivation} is {show(q.value, q)} in total.", source, q.start, q.end)
             elif q.noun != "*":
                 last = next((f for f in reversed(found) if f.end == q.end), None)
                 add(f"{q.derivation} is {number(q.value)} {' '.join(qty.noun_phrase(body, q.end, len(body))) if last else ''}".strip() + ".", source, q.start, q.end)
@@ -319,7 +325,7 @@ def work_out(docs: dict[str, str]) -> list[Fact]:
         if first is None:
             continue
         what = " ".join(qty.noun_phrase(docs[q.source], first.end, len(docs[q.source]))) if q.dimension == "count" else ""
-        whole = f"{number(q.value)} {what}".strip() if q.dimension == "count" else _show(q.value, first)
+        whole = f"{number(q.value)} {what}".strip() if q.dimension == "count" else show(q.value, first)
         add(f"{q.derivation} is {whole} together, if nothing is counted twice.", q.source, q.start, q.end)
     spans = [s for source, body in docs.items() for s in intervals(body, source)]
     for s in spans:

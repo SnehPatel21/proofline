@@ -1,4 +1,4 @@
-"""proofline check | run | diff | keel | rewrite | break | report | gate | review | serve"""
+"""proofline check | run | diff | keel | rewrite | break | boundaries | report | gate | review | serve"""
 from __future__ import annotations
 
 import argparse
@@ -128,6 +128,16 @@ def cmd_break(args: argparse.Namespace) -> int:
     return finish(len(result["failed"]))
 
 
+def cmd_boundaries(args: argparse.Namespace) -> int:
+    from .boundaries import evaluate
+    result = evaluate()
+    print(f"{result['right']:,} of {result['pairs']:,} pairs of limits right. {result['called_supported_wrongly']} wrongly called supported.")
+    for pair in result["wrong"][:10]:
+        print(f"  {pair['source']} -> {pair['line']} expected {pair['expected']}, got {pair['given']}")
+    write_json(args.out, result)
+    return 0 if result["right"] == result["pairs"] else 1
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     from .report import files
     stale = [path for path, body in files().items() if not path.exists() or path.read_text("utf-8") != body]
@@ -240,6 +250,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out")
     model_flags(p)
     p.set_defaults(run=cmd_break)
+
+    p = commands.add_parser("boundaries", help="try every way of telling a limit against every other, on both sides of the point where the answer changes")
+    p.add_argument("--out")
+    p.set_defaults(run=cmd_boundaries)
 
     p = commands.add_parser("report", help="write docs/REPORT.md and the README's results from the run files")
     p.add_argument("--check", action="store_true", help="only say whether they are up to date")

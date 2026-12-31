@@ -10,10 +10,11 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 
+from .. import bounds
 from .. import quantity as qty
 from ..dates import MONTHS, WEEKDAY, Interval, gap_months, intervals, months_named, starts, union_months
 from ..evidence import Record
-from ..facts import number, told, with_unit
+from ..facts import number, show, told, with_unit
 from ..model import CONTRADICTED, INSUFFICIENT, SUPPORTED, Claim, Quote
 from ..text import clause_around, concept, content, sentence_at, sentences, stem, tokens
 
@@ -203,8 +204,8 @@ class Outcome:
 
 
 def _whole_percent(q: qty.Quantity, actual: float) -> bool:
-    """Percentages in a résumé are rounded, so half a point either way is not a lie."""
-    return abs(actual - q.value) <= max(0.6, q.step / 2 if q.step < 1 else 0) if q.bound == "=" else qty.satisfies(q, round(actual, 6)) or qty.satisfies(q, round(actual))
+    """Percentages in a résumé are rounded, so half a point either way is not a lie. "At least 40%" is a limit, and 39.6% stays below it."""
+    return abs(actual - q.value) <= max(0.6, q.step / 2 if q.step < 1 else 0) if q.bound == "=" else qty.satisfies(q, round(actual, 6))
 
 
 def _measure(shift: Shift, move: qty.Change) -> Outcome | None:
@@ -242,7 +243,8 @@ def _measure(shift: Shift, move: qty.Change) -> Outcome | None:
         figure = f"{number(factor)} times" if shift.kind == "times" else ""
         if shift.speed == "slower" and kind == "time":
             sums = f"{'slower' if b > a else 'faster'} by a factor of {number(max(a, b) / min(a, b))}"
-    close_call = shift.kind == "percent" and abs(abs(b - a) / a * 100 - q.value) <= 2 and q.value % 5 == 0   # 28.9% told as 30%
+    off = abs(abs(b - a) / a * 100 - q.value) if shift.kind == "percent" else 100.0
+    close_call = off <= 2 and q.value % 5 == 0 or off <= 0.6     # 28.9% told as 30%, or 39.6% as "at least 40%"
     modest = shift.kind in ("cut", "multiple") and not wrong_way and (a / b if shift.kind == "cut" else b / a) > q.value   # "halved" for a cut to a quarter
     points = shift.kind == "percent" and share and qty.close(abs(b - a), q.value)
     code = "DIRECTION_REVERSED" if wrong_way else "POINTS_VS_PERCENT" if points else "WRONG_BASE_OR_VALUE"
@@ -352,9 +354,22 @@ def _one_step_away(q: qty.Quantity, page: Figures) -> bool:
 def _fits_period(q: qty.Quantity, period: Interval) -> bool:
     """June to June is twelve months to some and thirteen to others, and "2019 to 2022" is anything from two years to four."""
     low, high = period.readings
+    if q.dimension == "calendar" and (q.exact or not q.is_point):
+        return qty.satisfies(q, _lasted(period, q.exact))
     if q.dimension == "calendar":
         return any(qty.satisfies(q, m) or qty.completed(q, m) for m in range(max(low, 0), high + 1) if m) or period.precision == "year" and low <= q.value <= high
     return q.dimension == "time" and q.value >= 86_400 and period.precision == "day" and any(qty.satisfies(q, d * 86_400) for d in (period.days - 1, period.days))
+
+
+def _lasted(period: Interval, exact: bool = False) -> qty.Quantity:
+    """How long a period was, to hold a limit against. With days on record that is known. January to June counts as six months, both ends included.
+    "2019 to 2022" leaves two to four years open, so "at least three years" has to hold for the shortest of them too."""
+    low, high = period.readings
+    if period.precision == "day":
+        low = high = period.length
+    elif period.precision == "month" and not exact:
+        low = high
+    return qty.Quantity(high, "calendar", amount=high, low=low, high=high, unit="months", source=period.source, start=period.start, end=period.end)
 
 
 def check_levels(line: str, record: Record) -> list[Claim]:
@@ -378,7 +393,7 @@ def check_levels(line: str, record: Record) -> list[Claim]:
         fit += [e for e in worked_out if qty.satisfies(q, e) and (not alike or e.noun != "*" or shares or q.dimension != "count")]
         if fit:
             best = max(fit, key=lambda e: (len(words & page.topic(e.source, e.start)), not e.derivation))
-            how = f"{best.derivation} = {number(best.value / (q.value / q.amount if q.amount else 1))}." if best.derivation else f"The source states {best.shown}."
+            how = f"{best.derivation} = {number(best.value / (q.value / q.amount if q.amount else 1))}." if best.derivation else f"The source states {_in_words(best)}."
             clash = _each_or_total(line, q, [e for e in fit if not e.derivation], page) if not best.derivation else None
             out.append(finding(line, span, CONTRADICTED, "PER_ITEM_VS_TOTAL", clash[1], quote_at(record, clash[0].source, clash[0].start)) if clash else
                        finding(line, span, SUPPORTED, "QUANTITY_AGREES", how, quote_at(record, best.source, best.start)))
@@ -389,6 +404,33 @@ def check_levels(line: str, record: Record) -> list[Claim]:
             continue
         out.append(_mismatch(line, q, span, words, alike, page, everywhere, record))
     return [c for c in out if c]
+
+
+def _in_words(e: qty.Quantity) -> str:
+    """The recorded amount with what limits it: "at least 40", "40 to 60"."""
+    if e.low is None or e.high is None:
+        return told(e)
+    low, high = show(e.low, e), show(e.high, e)
+    return f"{low.removesuffix(high.lstrip('0123456789.,'))} to {high}"     # "6 to 19 minutes"
+
+
+def _breaks(q: qty.Quantity, e: qty.Quantity) -> str | None:
+    """An amount that the record allows and the line does not."""
+    other = bounds.counterexample(qty.allowed(e), qty.allowed(q), q.value / q.amount if q.amount else 1.0)
+    return None if other is None else next((x.shown for x in (q, e) if x.value == other), None) or show(other, q)
+
+
+# Both ends were really reached: "15 to 40 an hour, depending on the day", "anything from 6 to 19 minutes".
+REALLY_VARIED = re.compile(r"\b(?:depend(?:ing|s|ed) on|anything (?:from|between)|anywhere (?:from|between)|rang(?:ed|ing|es) (?:from|between)|var(?:ied|ies|ying)|fluctuat\w+|swung|some(?:times| days| weeks| nights))\b", re.I)
+
+
+def _left_open(line: str, q: qty.Quantity, span: tuple[int, int], e: qty.Quantity, record: Record, firm: bool = False) -> Claim:
+    """The record allows the claimed amount and other amounts too. One of those others is the whole reason, so it is named."""
+    other, quotes = _breaks(q, e), quote_at(record, e.source, e.start)
+    if other and e.low is not None and e.high is not None and not q.is_point and REALLY_VARIED.search(e.sentence):       # a limit has to hold every time, and once it did not
+        return finding(line, span, CONTRADICTED, "NOT_ALWAYS", f"The record gives {_in_words(e)}, and both were reached. {other} is not {told(q)}.", quotes, firm=firm)
+    why = f"That allows {other}, and {other} is not {told(q)}." if other else f"That does not establish {told(q)}."
+    return finding(line, span, INSUFFICIENT, "QUANTITY_LEFT_OPEN", f"The record gives {_in_words(e)}. {why}", quotes, firm=firm)
 
 
 NOT_COMPARED = re.compile(r"\b(?:up to|maximum|minimum|within|exceed\w*)\b", re.I)        # "up to 140 covers a night" is the best night and not every night
@@ -547,7 +589,16 @@ def _dates(text: str) -> set[str]:
 
 
 def _rules_it_out(line: str, q: qty.Quantity, e: qty.Quantity, alike: list[qty.Quantity], shared: set[str], page: Figures) -> bool:
-    """May this recorded number refute the claimed one for good? Nobody can overrule that, so every question has to be closed.
+    """May this recorded number refute the claimed one for good? Only when it is about the same thing, and when no usual way of telling numbers explains the gap."""
+    return all((
+        _about_the_same(line, q, e, alike, shared, page), q.low is None,
+        not qty.close(q.value, e.value),                                                                   # "more than 6 million" for exactly 6 million
+        not (q.dimension == "count" and q.bound == "=" and not q.exact and q.value < e.value),             # whoever wrote 120 tests also wrote 100
+    ))
+
+
+def _about_the_same(line: str, q: qty.Quantity, e: qty.Quantity, alike: list[qty.Quantity], shared: set[str], page: Figures) -> bool:
+    """Is this the recorded number that the line is telling? Nobody can overrule what follows from that, so every question has to be closed.
 
     Most of these questions come from the VitaminC claims, which other people wrote and labelled. Each was once open and refuted a true one.
     """
@@ -555,10 +606,8 @@ def _rules_it_out(line: str, q: qty.Quantity, e: qty.Quantity, alike: list[qty.Q
     here, there = line[slice(*clause_around(line, q.start, q.end))], body[slice(*clause_around(body, e.start, e.end))]
     others = [x for x in page.direct if not _comparable(q, x)]
     return all((
-        shared, len({x.value for x in alike}) == 1, q.dimension != "rank",
-        not q.loose, q.low is None, not q.guessed, not e.guessed, q.rate == e.rate,
-        not qty.close(q.value, e.value),                                                                   # "more than 6 million" for exactly 6 million
-        not (q.dimension == "count" and q.bound == "=" and q.value < e.value),                             # whoever wrote 120 tests also wrote 100
+        shared, len({qty.allowed(x) for x in alike}) == 1, q.dimension != "rank",
+        not q.loose, not e.loose, not q.guessed, not e.guessed, q.rate == e.rate,
         len({_statistic(line, q), _statistic(body, e)} - {""}) < 2,
         not qty.per_unit(e, body), not _one_step_away(q, page), not (q.dimension == "calendar" and page.periods),
         not DENIED.search(here), not DENIED.search(there),                                                 # "did not have 20 episodes"
@@ -569,6 +618,11 @@ def _rules_it_out(line: str, q: qty.Quantity, e: qty.Quantity, alike: list[qty.Q
         not any(x.dimension == q.dimension and (not x.noun or x.guessed) and not qty.rules_out(q, x) for x in others),                  # "over 87,000 have recovered"
         not any({x.dimension, q.dimension} == {"time", "calendar"} for x in others),                       # 8 weeks and two months
     ))
+
+
+def _shared(words: set[str], e: qty.Quantity, page: Figures) -> set[str]:
+    """What the line and the sentence with this number have in common, apart from the thing that is counted."""
+    return words & page.topic(e.source, e.start) - ({concept(e.noun)} if e.noun else set())
 
 
 def _mismatch(line: str, q: qty.Quantity, span: tuple[int, int], words: set[str], alike: list[qty.Quantity], page: Figures, everywhere: Figures, record: Record) -> Claim | None:
@@ -597,21 +651,27 @@ def _mismatch(line: str, q: qty.Quantity, span: tuple[int, int], words: set[str]
                        [Quote.take(record.evidence, p.source, p.start, p.end) for p in page.periods], firm=False)
     if q.dimension == "calendar" and not alike and page.periods:
         p = max(page.periods, key=lambda p: len(words & page.topic(p.source, p.start)))
+        if (q.exact or not q.is_point) and qty.relation(q, _lasted(p, q.exact)) == INSUFFICIENT:
+            return _left_open(line, q, span, _lasted(p, q.exact), record)
         shown = f"{page.docs[p.source][p.start:p.end]} is {f'{p.days} days' if p.months < 2 else f'{p.months} months'}, counting both ends, not {said}."
         unlike = re.match(r"[- ]?old\b|\s+of age\b", line[q.end:], re.I) or SEASON.fullmatch(page.docs[p.source][p.start:p.end])     # an age, or "the 2016–17 season"
         return finding(line, span, CONTRADICTED, "VALUE_MISMATCH", shown, [Quote.take(record.evidence, p.source, p.start, p.end)],
-                       len(page.periods) == 1 and bool(words & page.topic(p.source, p.start)) and not q.loose and not unlike and not DENIED.search(line[slice(*clause_around(line, q.start, q.end))]))
+                       len(page.periods) == 1 and bool(words & page.topic(p.source, p.start)) and not q.loose and not unlike and (q.bound == "=" or abs(p.length - q.value) >= 1) and not DENIED.search(line[slice(*clause_around(line, q.start, q.end))]))
+    if open_ends := [e for e in alike if qty.relation(q, e) == INSUFFICIENT and (not e.is_point or e.low is not None or not q.is_point or q.exact)]:
+        e = max(open_ends, key=lambda x: len(words & page.topic(x.source, x.start)))
+        sharp = q.bound not in qty.ROUGHLY and e.bound not in qty.ROUGHLY       # how far "about 40" reaches is a convention, and a reader may see it otherwise
+        return _left_open(line, q, span, e, record, sharp and _about_the_same(line, q, e, alike, _shared(words, e, page), page))
     ruled_out = [e for e in alike if qty.rules_out(q, e)]
     if not alike or len(ruled_out) < len(alike):
         return finding(line, span, INSUFFICIENT, "UNSUPPORTED_QUANTITY", f"No cited source gives {said}.", firm=False)
     e = max(alike, key=lambda x: len(words & page.topic(x.source, x.start)))
-    shared = words & page.topic(e.source, e.start) - ({concept(e.noun)} if e.noun else set())
+    shared = _shared(words, e, page)
     if not shared and q.dimension != "count":   # the only percentage on record may be about something else entirely
         return finding(line, span, INSUFFICIENT, "UNSUPPORTED_QUANTITY", f"No cited source gives {said}. The nearest is {told(e)}.", quote_at(record, e.source, e.start), firm=False)
     sure = _rules_it_out(line, q, e, alike, shared, page)
     twin = twins[0].shown if twins else made.derivation if made else ""
     code = "VALUE_MISMATCH" if q.dimension != "count" else "COUNTED_UNIT_CHANGED" if twin else "COUNT_MISMATCH"
-    why = f"The record gives {told(e)}, not {said}." if q.dimension != "count" else f"The record gives {told(e)} for this, not {said}.{f' {said} is {twin}, which counts something else.' if made and not twins else f' {said} counts something else there.' if twin else ''}"
+    why = f"The record gives {_in_words(e)}, not {said}." if q.dimension != "count" else f"The record gives {_in_words(e)} for this, not {said}.{f' {said} is {twin}, which counts something else.' if made and not twins else f' {said} counts something else there.' if twin else ''}"
     return finding(line, span, CONTRADICTED, code, why, quote_at(record, e.source, e.start), sure)
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 import calendar
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 MONTHS = {m.lower(): i for i, m in enumerate(
     ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
@@ -48,6 +48,15 @@ class Interval:
     def months(self) -> int:
         """Whole months, counting both ends."""
         return round(self.days / MONTH_DAYS)
+
+    @property
+    def length(self) -> float:
+        """Months from the first day to the last, both counted, with the days left over as a share of a month: 5 May to 28 July is 2.8."""
+        after = self.last + timedelta(days=1)
+        whole = (after.year - self.first.year) * 12 + after.month - self.first.month - (after.day < self.first.day)
+        year, month = divmod(self.first.year * 12 + self.first.month - 1 + whole, 12)
+        days = calendar.monthrange(year, month + 1)[1]
+        return whole + (after - date(year, month + 1, min(self.first.day, days))).days / days
 
     @property
     def readings(self) -> tuple[int, int]:
