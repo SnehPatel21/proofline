@@ -16,6 +16,8 @@ Cases and answers are in separate files, and a run opens the answers only after 
 | vitaminc | 100 pairs | VitaminC's own test file, drawn after v0.2 was frozen | the same |
 | brief | 50 pairs | the examples in the task and more like them: a product and its kind, two facts joined into one | development |
 | long | 22 pairs | lines that make several claims, one of them wrong | development |
+| probe3 | 40 pairs | written after v0.3 was frozen, on the same plan as probe and probe2, with more lines that have no verb or make several claims | it measured v0.3, and is development data for the next version |
+| vitaminc2 | 100 pairs | the next random sample of VitaminC's test file, drawn after v0.3 was frozen | the same |
 
 The two halves of a pair share their sources and differ in one detail, and they have different labels. Getting only one
 half right can be luck, so the report counts pairs too.
@@ -27,7 +29,7 @@ The cases in `source/` are invented. An AI assistant drafted them and gave them 
 score` works out how far two people agree. The checks have the same origin as these cases, which makes the older sets look
 easier than they are: [DECISIONS.md](../DECISIONS.md) shows by how much.
 
-The claims in the two VitaminC sets were written and labelled by people who have nothing to do with this project.
+The claims in the three VitaminC sets were written and labelled by people who have nothing to do with this project.
 
 ## Rules
 
