@@ -31,6 +31,26 @@
       "risk": "“Built a dashboard in React on top of a Go backend by Omar” shares the same words and is true."
     },
     {
+      "id": "exactly-thirty",
+      "title": "“Exactly 30” passed the number check, and the record says at least 40",
+      "layer": "reasoning",
+      "version": "v0.3",
+      "found_by": "A reviewer outside the project",
+      "status": "fixed",
+      "evidence": {
+        "e1": "Handled at least 40 support tickets per week."
+      },
+      "claim": "Handled exactly 30 support tickets per week.",
+      "disputed": "exactly 30",
+      "source": "e1",
+      "deciding": "at least 40 support tickets",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "The number check said “Number checks out”. It knew that the record gives a lower limit and compared the two numbers, but it never asked whether the claim gives a limit too. This is what the check said, and not the complete system, which would still have asked its model.",
+      "fix": "An amount is now the set of values it allows. The claim holds if the record’s set lies inside it, it is false if the two have nothing in common, and everything else is open. 10,920 pairs of limits are checked against answers that come from counting.",
+      "risk": "“At least 30” is true for a record that says at least 40. A check that wants equal numbers would refuse it."
+    },
+    {
       "id": "flattering-benchmark",
       "title": "The benchmark flattered the system",
       "layer": "evaluation",
@@ -51,6 +71,92 @@
       "cause": "Version 0.3 was built with the examples from the task and with long lines. On those two sets it gained 23 and 4 right verdicts. On 140 new cases it got 120 right and version 0.2 got 121. 60 of the 140 are of the very kinds that v0.3 was changed for. On 200 claims by other people both got 165. The changes fit the lines they were made with.",
       "fix": "Try a change on lines nobody has read before it is built in, and not after the freeze. Keep only what helps there.",
       "risk": "340 cases can't show a small gain, so “no gain measured” does not mean “no gain”."
+    },
+    {
+      "id": "plan-as-result",
+      "title": "A saving that is only expected was approved as a result",
+      "layer": "reasoning",
+      "version": "v0.4",
+      "found_by": "Fourth fresh set",
+      "status": "open",
+      "case": "c-8863554486",
+      "evidence": {
+        "e1": "I wrote the proposal to deliver by cargo bike. It should save the shop 180 euros a month. The bikes are ordered for April."
+      },
+      "claim": "Saves a shop 180 euros a month with deliveries by cargo bike.",
+      "disputed": "Saves a shop 180 euros",
+      "source": "e1",
+      "deciding": "It should save the shop 180 euros a month.",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "A check noticed that the record gives a plan and no result, and asked the model about it. The model repeated that the proposal “should save” the money and called that direct support. A doubt of this check cannot refute by itself, so the line passed. Version 0.3 makes the same mistake.",
+      "fix": "Let this check refute when the record says that the thing has not happened yet. That would have to prove itself on new lines first.",
+      "risk": "“Should” also stands in rules and wishes, and beside a plan the record often has the result as well."
+    },
+    {
+      "id": "twelve-staff",
+      "title": "Twelve colleagues were compared with 6,300 litres of water",
+      "layer": "extraction",
+      "version": "v0.4",
+      "found_by": "Fourth fresh set",
+      "status": "open",
+      "case": "c-4a119e9c8a",
+      "evidence": {
+        "e1": "Foreman in a nursery with 12 staff. The greenhouse took 9,000 litres of water a week before I moved the drip lines, now 6,300."
+      },
+      "claim": "Foreman in a nursery with 12 staff who cut the greenhouse's water use by 30% by moving the drip lines.",
+      "disputed": "30%",
+      "source": "e1",
+      "deciding": "The greenhouse took 9,000 litres of water a week before I moved the drip lines, now 6,300.",
+      "said": "contradicted",
+      "should": "supported",
+      "cause": "“Now 6,300” has no unit, so the program looked for the number before it and took the 12 of “12 staff” instead of the 9,000 litres. From 12 to 6,300 is a rise, so it refuted a true line. A sum like this can’t be overruled by the model.",
+      "fix": "A bare number may only continue an amount from its own sentence.",
+      "risk": "“We had 12 staff. Now it is 9” goes across a full stop and is right."
+    },
+    {
+      "id": "names-after-a-colon",
+      "title": "“North boiler: BLR-01” was not read as a name",
+      "layer": "extraction",
+      "version": "v0.4",
+      "found_by": "Fourth fresh set",
+      "status": "open",
+      "evidence": {
+        "e1": "What is the feedwater temperature on the north boiler right now?",
+        "e2": "North boiler: BLR-01. South boiler: BLR-02. Feedwater temperature maps to feedwater_temp."
+      },
+      "claim": "get_latest_reading, asset_code BLR-02",
+      "disputed": "BLR-02",
+      "source": "e2",
+      "deciding": "North boiler: BLR-01.",
+      "said": "insufficient",
+      "should": "contradicted",
+      "cause": "The program learns names from sentences such as “The north boiler is BLR-01.” A list with a colon says the same and was not recognised. So it asked which boiler was meant, both for the right call and for the wrong one.",
+      "fix": "Read “name: code” in a site list as a name.",
+      "risk": "“Next to the north boiler: BLR-02” names a neighbour and no equal.",
+      "case": "c-53758722d2"
+    },
+    {
+      "id": "this-morning",
+      "title": "“This morning’s early shift” was called unclear",
+      "layer": "extraction",
+      "version": "v0.4",
+      "found_by": "Fourth fresh set",
+      "status": "open",
+      "evidence": {
+        "e1": "I need the hourly reactor temperature of RX-03 for this morning's early shift.",
+        "e2": "Clock: 2026-12-08T15:20:00+05:30. The early shift runs 06:00 to 14:00 plant time. Reactor temperature maps to reactor_temp."
+      },
+      "claim": "from 2026-12-08T06:00 to 2026-12-08T14:00",
+      "disputed": "2026-12-08T06:00",
+      "source": "e1",
+      "deciding": "this morning's early shift",
+      "said": "insufficient",
+      "should": "supported",
+      "cause": "The program knows “today’s early shift” and it knows that “this morning” alone leaves the time open. Together they are exact, but it stopped at the first word it could not settle.",
+      "fix": "Let the name of a shift settle the time when the day is clear.",
+      "risk": "“This morning’s readings from the night shift” begins on the day before.",
+      "case": "c-9993397960"
     },
     {
       "id": "under-a-minute",
@@ -763,6 +869,61 @@
       "cause": "The page replaces its form four seconds after loading. A script that types and presses the button hands over three empty fields and reports success.",
       "fix": "Wait for the page to settle, find the fields again, read every value back, and press the preview in the same step that confirms the values.",
       "risk": "A value the person typed is not a lost value. It has to stay, with a note if it differs from the record."
+    },
+    {
+      "id": "silence-counted-as-asking",
+      "title": "Saying nothing counted as a good question",
+      "layer": "evaluation",
+      "version": "v0.3",
+      "found_by": "A reviewer outside the project",
+      "status": "fixed",
+      "cause": "When a request to the plant left something open, the scorer gave the mark for “asked when it was unclear” as soon as no call was made. “What date do you mean?” passed when the boiler was missing, and so did an empty answer.",
+      "fix": "The question has to be about what is missing, and about nothing else. The published figure for the model alone fell from 17 of 40 to 16.",
+      "risk": "A question about the boiler and the date together is fine if both are missing."
+    },
+    {
+      "id": "right-number-wrong-boiler",
+      "title": "The scorer called a sentence about the wrong boiler true",
+      "layer": "evaluation",
+      "version": "v0.3",
+      "found_by": "A reviewer outside the project",
+      "status": "fixed",
+      "cause": "The scorer took the equipment out of the sentence before it looked for the number, so it could not see that the sentence named another boiler. When there was no reading, any sentence without a number passed, such as “The pressure is normal.”",
+      "fix": "Equipment, measurement, unit, value and time are all compared, and nothing may be added. 1,197 mistakes were planted to test this: the old scorers let 404 pass, the new ones none. 70 sentences are left to a person.",
+      "risk": "“The north boiler” and “BLR-01” are the same thing, and both have to count as right."
+    },
+    {
+      "id": "gate-skipped-the-missing",
+      "title": "The release gate skipped what was not there",
+      "layer": "evaluation",
+      "version": "v0.3",
+      "found_by": "A reviewer outside the project",
+      "status": "fixed",
+      "cause": "The gate compared the runs it found. A missing repeat was left out of the comparison, and a label that had been changed did not show, because only the cases had a fingerprint.",
+      "fix": "A list of everything a release has to show is committed before it is measured, with fingerprints of cases and labels. The gate works out every score again and stops at anything that is missing, changed or not on the list.",
+      "risk": "The list can be written too short. So the gate has a minimum of its own."
+    },
+    {
+      "id": "sheet-as-one-sentence",
+      "title": "A sheet of data was read as one long sentence",
+      "layer": "extraction",
+      "version": "v0.3",
+      "found_by": "48 answers of language models, marked by other people",
+      "status": "fixed",
+      "cause": "A description such as “name: … city: … stars: …” has no full stops, so the whole sheet counted as one sentence. The model copied one line of it, the program could not find that line as a sentence, and true descriptions were refused.",
+      "fix": "Lines that begin with a label are read one by one. Of 24 true sentences 23 are kept instead of 18.",
+      "risk": "A line break inside an ordinary sentence is no new sentence."
+    },
+    {
+      "id": "captions-below-the-fields",
+      "title": "First names ended up under “Middle name”",
+      "layer": "form state",
+      "version": "v0.4 in development",
+      "found_by": "Twelve forms by other people",
+      "status": "fixed",
+      "cause": "One page prints its captions below the fields. The assistant took each caption for the label of the next field, filled in three of them wrongly and reported them as done. Over the twelve forms it entered 34 of 47 known answers and filled 4 fields that should have stayed empty.",
+      "fix": "In a row of fields every caption has to stand on the same side, or a person is asked. Headings, hints and names in the markup can object and never approve. The same forms then gave 43 of 47, and none filled that should be empty.",
+      "risk": "Captions above, beside and below the field are all common."
     }
   ]
 }

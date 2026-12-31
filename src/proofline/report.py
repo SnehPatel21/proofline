@@ -275,8 +275,9 @@ def stability(versions: tuple[str, ...] = (CURRENT,), splits: tuple[str, ...] = 
         for version, approach, name in [*((v, "C", f"Proofline {v}") for v in versions), *([(CURRENT, "B", PROMPT)] if CURRENT in versions or split not in FRESH else [])]:
             runs = trials(version, split, approach)
             if len(runs) > 1:
-                rows.append([SETS[split], name, ", ".join(str(r["score"]["correct"]["count"]) for r in runs), ", ".join(str(r["score"]["false_approvals"]["count"]) for r in runs), str(moved(runs))])
-    return table(["Set", "System", "Right verdicts in each repeat", "False claims approved", "Cases whose verdict changed"], rows, 2) if rows else ""
+                rows.append([SETS[split], name, ", ".join(str(r["score"]["correct"]["count"]) for r in runs), ", ".join(str(r["score"]["false_approvals"]["count"]) for r in runs), str(moved(runs)),
+                             ", ".join(seconds(r["score"]["latency_ms"]["p95"]) for r in runs)])
+    return table(["Set", "System", "Right verdicts in each repeat", "False claims approved", "Cases whose verdict changed", "95th percentile in each"], rows, 2) if rows else ""
 
 
 def tuned_and_fresh() -> str:
@@ -451,7 +452,7 @@ def compose() -> str:
         parts += [f"**{SETS[split]}** ({run(CURRENT, split, 'C')['score']['cases']} cases): {WHAT[split]}.", results(split, SYSTEMS), case_by_case(split), kinds(split)]
         if split == "ragtruth":
             parts.append(by_kind(split))
-    parts += ["Repeats, each with its own seed and no stored replies. The grounding model runs at temperature 0 and the chat model behind the single prompt at 0.2, which explains much of the difference in the last column.", stability()] if stability() else []
+    parts += ["Repeats, each with its own seed and no stored replies. The grounding model runs at temperature 0 and the chat model behind the single prompt at 0.2, which explains much of the difference in how many verdicts changed.", stability((CURRENT, BEFORE))] if stability() else []
     studied = [s for s in FRESH if run(CURRENT, s, "C-reader-only")]
     parts += ["## Which part does the work?", "One run each."] if studied else []
     for split in studied:
@@ -461,7 +462,7 @@ def compose() -> str:
               "v0.1 did well on its locked test and then lost to a prompt on pairs that were written after it was frozen. In v0.2 nothing passes because its words match. It did better on the next fresh pairs, and then it failed on examples "
               "from the task itself: it did not know that OpenAI is an AI service, and it approved lines that join two facts which the record keeps apart. v0.3 looks at such links." + no_lead()
               + " It also took longer. v0.4 came out of a review by somebody else, who found limits that were compared wrongly, scorers that let mistakes pass, and a release gate that skipped what was missing.",
-              story(), "Repeats of the older versions, and of the prompt on the older sets:", stability(VERSIONS[1:], (*FRESH, "probe3", "vitaminc2", "probe2", "probe", "test"))] if any(run(v, s, "C") for v, s in NEW_TO) else []
+              story(), "Repeats of the older versions, and of the prompt on the older sets:", stability(VERSIONS[1:], ("probe3", "vitaminc2", "probe2", "probe", "test"))] if any(run(v, s, "C") for v, s in NEW_TO) else []
     parts += ["## Older sets", "The system was built on these, so read them as a regression test and not as a score." + tuned_and_fresh(), older(),
               "## Plant tools", keel(), "## Forms", forms(), strangers(), "## Rewriting", rewriting()]
     return "\n\n".join(p for p in parts if p) + "\n"
