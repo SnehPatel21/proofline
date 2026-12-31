@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Verdict } from "./Verdict";
 import { slice, type Claim, type ToolCall, type Verdict as Kind } from "@/lib/types";
 import { decidedBy, reason } from "@/lib/words";
@@ -14,7 +14,25 @@ const RANK: Record<Kind, number> = { contradicted: 0, insufficient: 1, supported
 const COLOR: Record<Kind, string> = { supported: "var(--good)", contradicted: "var(--bad)", insufficient: "var(--warn)" };
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/** Splits a sentence at every claim boundary. Where claims overlap, the shortest one owns the words. */
+/** Whether a finding is about some of the words and not about the whole line. */
+const isPart = (c: Claim, length: number) => c.start >= 0 && c.end - c.start < length;
+
+/** The parts of the line from left to right, and then what was said about all of it. */
+function inOrder(claims: Claim[], length: number): Claim[] {
+  const place = (c: Claim) => (isPart(c, length) ? c.start : length);
+  return [...claims].sort((a, b) => place(a) - place(b));
+}
+
+/** What to open first: the worst verdict, then a finding that points at a source, then one that a check settled. Of two refusals, the one about fewer words says more. */
+function weight(c: Claim): number {
+  return RANK[c.verdict] * 1e6 + (c.quotes?.length ? 0 : 1e5) + (c.firm !== false && c.decided_by.startsWith("rules") ? 0 : 1e4) + (c.verdict === "supported" ? 0 : Math.min(c.start < 0 ? 9999 : c.end - c.start, 9999));
+}
+
+const JOINING = /^[\s,;.]*(?:(?:and|who|plus|then|but|as well as)[\s,;.]*)*$/i;
+
+const NO_WORD = /^[^\p{L}\p{N}]*$/u;
+
+/** Splits a sentence at every claim boundary. Where claims overlap, the shortest one owns the words. A space, or words that only join two claims, belong to none. */
 function segments(text: string, claims: Claim[]): { text: string; claim: number }[] {
   const length = Array.from(text).length;
   const cuts = new Set([0, length]);
@@ -28,7 +46,8 @@ function segments(text: string, claims: Claim[]): { text: string; claim: number 
       const best = claims[owner];
       if (!best || c.end - c.start < best.end - best.start || (c.end - c.start === best.end - best.start && RANK[c.verdict] < RANK[best.verdict])) owner = index;
     });
-    return { text: slice(text, start, end), claim: owner };
+    const words = slice(text, start, end), whole = owner >= 0 && !isPart(claims[owner]!, length);
+    return { text: words, claim: NO_WORD.test(words) || (whole && JOINING.test(words)) ? -1 : owner };
   });
 }
 
@@ -54,9 +73,9 @@ function SourceText({ text, marks, ignored, tone }: { text: string; marks: [numb
   );
 }
 
-export function ClaimView({ proposal, evidence, citations, claims, warnings = [], heading = "Claim", bare = false }: Props) {
-  // Open with the finding that weighs most. Among equals, take one that points at a source: an assumption or a settled doubt has nothing to point at.
-  const weight = (c: Claim) => RANK[c.verdict] * 2 + (c.quotes?.length ? 0 : 1);
+export function ClaimView({ proposal, evidence, citations, claims: found, warnings = [], heading = "Claim", bare = false }: Props) {
+  const length = typeof proposal === "string" ? Array.from(proposal).length : 0;
+  const claims = useMemo(() => inOrder(found, length), [found, length]);
   const worst = claims.reduce((best, c, i) => (best < 0 || weight(c) < weight(claims[best]!) ? i : best), -1);
   const [picked, setPicked] = useState<number | null>(null);
   const active = picked !== null && picked < claims.length ? picked : worst;
@@ -118,7 +137,7 @@ export function ClaimView({ proposal, evidence, citations, claims, warnings = []
           {claims.map((c, i) => (
             <li key={i}>
               <button type="button" className={`finding ${i === active ? "on" : ""}`} aria-pressed={i === active} onClick={() => setPicked(i)}>
-                <Verdict value={c.verdict} label={reason(c.reason_code)} />
+                <span className="about"><Verdict value={c.verdict} label={reason(c.reason_code)} />{isPart(c, length) ? <span className="doc">{slice(proposal as string, c.start, c.end)}</span> : null}</span>
                 {i === active && c.explanation ? <span className="why">{c.explanation}</span> : null}
                 <span className="meta">{decidedBy(c.decided_by)}{c.firm === false ? ", a doubt rather than a refutation" : ""}</span>
               </button>

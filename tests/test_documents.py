@@ -1,7 +1,9 @@
 """README.md, DECISIONS.md and the front page also state results in words. Those sentences have to match the run files, like the tables."""
 from proofline.model import SUPPORTED
-from proofline.report import FRESH, duel, run, trials
+from proofline.report import duel, run, trials
 from proofline.runner import ROOT
+
+NEW_TO_V2 = ("probe2", "vitaminc")
 
 
 def words(name):
@@ -33,7 +35,7 @@ def test_the_figures_of_the_second_version():
     assert f"Version 0.2 approved {whole} false claims where version 0.1 approved {before}" in readme
     assert f"there were {whole} false approvals with the checks and extra questions and {alone} without" in readme
     assert f"{whole} of 41 and {others} of 100 in the table above" in readme
-    right = {(s, a): count("v0.2", s, a, "correct") for s in FRESH for a in ("C", "C-reader-only")}
+    right = {(s, a): count("v0.2", s, a, "correct") for s in NEW_TO_V2 for a in ("C", "C-reader-only")}
     assert f"it gets {count('v0.2', 'probe', 'C', 'correct')} right. On the new 80, written on the same plan, it got {right['probe2', 'C']}." in decisions
     assert (f"That got {right['probe2', 'C-reader-only']} of the 80 right, against {right['probe2', 'C']} for the whole system, "
             f"and {right['vitaminc', 'C-reader-only']} of the 200, against {right['vitaminc', 'C']}.") in decisions
@@ -41,10 +43,10 @@ def test_the_figures_of_the_second_version():
 
 
 def test_the_comparisons_without_figures():
-    for split in FRESH:
+    for split in NEW_TO_V2:
         ours = run("v0.2", split, "C")["score"]
         assert ours["supported_retained"]["count"] > count("v0.2", split, "B", "supported_retained")              # it keeps more true claims than the prompt
         assert ours["pairs_correct"]["rate"] < 0.85 and ours["supported_retained"]["rate"] < 0.9 and ours["false_approvals"]["count"]      # it misses its targets
-        assert duel(split, "B")["chance"] > 0.05                                                                  # the lead in right verdicts may be luck
-    assert duel("vitaminc", "B", SUPPORTED)["chance"] < 0.05                                                      # more than luck
+        assert duel(split, ("v0.2", "B"), version="v0.2")["chance"] > 0.05                                                                  # the lead in right verdicts may be luck
+    assert duel("vitaminc", ("v0.2", "B"), SUPPORTED, "v0.2")["chance"] < 0.05                                                      # more than luck
     assert count("v0.2", "vitaminc", "C-reader-only", "correct") >= count("v0.2", "vitaminc", "C", "correct")     # the model does as well alone

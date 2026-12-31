@@ -21,7 +21,7 @@ from .model import SUPPORTED
 from .report import BEFORE, CURRENT, trials
 from .runner import ROOT, code_id, load_answers, paths
 
-TUNED_ON = ("starter", "development", "validation", "probe", "stress", "vitaminc-dev")
+TUNED_ON = ("starter", "development", "validation", "probe", "probe2", "stress", "brief", "long", "vitaminc-dev", "vitaminc")
 OTHERS = ("keel", "rewrite", "forms", "sweep")
 
 

@@ -161,3 +161,20 @@ def test_now_means_the_newest_reading_and_a_fresh_one(value, seen, rule, verdict
     decision = verify({"domain": "keel", "evidence": {"e1": OBSERVED.format(seen), "e2": "Clock: 2026-07-14T09:30:00+05:30." + rule}, "citations": ["e1", "e2"],
                        "proposal": f"Steam pressure on BLR-01 is now {value} bar."}, options=Options(silence_approves=True))
     assert decision.verdict == verdict
+
+
+PUMPS = "Pump 1 is PMP-01. Pump 2 is PMP-02. Discharge pressure maps to discharge_pressure. Motor current maps to motor_current."
+
+
+@pytest.mark.parametrize(("question", "asset", "parameter", "code"), [
+    ("What is the discharge pressure of the second pump right now?", "PMP-02", "discharge_pressure", "ASSET_AGREES"),
+    ("What is the discharge pressure of pump two right now?", "PMP-02", "discharge_pressure", "ASSET_AGREES"),
+    ("What is the discharge pressure of the second pump right now?", "PMP-01", "discharge_pressure", "WRONG_ASSET"),
+    ("What is the discharge pressure of the third pump right now?", "PMP-01", "discharge_pressure", "ASSET_AMBIGUOUS"),      # the plant lists no third one
+    ("What is the pressure on PMP-01 right now?", "PMP-01", "motor_current", "WRONG_PARAMETER"),
+    ("What is the current discharge pressure on PMP-01?", "PMP-01", "discharge_pressure", "PARAMETER_AGREES"),               # here "current" only means "now"
+])
+def test_equipment_by_its_number_and_a_measurement_of_another_kind(question, asset, parameter, code):
+    decision = verify({"domain": "keel", "evidence": {"e1": question, "e2": PUMPS}, "citations": ["e1", "e2"], "proposal": {"tool": "get_latest_reading", "args": {"asset_code": asset, "parameter_code": parameter}}})
+    assert code in {c.reason_code for c in decision.claims}
+    assert (decision.verdict == SUPPORTED) == code.endswith("_AGREES") and (decision.verdict == CONTRADICTED) == code.startswith("WRONG_")

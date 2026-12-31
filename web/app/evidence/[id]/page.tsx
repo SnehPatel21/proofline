@@ -38,7 +38,7 @@ export default async function CasePage({ params }: Props) {
         {phenomenon(item.phenomenon)}. {split.name}: {split.note} Case <span className="mono">{item.id}</span>, {run.version} run{" "}
         <span className="mono">{run.run_id}</span> at commit <span className="mono">{run.commit.slice(0, 7)}</span>.
       </p>
-      {item.split === "vitaminc" ? (
+      {item.split.startsWith("vitaminc") ? (
         <p className="note">
           Claim and passages from <a href={VITAMINC}>VitaminC</a> by Tal Schuster, Adam Fisch and Regina Barzilay, quoting Wikipedia, under <a href={VITAMINC_LICENCE}>CC BY-SA 3.0</a>.
           Two changes were made: the title of the article stands in front of its passage, and the spaces before punctuation are gone.

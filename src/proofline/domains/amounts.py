@@ -13,9 +13,9 @@ from dataclasses import dataclass, replace
 from .. import quantity as qty
 from ..dates import MONTHS, WEEKDAY, Interval, gap_months, intervals, months_named, starts, union_months
 from ..evidence import Record
-from ..facts import number, told
+from ..facts import number, told, with_unit
 from ..model import CONTRADICTED, INSUFFICIENT, SUPPORTED, Claim, Quote
-from ..text import clause_around, concept, content, sentence_at, sentences, tokens
+from ..text import clause_around, concept, content, sentence_at, sentences, stem, tokens
 
 LOOSELY = qty.LOOSELY
 
@@ -24,6 +24,15 @@ LOOSELY = qty.LOOSELY
 
 def finding(line: str, span: tuple[int, int], verdict: str, code: str, why: str, quotes: Iterable[Quote] = (), firm: bool = True) -> Claim:
     return Claim(line[slice(*span)], verdict, code, why, list(quotes), *span, firm=firm)
+
+
+def number_in(line: str, q: qty.Quantity) -> tuple[int, int]:
+    """What a finding about a number is marked on: the number and what it counts. The check compared nothing else in the line."""
+    if q.dimension == "count" and not q.guessed:
+        for word in list(re.finditer(r"[^\W\d_][\w'’-]*", line[q.end:]))[:5]:
+            if stem(word.group()) == q.noun:
+                return q.start, q.end + word.end()
+    return q.start, q.end
 
 
 def quote_at(record: Record, source: str, at: int) -> list[Quote]:
@@ -190,6 +199,7 @@ class Outcome:
     code: str = "WRONG_BASE_OR_VALUE"
     sure: bool = True       # False for a near miss or an understatement
     related: int = 0
+    figure: str = ""        # the change as it is, told the way the line tells it: "11.25 times"
 
 
 def _whole_percent(q: qty.Quantity, actual: float) -> bool:
@@ -203,28 +213,33 @@ def _measure(shift: Shift, move: qty.Change) -> Outcome | None:
     share, kind = move.before.dimension == "percent", move.before.dimension
     # "Faster" shortens a time and raises a rate. For anything else it says nothing about direction.
     way = shift.way if not shift.speed else 0 if kind != "time" else -1 if shift.speed == "faster" else 1
-    wrong_way = bool(way) and (b - a) * way < 0
+    wrong_way, figure = bool(way) and (b - a) * way < 0, ""
     went = f"{'an increase' if b > a else 'a decrease'} of"
     if shift.kind == "points":
         if not share:
             return None
         agrees, sums = abs(abs(b - a) - q.value) <= 0.51 * q.step if q.bound == "=" else qty.satisfies(q, abs(b - a)), f"{went} {number(abs(b - a))} percentage points"
+        figure = f"{number(abs(b - a))} percentage points"
     elif shift.kind == "difference":
         if q.dimension != kind or q.dimension == "count" and q.noun and not (qty.same_noun(q, move.before) or qty.same_noun(q, move.after)):
             return None
         agrees = qty.satisfies(q, abs(b - a)) or q.bound == "=" and qty.close(abs(b - a), q.value, 0.02)
-        sums = f"a difference of {_in_unit(b - a, q)}"
+        figure = _in_unit(b - a, q)
+        sums = f"a difference of {figure}"
     elif a <= 0 or b < 0 or b == 0 and shift.kind in ("times", "cut", "multiple"):
         return None   # there is no share of nothing
     elif shift.kind == "percent":
         change = abs(b - a) / a * 100
         agrees, sums = _whole_percent(q, change) or bool(shift.speed) and b > 0 and _whole_percent(q, abs(a / b - 1) * 100), f"{went} {number(change)}%"
+        figure = f"{number(change)}%"
     elif shift.kind == "left":
         agrees, sums, wrong_way = _whole_percent(q, b / a * 100), f"{number(b / a * 100)}% of the first value", False
+        figure = f"{number(b / a * 100)}%"
     else:
         shrinking = shift.kind == "cut" or shift.speed == "faster" and kind == "time" or shift.way < 0
         factor = a / b if shrinking else b / a
         agrees, sums = qty.satisfies(q, factor) or q.bound == "=" and qty.close(factor, q.value, 0.05), f"a factor of {number(factor)}"
+        figure = f"{number(factor)} times" if shift.kind == "times" else ""
         if shift.speed == "slower" and kind == "time":
             sums = f"{'slower' if b > a else 'faster'} by a factor of {number(max(a, b) / min(a, b))}"
     close_call = shift.kind == "percent" and abs(abs(b - a) / a * 100 - q.value) <= 2 and q.value % 5 == 0   # 28.9% told as 30%
@@ -233,14 +248,14 @@ def _measure(shift: Shift, move: qty.Change) -> Outcome | None:
     code = "DIRECTION_REVERSED" if wrong_way else "POINTS_VS_PERCENT" if points else "WRONG_BASE_OR_VALUE"
     if points and not wrong_way:
         sums = f"{number(abs(b - a))} percentage points, which is {went} {number(abs(b - a) / a * 100)}%"
-    return Outcome(move, agrees and not wrong_way, sums, code, sure=not (close_call or modest) or wrong_way)
+    return Outcome(move, agrees and not wrong_way, sums, code, sure=not (close_call or modest) or wrong_way, figure=figure)
 
 
 def _in_unit(value: float, like: qty.Quantity) -> str:
     """A base-unit value written in the unit of another quantity."""
     factor = like.value / like.amount if like.amount else 1
     amount = number(abs(value) / factor)
-    return f"{like.unit}{amount}" if like.unit in qty.CURRENCY else f"{amount} {like.unit}".strip()
+    return f"{like.unit}{amount}" if like.unit in qty.CURRENCY else with_unit(amount, like.unit)
 
 
 def _about(line: str, at: int) -> set[str]:
@@ -251,7 +266,7 @@ def check_changes(line: str, record: Record) -> list[Claim]:
     """Percentages, percentage points, multiples and differences. The base is always the earlier value."""
     page, out = figures(record), []
     for shift in shifts(line, page.moves):
-        q, span, words = shift.q, clause_around(line, shift.q.start, shift.q.end), _about(line, shift.q.start)
+        q, span, words = shift.q, number_in(line, shift.q), _about(line, shift.q.start)
         seen = [replace(o, related=len(words & page.topic(m.source, m.start))) for m in page.moves if (o := _measure(shift, m))]
         good = [o for o in seen if o.agrees]
         if good:
@@ -268,7 +283,7 @@ def check_changes(line: str, record: Record) -> list[Claim]:
             out.append(finding(line, span, SUPPORTED, "QUANTITY_AGREES", f"The source states {e.shown}.", quote_at(record, e.source, e.start)))
             continue
         if against and words & page.topic(against[0].source, against[0].start):
-            out.append(finding(line, span, CONTRADICTED, "DIRECTION_REVERSED", f"The record gives {against[0].shown} the other way round.", quote_at(record, against[0].source, against[0].start)))
+            out.append(finding(line, clause_around(line, q.start, q.end), CONTRADICTED, "DIRECTION_REVERSED", f"The record gives {against[0].shown} the other way round.", quote_at(record, against[0].source, against[0].start)))
             continue
         near = [o for o in seen if o.related and o.related == max(o.related for o in seen)]
         if not near:
@@ -280,7 +295,7 @@ def check_changes(line: str, record: Record) -> list[Claim]:
             continue
         worst = next((o for o in near if o.code != "WRONG_BASE_OR_VALUE"), near[0])
         sure = all(o.sure for o in near) and not q.loose and not _another_pair(q, shift, near, page)
-        out.append(finding(line, span, CONTRADICTED, worst.code, f"{worst.move.before.shown} to {worst.move.after.shown} is {worst.sums}.",
+        out.append(finding(line, clause_around(line, q.start, q.end) if worst.code == "DIRECTION_REVERSED" else span, CONTRADICTED, worst.code, f"{worst.move.before.shown} to {worst.move.after.shown} is {worst.sums}.",
                            [Quote.take(record.evidence, worst.move.source, worst.move.start, worst.move.end)], sure))
     return out
 
@@ -338,7 +353,7 @@ def _fits_period(q: qty.Quantity, period: Interval) -> bool:
     """June to June is twelve months to some and thirteen to others, and "2019 to 2022" is anything from two years to four."""
     low, high = period.readings
     if q.dimension == "calendar":
-        return any(qty.satisfies(q, m) for m in range(max(low, 0), high + 1) if m) or period.precision == "year" and low <= q.value <= high
+        return any(qty.satisfies(q, m) or qty.completed(q, m) for m in range(max(low, 0), high + 1) if m) or period.precision == "year" and low <= q.value <= high
     return q.dimension == "time" and q.value >= 86_400 and period.precision == "day" and any(qty.satisfies(q, d * 86_400) for d in (period.days - 1, period.days))
 
 
@@ -346,7 +361,7 @@ def check_levels(line: str, record: Record) -> list[Claim]:
     page, everywhere, out = figures(record), figures(record, cited=False), []
     moving = {s.q.start for s in shifts(line, page.moves)}
     for q in qty.extract(line):
-        span = clause_around(line, q.start, q.end)
+        span = number_in(line, q)
         if q.start in moving or q.dimension in ("points", "times"):
             continue
         words = _about(line, q.start)
@@ -357,7 +372,7 @@ def check_levels(line: str, record: Record) -> list[Claim]:
             continue
         alike = [e for e in page.direct if _comparable(q, e)]
         worked_out = [e for e in page.derived if e.dimension == q.dimension and (q.dimension != "count" or e.noun == "*" or qty.same_noun(q, e)) and (not q.rate or not e.rate or q.rate == e.rate)]
-        fit = [e for e in alike if qty.satisfies(q, e)]
+        fit = [e for e in alike if qty.satisfies(q, e) or e.is_point and qty.completed(q, e.value)]
         shares = any(e.rate or qty.per_unit(e, page.docs[e.source]) for e in alike)
         # A true count of the noun outranks a product that happens to match: 45 runs do not make 45 scenarios.
         fit += [e for e in worked_out if qty.satisfies(q, e) and (not alike or e.noun != "*" or shares or q.dimension != "count")]
@@ -374,6 +389,58 @@ def check_levels(line: str, record: Record) -> list[Claim]:
             continue
         out.append(_mismatch(line, q, span, words, alike, page, everywhere, record))
     return [c for c in out if c]
+
+
+NOT_COMPARED = re.compile(r"\b(?:up to|maximum|minimum|within|exceed\w*)\b", re.I)        # "up to 140 covers a night" is the best night and not every night
+
+
+def _keeps_the_limit(q: qty.Quantity, e: qty.Quantity) -> bool:
+    """"About 60" may be more than 50. It is not more than 60, although it might turn out to be."""
+    plainly = q.bound in qty.ROUGHLY or (e.value > q.value if ">" in q.bound else e.value < q.value)
+    return qty.satisfies(q, e) and (e.bound == "=" or plainly)
+
+
+def with_figures(line: str, record: Record) -> str | None:
+    """The line with the recorded figure in place of a limit: "less than two DVDs" becomes "one DVDs".
+
+    Code has compared the two already, and a model that compares them again gets it wrong. It wrote that one DVD "directly
+    contradicts" less than two. What is left to judge is whether the figure belongs there. If the wrong one was picked,
+    the sentence is false, and the model has to refuse it.
+    """
+    page, put = figures(record), []
+    moving = {shift.q.start: shift for shift in shifts(line, page.moves)}
+    for q in qty.extract(line):
+        place, words = qty.limit(line, q), _about(line, q.start)
+        if not place or q.loose or NOT_COMPARED.search(line[slice(*place)]) or any(e.dimension == q.dimension and e.value == q.value for e in page.direct):
+            continue        # "four were hospitalised" next to "fewer than four": the record gives the limit itself, and then its own words decide
+        if shift := moving.get(q.start):
+            fit = [(len(words & page.topic(m.source, m.start)), 0.0, o.figure) for m in page.moves if (o := _measure(shift, m)) and o.agrees and o.figure]
+        else:
+            real = [e for e in page.direct if e.dimension == q.dimension and e.is_point and e.low is None and not e.loose and _keeps_the_limit(q, e)]
+            named = [e for e in real if _comparable(q, e)] or [e for e in real if q.dimension == "count" and (not e.noun or e.guessed or qty.OF_THEM.match(page.docs[e.source], e.end))]      # "46 trees, 18 of them pines"
+            fit = [(len(words & page.topic(e.source, e.start)), -abs(e.value - q.value), told(e)) for e in named]        # a limit is told around the real figure, so the nearest one is meant
+            fit = fit or [(0, 0.0, f"{p.months} months") for p in page.periods if q.dimension == "calendar" and p.precision != "year" and _fits_period(q, p)]
+        if fit:
+            put.append((*place, max(fit)[2], q))
+    for start, end, figure, q in reversed(put):
+        line = f"{line[:start]}{figure}{_counted(line[end:], q, figure)}"
+    return line if put else None
+
+
+MANY = {"person": "people", "child": "children", "man": "men", "woman": "women"}
+
+
+def _counted(rest: str, q: qty.Quantity, figure: str) -> str:
+    """"One DVD" after "less than two DVDs", and "three ferry pilots" after "more than one ferry pilot"."""
+    noun, one = next((m for m in re.finditer(r"[A-Za-z]{2,}", rest) if q.noun and stem(m[0]) == q.noun), None), figure.lower() in ("one", "1")
+    if not noun or one == (q.value == 1):
+        return rest
+    word = noun[0]
+    if one:
+        word = next((single for single, many in MANY.items() if many == word), None) or (f"{word[:-3]}y" if word.endswith("ies") else word[:-2] if word.endswith(("ches", "shes", "sses", "xes")) else word.removesuffix("s"))
+    else:
+        word = MANY.get(word) or (f"{word[:-1]}ies" if re.search(r"[^aeiou]y$", word) else f"{word}es" if word.endswith(("ch", "sh", "ss", "x")) else f"{word}s")
+    return f"{rest[:noun.start()]}{word}{rest[noun.end():]}"
 
 
 def _role_in_change(line: str, q: qty.Quantity, span: tuple[int, int], words: set[str], page: Figures, record: Record) -> Claim | None:
@@ -396,7 +463,7 @@ def _role_in_change(line: str, q: qty.Quantity, span: tuple[int, int], words: se
     return finding(line, span, CONTRADICTED, "VALUE_MISMATCH", f"The value {role} the change is {getattr(about[0], role).shown}, not {q.shown}.", quotes, sure)
 
 
-def _adds_up(q: qty.Quantity, page: Figures) -> int | None:
+def adds_up(q: qty.Quantity, page: Figures) -> int | None:
     """The months that several dated periods cover together, when that is the length of time claimed."""
     spans = [p for p in page.periods if p.precision != "year"]
     union = union_months(spans) if len(spans) > 1 else 0
@@ -443,6 +510,8 @@ def _each_or_total(line: str, q: qty.Quantity, same: list[qty.Quantity], page: F
     said = _spread(line, q)
     for e in same[:1]:
         there = _spread(page.docs[e.source], e)
+        if there == "total" and q.rate and not e.rate and said != "total":
+            return e, f"The record gives {e.shown} as the total, not for each {q.rate}."
         if (said, there) == ("each", "total"):
             return e, f"The record gives {e.shown} as the total, not for each one."
         if (said, there) == ("total", "each"):
@@ -523,7 +592,7 @@ def _mismatch(line: str, q: qty.Quantity, span: tuple[int, int], words: set[str]
         sure = len({x.value for x in other_rate}) == 1 and qty.close(e.value, q.value) and q.is_point and bool(words & page.topic(e.source, e.start))
         return finding(line, span, CONTRADICTED if qty.close(e.value, q.value) else INSUFFICIENT, "UNIT_CHANGED" if qty.close(e.value, q.value) else "UNSUPPORTED_QUANTITY",
                        f"The record gives {e.shown} per {e.rate}, not per {q.rate}.", quote_at(record, e.source, e.start), sure)
-    if _adds_up(q, page):       # 14 months of work and 4 of an internship are 18 months of something, but not of work
+    if adds_up(q, page):       # 14 months of work and 4 of an internship are 18 months of something, but not of work
         return finding(line, span, CONTRADICTED, "PERIODS_ADDED_UP", f"{said[0].upper()}{said[1:]} is every dated period added together. That is right only if all of them were what the line says.",
                        [Quote.take(record.evidence, p.source, p.start, p.end) for p in page.periods], firm=False)
     if q.dimension == "calendar" and not alike and page.periods:
@@ -531,7 +600,7 @@ def _mismatch(line: str, q: qty.Quantity, span: tuple[int, int], words: set[str]
         shown = f"{page.docs[p.source][p.start:p.end]} is {f'{p.days} days' if p.months < 2 else f'{p.months} months'}, counting both ends, not {said}."
         unlike = re.match(r"[- ]?old\b|\s+of age\b", line[q.end:], re.I) or SEASON.fullmatch(page.docs[p.source][p.start:p.end])     # an age, or "the 2016–17 season"
         return finding(line, span, CONTRADICTED, "VALUE_MISMATCH", shown, [Quote.take(record.evidence, p.source, p.start, p.end)],
-                       len(page.periods) == 1 and bool(words & page.topic(p.source, p.start)) and not q.loose and not unlike and not DENIED.search(line[slice(*span)]))
+                       len(page.periods) == 1 and bool(words & page.topic(p.source, p.start)) and not q.loose and not unlike and not DENIED.search(line[slice(*clause_around(line, q.start, q.end))]))
     ruled_out = [e for e in alike if qty.rules_out(q, e)]
     if not alike or len(ruled_out) < len(alike):
         return finding(line, span, INSUFFICIENT, "UNSUPPORTED_QUANTITY", f"No cited source gives {said}.", firm=False)
@@ -562,7 +631,7 @@ def check_dates(line: str, record: Record) -> list[Claim]:
         for q in qty.extract(line):
             if q.dimension != "calendar" or any(_fits_period(q, p) for p in spans) or any(_comparable(q, e) and qty.satisfies(q, e) for e in page.direct):
                 continue
-            if _adds_up(q, page):
+            if adds_up(q, page):
                 out.append(finding(line, (q.start, q.end), SUPPORTED, "QUANTITY_AGREES", f"The dated periods cover {union} different months.", quotes))
             elif naive != union and qty.satisfies(q, naive):
                 out.append(finding(line, (q.start, q.end), CONTRADICTED, "OVERLAP_COUNTED_TWICE",

@@ -42,12 +42,135 @@
       "risk": "A set is fresh only once. The failures of the first one shaped v0.2, so it counts as development data from then on."
     },
     {
+      "id": "the-landlady",
+      "title": "The landlady's cake was given to the applicant",
+      "layer": "extraction",
+      "version": "v0.2",
+      "found_by": "Writing a test",
+      "status": "fixed",
+      "evidence": {
+        "e1": "The landlady baked the cake."
+      },
+      "claim": "Baked the cake.",
+      "disputed": "Baked",
+      "source": "e1",
+      "deciding": "The landlady baked the cake.",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "The check for other people's work went by a list of jobs, and landlady was not on it. So the sentence seemed to name nobody, and work without a name counts as the applicant's. In 17 new sentences somebody else had done the work, and version 0.2 approved 8 of them. Neither fresh set had shown it.",
+      "fix": "The subject of the sentence decides, whatever the person is called. All 17 are stopped now. Of 19 true lines written with them, 5 are still refused, such as “Won the quiz” from “Our team won the quiz”.",
+      "risk": "“The new rack halved breakages” has a subject that is not a person."
+    },
+    {
+      "id": "two-facts-one-line",
+      "title": "Two true facts, joined into a false one",
+      "layer": "reasoning",
+      "version": "v0.2",
+      "found_by": "The examples in the task",
+      "status": "fixed",
+      "case": "c-4161a1bbea",
+      "evidence": {
+        "e1": "Taught myself Rust last winter. Rewrote the parser of my game."
+      },
+      "claim": "Rewrote a game's parser in Rust.",
+      "disputed": "in Rust",
+      "source": "e1",
+      "deciding": "Taught myself Rust last winter.",
+      "said": "supported",
+      "should": "insufficient",
+      "cause": "Every word of the claim is in the record. Only the link between the two sentences is new, and the reading model filled it in. A line in the task has the same flaw: “for 14 months while completing a four-month internship”.",
+      "fix": "Code looks for three links that a line can add without adding a word: at the same time as, made with this tool, and then or there. What dates and wording leave open goes to the model as a sentence of its own: “Rust was the tool with which I rewrote a game's parser.”",
+      "risk": "“Took a course in FileMaker and catalogued 300 slides with it” makes that link itself."
+    },
+    {
+      "id": "openai-is-ai",
+      "title": "OpenAI did not count as AI",
+      "layer": "extraction",
+      "version": "v0.2",
+      "found_by": "The examples in the task",
+      "status": "fixed",
+      "case": "c-93715997d2",
+      "evidence": {
+        "e1": "Worked as a software engineer for 14 months. Completed a four-month internship. Built a personal project using Python and OpenAI."
+      },
+      "claim": "Generative AI experience",
+      "disputed": "Generative AI",
+      "source": "e1",
+      "deciding": "Built a personal project using Python and OpenAI.",
+      "said": "insufficient",
+      "should": "supported",
+      "cause": "The task calls lines like this one defensible. The check looked for the word “AI”, did not find it and raised a doubt, and the model let the doubt stand.",
+      "fix": "A short table says what a product is, so OpenAI stands for language models and Jenkins for continuous integration. That establishes a kind of experience and never a job title: “AI Engineer” is still refused.",
+      "risk": "It must not work backwards. “AI experience” does not say that somebody used OpenAI."
+    },
+    {
+      "id": "three-true-claims",
+      "title": "Three true claims carried a false one through",
+      "layer": "reasoning",
+      "version": "v0.2",
+      "found_by": "Long lines, like those in a real résumé",
+      "status": "fixed",
+      "case": "c-ff3a1f8a8c",
+      "evidence": {
+        "e1": "Final-year project, three of us. I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database. Tested with 25 cyclists in May. It is not in the app store yet."
+      },
+      "claim": "Wrote the route finder in Go and the map in React for a cycling app built by three students and tested with 25 cyclists.",
+      "disputed": "the map in React",
+      "source": "e1",
+      "deciding": "Hana wrote the map in React",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "The line makes several claims, and only one of them is false. Read as a whole it passed. Nearly every line in the benchmark was short, so nothing showed this.",
+      "fix": "An approved line is cut where a new claim plainly begins, and every claim is read once more by itself. Asked about “I wrote the map in React”, the same model refuses.",
+      "risk": "Every extra reading can also refuse something true."
+    },
+    {
+      "id": "three-full-years",
+      "title": "“Three years” was refuted for three years and two months",
+      "layer": "reasoning",
+      "version": "v0.2",
+      "found_by": "Long lines, like those in a real résumé",
+      "status": "fixed",
+      "evidence": {
+        "e1": "Kept bees with my grandfather from May 2019 to July 2022."
+      },
+      "claim": "Kept bees for three years.",
+      "disputed": "three years",
+      "source": "e1",
+      "deciding": "from May 2019 to July 2022",
+      "said": "contradicted",
+      "should": "supported",
+      "cause": "The dates make 38 or 39 months, three years are 36, and the check compared them as exact numbers. No labelled case had ever rounded a period down, so nothing showed it.",
+      "fix": "Years count when they are full, as in an age. Months stay exact, and so does “exactly three years”.",
+      "risk": "“Four years” for the same dates has to be refuted."
+    },
+    {
+      "id": "monthly-on-wednesdays",
+      "title": "“Monthly” was approved for something that happens every Wednesday",
+      "layer": "reasoning",
+      "version": "v0.3 in development",
+      "found_by": "Long lines, like those in a real résumé",
+      "status": "fixed",
+      "evidence": {
+        "e1": "I run the Somali-English conversation table at the library, Wednesdays, about 15 people, since January 2022."
+      },
+      "claim": "Runs a monthly Somali-English conversation table for about 15 people at a library.",
+      "disputed": "monthly",
+      "source": "e1",
+      "deciding": "Wednesdays",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "The model wrote that Wednesdays imply “a weekly occurrence rather than a monthly one”. Then it approved the line, because the rest of it was right.",
+      "fix": "Code compares how often something happens. If the two differ, the model gets that as an objection and has to answer it.",
+      "risk": "“The first Wednesday of the month” is monthly."
+    },
+    {
       "id": "student-work-counted",
       "title": "Student work passed as full-time work again",
       "layer": "reasoning",
       "version": "v0.2",
       "found_by": "Second fresh set",
-      "status": "open",
+      "status": "fixed",
       "case": "c-150f33a8cd",
       "evidence": {
         "e1": "Contract: full-time data analyst at Halden Water, 1 March 2023 to 31 August 2024.",
@@ -60,7 +183,7 @@
       "said": "supported",
       "should": "contradicted",
       "cause": "All dated periods together make 23 months. The check asked whether every one of them was full-time work. That was the right question, and the model answered it wrongly: it repeated the total from the arithmetic notes.",
-      "fix": "Code has to read what kind of work each period was and add up only those that fit. Then this question never reaches the model.",
+      "fix": "Code now names the kind of work in every dated period. A total for one kind that counts another kind too is refuted before a model reads it.",
       "risk": "“23 months at Halden Water, five of them as a working student” is true."
     },
     {
@@ -69,7 +192,7 @@
       "layer": "retrieval",
       "version": "v0.2",
       "found_by": "Second fresh set",
-      "status": "open",
+      "status": "fixed",
       "case": "c-615fc30e8e",
       "evidence": {
         "e1": "Made three maps in QGIS for a school project.",
@@ -82,7 +205,7 @@
       "said": "supported",
       "should": "insufficient",
       "cause": "Adverts are recognised by their usual phrases, and “You bring” was not one of them. So the sentence counted as evidence, and the model took “you” to be the applicant.",
-      "fix": "Recognise an advert by whom it speaks to, and not by a list of phrases.",
+      "fix": "A sentence that tells “you” what to bring, be or be able to do is read as an advert, whatever phrases it uses.",
       "risk": "“You brought the project in on time” in a reference is about the applicant."
     },
     {
@@ -100,10 +223,10 @@
       "disputed": "30 minutes faster",
       "source": "e1",
       "deciding": "it takes an hour",
-      "said": "contradicted",
+      "said": "insufficient",
       "should": "supported",
-      "cause": "The number reader found 90 minutes and nothing else, so it took 90 for the only duration on record and refuted 30. No model may overrule a refutation.",
-      "fix": "Read “an hour”, “a day” and “half a year” as amounts, and never refute from a sentence that holds a length of time the reader could not parse.",
+      "cause": "Version 0.2 found 90 minutes and nothing else, took 90 for the only duration on record and refuted 30. That part is fixed: “an hour” is read as 60 minutes, and the sum agrees. Now the line is stopped by the question about overstatement. The model says that the record names no action behind the saving, although it says “with my new order of pallets”.",
+      "fix": "Still open. The second question needs the same care with who did what as the first one has.",
       "risk": "“An hour later” is a point in time and not a length."
     },
     {
@@ -121,11 +244,11 @@
       "disputed": "less than two DVDs",
       "source": "e1",
       "deciding": "one DVD",
-      "said": "contradicted",
+      "said": "insufficient",
       "should": "supported",
-      "cause": "The number check compared one with two and agreed. The model wrote that one DVD “directly contradicts” less than two, and a refusal by the model stands whatever a check has found. It said the same about 54 cases and “under 55”, and about $30.5 million and “more than $30.45 million”.",
-      "fix": "Where code has compared two figures, put the figure from the record into the claim before the model reads it. Then the model never has to compare.",
-      "risk": "If the check picked the wrong figure, the model is handed a wrong sentence to approve. “$2.3 M” shows how that happens."
+      "cause": "The number check compared one with two and agreed. The model wrote that one DVD “directly contradicts” less than two, and a refusal by the model stands whatever a check has found. In version 0.3 code puts the figure from the record in place of the limit, so the model reads “has released one DVD/Blu-Ray” and never compares. Five other claims that it had refused for the same reason now pass. This one is still refused, because the record does not mention Blu-Ray.",
+      "fix": "Still open, but for another reason: a slash can mean “or”, and the model reads it as “and”.",
+      "risk": "“Teacher/translator” on a résumé claims both."
     },
     {
       "id": "two-dollars",
@@ -133,7 +256,7 @@
       "layer": "extraction",
       "version": "v0.2",
       "found_by": "200 fresh claims by other people",
-      "status": "open",
+      "status": "fixed",
       "case": "v-97b457f3c0",
       "evidence": {
         "e1": "The House That Jack Built has grossed $259,017 in the United States, and $2,287,974 in other territories, for a worldwide total of $2,546,991."
@@ -145,7 +268,7 @@
       "said": "supported",
       "should": "contradicted",
       "cause": "The claim has a space before the M. The number reader stopped there, took the amount for two dollars and thirty cents, and found that the film had earned more. The model then wrote that $2,287,974 “is indeed more than $2.3 million”.",
-      "fix": "Read a lone M, k or bn after an amount of money as part of the number.",
+      "fix": "A lone M, k or bn after an amount of money is part of the number.",
       "risk": "“$2 M&M's” is not two million dollars, and “12 m” is a length."
     },
     {

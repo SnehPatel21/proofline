@@ -109,10 +109,13 @@ def cmd_rewrite(args: argparse.Namespace) -> int:
     from .rewrite_eval import evaluate
     result = evaluate(load_models(args), args.seed)
     for style, s in result["summary"].items():
-        print(f"\n{style}: {s['versions']} versions of {result['lines']} lines, {s['errors']} errors")
-        for key in ("passed_first_check", "repaired", "asked", "changed_the_line"):
+        print(f"\n{style}: {result['lines']} lines, {s['errors']} errors")
+        for key in ("passed_first_check", "repaired", "shown_without_backing", "left_with_a_question"):
             print(f"  {key.replace('_', ' '):24} {show_rate(s[key])}")
         print(f"  verified details added   {s['verified_details_added']}")
+    print("\nThe lines before the rewrite")
+    for key, cell in result["originals"].items():
+        print(f"  {key.replace('_', ' '):24} {show_rate(cell)}")
     write_json(args.out, result)
     return finish(sum(s["errors"] for s in result["summary"].values()))
 
@@ -147,9 +150,10 @@ def cmd_gate(args: argparse.Namespace) -> int:
 
 def cmd_review(args: argparse.Namespace) -> int:
     from . import review
+    from .report import CURRENT
     from .runner import ROOT
     if args.what == "sheets":
-        runs = {split: json.loads(path.read_text("utf-8")) for split in review.CITED_IN if (path := ROOT / f"runs/v0.2/{split}-C-t1.json").exists()}
+        runs = {split: json.loads(path.read_text("utf-8")) for split in review.CITED_IN if (path := ROOT / f"runs/{CURRENT}/{split}-C-t1.json").exists()}
         filled = [name for name in review.COLUMNS if any(cell.strip() for row in review.read(name) for cell in row[-3 if name == "rewrites" else -2:])]
         if filled and not args.force:
             print(f"Somebody has already filled in {', '.join(filled)}. Score it first, or pass --force to start again.", file=sys.stderr)

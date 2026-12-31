@@ -38,5 +38,5 @@ def additions(original: str, text: str, evidence: dict[str, str], citations: lis
 
 
 def details(text: str) -> set[str]:
-    """Things a reader can check: quantities and named tools."""
-    return {f"{q.value:g} {q.dimension} {q.noun}" for q in qty.extract(text)} | {t.lower() for t, _, _ in named_terms(text)}
+    """Things a reader can check: quantities and named tools. "One counter" says no more than "a counter"."""
+    return {f"{q.value:g} {q.dimension} {q.noun}" for q in qty.extract(text) if q.value != 1 or q.dimension != "count"} | {t.lower() for t, _, _ in named_terms(text)}

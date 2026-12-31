@@ -76,10 +76,14 @@ FRACTION = re.compile(r"\b(?:by|(?P<to>to)) (?:(?:about|almost|nearly|roughly|mo
 RATE = re.compile(r"\s*(?:(?:per|an?|each|every)\s+(?P<period>second|minute|hour|day|week|month|year|annum)|(?P<adverb>hourly|daily|weekly|monthly|yearly|annually)|(?<=\S)/\s?(?P<slash>second|sec|minute|min|hour|hr|day|week|month|year))\b", re.I)
 PERIOD = {"sec": "second", "min": "minute", "hr": "hour", "hourly": "hour", "daily": "day", "weekly": "week", "monthly": "month", "yearly": "year", "annually": "year", "annual": "year", "annum": "year"}
 FRONTED = re.compile(r"\s*(?:each|every|per)\s+(second|minute|hour|day|week|month|year)\b", re.I)
+# "3 in 100" is a share. "3 in 12 minutes" is not, so the second number has to be one that shares are told in.
+OUT_OF = {"3": 3, "4": 4, "5": 5, "10": 10, "20": 20, "50": 50, "100": 100, "1000": 1000, "1,000": 1000, "10,000": 10_000, "three": 3, "four": 4, "five": 5, "ten": 10, "twenty": 20, "fifty": 50,
+          "a hundred": 100, "one hundred": 100, "a thousand": 1000, "one thousand": 1000}
+ONE_IN = re.compile(rf"(?<![\d.,/£$€-])(?<!\bof )\b(?P<part>\d+|{WORDS})\s+in\s+(?:every\s+)?(?P<whole>{'|'.join(sorted(OUT_OF, key=len, reverse=True))})\b(?![.,]?\d|[-–/]|\s*%)(?!\s+(?:{UNIT_PATTERN})\b)", re.I)
 RANKS = {w: i for i, w in enumerate(["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"], 1)}
 _RANK = rf"(?:\d+(?:st|nd|rd|th)|{'|'.join(RANKS)})"
 RANK = re.compile(rf"\b(?:came|rank(?:ed|s)?|placed|places|finished|finishing|placing|position(?:ed)?)\s+(?:in\s+)?(?:joint\s+)?(?P<a>{_RANK})\b(?!\s+(?:in the year|year|half|phase|stage|draft|course|part|term|semester))"
-                  rf"|\b(?P<b>{_RANK})(?=\s+(?:place|prize)\b)(?<!the first)|\b(?P<c>{_RANK})(?=\s+out of\s+(?:the\s+)?\d)", re.I)
+                  rf"|\b(?P<b>{_RANK})(?=\s+(?:place|prize)\b)(?<!the first)|\b(?P<c>{_RANK})(?=\s+out of\s+(?:the\s+)?\d|\s+(?:out\s+)?of\s+(?:the\s+)?(?:\d+|{WORDS})(?:\s+(?:teams?|clubs?|schools?|players?|runners?|riders?|entries|entrants|competitors|contestants|participants|candidates)\b|\s*(?:[.,;)]|$|(?:in|last|this|at|on)\b)))", re.I)
 PEOPLE = {stem(w) for w in ["people", "person", "engineer", "member", "developer", "contributor", "teammate", "colleague"]}
 OTHERS = re.compile(rf"\bwith (?P<n>\d+|{WORDS}) (?:others|(?:other )?(?:classmates|colleagues|teammates|friends|coworkers|co-workers)|other (?:people|students|engineers|developers|volunteers|interns|members|"
                     r"nurses|carers|drivers|cooks|teachers|designers|analysts|researchers|players|musicians|singers|actors|parents|staff|trainees|apprentices))\b", re.I)
@@ -98,6 +102,8 @@ NAMES = re.compile("|".join([
     r"\b[48]K\b(?=\s+(?:video|footage|monitor|display|screen|resolution|tv|camera|film|edit|content|stream|image|project)|\s*[.,;)]|\s*$)",
     r"\b(?:under|over|U)[- ]?\d{1,2}s?\b(?=\s+(?:\w+\s+)?(?:team|side|squad|league|football|rugby|cricket|hockey|netball|boys|girls|players|coach|group|tournament|cup)\b)",
     rf"\b{SKILL_WITH_VERSION}[ -]?\d+(?:\.\d+)*\b(?![.,]\d|\s*(?:%|per\s?cent))",
+    r"\b(?i:when|since|until|till|before|after|while)\s+(?:I|he|she)\s+(?:was|turned)\s+(?:only\s+|just\s+|about\s+)?\d{1,2}(?:\s+years?\s+old)?\b(?!\s+[a-z]+s\b|\s*[%-])", r"\b(?i:at|since|from|until|before|after)\s+(?:the\s+)?age\s+(?:of\s+)?\d{1,2}\b",      # ages
+    r"\bI(?:\s+am|['’]m)\s+\d{1,2}\b(?=\s*(?:[.,;:)]|$|(?:and|so|now|years?\s+old)\b))",
     rf"(?<!\beach )(?<!\bevery )(?<!\bper )(?<!\ba )(?<!\bone )(?<!\bthis )(?<!\blast )(?<!\bthat )(?<!\bthe )(?<!\bin )\b(?i:{LABELLED})s? \d+(?:\.\d+)*[a-zA-Z]?\b(?![.,]\d|\s*(?:%|per\s?cent\b|(?:{UNIT_PATTERN})\b))",
 ]))
 AFTER_A_NAME = re.compile(r"(?:^|[^\w.!?\"“:;-])\s*(?P<word>[A-Z][\w.&'’-]*)\s$")
@@ -222,22 +228,23 @@ def _read(text: str, first: set[int]) -> list[_Read]:
             continue
         cur = re.search(r"([$₹€£])\s?$", before)
         code = re.search(r"\b(USD|INR|EUR|GBP|Rs\.?)\s*$", before)
-        small_m = re.match(r"m\b", clean[end:]) if cur or code else None   # "£5m"
-        rest = clean[end + (1 if small_m else 0):]
+        after_money = re.match(r"m\b|\s(?:k|K|M|m|mn|bn)(?![\w&'’-])", clean[end:]) if (cur or code) and not m["scale"] else None   # "£5m" and "$2.3 M", but not "$2 M&M's"
+        letters = after_money.group() if after_money else ""
+        rest = clean[end + len(letters):]
         if re.match(r"[A-Za-z]", rest) and not re.match(rf"(?:{UNIT_PATTERN}|x|pp)(?![\w/])", rest, re.I):
             continue   # "2nd", "3D", "5S"
         if not cur and not code and _is_label(clean, start, end, first):
             continue
         digits = m["digits"]
         scale = (m["scale"] or "").strip()
-        factor = 1e6 if small_m else SUFFIX.get(scale, SCALE.get(scale.lower().removesuffix("s"), 1.0)) if scale else 1.0
+        factor = {"m": 1e6, **SUFFIX}[letters.strip()] if letters else SUFFIX.get(scale, SCALE.get(scale.lower().removesuffix("s"), 1.0)) if scale else 1.0
         plain = re.sub(r"[ ,\u00a0\u202f]", "", digits)
         minus = bool(re.search(r"(?:^|[\s(:,])[-−]$", before[:len(before) - (len(cur.group()) if cur else 0)]))
         places = len(plain.split(".")[1]) if "." in plain else 0
         if len(plain) > 18:
             continue   # nobody counts that far, and sums with it would overflow
         thousands = bool(re.fullmatch(r"[1-9]\d{0,2}\.\d{3}", plain))      # "9.800 cases" is 9,800 to half of Europe
-        out.append(_Read((-1 if minus else 1) * float(plain) * factor, start - 1 if minus and not cur else start - len(cur.group()) if cur else start, end + (1 if small_m else 0),
+        out.append(_Read((-1 if minus else 1) * float(plain) * factor, start - 1 if minus and not cur else start - len(cur.group()) if cur else start, end + len(letters),
                          step=factor * 10 ** -places, loose=thousands, currency=CURRENCY[cur[1]] if cur else {"RS": "inr", "RS.": "inr"}.get(code[1].upper(), code[1].lower()) if code else ""))
     kept, reached = [], -1
     for read in sorted(out, key=lambda r: r.start):
@@ -324,6 +331,13 @@ def _bound(text: str, start: int, end: int) -> str:
     return next((sign for pattern, sign in SUFFIX_BOUND if pattern.match(text, end)), "=")
 
 
+def limit(text: str, q: Quantity) -> tuple[int, int] | None:
+    """Where "less than two" stands: the number and the words before it that make it a limit."""
+    begin = max(0, q.start - 28)
+    said = next((m for pattern, _ in BOUND if (m := pattern.search(text[begin:q.start]))), None) if q.bound != "=" else None
+    return (begin + said.start(), q.end) if said else None
+
+
 _seen: ContextVar[dict[str, list[Quantity]] | None] = ContextVar("texts read in this check", default=None)
 
 
@@ -358,6 +372,10 @@ def _extract(text: str) -> list[Quantity]:
         return written[place] if place else text
 
     special = [(m, "percent", FRACTIONS[m["part"].lower()], m.start("part"), m.end("part")) for m in FRACTION.finditer(text)]
+    for m in ONE_IN.finditer(_blank(text)):
+        said, whole = number_from_words(m["part"]) if not m["part"].isdigit() else float(m["part"]), OUT_OF[m["whole"].lower()]
+        if 0 < said < whole:
+            special.append((m, "percent", said / whole * 100, m.start(), m.end()))
     for m in RANK.finditer(text):
         name = next(n for n in ("a", "b", "c") if m[n])
         said = m[name].lower()
@@ -425,14 +443,51 @@ def _extract(text: str) -> list[Quantity]:
         found.append(replace(quantity, end=end, text=text[read.start:end].strip(), rate="" if quantity.dimension == "calendar" and not rate else PERIOD.get(period, period)))
         taken.update(range(read.start, end))
     for match in re.finditer(r"\b(?:an?|one)\s+(?P<unit>hour|day|week|month|year)\s+and\s+a\s+half\b|\bhalf an (?P<half>hour)\b"
-                             r"|\b(?P<over>over|more than) a year\b|\bone (?P<one>year)\b(?!s)", text, re.I):
-        if not taken.isdisjoint(range(*match.span())):
+                             r"|\b(?P<over>over|more than) a year\b|\bone (?P<one>year)\b(?!s)|" + AN_HOUR, text, re.I):
+        whole = "an" if match["an"] else "less" if match["less"] else 0
+        start, end = match.span(whole)
+        if not taken.isdisjoint(range(start, end)):
             continue
-        dimension, factor = UNITS[(match["unit"] or match["half"] or match["one"] or "year").lower()]
+        name = (match["unit"] or match["half"] or match["one"] or match["hour"] or match["hour2"] or "year").lower()
+        dimension, factor = UNITS[name]
         amount = 1.5 if match["unit"] else 0.5 if match["half"] else 1
-        found.append(Quantity(amount * factor, dimension, unit=(match["unit"] or match["half"] or match["one"] or "year") + "s", bound=">" if match["over"] else "=", start=match.start(), end=match.end(), text=match.group(),
-                              sentence=around(match.start()), amount=amount, step=factor / 2))
-    return _named(_pairs(_compound(sorted(found, key=lambda q: q.start), text), text), text)
+        found.append(Quantity(amount * factor, dimension, unit=f"{name}s", bound=">" if match["over"] else "=", start=start, end=end, text=text[start:end],
+                              sentence=around(start), amount=amount, step=factor / 2))
+    return _named(_same_unit(_pairs(_compound(sorted(found, key=lambda q: q.start), text), text), text), text)
+
+
+# --- one thing told twice, in the past and then in the present ----------------------------------------------------------
+
+PAST_OF = {"is": "was", "are": "were", "has": "had", "have": "had", "take": "took", "cost": "cost", "lose": "lost", "run": "ran", "hold": "held", "keep": "kept", "pay": "paid", "spend": "spent", "sell": "sold",
+           "make": "made", "get": "got", "stand": "stood", "go": "went", "give": "gave", "eat": "ate", "throw": "threw", "drink": "drank", "come": "came", "sit": "sat", "burn": "burnt", "lie": "lay", "write": "wrote", "send": "sent"}
+SINCE_THEN = re.compile(r"\b(?:since|with|without|after|now|today|thanks to|because|once|currently|nowadays|these days)\b", re.I)
+IT_NOW = re.compile(r"(?:\b(?:it|they|this|that|we|I|he|she)\s+|\b(?:it|he|she)['’](?=s\s))(?:(?:now|only|just|still|usually|normally|always)\s+)*(?P<verb>[a-z]+)(?:\s+(?:us|me|them|him|her|up|for|only|just|about|around|roughly|nearly|under|over|less than|more than|at most|at least|the \w+))*\s+$", re.I)
+
+
+def told_twice(text: str, before: Quantity, after: Quantity) -> bool:
+    """"Heating the oven needed 40 minutes. Since I cleaned it, it needs 25.": the same verb, first in the past and then in the present about "it".
+
+    A word such as "since" or "with" has to say that something changed, or the train that took 40 minutes and the walk from the station would be one thing.
+    """
+    begin = max(text.rfind(mark, 0, after.start) for mark in ".!?;") + 1
+    now = IT_NOW.search(text[begin:after.start])
+    if before.end > begin or not now or not SINCE_THEN.search(text[begin:after.start]):
+        return False
+    verb = "is" if now["verb"].lower() == "s" else now["verb"].lower()
+    plain = {"is": "be", "are": "be", "has": "have", "goes": "go"}.get(verb) or re.sub(r"s$", "", verb)
+    past = PAST_OF.get(verb) or PAST_OF.get(plain) or f"{re.sub('y$', 'i', plain.removesuffix('e'))}[a-z]?ed"
+    clause = text[max(text.rfind(mark, 0, before.start) for mark in ".!?;") + 1:before.start]
+    return bool(re.search(rf"\b(?:{past}|used to {plain})\b", clause, re.I))
+
+
+def _same_unit(found: list[Quantity], text: str) -> list[Quantity]:
+    """In "It needed 40 minutes. Since I cleaned it, it needs 25." the 25 are minutes too."""
+    for i, a in enumerate(found[:-1]):
+        b = found[i + 1]
+        if a.dimension not in ("count", "times", "rank", "points", "percent") and b.dimension == "count" and not b.noun and a.amount and a.unit and re.match(r"\s*(?:[.;,!?)]|$|now\b|instead\b|today\b|and\b)", text[b.end:]) and told_twice(text, a, b):
+            shared = a.value / a.amount
+            found[i + 1] = replace(b, dimension=a.dimension, value=b.value * shared, step=b.step * shared, unit=a.unit, rate=b.rate or a.rate, text=f"{a.unit}{b.text}" if a.unit in CURRENCY else f"{b.text} {a.unit}")
+    return found
 
 
 def _compound(found: list[Quantity], text: str) -> list[Quantity]:
@@ -454,6 +509,7 @@ def _compound(found: list[Quantity], text: str) -> list[Quantity]:
 
 
 OF_THEM = re.compile(r"\s+of\s+(?:them|these|those|which|whom)\b", re.I)
+PLACE_OF = re.compile(rf"\b{_RANK}\s+(?:place\s+)?(?:out\s+)?of\s+(?:the\s+)?$", re.I)       # "fourth of ten": ten of whatever took part
 
 
 def _named(found: list[Quantity], text: str) -> list[Quantity]:
@@ -465,7 +521,7 @@ def _named(found: list[Quantity], text: str) -> list[Quantity]:
         if q.dimension != "count":
             continue
         if not q.noun and not re.match(r"\s+(?:each|apiece)\b", text[q.end:], re.I):   # "eight volunteers packed 60 each": 60 of what?
-            whole = last if last and OF_THEM.match(text, q.end) else None if re.match(r"\s+(?:out\s+)?of\b(?!\s+(?:them|these|those|which|whom)\b)", text[q.end:]) else only
+            whole = last if last and OF_THEM.match(text, q.end) else None if PLACE_OF.search(text[:q.start]) or re.match(r"\s+(?:out\s+)?of\b(?!\s+(?:them|these|those|which|whom)\b)", text[q.end:]) else only
             if whole:
                 found[i] = q = replace(q, noun=whole.noun, nouns=whole.nouns, guessed=whole is not last or not OF_THEM.match(text, q.end))
         if q.noun:
@@ -473,7 +529,12 @@ def _named(found: list[Quantity], text: str) -> list[Quantity]:
     return found
 
 
+TAKES = r"\b(?:takes?|took|taken|taking|needs?|needed|lasts?|lasted|sav(?:e|es|ed|ing)|by|than|under|within|in|to|from)\s+(?:about |around |almost |nearly |only |just |up to )?"
+AN_HOUR = rf"{TAKES}(?P<an>an? (?P<hour>hour|minute))\b(?!\s+(?:and a|of|ago|away|before|after))|\b(?P<less>an? (?P<hour2>hour|minute))\b(?=\s+(?:faster|quicker|slower|shorter|longer|less|more|earlier|later)\b)"
 CHANGED = re.compile(r"\b(?:reduc|cut|lower|decreas|drop|fell|fall|shr[aiu]nk|sav|declin|trim|slash|shorten|slim|increas|rais|rose|ris|grew|grow|gain|boost|improv|went|gone|mov|brought|took|taken|climb|jump|slid|expand|scal|sped|speed|chang|doubl|tripl|halv)\w*", re.I)
+
+
+ARROW = r"(?:-{1,2}>|=>|→)"
 
 
 def _pairs(found: list[Quantity], text: str) -> list[Quantity]:
@@ -481,7 +542,7 @@ def _pairs(found: list[Quantity], text: str) -> list[Quantity]:
     listed = False
     for i in reversed(range(len(found) - 1)):   # right to left, so "401, 398 and 405 degC" passes its unit along
         a, b = found[i], found[i + 1]
-        joint = re.fullmatch(r"\s*(?P<word>to|and|or|-|–|,(?:\s*(?:and|or))?)\s*", text[a.end:b.start])
+        joint = re.fullmatch(rf"\s*(?P<word>to|and|or|-|–|{ARROW}|,(?:\s*(?:and|or))?)\s*", text[a.end:b.start])
         if not joint:
             listed = False
             continue
@@ -508,8 +569,8 @@ def _pairs(found: list[Quantity], text: str) -> list[Quantity]:
             found[i], found[i + 1] = replace(a, low=low, high=high, noun=a.noun or b.noun, nouns=a.nouns or b.nouns), replace(b, low=low, high=high)
     for i, a in enumerate(found[:-1]):   # "went from 5 minutes to 3" passes the unit forward
         b = found[i + 1]
-        if a.dimension not in ("count", "times", "rank", "points", *MONEY) and b.dimension == "count" and not b.noun and a.amount \
-                and re.fullmatch(r"\s*to\s*", text[a.end:b.start]) and re.search(r"\bfrom\s+(?:an? (?:average|median|mean|peak|high|low) of\s+)?(?:about |around |nearly |over )?$", text[max(0, a.start - LOOK_BACK):a.start], re.I):
+        if a.dimension not in ("count", "times", "rank", "points", *MONEY) and b.dimension == "count" and not b.noun and a.amount and (re.fullmatch(rf"\s*{ARROW}\s*", text[a.end:b.start])
+                or re.fullmatch(r"\s*to\s*", text[a.end:b.start]) and re.search(r"\bfrom\s+(?:an? (?:average|median|mean|peak|high|low) of\s+)?(?:about |around |nearly |over )?$", text[max(0, a.start - LOOK_BACK):a.start], re.I)):
             shared = a.value / a.amount
             found[i + 1] = replace(b, dimension=a.dimension, value=b.value * shared, step=b.step * shared, unit=a.unit, text=f"{b.text}{a.unit}" if a.unit == "%" else f"{b.text} {a.unit}")
     return found
@@ -550,6 +611,10 @@ class Change:
 EARLIER = re.compile(r"\b(?:used to|previously|before|originally|initially|formerly|at first|at the (?:start|beginning)|to (?:begin|start) with|when I (?:started|joined|arrived|began|took over)|"
                      r"started (?:with|at|out at|on)|had been|instead of|rather than|down from|up from|compared (?:to|with)|(?<!her )(?<!his )(?<!my )(?<!our )(?<!their )last year)\b", re.I)
 LATER = re.compile(r"\b(?:now|today|currently|after(?:wards)?|since|by the end|at the end|ended (?:with|at|up)|when I left|these days|finally|nowadays|became|later|by the time)\b", re.I)
+A_PLACE = re.compile(rf"\b{_RANK}\b(?!-|\s+(?:years?|half|phase|stage|draft|course|part|term|semester|time|round|aid|floor|class|person|grade|day|week|month)\b)", re.I)
+PLACING = re.compile(r"\b(?:came|ranked|placed|finished|finishing|rose|climbed|moved|went|jumped|dropped|fell|slipped|improved)\b", re.I)
+THE_ONE_BEFORE = re.compile(r"\bthe\s+(?:(?:year|season|month|week|term|day|time|round)\s+before|previous\s+(?:year|season|month|week|term|day|time|round))\b|\b(?:a|one)\s+(?:year|season|month|week)\s+(?:before|earlier)\b", re.I)
+IT_WAS = re.compile(r"\b(?:it|that|there|they|we|I)\s+(?:was|were|had|used to)\b", re.I)
 OLD, NEW = re.compile(r"\bold(?:er)?\b", re.I), re.compile(r"\bnew(?:er)?\b", re.I)   # only as a pair: "3 new laptops" is not a later number of laptops
 DATED = re.compile(rf"\b(?P<month>{MONTH})\b\.?(?:\s+(?P<year>\d{{4}}))?|\b(?P<alone>(?:19|20)\d\d)\b", re.I)
 WAS, IS = re.compile(r"\b(?:was|were|took|had|got|stood at)\b", re.I), re.compile(r"\b(?:is|are|takes?|has|have|gets?|stands at|it's)\b", re.I)
@@ -560,10 +625,14 @@ CUES = re.compile(f"{EARLIER.pattern}|{LATER.pattern}|{WAS.pattern}|{IS.pattern}
 
 def part(text: str, q: Quantity) -> str:
     """The stretch of the sentence a value sits in."""
-    begin = max(0, q.start - 4 * LOOK_BACK)
-    left = begin + max((m.end() for m in re.finditer(r"[.;:!?]\s|,\s|\s(?:and|but|while|whereas)\s", text[begin:q.start])), default=0)
-    right = re.search(r"[.;:!?](?:\s|$)|,\s|\s(?:and|but|while|whereas)\s", text[q.end:])
-    return text[left:q.end + right.start()] if right else text[left:]
+    return _stretch(text, q.start, q.end)
+
+
+def _stretch(text: str, start: int, end: int) -> str:
+    begin = max(0, start - 4 * LOOK_BACK)
+    left = begin + max((m.end() for m in re.finditer(r"[.;:!?]\s|,\s|\s(?:and|but|while|whereas)\s", text[begin:start])), default=0)
+    right = re.search(r"[.;:!?](?:\s|$)|,\s|\s(?:and|but|while|whereas)\s", text[end:])
+    return text[left:end + right.start()] if right else text[left:]
 
 
 def _moment(part: str) -> tuple[str, bool]:
@@ -601,10 +670,12 @@ def changes(text: str, source: str = "") -> list[Change]:
     found, quantities, spans = [], [q for q in extract(text, source) if q.dimension not in ("rank", "times", "points")], sentences(text)
     for before, after in zip(quantities, quantities[1:], strict=False):
         lead, gap = text[max(0, before.start - LOOK_BACK):before.start], text[before.end:after.start]
-        explicit = re.search(rf"\bfrom\s*(?:{LOOSELY})?$", lead, re.I) and re.fullmatch(rf"[\w ]{{0,20}}\bto\s*(?:{LOOSELY})?", gap, re.I) and not RANGED.search(re.sub(rf"\s*(?:{LOOSELY})$", " ", lead, flags=re.I))
+        explicit = re.search(rf"\bfrom\s*(?:{LOOSELY})?$", lead, re.I) and re.fullmatch(rf"[\w '’-]{{0,40}}\bto\s*(?:{LOOSELY})?", gap, re.I) and not RANGED.search(re.sub(rf"\s*(?:{LOOSELY})$", " ", lead, flags=re.I))
         dated = re.fullmatch(r"[\w ]{0,14}\bin \w+ and\s*", gap)
+        # "Rewrote the query, 9 s to 0.8 s" and "9 s -> 0.8 s": nobody writes a range from the top down.
+        noted = re.fullmatch(rf"\s*{ARROW}\s*(?:{LOOSELY})?", gap) or before.dimension in ("percent", *MEASURED) and before.value > after.value and re.fullmatch(rf"\s+to\s+(?:{LOOSELY})?", gap, re.I)
         nouns = before.dimension != "count" or not before.noun or not after.noun or same_noun(before, after)
-        if before.dimension == after.dimension and before.low is None and nouns and (explicit or dated):
+        if before.dimension == after.dimension and before.low is None and nouns and (explicit or dated or noted):
             about = text[slice(*sentence_at(spans, before.start) or (0, len(text)))]
             found.append(Change(before, after, source, before.start, after.end, about))
     if found:
@@ -622,23 +693,54 @@ def changes(text: str, source: str = "") -> list[Change]:
             continue
         parts = [part(text, q) for q in pair]
         (one, plain_one), (two, plain_two) = [_moment(p) for p in parts]
-        when, topics = [one, two], [_topic(p) for p in parts]
+        when, topics = [one, two], [_topic(p) - {concept(n) for q in pair for n in q.nouns} for p in parts]
         named = [set(m.lower() for m in STATISTIC.findall(p)) for p in parts]
-        between = text[pair[0].end:pair[1].start]
+        between, twice = text[pair[0].end:pair[1].start], False
         if re.search(r"\b(?:instead of|down from|up from|rather than|compared (?:to|with))\b", between, re.I):
             when = ["after", "before"]
         elif OLD.search(parts[0]) and NEW.search(parts[1]) or NEW.search(parts[0]) and OLD.search(parts[1]):
             when = ["before", "after"] if OLD.search(parts[0]) and not NEW.search(parts[0]) else ["after", "before"]
         elif any(dated := _by_date(parts)):
             when = dated
-        elif when == ["", "after"] and plain_two or when == ["before", ""] and plain_one:   # tense alone is no evidence of a change: "had 12, bought 3"
+        elif (twice := told_twice(text, *pair)) or when == ["", "after"] and plain_two or when == ["before", ""] and plain_one:   # tense alone is no evidence of a change: "had 12, bought 3"
             when = ["before", "after"]
-        apart = named[0] != named[1] and all(named) or (topics[0] and topics[1] and not topics[0] & topics[1]
+        elif _told_backwards(when, plain_two, parts[1]):
+            when = ["after", "before"]
+        apart = named[0] != named[1] and all(named) or (not twice and topics[0] and topics[1] and not topics[0] & topics[1]
                                                         and not re.search(r"\b(?:it|they|this|that|we|these|ones?)\b", parts[1], re.I))
         if set(when) != {"before", "after"} or apart:
             continue
         early, late = (pair[0], pair[1]) if when[0] == "before" else (pair[1], pair[0])
         found.append(Change(early, late, source, pair[0].start, pair[1].end, text[max(0, text.rfind(".", 0, pair[0].start) + 1):pair[1].end]))
+    return found
+
+
+def _told_backwards(when: list[str], plain: bool, second: str) -> bool:
+    """"320 subscribers, it was 180 when I took over" and "fourth this season, seventh the year before" name the old value last."""
+    return when == ["", "before"] and bool(THE_ONE_BEFORE.search(second) or plain and IT_WAS.search(second))
+
+
+def _place(said: str) -> int:
+    return int(RANKS.get(said.lower()) or re.match(r"\d+", said)[0])
+
+
+def ranks(text: str) -> list[tuple[re.Match[str], re.Match[str], int]]:
+    """"We finished fourth of ten last season, and seventh the year before": the earlier place, the later one, and how many places up that is.
+
+    A rank has no percentages, so these stay out of `changes`.
+    """
+    found = []
+    for a, b in sentences(text):
+        pair = [m for m in A_PLACE.finditer(text, a, b)]
+        if len(pair) != 2 or not PLACING.search(text, a, b) or any(re.match(r"\s+(?!place|position|out|of|in|on|at|and|but|by|within|over|after|the|this|last|a)[a-z]", text[m.end():b]) for m in pair if m is not pair[0] or not text[m.end():].startswith(" to ")):
+            continue
+        parts = [_stretch(text, m.start(), m.end()) for m in pair]
+        (one, _), (two, plain_two) = [_moment(p) for p in parts]
+        order = [one, two] if {one, two} == {"before", "after"} else _by_date(parts)
+        moved = re.search(r"\bfrom\s*$", text[a:pair[0].start()], re.I) and re.fullmatch(r"\s*(?:place\s+)?to\s*", text[pair[0].end():pair[1].start()], re.I)
+        backwards = order == ["after", "before"] or _told_backwards([one, two], plain_two, parts[1])
+        if up := _place(pair[0].group()) - _place(pair[1].group()) if moved or backwards or order == ["before", "after"] else 0:
+            found.append((pair[1], pair[0], -up) if backwards else (pair[0], pair[1], up))
     return found
 
 
@@ -661,6 +763,21 @@ def _product(factors: list[Quantity], text: str, source: str) -> Quantity | None
     kind = measured[0] if measured else None
     return Quantity(value, kind.dimension if kind else "count", unit=kind.unit if kind else "", noun="*", source=source, sentence=text, start=factors[0].start, end=max(q.end for q in factors),
                     amount=value / (kind.value / kind.amount) if kind and kind.amount else value, text="", derivation=" x ".join(re.sub(r"\s+times$", "", q.shown) for q in factors))
+
+
+LANGUAGE = re.compile(r"\b(?:Arabic|Bengali|Cantonese|Catalan|Croatian|Czech|Danish|Dutch|English|Estonian|Farsi|Finnish|French|German|Greek|Gujarati|Hebrew|Hindi|Hungarian|Icelandic|Indonesian|Irish|Italian|Japanese|"
+                      r"Korean|Latin|Latvian|Lithuanian|Malay|Mandarin|Marathi|Norwegian|Persian|Polish|Portuguese|Punjabi|Romanian|Russian|Serbian|Slovak|Slovene|Somali|Spanish|Swahili|Swedish|Tagalog|Tamil|Telugu|"
+                      r"Thai|Turkish|Ukrainian|Urdu|Vietnamese|Welsh|sign language)\b")
+
+
+def languages(text: str, source: str = "") -> Quantity | None:
+    """"English and Spanish calls" were taken in two languages, though nobody wrote a two."""
+    named = {m.group(): m for m in reversed(list(LANGUAGE.finditer(text)))}
+    if len(named) < 2:
+        return None
+    first, last = min(m.start() for m in named.values()), max(m.end() for m in named.values())
+    told = sorted(named, key=lambda name: named[name].start())
+    return Quantity(len(named), "count", noun="language", nouns=("language",), start=first, end=last, sentence=text, source=source, amount=len(named), derivation=f"{', '.join(told[:-1])} and {told[-1]}")
 
 
 def derived(quantities: list[Quantity], text: str, source: str = "") -> list[Quantity]:
@@ -712,6 +829,7 @@ def derived(quantities: list[Quantity], text: str, source: str = "") -> list[Qua
         if x.dimension == "count" and x.value > 1 and x.is_point and not x.loose and re.match(r"\s+of\s+us\b", text[x.end:], re.I):
             out.append(replace(x, noun="team-size", derivation=f"{x.shown} of us"))
             out.append(replace(x, noun="person", value=x.value - 1, amount=x.amount - 1, derivation=f"{x.shown} of us, less the applicant"))
+    out += [found] if (found := languages(text, source)) else []
     whole = None
     for x, earlier in zip(quantities, [None, *quantities], strict=False):
         whole = earlier if earlier and earlier.dimension == "count" else whole
@@ -836,6 +954,13 @@ def satisfies(claimed: Quantity, actual: Quantity | float) -> bool:
     if claimed.bound == "<":
         return actual.value < claimed.value or (actual.bound in ROUGHLY and same)
     return same
+
+
+def completed(claimed: Quantity, months: float) -> bool:
+    """"Three years" for 38 months: whole years are counted when they are full, as in an age. Months are exact, and so is "exactly three years"."""
+    if claimed.dimension != "calendar" or claimed.bound != "=" or claimed.low is not None or not re.search(r"years?\b", claimed.text, re.I) or re.search(rf"\b(?:exactly|precisely)\s+{re.escape(claimed.text)}", claimed.sentence, re.I):
+        return False
+    return 0 <= months - claimed.value < (12 if claimed.value % 12 == 0 else 6)
 
 
 def rules_out(claimed: Quantity, actual: Quantity) -> bool:

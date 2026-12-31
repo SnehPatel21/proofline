@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Compare } from "@/components/Compare";
-import { allRuns, readJson, SPLITS } from "@/lib/data";
+import { allRuns, newest, readJson, SPLITS } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Compare", description: "Two versions on identical cases: what got fixed, what got worse, and the prompts behind them." };
 
 export default function ComparePage() {
   const present = new Set(allRuns().map((r) => r.split));
   const splits = SPLITS.filter((s) => present.has(s.key));
-  const newest = (split: string, approach: string, version: string) => allRuns().find((r) => r.split === split && r.approach === approach && r.version === version && r.trial === 1);
   const start = Object.fromEntries(splits.map(({ key }) => {
-    const pair = [newest(key, "C", "v0.1") ?? newest(key, "B", "v0.2") ?? newest(key, "B", "v0.1"), newest(key, "C", "v0.2") ?? newest(key, "C", "v0.1")];
+    const [after, before] = allRuns().filter((r) => r.split === key && r.approach === "C" && r.trial === 1);       // the newest two versions
+    const pair = [before ?? newest(key, "B"), after];
     return [key, pair.map((r) => (r ? `${r.version}/${r.approach}/${r.trial}` : "")) as [string, string]];
   }));
   return (

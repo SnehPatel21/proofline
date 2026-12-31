@@ -12,8 +12,10 @@ Cases and answers are in separate files, and a run opens the answers only after 
 | probe | 40 pairs | written after v0.1 was frozen | development since then |
 | stress | 145 lines | trades the benchmark never mentions, written to break v0.2 | development |
 | vitaminc-dev | 60 pairs | VitaminC, claims by other people | development |
-| probe2 | 40 pairs | written after v0.2 was frozen, on the same plan as probe | it measured v0.2, and is development data for the next version |
+| probe2 | 40 pairs | written after v0.2 was frozen, on the same plan as probe | it measured v0.2, and is development data since then |
 | vitaminc | 100 pairs | VitaminC's own test file, drawn after v0.2 was frozen | the same |
+| brief | 50 pairs | the examples in the task and more like them: a product and its kind, two facts joined into one | development |
+| long | 22 pairs | lines that make several claims, one of them wrong | development |
 
 The two halves of a pair share their sources and differ in one detail, and they have different labels. Getting only one
 half right can be luck, so the report counts pairs too.

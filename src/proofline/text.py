@@ -41,7 +41,7 @@ IRREGULAR = {
     "built": "build", "made": "make", "wrote": "write", "written": "write", "ran": "run", "led": "lead", "fell": "fall",
     "rose": "rise", "grew": "grow", "taught": "teach", "won": "win", "held": "hold", "took": "take", "sent": "send",
     "people": "person", "staff": "person", "went": "go", "began": "begin", "brought": "bring", "analyses": "analysis",
-    "queries": "query", "libraries": "library", "companies": "company", "studied": "study", "studying": "study",
+    "queries": "query", "libraries": "library", "companies": "company", "studying": "study",
     "using": "use", "used": "use", "uses": "use",
 }
 
@@ -64,7 +64,7 @@ def tokens(text: str) -> list[Token]:
 def stem(word: str) -> str:
     word = word.lower().replace("’", "'").removesuffix("'s").rstrip("'")
     word = IRREGULAR.get(word, word)
-    if len(word) > 4 and word.endswith("ies"):
+    if len(word) > 4 and word.endswith(("ies", "ied")):
         return word[:-3] + "y"
     for suffix in ("ing", "ed"):
         if len(word) > len(suffix) + 3 and word.endswith(suffix):

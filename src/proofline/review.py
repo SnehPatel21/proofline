@@ -22,9 +22,9 @@ from .runner import ROOT, load_answers, paths, read_jsonl
 from .stats import rate
 
 FOLDER = ROOT / "review"
-LABELLED_BY_ONE = ("development", "validation", "test", "probe", "probe2", "stress")
+LABELLED_BY_ONE = ("development", "validation", "test", "probe", "probe2", "probe3", "stress", "brief", "long")
 PER_SPLIT = 10
-CITED_IN = ("probe2", "test")
+CITED_IN = ("probe3", "test")
 COLUMNS = {
     "labels": ["id", "claim", "cited", "record", "verdict (supported / contradicted / insufficient)", "note"],
     "citations": ["id", "claim", "quoted passage", "does it prove the claim? (yes / partly / no)", "note"],
@@ -78,6 +78,8 @@ def rewrite_rows(result: dict[str, Any]) -> list[list[str]]:
     for theirs in result["rows"]["direct"]:
         mine = ours[theirs["id"]]
         for i, (a, b) in enumerate(zip(mine["versions"], theirs["versions"], strict=False), 1):
+            if a["status"] == "ask" and mine["original_decision"]["verdict"] != SUPPORTED:
+                continue        # the applicant saw a question here, and a question can't be compared with a line
             key = f"{theirs['id']}/{i}"
             pair = [a["text"] if a["status"] != "ask" else mine["original"], b["text"]]
             notes = "\n".join(f"[{k}] {v}" for k, v in theirs["evidence"].items())

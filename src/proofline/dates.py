@@ -18,14 +18,16 @@ def _date(n: int, year: str = "") -> str:
     return rf"(?:(?P<d{n}>\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?)?\b(?P<m{n}>{MONTH})\b\.?(?:\s+(?P<e{n}>\d{{1,2}})(?:st|nd|rd|th)?,)?(?:\s+(?P<y{n}>\d{{4}})){year}"
 
 
-RANGE = re.compile(rf"{_date(1, '?')}\s*(?:to|-|–|until|till|through)\s*{_date(2)}", re.I)
+UP_TO = r"\s*(?:to|-|–|through|until|till)\s*(?:(?:(?<=until )|(?<=till ))(?!about |around |roughly |at least )[\w'’]+(?:\s+[\w'’]+){0,5}?\s+in\s+)?"      # "2019 until they closed in 2023"
+RANGE = re.compile(rf"{_date(1, '?')}{UP_TO}{_date(2)}", re.I)
 STARTED_LEFT = re.compile(
     rf"\b(?:started|joined|began|hired|first day|start(?:ing)? date|commenced)\b[^.;]{{0,60}}?{_date(1)}[^.;]{{0,40}}?\b(?:left|ended|finished|stopped|resigned|until|last day|end(?:ing)? date|leaving date)\b[^.;]{{0,30}}?{_date(2)}", re.I)
-YEARS = re.compile(r"(?<![\d/.-])(?P<y1>(?:19|20)\d\d)\s*(?:to|-|–|until|till|through)\s*(?P<y2>(?:19|20)\d\d)(?![\d/-])(?!\s+[a-z]+s\b)")
+YEARS = re.compile(rf"(?<![\d/.-])(?P<y1>(?:19|20)\d\d){UP_TO}(?P<y2>(?:19|20)\d\d)(?![\d/-])(?!\s+[a-z]+s\b)")
 SEASON = re.compile(r"(?<![\d/.-])(?P<y1>(?:19|20)\d\d)(?P<dash>[-–/])(?P<y2>\d\d)(?![\d/-])")      # "2015-16"
 SINCE = re.compile(rf"\b(?:since|(?:joined|started|began|became|promoted|appointed|hired)\b[\w ,]*?\b(?:in|on))\s+{_date(1)}", re.I)
+NOW_IS = re.compile(rf"\b(?:(?:it is|it's|it’s|today is|this is) now|(?:now|today)(?: it)?(?: is|'s|’s)|as of|to date|until (?:now|today)|up to (?:now|today))\s*[,:(]?\s*{_date(1)}", re.I)      # "since March 2022, now it is April 2024"
 NAMED = re.compile(_date(1), re.I)
-RESCHEDULED = re.compile(r"\b(?:mov\w+|postpon\w+|push\w*|delay\w*|brought|bring\w*|reschedul\w+|shift\w*|slipp\w+|put back|changed?)\b[^.;]{0,60}\bfrom\s+(?:the\s+)?$", re.I)
+RESCHEDULED = re.compile(r"\b(?:mov(?:ed?|es|ing)|postpon\w+|push\w*|delay\w*|brought|bring\w*|reschedul\w+|shift(?:ed|ing)|slipp\w+|put back|changed)\b[^.;]{0,60}\bfrom\s+(?:the\s+)?$", re.I)      # "night shifts from June to August" were worked
 
 
 @dataclass(frozen=True)
@@ -69,9 +71,9 @@ def _day(m: re.Match[str], n: int, year: int, last: bool) -> date | None:
 def intervals(text: str, source: str = "") -> list[Interval]:
     out: list[Interval] = []
 
-    def add(first: date | None, last: date | None, m: re.Match[str], precision: str) -> None:
+    def add(first: date | None, last: date | None, m: re.Match[str], precision: str, end: int = 0) -> None:
         if first and last and last >= first and not any(o.start < m.end() and m.start() < o.end for o in out):
-            out.append(Interval(first, last, source, m.start(), m.end(), text, precision))
+            out.append(Interval(first, last, source, m.start(), end or m.end(), text, precision))
 
     for pattern in (RANGE, STARTED_LEFT):
         for m in pattern.finditer(text):
@@ -87,6 +89,9 @@ def intervals(text: str, source: str = "") -> list[Interval]:
         first, last = int(m["y1"]), int(m["y1"][:2] + m["y2"])
         if first < last and (int(m["y2"]) > 12 or m["dash"] != "-"):       # "2010-12" may be December 2010
             add(date(first, 1, 1), date(last, 12, 31), m, "year")
+    if now := NOW_IS.search(text):
+        for m in SINCE.finditer(text):
+            add(_day(m, 1, int(m["y1"]), False), _day(now, 1, int(now["y1"]), True), m, "month", now.end() if 0 <= now.start() - m.end() < 40 else 0)
     return sorted(out, key=lambda i: i.start)
 
 

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 LABEL = {"S": "supported", "C": "contradicted", "I": "insufficient"}
 SPLIT = {"resume": (48, 16, 16), "keel": (24, 8, 8)}
 NAMES = ("development", "validation", "test")
-ADDED = {"probe": (40, 2), "probe2": (40, 2), "stress": (145, 1)}      # families in the file, lines per family
+ADDED = {"probe": (40, 2), "probe2": (40, 2), "stress": (145, 1), "brief": (50, 2), "long": (22, 2)}      # families in the file, lines per family
 VERSION = "1"
 TOOL_CALL = re.compile(r"^([a-z_]+) (\{.*\})$")
 
@@ -89,6 +89,9 @@ def build() -> dict[str, str]:
     for split in ADDED:
         for family in parse(split):
             add(family, cases[split], answers[split])
+    ids = Counter(case["id"] for rows in cases.values() for case in rows)
+    if repeated := {answer["family"] for rows in answers.values() for answer in rows if ids[answer["id"]] > 1}:
+        raise ValueError(f"used by two sets, so their cases would share an ID: {', '.join(sorted(repeated))}")
     files = {}
     for split in (*NAMES, *ADDED):
         for kind, rows in (("cases", cases[split]), ("answers", answers[split])):

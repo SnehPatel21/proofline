@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from proofline.report import CURRENT
 from proofline.runner import ROOT, read_jsonl
 
 LOG = json.loads((ROOT / "evals/failures.json").read_text("utf-8"))
@@ -27,7 +28,7 @@ def test_an_entry_quotes_words_that_are_there(entry):
 def test_a_fixed_mistake_is_gone_from_the_published_run_and_an_open_one_is_still_there(entry):
     split, label = LABELS[entry["case"]]
     assert label == entry["should"]
-    published = ROOT / f"runs/v0.2/{split}-C-t1.json"
+    published = ROOT / f"runs/{CURRENT}/{split}-C-t1.json"
     if not published.exists():
         pytest.skip(f"{split} has not been run")
     says = json.loads(published.read_text("utf-8"))["rows"][entry["case"]]["verdict"]

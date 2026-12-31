@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GuessFirst } from "@/components/GuessFirst";
 import { Results, type Board, type Line } from "@/components/Results";
 import { Scroll } from "@/components/Scroll";
-import { allCases, allRuns, currentRow, run, SPLITS } from "@/lib/data";
+import { allCases, allRuns, CURRENT, currentRow, newest, run, SPLITS, VERSIONS } from "@/lib/data";
 import type { Run } from "@/lib/types";
 import { phenomenon } from "@/lib/words";
 
@@ -16,13 +16,12 @@ const FRONT_PAGE = [
 ];
 
 const SYSTEMS: { version: string; approach: string; name: string; main?: boolean }[] = [
-  { version: "v0.2", approach: "C", name: "Proofline v0.2", main: true },
-  { version: "v0.1", approach: "C", name: "Proofline v0.1" },
-  { version: "v0.2", approach: "C-reader-only", name: "Grounding model alone (8B)" },
-  { version: "v0.2", approach: "C-rules-only", name: "Typed checks alone" },
-  { version: "v0.2", approach: "C-general-reader", name: "Proofline with a general 4B model" },
-  { version: "v0.2", approach: "B", name: "One careful prompt (4B model)" },
-  { version: "v0.2", approach: "A", name: "Citation exists" },
+  ...VERSIONS.map((version) => ({ version, approach: "C", name: `Proofline ${version}`, main: version === CURRENT })),
+  { version: CURRENT, approach: "C-reader-only", name: "Grounding model alone (8B)" },
+  { version: CURRENT, approach: "C-rules-only", name: "Typed checks alone" },
+  { version: CURRENT, approach: "C-general-reader", name: "Proofline with a general 4B model" },
+  { version: CURRENT, approach: "B", name: "One careful prompt (4B model)" },
+  { version: CURRENT, approach: "A", name: "Citation exists" },
 ];
 
 function line(first: Run, name: string, main?: boolean): Line {
@@ -39,8 +38,8 @@ export default function Home() {
   const boards: Board[] = SPLITS.map(({ key, name, note }) => ({
     key, name, note,
     lines: SYSTEMS.flatMap((s) => {
-      const found = run(s.version, key, s.approach) ?? run("v0.1", key, s.approach);
-      return found && (found.version === s.version || ["A", "B"].includes(s.approach)) ? [line(found, s.name, s.main)] : [];
+      const found = ["A", "B"].includes(s.approach) ? newest(key, s.approach) : run(s.version, key, s.approach);      // these two have not changed since the first version
+      return found ? [line(found, s.name, s.main)] : [];
     }),
   })).filter((b) => b.lines.length > 1);
   const guesses = FRONT_PAGE.map((id) => {
@@ -48,7 +47,7 @@ export default function Home() {
     if (!item || !found) throw new Error(`The front page shows ${id}, but there is no such case or no run of it.`);
     return { item, row: found.row, pair: item.pair ? allCases().get(item.pair) : undefined };
   });
-  const current = run("v0.2", boards[0]!.key, "C") ?? run("v0.1", boards[0]!.key, "C")!;
+  const current = newest(boards[0]!.key, "C")!;
   const kinds = Object.entries(current.score.by_phenomenon).sort((a, b) => (a[1].rate ?? 0) - (b[1].rate ?? 0) || b[1].of - a[1].of);
   return (
     <div className="stack-lg">

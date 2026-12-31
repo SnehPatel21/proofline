@@ -13,6 +13,7 @@ from proofline.stats import compare
 
 playwright = pytest.importorskip("playwright.sync_api")
 SITE = ROOT / "web/out"
+NEWEST = sorted((folder.name for folder in (ROOT / "runs").glob("v*")), reverse=True)       # the site shows the first of these that has a result
 AXE = ROOT / "web/node_modules/axe-core/axe.min.js"
 PAGES = ("/", "/evidence/", "/compare/", "/failures/", "/replay/", "/keel/", "/editor/", "/break/")
 pytestmark = [pytest.mark.browser, pytest.mark.skipif(not (SITE / "index.html").exists() and "CI" not in os.environ, reason="the site is not built")]
@@ -125,7 +126,7 @@ def test_a_comparison_only_offers_runs_of_the_same_cases():
 
 def test_an_approved_line_points_at_its_proof_without_a_click(visit):
     """An assumed author and a settled doubt have no passage to show, so the page may not open with one of those."""
-    files = [ROOT / f"runs/v0.2/{split}-C-t1.json" for split in json.loads((SITE / "data/index.json").read_text("utf-8"))]
+    files = [ROOT / f"runs/{NEWEST[0]}/{split}-C-t1.json" for split in json.loads((SITE / "data/index.json").read_text("utf-8"))]
     rows = {i: r for file in files if file.exists() for i, r in json.loads(file.read_text("utf-8"))["rows"].items()}
     first_is_bare = [i for i, r in rows.items() if r["verdict"] == "supported" and not r["claims"][0]["quotes"] and any(c["quotes"] for c in r["claims"])]
     if not first_is_bare:
@@ -141,7 +142,7 @@ def test_the_dashboard_shows_what_the_run_files_say(visit):
     splits = choose.locator("option").evaluate_all("options => options.map(o => o.value)")
     assert splits
     for split in splits:
-        file = ROOT / f"runs/v0.2/{split}-C-t1.json"
+        file = ROOT / f"runs/{NEWEST[0]}/{split}-C-t1.json"
         if not file.exists():
             continue
         choose.select_option(split)
@@ -155,7 +156,7 @@ def test_the_review_queue_holds_every_open_question_from_both_domains(visit):
     page.get_by_role("combobox", name="Proofline").select_option("asked")
     open_cases = 0
     for split in page.get_by_role("combobox", name="Cases").locator("option").evaluate_all("options => options.map(o => o.value).filter(Boolean)"):
-        newest = next(file for version in ("v0.2", "v0.1") if (file := ROOT / f"runs/{version}/{split}-C-t1.json").exists())
+        newest = next(file for version in NEWEST if (file := ROOT / f"runs/{version}/{split}-C-t1.json").exists())
         open_cases += sum(row["verdict"] == "insufficient" or bool(row["error"]) for row in json.loads(newest.read_text("utf-8"))["rows"].values())
     expect(page.get_by_text(re.compile(rf"^{open_cases} cases$"))).to_be_visible()
     expect(page.locator(".case-meta").first).to_contain_text("?")
@@ -217,7 +218,7 @@ def test_a_shared_link_brings_the_same_attempt_back(attempt, visit):
 
 def test_changing_the_notes_expires_the_verdict_and_the_original_line_is_kept(visit):
     page = visit("/editor/")
-    original = page.get_by_label("A weak line to improve").locator("option:checked").inner_text()
+    original = page.get_by_label("A line to improve").locator("option:checked").inner_text()
     notes = page.get_by_label("Your notes")
     before = notes.input_value()
     expired = page.get_by_text("so the earlier verdict no longer counts")

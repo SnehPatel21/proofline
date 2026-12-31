@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from ..evidence import Record
 from ..model import CONTRADICTED, INSUFFICIENT, SUPPORTED, Claim, Quote
-from ..quantity import WORDS, number_from_words
+from ..quantity import RANKS, SMALL, WORDS, number_from_words
 from ..text import STOP, sentences, stem, tokens
 from .keel_time import Plant, Window, fixed_offset, lateness, minutes, window
 from .keel_tools import ASSET, FORBIDDEN, bad_value, catalog, parse_time, requested_assets, validate
@@ -155,9 +155,16 @@ def find_question(docs: dict[str, str]) -> str | None:
 
 # --- what the wording settles -------------------------------------------------------------------------------
 
+def _numbered(request: str, aliases: dict[str, set[str]]) -> str:
+    """"The third boiler" and "boiler three" are boiler 3, when the plant has a boiler 3."""
+    low = request.lower()
+    low = re.sub(rf"\b(?P<rank>{'|'.join(RANKS)})\s+(?P<thing>[a-z]+)\b", lambda m: name if (name := f"{m['thing']} {RANKS[m['rank']]}") in aliases else m.group(), low)
+    return re.sub(rf"\b(?P<thing>[a-z]+)\s+(?P<n>{'|'.join(SMALL)})\b", lambda m: name if (name := f"{m['thing']} {SMALL[m['n']]}") in aliases else m.group(), low)
+
+
 def wanted_assets(request: str, site: Site, parameters: set[str] | None = None) -> tuple[set[str], str]:
     """Asset codes the request can mean, and how that was decided. Two codes are two requests, or an open question."""
-    found, how, low = set(requested_assets(request)), [], request.lower()
+    found, how, low = set(requested_assets(request)), [], _numbered(request, site.aliases)
     if found:
         how.append("named in the request")
     for alias in sorted(site.aliases, key=len, reverse=True):
@@ -179,6 +186,9 @@ LONG_FORM = {"temp": "temperature", "temps": "temperature", "press": "pressure",
 KINDS = {stem(w): w for w in ("pressure", "temperature", "level", "flow", "oxygen", "vibration", "speed", "conductivity")} | {stem(w): "temperature" for w in ("hot", "hotter", "cold", "colder", "warm")}
 
 
+OFFERED = KINDS | {stem(w): w for w in ("current", "power", "torque", "density", "humidity", "weight")}      # "current" in a request may mean "now"
+
+
 def name_words(text: str) -> set[str]:
     """The words of a measurement's name, with plant shorthand written out."""
     text = re.sub(r"\b(?:o2|O₂)(?!\w)", "oxygen", text.replace("_", " "), flags=re.I)
@@ -191,9 +201,9 @@ def _without_equipment(request: str, site: Site) -> str:
     return request
 
 
-def _kinds(words: set[str]) -> set[str]:
+def _kinds(words: set[str], known: dict[str, str] = KINDS) -> set[str]:
     """What sort of measurement the words name: a pressure, a temperature, a level."""
-    return {KINDS[w] for w in words & KINDS.keys()}
+    return {known[w] for w in words & known.keys()}
 
 
 def similar_parameters(request: str, site: Site) -> set[str]:
@@ -385,7 +395,7 @@ def check_call(proposal: dict[str, Any], record: Record) -> list[Claim]:
 
     if "parameter_code" in args:
         given = args["parameter_code"]
-        wants, offers = _kinds(name_words(_without_equipment(request, site))), _kinds({w for code, phrase in site.names() if code == given for w in name_words(phrase)} | name_words(given))
+        wants, offers = _kinds(name_words(_without_equipment(request, site))), _kinds({w for code, phrase in site.names() if code == given for w in name_words(phrase)} | name_words(given), OFFERED)
         if codes and given not in codes and mapped != PARTIAL:
             add("parameter_code", CONTRADICTED, "WRONG_PARAMETER", f"{' or '.join(sorted(codes))}: {mapped}.", asked)
         elif given not in codes and wants and offers and not wants & offers:     # the exact name is open, and still it is no temperature

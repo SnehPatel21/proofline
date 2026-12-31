@@ -19,11 +19,19 @@ function readLines<T>(...parts: string[]): T[] {
   return fs.readFileSync(at(...parts), "utf-8").split("\n").filter(Boolean).map((line) => JSON.parse(line) as T);
 }
 
+/** Newest first. A version is a folder of results in runs/. */
+export const VERSIONS = fs.readdirSync(at("runs")).filter((name) => /^v\d/.test(name)).sort().reverse();
+export const CURRENT = VERSIONS[0]!;
+
 export const SPLITS = [
-  { key: "probe2", name: "Fresh pairs, second set", note: "Written and labelled after v0.2 was frozen, before any system saw them." },
-  { key: "vitaminc", name: "Claims by other people", note: "A random sample of VitaminC, drawn after v0.2 was frozen. Its claims about Wikipedia passages were written and labelled by people who have nothing to do with this project." },
-  { key: "probe", name: "Fresh pairs, first set", note: "Fresh for v0.1. Its failures shaped v0.2, so for v0.2 it is development data." },
-  { key: "test", name: "Locked test", note: "Opened once with v0.1. The v0.2 result is a second look at the same cases." },
+  { key: "probe3", name: "Fresh pairs, third set", note: "Written and labelled after v0.3 was frozen, before any system saw them." },
+  { key: "vitaminc2", name: "Claims by other people, second sample", note: "A random sample of VitaminC, drawn after v0.3 was frozen. Its claims about Wikipedia passages were written and labelled by people who have nothing to do with this project." },
+  { key: "probe2", name: "Fresh pairs, second set", note: "Fresh for v0.2. Its failures shaped v0.3, so for v0.3 it is development data." },
+  { key: "vitaminc", name: "Claims by other people, first sample", note: "Drawn from VitaminC after v0.2 was frozen. Two of its mistakes led to a change in v0.3, so for v0.3 it is no longer fresh." },
+  { key: "probe", name: "Fresh pairs, first set", note: "Fresh for v0.1. Its failures shaped v0.2." },
+  { key: "test", name: "Locked test", note: "Opened once for each version, so only the first look was fresh." },
+  { key: "long", name: "Long lines", note: "Several claims in one line, one of them wrong. v0.3 was built with it." },
+  { key: "brief", name: "Joined facts", note: "The examples from the task and more like them. Does a product establish its kind, and do two facts belong together? v0.3 was built with it." },
   { key: "stress", name: "Hard single lines", note: "True lines from other trades, reworded lies and wrong numbers. Written to find mistakes in v0.2 while it was being built." },
   { key: "validation", name: "Validation", note: "Used to choose between versions." },
   { key: "development", name: "Development", note: "Used to write the checks." },
@@ -53,8 +61,7 @@ let runs: Run[] | undefined;
 export function allRuns(): Run[] {
   if (runs) return runs;
   runs = [];
-  for (const version of ["v0.2", "v0.1"]) {
-    if (!exists("runs", version)) continue;
+  for (const version of VERSIONS) {
     for (const file of fs.readdirSync(at("runs", version)).filter((f) => f.endsWith(".json")).sort()) {
       const data = readJson<Run & { model?: string | null }>("runs", version, file);
       if (!data.rows || !data.score) continue;
@@ -68,10 +75,14 @@ export function run(version: string, split: string, approach: string, trial = 1)
   return allRuns().find((r) => r.version === version && r.split === split && r.approach === approach && r.trial === trial);
 }
 
+/** The newest run of an approach. The runs are in that order already. */
+export function newest(split: string, approach: string): Run | undefined {
+  return allRuns().find((r) => r.split === split && r.approach === approach && r.trial === 1);
+}
+
 /** The current system's row for a case, whichever split it came from. */
 export function currentRow(id: string): { row: Row; run: Run } | undefined {
-  const split = allCases().get(id)?.split ?? "";
-  const found = run("v0.2", split, "C") ?? run("v0.1", split, "C");
+  const found = newest(allCases().get(id)?.split ?? "", "C");
   const row = found?.rows[id];
   return found && row ? { row, run: found } : undefined;
 }

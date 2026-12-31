@@ -1,4 +1,6 @@
 """The decision contract, tested with wording that appears in no benchmark file."""
+import re
+
 import pytest
 
 from fakes import agrees, broken, models, reader, reply
@@ -16,6 +18,75 @@ def run(proposal, *evidence, cite=None, read=None, overstated=None, objected=Non
 
 def codes(decision):
     return {c.reason_code for c in decision.claims}
+
+
+# --- a model never compares two figures ---
+
+def cannot_compare(documents, text):
+    """What the grounding model does with limits: it refuses every one of them, however plain."""
+    said = re.search(r"(?:more|less|fewer) than \S+|under \S+|over \S+", text)
+    return reply(False, documents["e1"], "The document gives another figure.", said.group()) if said else agrees(documents, text)
+
+
+@pytest.mark.parametrize(("line", "source", "read_as"), [
+    ("Owns fewer than three canoes.", "I own two canoes.", "I own two canoes."),
+    ("Planted more than 40 trees in under 3 weeks.", "Planted 46 trees in 2 weeks.", "I planted 46 trees in 2 weeks."),
+    ("Made the search more than three times faster.", "Rebuilt the search index, 12 s to 3 s.", "I made the search 4 times faster."),
+    ("Cut breakages by over 50%.", "Breakages went from 60 to 21 a month after my new racks.", "I cut breakages by 65%."),
+    ("Rang the bells for over two years.", "Bell ringer, May 2019 to July 2021.", "I rang the bells for 27 months."),
+    ("Planted under 20 pines.", "Planted 46 trees, 18 of them pines and 28 oaks.", "I planted 18 pines."),
+    ("Owns fewer than two canoes.", "I own one canoe.", "I own one canoe."), ("Trained more than one ferry pilot.", "Trained three pilots for the ferry.", "I trained three ferry pilots."),
+])
+def test_code_compares_and_the_model_reads_the_recorded_figure(line, source, read_as):
+    """The model wrote that one DVD "directly contradicts" less than two."""
+    asked = []
+
+    def read(documents, text):
+        asked.append(text)
+        return cannot_compare(documents, text)
+    decision = run(line, source, read=read)
+    assert decision.verdict == SUPPORTED and asked == [asked[0], read_as]
+    note, = [c for c in decision.claims if c.reason_code == "LIMIT_COMPARED"]
+    assert read_as.split(" ", 2)[2] in note.explanation
+
+
+@pytest.mark.parametrize(("line", "source"), [
+    ("Owns fewer than two canoes.", "I own two canoes."),                                 # the comparison fails, so there is nothing to put in
+    ("Sent out up to 140 parcels a day.", "Our busiest day had 140 parcels."),            # the most there ever was, and not every day
+    ("Owns two canoes.", "I own two canoes."), ("Owns more than 60 records.", "I own about 60 records."),
+    ("Fewer than four climbers were hurt.", "Four people were hurt, three of them badly."),          # three were hurt badly, and four were hurt
+])
+def test_a_figure_is_only_put_in_where_code_has_compared_two(line, source):
+    asked = []
+    decision = run(line, source, read=lambda documents, text: asked.append(text) or reply(False, source, "Not so.", line))
+    assert decision.verdict != SUPPORTED and len(asked) <= 1
+
+
+def test_the_reason_shown_is_not_about_a_comparison_that_holds():
+    """"One DVD contradicts less than two" is no reason to show. That the notes have no kayaks is one."""
+    def read(documents, text):
+        return cannot_compare(documents, text) if "fewer" in text else reply(False, documents["e1"], "The notes have no kayaks.", "and kayaks")
+    decision = run("Owns fewer than three canoes and kayaks.", "I own two canoes.", read=read)
+    shown = next(c for c in decision.claims if c.verdict != SUPPORTED)
+    assert decision.verdict != SUPPORTED and (shown.text, shown.explanation) == ("and kayaks", "The notes have no kayaks.")
+
+
+def test_the_figure_is_also_put_in_when_the_notes_name_nobody():
+    def read(documents, text):
+        return cannot_compare(documents, text) if "under" in text or text.startswith("Someone") else reply(False, documents["e1"], "It does not say who.", "")
+    decision = run("Cut the wait to under 10 minutes.", "The new rota cut the wait from 25 to 9 minutes.", read=read)
+    assert decision.verdict == SUPPORTED and {"AUTHOR_ASSUMED", "LIMIT_COMPARED"} <= codes(decision)
+
+
+def test_a_figure_that_belongs_elsewhere_is_still_refused():
+    """Code only knows that 41 is more than 40. Whether the 41 paid is for the model to read."""
+    asked = []
+
+    def read(documents, text):
+        asked.append(text)
+        return reply(False, documents["e1"], "They visited. Twelve of them paid.", "paid")
+    assert run("Over 40 guests paid.", "41 guests visited. Twelve guests paid.", read=read).verdict != SUPPORTED
+    assert run("Over 40 guests paid.", "41 guests visited the fair and a few of them paid.", read=read).verdict != SUPPORTED and "41 guests paid" in asked[-1]
 
 
 # --- what counts as evidence ---
@@ -89,7 +160,7 @@ def test_model_is_not_asked_to_overrule_a_refutation():
     assert run("Cut load time by 60%.", LOAD, read=never).verdict == CONTRADICTED
 
 
-BUS = "We expect the night bus to carry 300 people a week. It has not started running."
+BUS = "We expect the night bus to carry 300 people a week. The council hired two drivers. The service has not started yet."      # is "the service" the night bus?
 
 
 def test_an_approval_has_to_answer_every_doubt():
@@ -108,11 +179,18 @@ def test_an_approval_has_to_answer_every_doubt():
 def test_a_doubt_that_the_record_bears_out_stops_an_approval():
     """Both readings approved a line like this one, and neither had been told what the check found."""
     def upholds(documents, text, objection):
-        assert "has not been carried out" in objection
+        assert "a plan or an estimate" in objection
         return reply(False, BUS, "It has not started.")
     decision = run("Night bus carries 300 people a week.", BUS, read=agrees, objected=upholds)
     assert decision.verdict == CONTRADICTED and {"TARGET_STATED_AS_RESULT", "OBJECTION_HOLDS"} <= codes(decision)
     assert run("Night bus carries 300 people a week.", BUS, read=agrees, objected=upholds, options=Options(objections=False)).verdict == SUPPORTED
+
+
+def test_a_plan_that_the_next_sentence_calls_open_needs_no_model():
+    def never(*_):
+        raise AssertionError("the record is plain")
+    decision = run("Night bus carries 300 people a week.", "We expect the night bus to carry 300 people a week. It has not started running.", read=never, objected=never)
+    assert decision.verdict == CONTRADICTED and "TARGET_STATED_AS_RESULT" in codes(decision)
 
 
 def test_without_a_doubt_there_is_nothing_to_answer():

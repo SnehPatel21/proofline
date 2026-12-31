@@ -7,17 +7,25 @@ from pathlib import Path
 
 import pytest
 
+from proofline import runner
 from proofline.engine import verify
 from proofline.model import SUPPORTED
 from proofline.runner import ROOT, load_answers, paths, read_jsonl
 
 SPLITS = ("development", "validation", "test")
+ALL = [split for split in runner.SPLITS if paths(split)[0].exists()]
 ORDINARY_WORDS = "production-grade"   # one family is named after a phrase the superlative check has to know
 
 
 def test_compiled_files_match_their_source():
     done = subprocess.run([sys.executable, str(ROOT / "benchmark/build.py"), "--check"], capture_output=True, text=True)
     assert done.returncode == 0, done.stdout
+
+
+def test_no_case_id_is_used_twice():
+    """The site and the review sheets look cases up by ID alone."""
+    ids = [c["id"] for split in ALL for c in read_jsonl(paths(split)[0])]
+    assert len(set(ids)) == len(ids)
 
 
 def test_sizes_and_no_family_in_two_splits():
@@ -37,7 +45,7 @@ def test_cases_carry_no_label_family_or_reason():
 def test_package_never_mentions_a_case():
     """No case ID, family name or full proposal may appear in the code or the prompts."""
     source = "\n".join(p.read_text("utf-8") for p in (ROOT / "src").rglob("*") if p.suffix in (".py", ".txt"))
-    for split in ("probe", "stress"):
+    for split in ("probe", "probe2", "stress", "brief", "long"):
         assert not [c["id"] for c in read_jsonl(paths(split)[0]) if c["id"] in source or isinstance(c["proposal"], str) and c["proposal"] in source]
     for split in ("starter", *SPLITS):
         for case, answer in zip(sorted(read_jsonl(paths(split)[0]), key=lambda c: c["id"]),

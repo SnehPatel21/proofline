@@ -13,8 +13,11 @@ from typing import Any
 from . import quantity as qty
 from .text import content, sentences
 
+# "You bring three years of experience" is written to somebody who is not hired yet. "You have completed the course" is not.
+TO_AN_APPLICANT = (r"\A\W*(?:(?:what )?you(?:['’]ll| will)? (?:bring|enjoy|love|like|need|should|must|speak|offer)\b(?! not\b| have (?:been|[a-z]+ed)\b| be (?!able|at least|fluent|willing|prepared|available|an?\b))|your (?:profile|tasks|responsibilities|mission)\b|what we (?:offer|expect)\b"
+                   r"|you have (?:at least|(?:\d+|one|two|three|four|five|six|several|many)\+?(?: or more)? years|(?:proven|solid|strong|sound|relevant|previous|prior|extensive|hands-on|initial) (?:[\w-]+ )?(?:experience|knowledge|skills?))\b)")
 STRONG_AD = re.compile(
-    r"\A\W*(?:job (?:description|posting|ad|advert|spec\w*)\b|(?:vacancy|posting|role|position|person spec\w*)(?: (?:text|notice|details?))?\s*[:–]|role requirements?\b|(?:we are |we['’]re |now )?hiring\b|vacancy for\b)"
+    TO_AN_APPLICANT + r"|\A\W*(?:job (?:description|posting|ad|advert|spec\w*)\b|(?:vacancy|posting|role|position|person spec\w*)(?: (?:text|notice|details?))?\s*[:–]|role requirements?\b|(?:we are |we['’]re |now )?hiring\b|vacancy for\b)"
     r"|\bthe (?:ideal|successful|right) candidate (?:will|should|must|has|have|is|can|would|brings?)\b|\bcandidates? (?:must|should|will)\b"
     r"|\bwe(?:['’]re| are) (?:hiring|recruiting|seeking (?:an?|someone)|looking for (?:someone|somebody|an? (?:[\w-]+ ){0,5}?(?:who|to join|engineer|developer|designer|analyst|manager|nurse|assistant|intern|candidate|scientist|driver|chef|carer)))\b", re.I)
 HINTS_OF_AN_AD = [re.compile(p, re.I) for p in [

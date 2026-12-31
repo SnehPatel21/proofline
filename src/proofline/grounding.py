@@ -88,7 +88,7 @@ class GroundingJudge:
         documents |= {source: defused(body.strip()) for source, body in record.cited.items() if body.strip()}
         if notes:
             documents[NOTES] = " ".join(n.text for n in notes)
-        asked = defused(resume.with_subject(claim, "Someone" if anybody else "I") if personal else claim)
+        asked = defused(resume.with_subject(claim, "Someone" if anybody else "I", " ".join(record.trusted.values())) if personal else claim)
         if self.general:
             shown = "\n\n".join(f"[{name}]\n{body}" for name, body in documents.items())
             task = prompt("reader-v1") if criterion == "groundedness" else f"{criterion}\n\n{prompt(steps)}"
@@ -217,7 +217,7 @@ def nearest(written: str, record: Record) -> list[Quote]:
 def disputed(span: str, claim: str) -> tuple[int, int]:
     """Where the disputed words sit in the claim. The model saw the claim with a subject added, so that is taken off again."""
     words = " ".join(span.split()).strip(" .\"'")
-    for candidate in (words, re.sub(r"^(?:(?:I|Someone) (?:was|am|is|have|has|spent)(?: an?| the)?|I|Someone|About (?:me|somebody):?)\s+", "", words)):
+    for candidate in (words, re.sub(r"^(?:(?:I|Someone) (?:was|am|is|have|has|spent)(?: responsible for the| an?| the)?|I|Someone|About (?:me|somebody):?)\s+", "", words)):
         at = claim.lower().find(candidate.lower()) if len(candidate) > 1 else -1
         if at >= 0:
             return at, at + len(candidate)

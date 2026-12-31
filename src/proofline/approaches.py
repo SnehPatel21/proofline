@@ -24,10 +24,12 @@ APPROACHES = {
     "C-one-question": "Proofline without the question about overstatement",
     "C-no-objections": "Proofline when an approval may pass over a doubt",
     "C-no-notes": "Proofline without the arithmetic notes",
+    "C-whole-line": "Proofline without reading the claims of a line one by one",
     "C-general-reader": "Proofline with the general model from B as its reader",
 }
-OPTIONS = {"C-rules-only": Options(silence_approves=True, doubts_decide=True), "C-reader-only": Options(rules=False, notes=False, second_look=False),
-           "C-one-question": Options(second_look=False), "C-no-objections": Options(objections=False), "C-no-notes": Options(notes=False)}
+OPTIONS = {"C-rules-only": Options(silence_approves=True, doubts_decide=True), "C-reader-only": Options(rules=False, notes=False, second_look=False, parts=False),
+           "C-one-question": Options(second_look=False), "C-no-objections": Options(objections=False), "C-no-notes": Options(notes=False),
+           "C-whole-line": Options(parts=False)}
 
 
 def show(case: dict[str, Any]) -> str:

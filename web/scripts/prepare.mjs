@@ -37,15 +37,15 @@ const lines = (file) => fs.readFileSync(file, "utf-8").split("\n").filter(Boolea
 const short = (text, limit = 260) => (text && text.length > limit ? `${text.slice(0, limit).replace(/\s+\S*$/, "")} …` : text ?? "");
 const RANK = { contradicted: 0, insufficient: 1, supported: 2 };
 const index = [];
-for (const split of ["probe2", "vitaminc", "probe", "test", "stress", "validation", "development"]) {
+const versions = fs.readdirSync(path.join(root, "runs")).filter((name) => /^v\d/.test(name)).sort().reverse();       // newest first
+for (const split of ["probe3", "vitaminc2", "probe2", "vitaminc", "probe", "test", "long", "brief", "stress", "validation", "development"]) {
   const caseFile = path.join(root, "benchmark", `cases.${split}.jsonl`);
   if (!fs.existsSync(caseFile)) continue;
   const answers = new Map(lines(path.join(root, "benchmark", `answers.${split}.jsonl`)).map((a) => [a.id, a]));
   const cases = lines(caseFile).map((c) => ({ id: c.id, text: typeof c.proposal === "string" ? c.proposal : `${c.proposal.tool}(${Object.values(c.proposal.args).join(", ")})`, kind: answers.get(c.id).phenomenon, label: answers.get(c.id).verdict }));
   const runs = [];
-  for (const version of ["v0.2", "v0.1"]) {
+  for (const version of versions) {
     const folder = path.join(root, "runs", version);
-    if (!fs.existsSync(folder)) continue;
     for (const file of fs.readdirSync(folder).filter((f) => f.startsWith(`${split}-`)).sort()) {
       const run = JSON.parse(fs.readFileSync(path.join(folder, file), "utf-8"));
       if (run.split !== split) continue;                       // "vitaminc-dev-C-t1.json" starts like a file of the set "vitaminc"
@@ -64,7 +64,7 @@ fs.writeFileSync(path.join(data, "index.json"), JSON.stringify(index));
 
 // Prompt versions, so two of them can be read next to each other. The current ones win over the archived ones.
 const prompts = {};
-for (const folder of [path.join(root, "runs", "v0.1", "prompts"), path.join(root, "src", "proofline", "prompts")]) {
+for (const folder of [...versions.map((version) => path.join(root, "runs", version, "prompts")).reverse(), path.join(root, "src", "proofline", "prompts")]) {
   if (fs.existsSync(folder)) for (const file of fs.readdirSync(folder)) prompts[file.replace(".txt", "")] = fs.readFileSync(path.join(folder, file), "utf-8").trim();
 }
 fs.writeFileSync(path.join(data, "prompts.json"), JSON.stringify(prompts));

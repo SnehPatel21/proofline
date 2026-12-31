@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ClaimView } from "./ClaimView";
 import { Verdict } from "./Verdict";
 import { hasApi, post } from "@/lib/api";
 import { ask, useEngine, type Addition, type Decision } from "@/lib/engine";
@@ -15,6 +16,7 @@ type Pdf = { text: string; needs_confirmation: boolean; pages: { number: number;
 const STATUS: Record<Version["status"], React.ReactNode> = {
   accept: <Verdict value="supported" label="Can be defended" />, repaired: <Verdict value="supported" label="Repaired once, then passed" />, ask: <Verdict value="insufficient" label="Needs an answer from you" />,
 };
+const EXPIRED = "so the earlier verdict no longer counts.";
 const isJob = (source: string) => source.startsWith("job");
 const label = (source: string) => (source === "notes" ? "Your notes" : isJob(source) ? "The job description, which never counts as evidence" : source);
 
@@ -73,10 +75,32 @@ function LiveCheck({ text, evidence }: { text: string; evidence: Record<string, 
   );
 }
 
-function Card({ version, evidence, stale, chosen, onUse }: { version: Version; evidence: Record<string, string>; stale: boolean; chosen: boolean; onUse: (text: string) => void }) {
+/** What Proofline makes of the line as it stands: each part with its own verdict and its own passage. */
+function Original({ item, evidence, stale }: { item: Item; evidence: Record<string, string>; stale: boolean }) {
+  const { verdict, claims, warnings, error } = item.original_decision;
+  return (
+    <section className="stack">
+      <div className="row"><h2>What the notes say about it</h2>{stale ? null : <Verdict value={error ? "invalid" : verdict} />}</div>
+      {stale ? (
+        <div className="panel stack"><p><strong>The notes changed, {EXPIRED}</strong></p><LiveCheck text={item.original} evidence={evidence} /></div>
+      ) : verdict === "supported" ? <p>Your notes back this line. It is only weak.</p> : (
+        <div className="panel"><ClaimView key={item.id} proposal={item.original} evidence={item.evidence} citations={Object.keys(item.evidence).filter((s) => !isJob(s))} claims={claims} warnings={warnings} heading="Your line" /></div>
+      )}
+    </section>
+  );
+}
+
+function Card({ version, original, evidence, stale, chosen, onUse }: { version: Version; original: string; evidence: Record<string, string>; stale: boolean; chosen: boolean; onUse: (text: string) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
   const edited = draft !== null && draft !== version.text;
   const gone = version.decision.claims.flatMap((c) => c.quotes).filter((q) => evidence[q.source] !== undefined && !evidence[q.source]!.includes(q.text));
+  if (version.status === "ask" && !stale) return (
+    <li className="panel stack version">
+      <p>{STATUS.ask}</p>
+      {version.text === original ? null : <p className="note">No stronger version passed the check. The closest was <del className="doc">{version.text}</del> {version.problems[0]?.explanation}</p>}
+      {version.question ? <p>{version.question}</p> : null}
+    </li>
+  );
   return (
     <li className="panel stack version">
       {draft === null ? <Marked text={version.text} additions={version.additions} /> : (
@@ -84,7 +108,7 @@ function Card({ version, evidence, stale, chosen, onUse }: { version: Version; e
       )}
       {edited || stale ? (
         <>
-          <p><strong>{edited ? "The wording changed" : "The notes changed"}, so the earlier verdict no longer counts.</strong>{" "}
+          <p><strong>{edited ? "The wording changed" : "The notes changed"}, {EXPIRED}</strong>{" "}
             {!edited && gone[0] ? <>It rested on a sentence that is gone: <span className="doc">“{gone[0].text}”</span></> : null}</p>
           <LiveCheck text={draft ?? version.text} evidence={evidence} />
         </>
@@ -94,7 +118,6 @@ function Card({ version, evidence, stale, chosen, onUse }: { version: Version; e
           {version.status === "repaired" && version.first_attempt ? (
             <p className="note">The first attempt was <del className="doc">{version.first_attempt}</del> {version.problems[0] ? `It was sent back: ${version.problems[0].explanation}` : ""}</p>
           ) : null}
-          {version.status === "ask" ? <><p className="note">{version.problems[0]?.explanation}</p>{version.question ? <p>{version.question}</p> : null}</> : null}
         </>
       )}
       <div className="row">
@@ -118,9 +141,12 @@ export function Editor({ items }: { items: Item[] }) {
     <div className="stack-lg">
       {hasApi ? <OwnLine onDone={(made) => { setOwn([made, ...own]); open(made); }} /> : null}
       <section className="stack">
-        <label className="field" style={{ maxWidth: 560 }}>A weak line to improve
+        <label className="field" style={{ maxWidth: 720 }}>A line to improve
           <select value={id} onChange={(e) => open(all.find((i) => i.id === e.target.value)!)}>{all.map((i) => <option key={i.id} value={i.id}>{i.original}</option>)}</select>
         </label>
+      </section>
+      <Original item={item} evidence={evidence} stale={stale} />
+      <section className="stack">
         <div className="workbench">
           <div className="stack">
             <h2>The evidence</h2>
@@ -139,7 +165,7 @@ export function Editor({ items }: { items: Item[] }) {
               {line === null ? null : <p className="row"><del className="doc">{item.original}</del><button type="button" className="button small" onClick={() => setLine(null)}>Go back to the original</button></p>}
             </div>
             <ul className="stack">
-              {item.versions.map((v, i) => <Card key={`${id}/${i}`} version={v} evidence={evidence} stale={stale} chosen={line === v.text} onUse={setLine} />)}
+              {item.versions.map((v, i) => <Card key={`${id}/${i}`} version={v} original={item.original} evidence={evidence} stale={stale} chosen={line === v.text} onUse={setLine} />)}
             </ul>
           </div>
         </div>

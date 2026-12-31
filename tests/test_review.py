@@ -6,7 +6,7 @@ import pytest
 from proofline import review
 from proofline.runner import load_answers
 
-LINES = {"id": "l1", "original": "Helped with the garden.", "evidence": {"notes": "Planted 40 bulbs."}, "error": None}
+LINES = {"id": "l1", "original": "Helped with the garden.", "evidence": {"notes": "Planted 40 bulbs."}, "error": None, "original_decision": {"verdict": "supported"}}
 RESULT = {"rows": {
     "proofline": [LINES | {"versions": [{"text": "Planted 40 bulbs.", "status": "accept"}, {"text": "Ran the garden.", "status": "ask"}]}],
     "direct": [LINES | {"versions": [{"text": "Led the garden team.", "status": "accept"}, {"text": "Planted bulbs.", "status": "accept"}]}],
@@ -53,6 +53,11 @@ def test_rewrites_are_shown_in_an_order_that_only_the_scorer_knows(tmp_path):
     fill(tmp_path, "rewrites", 6, lambda row: "2" if row[3] in ours else "1")
     result = review.score(tmp_path)["rewrites"]
     assert (result["proofline_preferred"]["count"], result["proofline_says_too_much"]["count"], result["direct_says_too_much"]["count"]) == (2, 0, 2)
+
+
+def test_a_false_line_that_only_got_a_question_is_not_compared():
+    false = {"rows": {style: [row | {"original_decision": {"verdict": "insufficient"}} for row in rows] for style, rows in RESULT["rows"].items()}}
+    assert [row[0] for row in review.rewrite_rows(false)] == ["l1/1"]
 
 
 def test_sheets_open_in_a_spreadsheet(tmp_path):

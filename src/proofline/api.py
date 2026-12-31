@@ -37,13 +37,13 @@ from .evidence import read
 from .grounding import GroundingJudge
 from .llm import CHAT_MODEL, GROUNDING_MODEL, Models
 from .rewrite import Rewriter
-from .runner import ROOT, SPLITS, load_answers, run
+from .runner import ROOT, SPLITS, load_answers, paths, run
 from .stats import compare
 from .store import KeyReused, RunStore
 
 log = logging.getLogger("proofline.http")
 MAX_JSON, MAX_PDF = 128 * 1024, 5 * 1024 * 1024
-OPEN_SPLITS = tuple(s for s in SPLITS if s != "test")
+OPEN_SPLITS = tuple(s for s in SPLITS if s != "test" and paths(s)[0].exists())
 SITE = ROOT / "web" / "out"
 # Python asks the Windows registry for these, where any installed program may have changed them. A browser refuses a
 # script or a WebAssembly file that arrives under another name.

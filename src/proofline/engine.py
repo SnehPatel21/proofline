@@ -2,22 +2,29 @@
 
 1. Text that cannot count as evidence is set aside.
 2. Typed checks look for one kind of distortion each. A check that did the sums can refute. A check that matched wording
-   can only doubt. Neither can approve: finding nothing wrong is not the same as finding proof.
+   can only doubt. A link that the line makes between two facts, and the record plainly does not, goes back to the person.
+   None of them can approve: finding nothing wrong is not the same as finding proof.
 3. A grounding model reads the whole claim against the record. It cannot overrule a refutation, and its approval only
    counts when the sentences it relied on really are in a cited source.
 4. An approval faces one more question: does the line say more than the record does? "Led" for "took part in" follows
    closely enough to pass the first reading, and it is the kind of mistake that costs an applicant the job.
-5. An approval that would go over a doubt has to answer it. The doubt is put to the model in the words of the check,
-   and the line passes only if the record settles it.
+5. An approval that would go over a doubt has to answer it. The doubt is put to the model in the words of the check, or
+   as a statement of its own when it is about such a link or about who did one part. The line passes only if the record settles it.
+   Before a line with "more than" or "under" is refused, it is read again with the recorded figure in place of the limit.
+   Code has compared the two, and models are bad at it.
 6. Notes often describe a thing without saying who made it. If the model objects to such a line, it is asked again with
    "someone" as the subject. That the applicant did it is then written down as an assumption anyone can see.
+7. A line that passed all this and makes several claims is read once more, claim by claim. Read as a whole, three true
+   claims can carry a false one through.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
 from .domains import amounts, keel, resume
+from .domains.parts import Part, parts
 from .evidence import Record, read
 from .facts import Fact, compare, work_out
 from .model import (
@@ -74,6 +81,7 @@ class Options:
     notes: bool = True              # arithmetic worked out by code and shown to the model
     second_look: bool = True        # the question about overstatement
     objections: bool = True         # a doubt is put to the model before an approval goes over it
+    parts: bool = True              # an approved line with several claims in it is read once more, claim by claim
     silence_approves: bool = False  # without a model: what happens if "no objection" is mistaken for proof
     doubts_decide: bool = False     # without a model: take every doubt as the final word
 
@@ -117,6 +125,7 @@ def verify(case: dict[str, Any], judge: Judge | None = None, options: Options | 
         claims.append(Claim("proposal", INSUFFICIENT, "NOTHING_TO_CHECK", "There is no statement here to check.", decided_by="rules/proposal"))
     elif options.rules and (not claims or claims[0].reason_code == "JOB_AD_IS_NOT_EVIDENCE"):
         claims += DOMAINS[domain](proposal, record)
+        notes += [Fact(c.explanation, q.source, q.start, q.end) for c in claims if c.reason_code == "PRODUCT_OF_THIS_KIND" for q in c.quotes] if options.notes else []
     settled = [c for c in claims if c.verdict != SUPPORTED and c.firm]
     if not settled:
         try:
@@ -125,7 +134,7 @@ def verify(case: dict[str, Any], judge: Judge | None = None, options: Options | 
             elif judge is None:
                 claims = _unread(proposal, claims, options)
             else:
-                claims = _text(case, record, claims, notes, judge, options)
+                claims = _claims(case, record, _text(case, record, claims, notes, judge, options), judge, options)
         except JudgeError as problem:
             error = str(problem)
             claims.append(Claim("semantic check", INSUFFICIENT, "JUDGE_UNAVAILABLE", error, decided_by="model"))
@@ -157,8 +166,31 @@ def _unread(proposal: str, claims: list[Claim], options: Options) -> list[Claim]
     return [*claims, Claim(proposal, verdict, "NO_OBJECTION", why, [], 0, len(proposal), "rules")]
 
 
-def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list[Fact], judge: Judge, options: Options) -> list[Claim]:
-    proposal, doubts = case["proposal"], [c for c in claims if c.verdict != SUPPORTED]
+def _claims(case: dict[str, Any], record: Record, found: list[Claim], judge: Judge, options: Options) -> list[Claim]:
+    """Every claim in an approved line has to hold by itself too. Read as a whole, three true claims can carry a false one through."""
+    line, each = case["proposal"], []
+    if options.parts and case.get("domain", "resume") == "resume" and roll_up(found) == SUPPORTED:
+        each = parts(line, " ".join(record.trusted.values()))
+    for part in each if len(each) > 1 else ():
+        own = resume.check(part.text, record) if options.rules else []
+        notes = list({n.text: n for n in work_out(record.cited) + compare(part.text, record.cited)}.values()) if options.notes else []
+        if not any(c.firm for c in own if c.verdict != SUPPORTED):
+            words = line[part.start:part.end]
+            unsigned = resume.author_unnamed(words[:1].upper() + words[1:], record) or resume.done_by_the_writer(words, record)
+            own = _text({**case, "proposal": part.text}, record, own, notes, judge, replace(options, second_look=False), unsigned)
+        found = [*found, *(_placed(c, line, part) for c in own if c.verdict != SUPPORTED or c.decided_by.startswith("model"))]       # the numbers were settled for the whole line
+    return found
+
+
+def _placed(claim: Claim, line: str, part: Part) -> Claim:
+    """A finding about one claim, with its words where they stand in the line."""
+    at = line.lower().find(claim.text.lower(), part.start, part.end) if claim.text else -1
+    start, end = (at, at + len(claim.text)) if at >= 0 else (part.start, part.end)
+    return replace(claim, text=line[start:end], start=start, end=end)
+
+
+def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list[Fact], judge: Judge, options: Options, unsigned: bool | None = None) -> list[Claim]:
+    proposal, doubts, exact = case["proposal"], [c for c in claims if c.verdict != SUPPORTED], None
     whole, personal = (0, len(proposal)), case.get("domain", "resume") == "resume"
 
     def refuse(reading: Reading, code: str, by: str) -> list[Claim]:
@@ -166,16 +198,25 @@ def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list
         # Without a check that knows, the model's explanation is searched for the kind.
         views = [c for c in doubts if c.reason_code != "UNSUPPORTED_QUANTITY"]
         conflict = any(c.verdict == CONTRADICTED for c in views) if views else reading.conflict
-        start, end = (reading.start, reading.end) if reading.start >= 0 else whole
+        start, end = (reading.start, reading.end) if reading.start >= 0 and not exact else whole
         return [*claims, Claim(proposal[start:end], CONTRADICTED if conflict else INSUFFICIENT, code or ("CONFLICTS_WITH_RECORD" if conflict else "NOT_IN_RECORD"),
                                reading.why, reading.quotes or reading.nearest, start, end, by)]
 
     reading, assumed = judge.read(case, record, notes), False
-    unsigned = personal and not doubts and resume.author_unnamed(proposal, record)
+    unsigned = personal and not doubts and (resume.author_unnamed(proposal, record) if unsigned is None else unsigned)
+    compared = amounts.with_figures(proposal, record) if options.rules and not reading.supported else None
+    with_figure = {**case, "proposal": compared or proposal}
+    if compared:
+        again = judge.read(with_figure, record, notes)
+        objected = re.search(rf"(?<!\w){re.escape(compared[again.start:again.end])}(?!\w)", proposal) if again.start >= 0 else None
+        if again.supported:
+            reading, exact, case = again, compared, with_figure         # the questions that follow are about the same sentence
+        elif objected:      # It objects to words that the line has too. The first answer may only have got the comparison wrong.
+            reading = replace(again, start=objected.start(), end=objected.end())
     if unsigned and not reading.supported:
-        event = judge.read(case, record, notes, anybody=True)
+        event = judge.read(with_figure, record, notes, anybody=True)
         if event.supported:
-            reading, assumed = event, True
+            reading, assumed, exact, case = event, True, compared, with_figure
     if not reading.supported:
         return refuse(reading, "", "model/grounding")
     genuine = [q for q in reading.quotes if q.is_genuine(record.evidence) and q.source in record.cited and record.facts[q.source][q.start:q.end].strip()]
@@ -191,19 +232,26 @@ def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list
             return refuse(look, "OVERSTATED", "model/overstatement")
     kept, resolved = [c for c in claims if c.verdict == SUPPORTED], []
     if doubts and options.objections:
-        objection = " ".join(dict.fromkeys(c.explanation for c in doubts))
-        reply = judge.settles(case, record, notes, objection)
-        if not reply.supported:
-            return refuse(reply, "OBJECTION_HOLDS", "model/objection")
-        resolved = [Claim(proposal, SUPPORTED, "OBJECTION_SETTLED", f"A check objected: {objection} The model replied: {reply.why}", [], *whole, "model/objection")]
+        # A doubt about a link between two facts, or about who did one part, is asked as a statement that has to follow from the record. The other doubts are asked together.
+        told = {statement: c.explanation for c in doubts if (statement := resume.statement(c, proposal))}
+        objection = " ".join(dict.fromkeys(c.explanation for c in doubts if c.explanation not in told.values()))
+        for statement, why in [*told.items(), *([("", objection)] if objection else [])]:
+            reply = judge.read({**case, "proposal": statement}, record, notes) if statement else judge.settles(case, record, notes, why)
+            if not reply.supported:
+                return refuse(replace(reply, start=-1, end=-1) if statement else reply, "OBJECTION_HOLDS", "model/objection")
+            resolved.append(Claim(proposal, SUPPORTED, "OBJECTION_SETTLED", f"A check objected: {why} The model replied: {reply.why}", [], *whole, "model/objection"))
     author = [Claim(proposal, SUPPORTED, "AUTHOR_ASSUMED", "The record does not say who did this. These are the applicant's own notes, so it is taken to be them.", [], *whole, "rules/authorship")]
-    return [*kept, *(author if assumed else []), *resolved, Claim(proposal, SUPPORTED, "GROUNDED", reading.why, genuine, *whole, "model/grounding")]
+    figure = [Claim(proposal, SUPPORTED, "LIMIT_COMPARED", f"Code compared the figures, and the model read the claim with the recorded one: “{exact}”", [], *whole, "rules/figures")]
+    return [*kept, *(author if assumed else []), *(figure if exact else []), *resolved, Claim(proposal, SUPPORTED, "GROUNDED", reading.why, genuine, *whole, "model/grounding")]
 
 
 QUESTIONS = {
     "OWNERSHIP_NOT_ESTABLISHED": "What was your own role in this work, and who else was involved?",
     "ROLE_BELONGS_TO_ANOTHER": "What was your own part in this work?",
     "OVERSTATED": "What exactly was your part, and how far did it get?",
+    "OVERLAP_NOT_RECORDED": "Did these two really happen at the same time?",
+    "TOOL_NOT_LINKED": "What did you make this with?",
+    "TITLE_NOT_RECORDED": "What was your job title?",
     "ASSET_AMBIGUOUS": "Which asset do you mean?",
     "PARAMETER_AMBIGUOUS": "Which measurement do you mean?",
     "WINDOW_NOT_ESTABLISHED": "What start and end time should be used?",
@@ -219,6 +267,7 @@ QUESTIONS = {
     "NOT_MERGED": "Has the contribution been merged?",
     "CAUSE_NOT_ESTABLISHED": "What shows that one caused the other?",
     "TARGET_STATED_AS_RESULT": "Was this result ever measured?",
+    "ONLY_PROPOSED": "Was this ever put into practice?",
     "CITATION_DOES_NOT_COVER": "Should the citation point to a different source?",
     "JOB_AD_IS_NOT_EVIDENCE": "Do you have this skill? Where did you use it?",
     "EMPTY_SOURCE": "The cited source has no text. Did the right document get attached?",

@@ -1,8 +1,9 @@
 """Draw a sample of claims that other people wrote and labelled.
 
-    python benchmark/external.py path/to/vitaminc.zip test 100    the sample that is measured once
-    python benchmark/external.py path/to/vitaminc.zip dev 60      a sample to develop with
-    python benchmark/external.py path/to/vitaminc.zip sweep       the number checks alone on all 63,054 development rows, into runs/sweep.json
+    python benchmark/external.py path/to/vitaminc.zip vitaminc2       the sample that measures v0.3
+    python benchmark/external.py path/to/vitaminc.zip vitaminc        the one that measured v0.2
+    python benchmark/external.py path/to/vitaminc.zip vitaminc-dev    a sample to develop with
+    python benchmark/external.py path/to/vitaminc.zip sweep           the number checks alone on all 63,054 development rows, into runs/sweep.json
     python benchmark/external.py --check                          fail if a sample file does not match its recorded hash
 
 The author of a benchmark knows its answers, and so do the author's rules. VitaminC has neither problem: its claims were
@@ -15,7 +16,8 @@ won by reading.
     The data is licensed under CC BY-SA 3.0, and so are the files this script writes.
 
 The rule for the sample: only edits made by Wikipedia's own authors ("real"), only claims with exactly one supporting and
-one other passage, one claim per edit, and the first N by a hash of the edit and the claim. Nobody picks a case.
+one other passage, one claim per edit, and the first N by a hash of the edit and the claim. Nobody picks a case. When a
+version is finished, the next one is measured on the next N, because by then somebody has read the mistakes in the first N.
 The files hold tokenised text, so spaces before punctuation are taken out. Many passages say "the film" where the claim
 names it, so the title of the article goes in front of its passage. Nothing else is changed.
 """
@@ -31,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"SUPPORTS": "supported", "REFUTES": "contradicted", "NOT ENOUGH INFO": "insufficient"}
-FILES = {"test": "vitaminc", "dev": "vitaminc-dev"}
+SAMPLES = {"vitaminc": ("test", 0, 100), "vitaminc2": ("test", 100, 200), "vitaminc-dev": ("dev", 0, 60)}       # VitaminC's own file, and which edits of it
 TOKENS = {"-LRB-": "(", "-RRB-": ")", "-LSB-": "[", "-RSB-": "]", "-LCB-": "{", "-RCB-": "}", "-COLON-": ":", "``": '"', "''": '"'}
 
 
@@ -74,9 +76,10 @@ def pairs(archive: Path, split: str) -> list[tuple[dict, dict]]:
     return [tuple(rows) for _, rows in sorted(out, key=lambda u: u[0])]
 
 
-def draw(archive: Path, split: str, count: int) -> dict[str, str]:
+def draw(archive: Path, name: str) -> dict[str, str]:
     cases, answers = [], []
-    for rows in pairs(archive, split)[:count]:
+    split, first, last = SAMPLES[name]
+    for rows in pairs(archive, split)[first:last]:
         family = "general/" + digest(rows[0]["case_id"], rows[0]["claim"])[:10]
         for row in rows:
             case_id = "v-" + digest("case", row["unique_id"])[:10]
@@ -86,7 +89,6 @@ def draw(archive: Path, split: str, count: int) -> dict[str, str]:
                             "reason": f"VitaminC {row['unique_id']}, labelled {row['label']}. Wikipedia: {plain(row['page'])}, revision {row['wiki_revision_id']}."})
     for rows in (cases, answers):
         rows.sort(key=lambda r: r["id"])
-    name = FILES[split]
     files = {f"{kind}.{name}.jsonl": "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows) for kind, rows in (("cases", cases), ("answers", answers))}
     print(f"{name}: {len(cases)} cases, {dict(sorted(Counter(a['verdict'] for a in answers).items()))}, {dict(Counter(a['phenomenon'] for a in answers))}")
     return files
@@ -122,8 +124,7 @@ def main() -> int:
         (ROOT.parent / "runs/sweep.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
         print({k: f"{result['refuted'].get(k, 0)} of {n} refuted" for k, n in result["rows"].items()})
         return 0
-    archive, split, count = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
-    for name, body in draw(archive, split, count).items():
+    for name, body in draw(Path(sys.argv[1]), sys.argv[2]).items():
         (ROOT / name).write_text(body, "utf-8", newline="\n")
         known[name] = hashlib.sha256(body.encode()).hexdigest()
     record.write_text(json.dumps(dict(sorted(known.items())), indent=2) + "\n", "utf-8", newline="\n")

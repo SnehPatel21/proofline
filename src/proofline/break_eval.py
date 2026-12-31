@@ -1,6 +1,6 @@
 """Runs the full system on the starting points of the "Break my AI" page, so the static site can show what it said.
 
-    proofline break --out runs/v0.2/break.json
+    proofline break --out runs/v0.3/break.json
 """
 from __future__ import annotations
 

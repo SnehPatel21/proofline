@@ -24,10 +24,10 @@ def publish(tmp_path, monkeypatch):
 
 
 def test_the_tables_hold_the_counts_of_the_run_files(publish):
-    publish("v0.2", "probe2", "C", "supported", "contradicted", "insufficient", "contradicted")
-    publish("v0.2", "probe2", "B", "supported", "supported", "supported", "failed")
+    publish("v0.3", "probe3", "C", "supported", "contradicted", "insufficient", "contradicted")
+    publish("v0.3", "probe3", "B", "supported", "supported", "supported", "failed")
     text = report.compose()
-    [ours] = [line for line in text.splitlines() if line.startswith("| **Proofline v0.2** ")]
+    [ours] = [line for line in text.splitlines() if line.startswith("| **Proofline v0.3** ")]
     assert ours.strip("| ").split(" | ")[1:] == ["2/4", "0/2 (0% to 66%)", "1/2 (9% to 91%)", "1/2", "3/4", "0/4", "1.5 s / 1.5 s", "10,000"]
     assert "refused 2 false claims here, and for 1 of them" in text
     [prompt] = [line for line in text.splitlines() if line.startswith("| One careful prompt (4B model) |") and "95%" not in line and " s / " in line]
@@ -38,29 +38,29 @@ def test_the_tables_hold_the_counts_of_the_run_files(publish):
 def test_a_lead_is_called_luck_until_the_cases_say_otherwise(publish, tmp_path):
     assert report.head_to_head([True] * 9 + [False], [False] * 9 + [True]) == {"only_first": 9, "only_second": 1, "chance": 22 / 1024}
     assert report.head_to_head([True, False], [True, False])["chance"] == 1          # both alike, so nothing to tell them apart
-    publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", "contradicted")
-    publish("v0.2", "probe2", "B", "supported", "supported", "failed", "insufficient")
-    assert report.case_by_case("probe2") == ""                                # without the labels there is nothing to compare
+    publish("v0.3", "probe3", "C", "supported", "contradicted", "supported", "contradicted")
+    publish("v0.3", "probe3", "B", "supported", "supported", "failed", "insufficient")
+    assert report.case_by_case("probe3") == ""                                # without the labels there is nothing to compare
     (tmp_path / "benchmark").mkdir()
-    (tmp_path / "benchmark/answers.probe2.jsonl").write_text("\n".join(json.dumps(a) for a in ANSWERS), "utf-8")
-    text = report.case_by_case("probe2")
+    (tmp_path / "benchmark/answers.probe3.jsonl").write_text("\n".join(json.dumps(a) for a in ANSWERS), "utf-8")
+    text = report.case_by_case("probe3")
     assert "| One careful prompt (4B model) | all | 2 | 1 | 100% |" in text and "| One careful prompt (4B model) | true | 1 | 0 | 100% |" in text
     assert "Grounding model alone" not in text                                # it has not been run here
 
 
 def test_the_report_says_how_much_better_a_known_set_looks(publish):
-    publish("v0.2", "probe2", "C", "supported", "contradicted", "insufficient", "contradicted")
+    publish("v0.3", "probe3", "C", "supported", "contradicted", "insufficient", "contradicted")
     assert "what tuning adds" not in report.compose()
-    publish("v0.2", "probe", "C", "supported", "contradicted", "supported", "insufficient")
-    assert "v0.2 gets 4/4 right on the first set of fresh pairs, whose failures shaped it, and 2/4 on the second" in report.compose()
+    publish("v0.3", "probe2", "C", "supported", "contradicted", "supported", "insufficient")
+    assert "v0.3 gets 4/4 right on the second set of fresh pairs, whose failures shaped it, and 2/4 on the third" in report.compose()
 
 
 def test_a_target_is_met_only_when_every_fresh_set_meets_it(publish):
-    publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", "insufficient")
-    assert "| True claims kept: 90% | 2/2 (fresh pairs, second set) | yes |" in report.targets()
-    publish("v0.2", "vitaminc", "C", "insufficient", "contradicted", "supported", "insufficient")
+    publish("v0.3", "probe3", "C", "supported", "contradicted", "supported", "insufficient")
+    assert "| True claims kept: 90% | 2/2 (fresh pairs, third set) | yes |" in report.targets()
+    publish("v0.3", "vitaminc2", "C", "insufficient", "contradicted", "supported", "insufficient")
     row = next(line for line in report.targets().splitlines() if line.startswith("| True claims kept"))
-    assert row.endswith("| partly |") and "1/2 (claims by other people)" in row
+    assert row.endswith("| partly |") and "1/2 (claims by other people, second sample)" in row
 
 
 def test_what_nobody_measured_says_so(publish):
@@ -73,7 +73,7 @@ def test_what_nobody_measured_says_so(publish):
 def test_an_older_baseline_stands_in_only_where_nothing_changed(publish):
     publish("v0.1", "probe", "B", "supported", "contradicted", "supported", "insufficient")
     publish("v0.1", "probe", "C", "supported", "contradicted", "supported", "insufficient")
-    assert report.run("v0.2", "probe", "B") and not report.run("v0.2", "probe", "C")
+    assert report.run("v0.3", "probe", "B") and report.run("v0.2", "probe", "B") and not report.run("v0.3", "probe", "C")
 
 
 def test_what_the_last_version_scored_shows_before_the_new_one_has_run(publish):
@@ -81,14 +81,33 @@ def test_what_the_last_version_scored_shows_before_the_new_one_has_run(publish):
         publish("v0.1", "probe", "C", "supported", "supported", "supported", "insufficient", trial=trial)
         publish("v0.1", "probe", "B", "supported", "contradicted", "supported", "insufficient", trial=trial)
     text = report.compose()
-    assert "N/A. v0.2 has not been run on a set it has never seen." in text and "*Not approved*" not in text
+    assert "N/A. v0.3 has not been run on a set it has never seen." in text and "*Not approved*" not in text
     assert "| Fresh pairs, first set | Proofline v0.1 | 3, 3 | 1, 1 | 0 |" in text and "| Fresh pairs, first set | One careful prompt (4B model) | 4, 4 | 0, 0 | 0 |" in text
-    assert "| Fresh pairs, first set | 3/4 | 1/2 | not run | not run |" in text
+    assert "| 3/4 | 1/2 | not run | not run | not run | not run |" in text
+
+
+def test_each_version_is_shown_on_the_pairs_that_were_new_to_it(publish):
+    publish("v0.1", "test", "C", "supported", "contradicted", "supported", "insufficient")
+    publish("v0.1", "probe", "C", "supported", "supported", "supported", "supported")
+    publish("v0.2", "probe", "C", "supported", "contradicted", "supported", "insufficient")       # by then it knew these, so this belongs in another table
+    publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", "supported")
+    publish("v0.2", "probe2", "B", "supported", "supported", "insufficient", "insufficient")
+    lines = report.story().splitlines()[2:]
+    assert [line.strip("| ").split(" | ")[:3] + [line.strip("| ").split(" | ")[-1]] for line in lines] == [
+        ["v0.1", "Locked test", "4/4", "N/A"], ["v0.1", "Fresh pairs, first set", "2/4", "N/A"], ["v0.2", "Fresh pairs, second set", "3/4", "2/4"]]
+
+
+def test_the_new_version_meets_the_old_one_case_by_case(publish, tmp_path):
+    publish("v0.3", "probe3", "C", "supported", "contradicted", "supported", "contradicted")
+    publish("v0.2", "probe3", "C", "insufficient", "supported", "supported", "insufficient")
+    (tmp_path / "benchmark").mkdir()
+    (tmp_path / "benchmark/answers.probe3.jsonl").write_text("\n".join(json.dumps(a) for a in ANSWERS), "utf-8")
+    assert "| Proofline v0.2 | all | 2 | 1 | 100% |" in report.case_by_case("probe3")
 
 
 def test_repeats_show_every_count_and_how_many_cases_moved(publish):
     for trial, last in enumerate(("insufficient", "supported", "insufficient"), 1):
-        publish("v0.2", "probe2", "C", "supported", "contradicted", "supported", last, trial=trial)
+        publish("v0.3", "probe3", "C", "supported", "contradicted", "supported", last, trial=trial)
     assert "| 4, 3, 4 | 0, 1, 0 | 1 |" in report.stability()
 
 
