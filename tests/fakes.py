@@ -61,5 +61,16 @@ def agrees(documents: dict[str, str], text: str) -> str:
     return reply(True, " ".join(body for name, body in documents.items() if name.startswith("e")))
 
 
-def models(chat: Callable[..., Any] = broken, grounding: Callable[..., Any] = broken, conflict: Callable[[str], bool] | None = None) -> Models:
-    return Models(session(chat), session(grounding), conflict)
+def scorer(fine: Callable[[str, str], Any]) -> Callable[..., Any]:
+    """Turns `fine(question, text)` into the grounding model that answers with its score alone. `question` is "read", "overstates" or the objection."""
+    before, after = prompt("objection-v1").strip().split("{objection}")
+
+    def answer(system, user, schema):
+        question = "read" if system == "groundedness" else "overstates" if system == prompt("overstates-v1").strip() else system[len(before):-len(after)]
+        value = fine(question, json.loads(user)["text"])
+        return value if isinstance(value, Exception) else {"text": "", "fine": value, "risk": 1 - value}
+    return answer
+
+
+def models(chat: Callable[..., Any] = broken, grounding: Callable[..., Any] = broken, conflict: Callable[[str], bool] | None = None, brief: Callable[..., Any] | None = None) -> Models:
+    return Models(session(chat), session(grounding), conflict, session(brief) if brief else None)

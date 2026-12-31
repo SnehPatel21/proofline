@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import http.client
 import json
+import math
 import os
 import re
 import sqlite3
@@ -24,6 +25,7 @@ from typing import Any, Protocol
 CHAT_MODEL = "qwen3.5:4b"
 GROUNDING_MODEL = "granite4.1-guardian:8b-q4_K_M"
 CONTEXT = 8192      # tokens for the question and the answer together
+FIRST_TRY = 640     # tokens. Of 7,199 stored answers of the grounding model the longest took 622. One that runs on is repeating itself
 # Left to itself, Ollama makes a long prompt fit by dropping the oldest documents, and then answers as if it had read them all.
 NEVER_CUT = {"truncate": False, "shift": False}
 
@@ -42,6 +44,7 @@ class Reply:
     latency_ms: float
     usage: dict[str, int] = field(default_factory=dict)
     replayed: bool = False
+    brief: bool = False         # the score alone, without reasons
 
 
 class Provider(Protocol):
@@ -144,20 +147,48 @@ class Guardian:
     def name(self) -> str:
         return f"ollama/{self.model}"
 
-    def complete(self, system: str, user: str, schema: dict[str, Any] | None, seed: int, tools: list[dict[str, Any]] | None = None) -> Reply:
-        started, request = time.perf_counter(), json.loads(user)
+    def _ask(self, system: str, user: str, seed: int, temperature: float, limit: int, **more: Any) -> dict[str, Any]:
+        request = json.loads(user)
         messages = [{"role": "system", "content": system}]
         messages += [{"role": f"document {name}", "content": text} for name, text in request["documents"].items()]
         messages += [{"role": "assistant", "content": request["text"]}]
-        for temperature in (self.temperature, self.temperature + 0.3):
-            data = _post(f"{self.host}/api/chat", {
-                "model": self.model, "stream": False, "think": True, "keep_alive": "30m", "messages": messages, **NEVER_CUT,
-                "options": {"temperature": temperature, "seed": seed, "num_predict": self.max_tokens, "num_ctx": self.context},
-            }, {}, self.timeout)
+        return _post(f"{self.host}/api/chat", {
+            "model": self.model, "stream": False, "keep_alive": "30m", "messages": messages, **NEVER_CUT, **more,
+            "options": {"temperature": temperature, "seed": seed, "num_predict": limit, "num_ctx": self.context},
+        }, {}, self.timeout)
+
+    def complete(self, system: str, user: str, schema: dict[str, Any] | None, seed: int, tools: list[dict[str, Any]] | None = None) -> Reply:
+        started = time.perf_counter()
+        for temperature, limit in ((self.temperature, min(FIRST_TRY, self.max_tokens)), (self.temperature + 0.3, self.max_tokens)):
+            data = self._ask(system, user, seed, temperature, limit, think=True)
             if data.get("done_reason") != "length":   # without randomness it can repeat one sentence until it is cut off, so that gets a second try
                 break
         verdict = _read(data.get("message"), None)
         return Reply(f"{data['message'].get('thinking') or ''}\n{verdict}".strip(), (time.perf_counter() - started) * 1000,
+                     {"prompt": data.get("prompt_eval_count", 0), "completion": data.get("eval_count", 0)})
+
+
+@dataclass
+class BriefGuardian(Guardian):
+    """The same model and the same question, answered with the score alone. That takes a tenth of the time, and gives no reasons and no quotes.
+
+    The reply is JSON with the probability of each answer: {"text": "<score> no </score>", "risk": 0.003, "fine": 0.997}. An endpoint
+    that sends no probabilities leaves both at nought, and an answer nobody can weigh is no answer: the question is then asked in full.
+    """
+    max_tokens: int = 12
+
+    def complete(self, system: str, user: str, schema: dict[str, Any] | None, seed: int, tools: list[dict[str, Any]] | None = None) -> Reply:
+        started = time.perf_counter()
+        data = self._ask(system, user, seed, self.temperature, self.max_tokens, think=False, logprobs=True, top_logprobs=6)
+        chance = {"yes": 0.0, "no": 0.0}
+        try:
+            decisive = next((token for token in data.get("logprobs") or [] if token["token"].strip().lower() in chance), {"top_logprobs": []})
+            for other in decisive["top_logprobs"]:
+                if (word := other["token"].strip().lower()) in chance:
+                    chance[word] += math.exp(other["logprob"])
+        except (KeyError, TypeError, AttributeError) as error:
+            raise ModelError(f"Unreadable probabilities: {error!r}") from error
+        return Reply(json.dumps({"text": _read(data.get("message"), None), "risk": chance["yes"], "fine": chance["no"]}), (time.perf_counter() - started) * 1000,
                      {"prompt": data.get("prompt_eval_count", 0), "completion": data.get("eval_count", 0)})
 
 
@@ -252,6 +283,7 @@ class Models:
     chat: Session
     grounding: Session
     conflict: Callable[[str], bool] | None = None   # reads an explanation: does it describe a conflict or a gap?
+    brief: Session | None = None                    # the grounding model again, asked for the score alone. Without it every question is asked in full
 
     @property
     def names(self) -> list[str]:
@@ -266,4 +298,4 @@ class Models:
         if conflict is None:
             print("Without the conflict model, a refusal that no rule explains is always labelled 'insufficient'.", file=sys.stderr)
         return cls(Session(OpenAICompatible(chat, base_url) if base_url else Ollama(chat), budget, replay, store),
-                   Session(Guardian(grounding), budget, replay, store), conflict)
+                   Session(Guardian(grounding), budget, replay, store), conflict, Session(BriefGuardian(grounding), budget, replay, store))

@@ -847,14 +847,17 @@ def author_unnamed(line: str, record: Record) -> bool:
     return True
 
 
-CHECKS: dict[str, amounts.Check] = {
-    **amounts.CHECKS, "metric": check_metric, "labels": check_labels, "better_source": check_better_source, "actor": check_actor, "class": check_class, "direction": check_direction,
-    "ownership": check_ownership, "stage": check_stage, "proposed": check_proposed, "target": check_target, "negation": check_negation, "superlatives": check_superlatives, "named_terms": check_named_terms,
-    "setting": check_setting, "causation": check_causation, "overlap": links.check_overlap,
-    "tool_link": lambda line, record: links.check_tool_link(line, record, lambda word: _past(word) and word not in LEARNED, is_tool),
-    "when_and_where": lambda line, record: links.check_when_and_where(line, record, is_tool), "how_often": links.check_how_often,
+GROUPS: dict[str, dict[str, amounts.Check]] = {
+    "numbers": {**amounts.CHECKS, "metric": check_metric, "labels": check_labels, "better_source": check_better_source},
+    "people": {"actor": check_actor, "class": check_class, "ownership": check_ownership},
+    "wording": {
+        "direction": check_direction, "stage": check_stage, "proposed": check_proposed, "target": check_target, "negation": check_negation, "superlatives": check_superlatives,
+        "named_terms": check_named_terms, "setting": check_setting, "causation": check_causation, "overlap": links.check_overlap,
+        "tool_link": lambda line, record: links.check_tool_link(line, record, lambda word: _past(word) and word not in LEARNED, is_tool),
+        "when_and_where": lambda line, record: links.check_when_and_where(line, record, is_tool), "how_often": links.check_how_often,
+    },
 }
 
 
 def check(line: str, record: Record) -> list[Claim]:
-    return amounts.run(CHECKS, line, record)
+    return [found for checks in GROUPS.values() for found in amounts.run(checks, line, record)]

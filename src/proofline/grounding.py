@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import replace
 from typing import Any
 
 from .domains import keel, resume
@@ -20,6 +21,10 @@ from .model import CONTRADICTED, INSUFFICIENT, SUPPORTED, Claim, Quote
 from .text import content, sentences
 
 NOTES = "arithmetic worked out from the records"
+# How sure a short answer has to be before a follow-up passes on it. Every other one is asked again in full, so no short answer ever refuses a line.
+# Both bars were set on the used sets, where the full answer never objected above them: 0 of 174 single claims, 0 of 17 doubts, and 0 of 222
+# questions about overstatement. That question is not the one the model was trained for, and its short answer is sure too easily.
+SURE, SURE_IT_ADDS_NOTHING = 0.99, 0.999
 PARTS = re.compile(r"Relevant_sentences:(?P<sentences>.*?)Rationale:(?P<why>.*?)(?:Claim_error_span:(?P<span>.*?))?(?:Since there is|$)", re.S)
 QUOTED = re.compile(r"[\"\u201c]([^\"\u201c\u201d]+)[\"\u201d]|(?<!\w)'([^']+)'(?!\w)")
 SCORE = re.compile(r"<score>\s*(yes|no)\s*</score>", re.I)
@@ -53,7 +58,7 @@ class GroundingJudge:
 
     def _complete(self, session: Session, system: str, user: str, schema: dict[str, Any] | None = None) -> str:
         try:
-            self.replies.append(session.complete(system, user, schema, self.seed))
+            self.replies.append(replace(session.complete(system, user, schema, self.seed), brief=session is self.models.brief))
         except ModelError as error:
             raise JudgeError(str(error)) from error
         return self.replies[-1].text
@@ -69,16 +74,39 @@ class GroundingJudge:
         return data
 
     def read(self, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool = False) -> Reading:
-        return self._ask("groundedness", case, record, notes, anybody)
+        return self._ask("groundedness", self._shown(case, record, notes, anybody), case, record, notes)
+
+    def sure(self, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool = False) -> Reading | None:
+        return self._short("groundedness", self._shown(case, record, notes, anybody), SURE)
 
     def overstates(self, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool = False) -> Reading:
-        return self._ask(prompt("overstates-v1").strip(), case, record, notes, anybody)
+        criterion, shown = prompt("overstates-v1").strip(), self._shown(case, record, notes, anybody)
+        return self._short(criterion, shown, SURE_IT_ADDS_NOTHING) or self._ask(criterion, shown, case, record, notes)
 
     def settles(self, case: dict[str, Any], record: Record, notes: list[Fact], objection: str) -> Reading:
-        return self._ask(prompt("objection-v1").strip().replace("{objection}", defused(objection)), case, record, notes, False, "reader-objection-v1")
+        criterion, shown = prompt("objection-v1").strip().replace("{objection}", defused(objection)), self._shown(case, record, notes, False)
+        return self._short(criterion, shown, SURE) or self._ask(criterion, shown, case, record, notes, "reader-objection-v1")
 
-    def _ask(self, criterion: str, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool, steps: str = "reader-overstates-v1") -> Reading:
-        """`steps` tells the chat model how to work through a criterion. The grounding model was trained to."""
+    def score(self, case: dict[str, Any], record: Record) -> float:
+        """The score without the reasons, and nothing else: how likely the model finds it that the claim follows."""
+        return self._score("groundedness", self._shown(case, record, [], False))
+
+    def _score(self, criterion: str, shown: dict[str, Any]) -> float:
+        return json.loads(self._complete(self.models.brief, criterion, json.dumps(shown, ensure_ascii=False)))["fine"]
+
+    def _short(self, criterion: str, shown: dict[str, Any], bar: float) -> Reading | None:
+        """A follow-up asked for its score alone. It only counts when it is a sure "nothing to object". After anything else, a failure too, the question is asked in full."""
+        if self.models.brief is None or self.general:
+            return None
+        try:
+            fine = self._score(criterion, shown)
+        except JudgeError:
+            return None
+        return Reading(True, f"Nothing to object, {int(fine * 1000) / 10}% sure.", sure=fine) if fine >= bar else None
+
+    @staticmethod
+    def _shown(case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool) -> dict[str, Any]:
+        """What the model gets to see: the cited sources, the arithmetic, and the claim as a sentence with a subject."""
         personal, claim = case.get("domain", "resume") == "resume", case["proposal"]
         documents = {"about the records": prompt("records-v2").strip()} if personal and not anybody else {}
         letters = {source: name for source, name in record.letters.items() if source in record.cited} if personal else {}
@@ -88,16 +116,19 @@ class GroundingJudge:
         documents |= {source: defused(body.strip()) for source, body in record.cited.items() if body.strip()}
         if notes:
             documents[NOTES] = " ".join(n.text for n in notes)
-        asked = defused(resume.with_subject(claim, "Someone" if anybody else "I", " ".join(record.trusted.values())) if personal else claim)
+        return {"documents": documents, "text": defused(resume.with_subject(claim, "Someone" if anybody else "I", " ".join(record.trusted.values())) if personal else claim)}
+
+    def _ask(self, criterion: str, shown: dict[str, Any], case: dict[str, Any], record: Record, notes: list[Fact], steps: str = "reader-overstates-v1") -> Reading:
+        """`steps` tells the chat model how to work through a criterion. The grounding model was trained to."""
         if self.general:
-            shown = "\n\n".join(f"[{name}]\n{body}" for name, body in documents.items())
+            documents = "\n\n".join(f"[{name}]\n{body}" for name, body in shown["documents"].items())
             task = prompt("reader-v1") if criterion == "groundedness" else f"{criterion}\n\n{prompt(steps)}"
-            data = self._json(task, f"DOCUMENTS\n{shown}\n\nTEXT\n{asked}", READER_SCHEMA)
+            data = self._json(task, f"DOCUMENTS\n{documents}\n\nTEXT\n{shown['text']}", READER_SCHEMA)
             text = (f"Relevant_sentences: {data.get('relevant_sentences', '')}\nRationale: {data.get('rationale', '')}\n"
                     f"Claim_error_span: {data.get('disputed_words', '')}\nSince there is\n<score> {'no' if data.get('follows') is True else 'yes'} </score>")
         else:
-            text = self._complete(self.models.grounding, criterion, json.dumps({"documents": documents, "text": asked}, ensure_ascii=False))
-        return self._parse(text, claim, record, notes)
+            text = self._complete(self.models.grounding, criterion, json.dumps(shown, ensure_ascii=False))
+        return self._parse(text, case["proposal"], record, notes)
 
     def _parse(self, text: str, claim: str, record: Record, notes: list[Fact]) -> Reading:
         scores, parts = SCORE.findall(text), PARTS.search(text)

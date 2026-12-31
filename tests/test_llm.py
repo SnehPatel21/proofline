@@ -1,4 +1,5 @@
 import json
+import math
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
@@ -7,6 +8,7 @@ import pytest
 
 from fakes import Scripted
 from proofline.llm import (
+    BriefGuardian,
     Budget,
     BudgetExceeded,
     Guardian,
@@ -91,6 +93,36 @@ def test_grounding_adapter_sends_documents_as_roles_and_keeps_the_reasoning(endp
     roles = [(m["role"], m["content"]) for m in endpoint["body"]["messages"]]
     assert roles == [("system", "groundedness"), ("document e1", "A."), ("assistant", "B.")] and endpoint["body"]["think"] is True
     assert out.text == "Rationale: fine.\n<score> no </score>"
+
+
+def token(text, **others):
+    return {"token": text, "logprob": 0.0, "top_logprobs": [{"token": word, "logprob": math.log(p)} for word, p in others.items()]}
+
+
+def test_the_short_answer_is_the_same_question_with_the_probability_of_each_answer(endpoint):
+    question = json.dumps({"documents": {"e1": "A."}, "text": "B."})
+    endpoint["reply"] = {"message": {"content": "<score> no </score>"}}
+    Guardian(host=endpoint["url"]).complete("groundedness", question, None, 1)
+    full = endpoint["body"]
+    endpoint["reply"]["logprobs"] = [token("<score", yes=0.5), {"token": ">"}, token(" no", **{" no": 0.75, " yes": 0.125, "No": 0.0625, " maybe": 0.0625}), token(" yes", **{" yes": 1.0})]
+    out = json.loads(BriefGuardian(host=endpoint["url"]).complete("groundedness", question, None, 1).text)
+    assert out == {"text": "<score> no </score>", "risk": pytest.approx(0.125), "fine": pytest.approx(0.8125)}
+    brief = endpoint["body"]
+    assert (brief["think"], full["think"]) == (False, True) and brief["messages"] == full["messages"] and brief["options"]["num_predict"] < 20
+    assert brief["options"]["num_ctx"] == full["options"]["num_ctx"] and brief["truncate"] is False
+
+
+@pytest.mark.parametrize("sent", [{}, {"logprobs": None}, {"logprobs": []}, {"logprobs": [token("<score")]}])
+def test_an_endpoint_without_probabilities_gives_no_short_answer(endpoint, sent):
+    endpoint["reply"] = {"message": {"content": "<score> no </score>"}, **sent}
+    out = json.loads(BriefGuardian(host=endpoint["url"]).complete("groundedness", json.dumps({"documents": {}, "text": "B."}), None, 1).text)
+    assert out["fine"] == out["risk"] == 0
+
+
+def test_unreadable_probabilities_are_an_error(endpoint):
+    endpoint["reply"] = {"message": {"content": "<score> no </score>"}, "logprobs": [{"token": " no", "top_logprobs": [{"token": " no"}]}]}
+    with pytest.raises(ModelError, match="probabilities"):
+        BriefGuardian(host=endpoint["url"]).complete("groundedness", json.dumps({"documents": {}, "text": "B."}), None, 1)
 
 
 def test_failures_are_model_errors(endpoint):

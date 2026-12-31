@@ -4,9 +4,11 @@ from __future__ import annotations
 import json
 import time
 from collections.abc import Callable
+from dataclasses import replace
 from typing import Any
 
-from .engine import JudgeError, Options, verify
+from .engine import JudgeError, Options, gate, verify
+from .evidence import read
 from .grounding import GroundingJudge
 from .llm import ModelError, Models, Reply, Session, prompt, prompt_id
 from .model import INSUFFICIENT, LABELS, SUPPORTED
@@ -19,15 +21,18 @@ APPROACHES = {
     "A": "Citation exists",
     "B": "One careful prompt",
     "C": "Proofline",
+    "C-in-full": "Proofline with every question asked in full",
     "C-rules-only": "Typed checks alone, where no objection counts as approval",
     "C-reader-only": "Grounding model alone, asked one question",
+    "C-brief-reader": "Grounding model alone, asked for its score without reasons",
     "C-one-question": "Proofline without the question about overstatement",
     "C-no-objections": "Proofline when an approval may pass over a doubt",
     "C-no-notes": "Proofline without the arithmetic notes",
     "C-whole-line": "Proofline without reading the claims of a line one by one",
     "C-general-reader": "Proofline with the general model from B as its reader",
 }
-OPTIONS = {"C-rules-only": Options(silence_approves=True, doubts_decide=True), "C-reader-only": Options(rules=False, notes=False, second_look=False, parts=False),
+ONE_READING = Options(rules=False, notes=False, second_look=False, parts=False)
+OPTIONS = {"C-rules-only": Options(silence_approves=True, doubts_decide=True), "C-reader-only": ONE_READING, "C-brief-reader": ONE_READING,
            "C-one-question": Options(second_look=False), "C-no-objections": Options(objections=False), "C-no-notes": Options(notes=False),
            "C-whole-line": Options(parts=False)}
 
@@ -70,6 +75,22 @@ def direct(session: Session, seed: int) -> Callable[[dict[str, Any]], Row]:
     return run
 
 
+def brief_reader(judge: GroundingJudge) -> Callable[[dict[str, Any]], Row]:
+    """The cheapest thing that reads: a score, and nothing to show for it. It cannot tell a conflict from a gap, so every refusal is a gap."""
+    def run(case: dict[str, Any]) -> Row:
+        judge.replies.clear()
+        record = read(case["evidence"], case.get("citations", []))
+        if stopped := gate(record):
+            return _row(stopped[0].verdict, [])
+        if not isinstance(case["proposal"], str):
+            return _row(INSUFFICIENT, [], error="It only reads sentences")
+        try:
+            return _row(SUPPORTED if judge.score(case, record) > 0.5 else INSUFFICIENT, list(judge.replies))
+        except JudgeError as error:
+            return _row(INSUFFICIENT, list(judge.replies), error=str(error))
+    return run
+
+
 def proofline(judge: GroundingJudge | None, options: Options) -> Callable[[dict[str, Any]], Row]:
     """Approach C and its ablations."""
     def run(case: dict[str, Any]) -> Row:
@@ -79,8 +100,8 @@ def proofline(judge: GroundingJudge | None, options: Options) -> Callable[[dict[
         decision = verify(case, judge, options)
         spent = (time.perf_counter() - started) * 1000
         row = _row(decision.verdict, list(judge.replies) if judge else [], error=decision.error)
-        row.update(claims=decision.to_dict()["claims"], action=decision.action, question=decision.question, warnings=decision.warnings,
-                   notes=decision.notes, rules_ms=spent - (row["model_ms"] or 0) + row["replayed_ms"])
+        told = decision.to_dict()
+        row.update({part: told[part] for part in ("claims", "action", "question", "warnings", "notes", "trace")}, rules_ms=spent - (row["model_ms"] or 0) + row["replayed_ms"])
         return row
     return run
 
@@ -94,8 +115,10 @@ def make(name: str, models: Models | None, seed: int) -> Callable[[dict[str, Any
         return citation_only
     if name == "B":
         return direct(models.chat, seed)
+    if name == "C-in-full" and models:
+        models = replace(models, brief=None)
     judge = None if not uses_model(name) or models is None else GroundingJudge(models, seed, general=name == "C-general-reader")
-    return proofline(judge, OPTIONS.get(name, Options()))
+    return brief_reader(judge) if name == "C-brief-reader" else proofline(judge, OPTIONS.get(name, Options()))
 
 
 def models_used(name: str, models: Models | None) -> list[str]:

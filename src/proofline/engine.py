@@ -16,17 +16,25 @@
    "someone" as the subject. That the applicant did it is then written down as an assumption anyone can see.
 7. A line that passed all this and makes several claims is read once more, claim by claim. Read as a whole, three true
    claims can carry a false one through.
+
+Every question costs time, so the money goes where it can change the answer. The first reading is always asked in full, because
+an approval needs copied sentences and a refusal needs a reason. The questions that follow an approval (4, 5 and 7) are asked for
+the score alone first, in a tenth of the time. A sure "nothing to object" is enough there. Anything else is asked again in full,
+and the full answer decides. So a line that is plainly right costs little, and an ambiguous, compound or doubted one costs what it needs.
 """
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from functools import partial
 from typing import Any, Protocol
 
 from .domains import amounts, keel, resume
 from .domains.parts import Part, parts
 from .evidence import Record, read
 from .facts import Fact, compare, work_out
+from .llm import Reply
 from .model import (
     CONTRADICTED,
     INSUFFICIENT,
@@ -38,8 +46,14 @@ from .model import (
     roll_up,
 )
 from .quantity import read_once
+from .trace import PASSED, REFUSED, SILENT, Trace
 
-DOMAINS = {"resume": resume.check, "keel": keel.check, "general": amounts.check}      # "general" is a statement about anything, with nobody it speaks for
+# The typed checks of each domain, in the stages that a trace shows. "general" is a statement about anything, with nobody it speaks for.
+STAGES: dict[str, dict[str, Callable[[Any, Record], list[Claim]]]] = {
+    "resume": {stage: partial(amounts.run, checks) for stage, checks in resume.GROUPS.items()},
+    "keel": {"plant": keel.check},
+    "general": {"numbers": amounts.check},
+}
 
 
 class JudgeError(RuntimeError):
@@ -56,11 +70,18 @@ class Reading:
     end: int = -1
     conflict: bool = False                              # the record rules the claim out, rather than staying silent
     nearest: list[Quote] = field(default_factory=list)  # the closest passage, when it copied none: shown with a refusal, never with an approval
+    sure: float | None = None                           # asked for the score alone: how sure it was. None: it gave its reasons
 
 
 class Judge(Protocol):
+    replies: list[Reply]        # everything the models said, in order
+
     def read(self, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool = False) -> Reading:
         """Does the claim follow from the record? With `anybody`, did it happen at all, whoever did it?"""
+        ...
+
+    def sure(self, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool = False) -> Reading | None:
+        """The same question, asked for the score alone. None unless the model is sure that the claim follows."""
         ...
 
     def overstates(self, case: dict[str, Any], record: Record, notes: list[Fact], anybody: bool = False) -> Reading:
@@ -110,10 +131,8 @@ def gate(record: Record) -> list[Claim]:
 def verify(case: dict[str, Any], judge: Judge | None = None, options: Options | None = None) -> Decision:
     options, domain = options or Options(), case.get("domain", "resume")
     proposal, evidence = case["proposal"], case["evidence"]
+    trace = Trace(judge.replies if judge else [])
     record = read(evidence, case.get("citations", []))
-    notes: list[Fact] = []
-    if options.notes and isinstance(proposal, str):
-        notes = list({n.text: n for n in work_out(record.cited) + compare(proposal, record.cited)}.values())
     warnings = [f"{source}: ignored an instruction inside the document: {evidence[source][a:b]!r}" for source, a, b in record.instructions]
     warnings += [f"{source}: treated as a job description, not as evidence" for source in sorted(record.job_ads)]
     warnings += [f"{source}: a letter{f' about {name}' if name else ''}, taken to be about the applicant" for source, name in record.letters.items() if domain == "resume"]
@@ -121,27 +140,51 @@ def verify(case: dict[str, Any], judge: Judge | None = None, options: Options | 
     warnings += [f"{old}: {evidence[old][a:b]!r} was corrected by {new}" for old, a, b, new in record.outdated]
 
     claims, error = gate(record), None
+    trace.close("sources", REFUSED if claims else PASSED, [*(c.explanation for c in claims), *warnings, *([] if claims or warnings else ["Nothing had to be set aside."])],
+                [Quote.take(evidence, source, a, b) for source, a, b in record.instructions])
+    each = parts(proposal, " ".join(record.trusted.values())) if domain == "resume" and isinstance(proposal, str) else []
+    trace.close("claims", PASSED if proposal else REFUSED, _stated(proposal, each))
+    notes: list[Fact] = []
+    if options.notes and isinstance(proposal, str):
+        notes = list({n.text: n for n in work_out(record.cited) + compare(proposal, record.cited)}.values())
     if isinstance(proposal, dict) and domain != "keel" or not proposal:
         claims.append(Claim("proposal", INSUFFICIENT, "NOTHING_TO_CHECK", "There is no statement here to check.", decided_by="rules/proposal"))
     elif options.rules and (not claims or claims[0].reason_code == "JOB_AD_IS_NOT_EVIDENCE"):
-        claims += DOMAINS[domain](proposal, record)
+        for stage, look in STAGES[domain].items():
+            found = look(proposal, record)
+            trace.checks(stage, found, [n.text for n in notes] if stage == "numbers" else [])
+            claims += found
         notes += [Fact(c.explanation, q.source, q.start, q.end) for c in claims if c.reason_code == "PRODUCT_OF_THIS_KIND" for q in c.quotes] if options.notes else []
     settled = [c for c in claims if c.verdict != SUPPORTED and c.firm]
     if not settled:
         try:
             if isinstance(proposal, dict):
-                claims += _call(case, record, claims, judge)
+                read_now = _call(case, record, claims, judge)
+                trace.checks("reading", read_now)
+                claims += read_now
             elif judge is None:
                 claims = _unread(proposal, claims, options)
+                trace.close("reading", SILENT, ["No model was asked."])
             else:
-                claims = _claims(case, record, _text(case, record, claims, notes, judge, options), judge, options)
+                claims = _claims(case, record, _text(case, record, claims, notes, judge, options, trace), each, judge, options, trace)
         except JudgeError as problem:
             error = str(problem)
             claims.append(Claim("semantic check", INSUFFICIENT, "JUDGE_UNAVAILABLE", error, decided_by="model"))
+            trace.close("reading", REFUSED, [error])
     verdict = roll_up(settled or claims)   # a doubt beside a settled finding is shown, and does not count
     claims.sort(key=lambda c: c.verdict == SUPPORTED or not c.firm)
+    trace.close("decision", PASSED if verdict == SUPPORTED else REFUSED, [claims[0].explanation] if verdict != SUPPORTED else ["Every claim has a sentence behind it, and nothing objects."],
+                claims[0].quotes if verdict != SUPPORTED else [])
     return Decision(verdict, claims, action_for(verdict), question=_question(claims) if verdict == INSUFFICIENT else None,
-                    warnings=warnings, notes=[n.text for n in notes], error=error)
+                    warnings=warnings, notes=[n.text for n in notes], error=error, trace=trace.steps)
+
+
+def _stated(proposal: Any, each: list[Part]) -> list[str]:
+    """What the proposal claims, one by one: the claims of a line, or the slots of a tool call."""
+    if isinstance(proposal, dict):
+        args = proposal.get("args")
+        return [f"tool = {proposal.get('tool')}", *(f"{slot} = {value}" for slot, value in (args.items() if isinstance(args, dict) else ()))]
+    return [proposal[p.start:p.end] for p in each] if len(each) > 1 else [proposal] if proposal else []
 
 
 def _call(case: dict[str, Any], record: Record, claims: list[Claim], judge: Judge | None) -> list[Claim]:
@@ -166,19 +209,21 @@ def _unread(proposal: str, claims: list[Claim], options: Options) -> list[Claim]
     return [*claims, Claim(proposal, verdict, "NO_OBJECTION", why, [], 0, len(proposal), "rules")]
 
 
-def _claims(case: dict[str, Any], record: Record, found: list[Claim], judge: Judge, options: Options) -> list[Claim]:
+def _claims(case: dict[str, Any], record: Record, found: list[Claim], each: list[Part], judge: Judge, options: Options, trace: Trace) -> list[Claim]:
     """Every claim in an approved line has to hold by itself too. Read as a whole, three true claims can carry a false one through."""
-    line, each = case["proposal"], []
-    if options.parts and case.get("domain", "resume") == "resume" and roll_up(found) == SUPPORTED:
-        each = parts(line, " ".join(record.trusted.values()))
-    for part in each if len(each) > 1 else ():
-        own = resume.check(part.text, record) if options.rules else []
+    if not options.parts or len(each) < 2 or roll_up(found) != SUPPORTED:
+        return found
+    line, told = case["proposal"], []
+    for part in each:
+        own, words = resume.check(part.text, record) if options.rules else [], line[part.start:part.end]
         notes = list({n.text: n for n in work_out(record.cited) + compare(part.text, record.cited)}.values()) if options.notes else []
         if not any(c.firm for c in own if c.verdict != SUPPORTED):
-            words = line[part.start:part.end]
             unsigned = resume.author_unnamed(words[:1].upper() + words[1:], record) or resume.done_by_the_writer(words, record)
-            own = _text({**case, "proposal": part.text}, record, own, notes, judge, replace(options, second_look=False), unsigned)
+            own = _text({**case, "proposal": part.text}, record, own, notes, judge, replace(options, second_look=False), Trace(judge.replies), unsigned, again=True)
+        against = next((c for c in own if c.verdict != SUPPORTED and c.decided_by.startswith("model") or c.verdict != SUPPORTED and c.firm), None)
+        told.append(f"“{words}”: {(against or own[-1]).explanation}")
         found = [*found, *(_placed(c, line, part) for c in own if c.verdict != SUPPORTED or c.decided_by.startswith("model"))]       # the numbers were settled for the whole line
+    trace.close("each", PASSED if roll_up(found) == SUPPORTED else REFUSED, told)
     return found
 
 
@@ -189,7 +234,9 @@ def _placed(claim: Claim, line: str, part: Part) -> Claim:
     return replace(claim, text=line[start:end], start=start, end=end)
 
 
-def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list[Fact], judge: Judge, options: Options, unsigned: bool | None = None) -> list[Claim]:
+def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list[Fact], judge: Judge, options: Options, trace: Trace, unsigned: bool | None = None,
+          again: bool = False) -> list[Claim]:
+    """What the grounding model makes of a sentence. `again` marks one claim out of a line that was approved as a whole, with its quotes: there a sure score is enough."""
     proposal, doubts, exact = case["proposal"], [c for c in claims if c.verdict != SUPPORTED], None
     whole, personal = (0, len(proposal)), case.get("domain", "resume") == "resume"
 
@@ -202,32 +249,39 @@ def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list
         return [*claims, Claim(proposal[start:end], CONTRADICTED if conflict else INSUFFICIENT, code or ("CONFLICTS_WITH_RECORD" if conflict else "NOT_IN_RECORD"),
                                reading.why, reading.quotes or reading.nearest, start, end, by)]
 
-    reading, assumed = judge.read(case, record, notes), False
     unsigned = personal and not doubts and (resume.author_unnamed(proposal, record) if unsigned is None else unsigned)
+    short = next((sure for anybody in ((False, True) if unsigned else (False,)) if (sure := judge.sure(case, record, notes, anybody))), None) if again else None
+    reading, assumed = short or judge.read(case, record, notes), False
     compared = amounts.with_figures(proposal, record) if options.rules and not reading.supported else None
     with_figure = {**case, "proposal": compared or proposal}
     if compared:
-        again = judge.read(with_figure, record, notes)
-        objected = re.search(rf"(?<!\w){re.escape(compared[again.start:again.end])}(?!\w)", proposal) if again.start >= 0 else None
-        if again.supported:
-            reading, exact, case = again, compared, with_figure         # the questions that follow are about the same sentence
+        second = judge.read(with_figure, record, notes)
+        objected = re.search(rf"(?<!\w){re.escape(compared[second.start:second.end])}(?!\w)", proposal) if second.start >= 0 else None
+        if second.supported:
+            reading, exact, case = second, compared, with_figure         # the questions that follow are about the same sentence
         elif objected:      # It objects to words that the line has too. The first answer may only have got the comparison wrong.
-            reading = replace(again, start=objected.start(), end=objected.end())
+            reading = replace(second, start=objected.start(), end=objected.end())
     if unsigned and not reading.supported:
         event = judge.read(with_figure, record, notes, anybody=True)
         if event.supported:
             reading, assumed, exact, case = event, True, compared, with_figure
     if not reading.supported:
+        trace.close("reading", REFUSED, [reading.why], reading.quotes or reading.nearest)
         return refuse(reading, "", "model/grounding")
     genuine = [q for q in reading.quotes if q.is_genuine(record.evidence) and q.source in record.cited and record.facts[q.source][q.start:q.end].strip()]
-    if not genuine:
-        return [*claims, Claim(proposal, INSUFFICIENT, "QUOTE_NOT_FOUND", "The model approved this without copying a sentence from a cited source.",
-                               [], *whole, "model/grounding+quote-audit")]
+    if not genuine and not short:
+        why = "The model approved this without copying a sentence from a cited source."
+        trace.close("reading", REFUSED, [why])
+        return [*claims, Claim(proposal, INSUFFICIENT, "QUOTE_NOT_FOUND", why, [], *whole, "model/grounding+quote-audit")]
+    author = [Claim(proposal, SUPPORTED, "AUTHOR_ASSUMED", "The record does not say who did this. These are the applicant's own notes, so it is taken to be them.", [], *whole, "rules/authorship")]
+    figure = [Claim(proposal, SUPPORTED, "LIMIT_COMPARED", f"Code compared the figures, and the model read the claim with the recorded one: “{exact}”", [], *whole, "rules/figures")]
+    trace.close("reading", PASSED, [reading.why, *(c.explanation for c in [*(author if assumed else []), *(figure if exact else [])])], genuine)
     if options.second_look and personal:
         look = judge.overstates(case, record, notes, anybody=assumed)
         if unsigned and not assumed and not look.supported:
             look = judge.overstates(case, record, notes, anybody=True)
             assumed = look.supported
+        trace.close("overstatement", PASSED if look.supported else REFUSED, [look.why], look.quotes)
         if not look.supported:
             return refuse(look, "OVERSTATED", "model/overstatement")
     kept, resolved = [c for c in claims if c.verdict == SUPPORTED], []
@@ -236,12 +290,13 @@ def _text(case: dict[str, Any], record: Record, claims: list[Claim], notes: list
         told = {statement: c.explanation for c in doubts if (statement := resume.statement(c, proposal))}
         objection = " ".join(dict.fromkeys(c.explanation for c in doubts if c.explanation not in told.values()))
         for statement, why in [*told.items(), *([("", objection)] if objection else [])]:
-            reply = judge.read({**case, "proposal": statement}, record, notes) if statement else judge.settles(case, record, notes, why)
+            alone = {**case, "proposal": statement}
+            reply = (judge.sure(alone, record, notes) or judge.read(alone, record, notes)) if statement else judge.settles(case, record, notes, why)
             if not reply.supported:
+                trace.close("doubts", REFUSED, [*(c.explanation for c in resolved), f"A check objected: {why} The model agrees: {reply.why}"], reply.quotes)
                 return refuse(replace(reply, start=-1, end=-1) if statement else reply, "OBJECTION_HOLDS", "model/objection")
             resolved.append(Claim(proposal, SUPPORTED, "OBJECTION_SETTLED", f"A check objected: {why} The model replied: {reply.why}", [], *whole, "model/objection"))
-    author = [Claim(proposal, SUPPORTED, "AUTHOR_ASSUMED", "The record does not say who did this. These are the applicant's own notes, so it is taken to be them.", [], *whole, "rules/authorship")]
-    figure = [Claim(proposal, SUPPORTED, "LIMIT_COMPARED", f"Code compared the figures, and the model read the claim with the recorded one: “{exact}”", [], *whole, "rules/figures")]
+        trace.close("doubts", PASSED, [c.explanation for c in resolved])
     return [*kept, *(author if assumed else []), *(figure if exact else []), *resolved, Claim(proposal, SUPPORTED, "GROUNDED", reading.why, genuine, *whole, "model/grounding")]
 
 

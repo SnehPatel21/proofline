@@ -4,7 +4,10 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import asdict, dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from .trace import Step
 
 SUPPORTED = "supported"
 CONTRADICTED = "contradicted"
@@ -75,6 +78,7 @@ class Decision:
     warnings: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)   # arithmetic worked out from the cited sources
     error: str | None = None
+    trace: list[Step] = field(default_factory=list)  # every stage in order, with what it found and how long it took
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
