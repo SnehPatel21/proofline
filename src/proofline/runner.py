@@ -19,7 +19,7 @@ from .llm import Models
 from .stats import score
 
 ROOT = Path(__file__).resolve().parents[2]
-SPLITS = ("starter", "development", "validation", "test", "probe", "probe2", "probe3", "stress", "brief", "long", "vitaminc-dev", "vitaminc", "vitaminc2")
+SPLITS = ("starter", "development", "validation", "test", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long", "vitaminc-dev", "vitaminc", "vitaminc2")
 # Everything a result depends on. The log of openings is left out, because opening the test adds a line to it.
 SYSTEM = ("src", "starter", "benchmark", "evals", "sandbox", "pyproject.toml", ":(exclude)benchmark/test-openings.jsonl")
 

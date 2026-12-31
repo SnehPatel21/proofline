@@ -18,6 +18,7 @@ Cases and answers are in separate files, and a run opens the answers only after 
 | long | 22 pairs | lines that make several claims, one of them wrong | development |
 | probe3 | 40 pairs | written after v0.3 was frozen, on the same plan as probe and probe2, with more lines that have no verb or make several claims | it measured v0.3, and is development data for the next version |
 | vitaminc2 | 100 pairs | the next random sample of VitaminC's test file, drawn after v0.3 was frozen | the same |
+| aimed | 30 pairs | written after v0.3 was frozen and probe3 had shown no lead over v0.2. It holds only the kinds of line that v0.3 was changed for | it asks whether those changes work on new lines, and not how often such lines come up |
 
 The two halves of a pair share their sources and differ in one detail, and they have different labels. Getting only one
 half right can be luck, so the report counts pairs too.

@@ -29,6 +29,7 @@ export const SPLITS = [
   { key: "probe2", name: "Fresh pairs, second set", note: "Fresh for v0.2. Its failures shaped v0.3, so for v0.3 it is development data." },
   { key: "vitaminc", name: "Claims by other people, first sample", note: "Drawn from VitaminC after v0.2 was frozen. Two of its mistakes led to a change in v0.3, so for v0.3 it is no longer fresh." },
   { key: "probe", name: "Fresh pairs, first set", note: "Fresh for v0.1. Its failures shaped v0.2." },
+  { key: "aimed", name: "Aimed at what v0.3 changed", note: "Only joined facts, long lines, who did it, limits, and products with their kind. Written after v0.3 was frozen, to see whether its changes work on new lines. It cannot say how often such lines come up." },
   { key: "test", name: "Locked test", note: "Opened once for each version, so only the first look was fresh." },
   { key: "long", name: "Long lines", note: "Several claims in one line, one of them wrong. v0.3 was built with it." },
   { key: "brief", name: "Joined facts", note: "The examples from the task and more like them. Does a product establish its kind, and do two facts belong together? v0.3 was built with it." },

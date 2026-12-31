@@ -20,7 +20,7 @@ START, END = "<!-- results: written by `proofline report` -->", "<!-- /results -
 VERSIONS = CURRENT, BEFORE, FIRST = "v0.3", "v0.2", "v0.1"
 SETS = {
     "probe3": "Fresh pairs, third set", "vitaminc2": "Claims by other people, second sample", "probe2": "Fresh pairs, second set", "vitaminc": "Claims by other people, first sample", "probe": "Fresh pairs, first set",
-    "test": "Locked test", "long": "Long lines", "brief": "Joined facts", "stress": "Hard single lines", "validation": "Validation", "development": "Development", "starter": "Starter cases",
+    "aimed": "Aimed at what v0.3 changed", "test": "Locked test", "long": "Long lines", "brief": "Joined facts", "stress": "Hard single lines", "validation": "Validation", "development": "Development", "starter": "Starter cases",
 }
 WHAT = {
     "probe3": "written and labelled after v0.3 was frozen, before any system saw it",
@@ -28,6 +28,7 @@ WHAT = {
     "probe2": "fresh for v0.2. Its failures shaped v0.3, so for v0.3 it is development data",
     "vitaminc": "drawn after v0.2 was frozen. Two of its mistakes led to a change in v0.3, so for v0.3 it is no longer fresh",
     "probe": "fresh for v0.1. Its failures shaped v0.2",
+    "aimed": "only joined facts, long lines, who did it, limits, and products with their kind. Written after v0.3 was frozen and the third fresh set had shown no lead over v0.2, before any system saw it. It cannot say how often such lines come up",
     "test": "opened once for each version, so only the first look was fresh",
     "long": "several claims in one line, one of them wrong. v0.3 was built with it",
     "brief": "the examples from the task and more like them: does a product establish its kind, and do two facts belong together? v0.3 was built with it",
@@ -39,7 +40,7 @@ SYSTEMS = [(CURRENT, "C", f"**Proofline {CURRENT}**"), (CURRENT, "C-reader-only"
 PARTS = [(CURRENT, "C", "**Everything**"), (CURRENT, "C-one-question", "without the question about overstatement"), (CURRENT, "C-no-objections", "without putting a doubt to the model"), (CURRENT, "C-no-notes", "without the arithmetic notes"),
          (CURRENT, "C-whole-line", "without reading its claims one by one"),
          (CURRENT, "C-reader-only", "grounding model alone"), (CURRENT, "C-rules-only", "typed checks alone"), (CURRENT, "C-general-reader", "with the 4B chat model as the reader")]
-FRESH = ("probe3", "vitaminc2")
+FRESH, AIMED = ("probe3", "vitaminc2"), "aimed"
 NEW_TO = ((FIRST, "test"), (FIRST, "probe"), (BEFORE, "probe2"), (CURRENT, "probe3"))       # each version and the pairs it had never seen
 SLOTS = {"tool": "Right tool", "schema": "Arguments the tool accepts", "asset": "Right equipment", "parameter": "Right measurement", "time": "Right time range", "other": "Right filters",
          "clarified": "Asked when the request was unclear", "ready": "**Everything right**"}
@@ -131,7 +132,7 @@ def case_by_case(split: str) -> str:
 
 def pairs_since() -> int:
     """Pairs that were added after the first 120."""
-    files = [ROOT / f"benchmark/answers.{split}.jsonl" for split in ("probe", "probe2", "probe3", "brief", "long", "vitaminc", "vitaminc2")]
+    files = [ROOT / f"benchmark/answers.{split}.jsonl" for split in ("probe", "probe2", "probe3", "aimed", "brief", "long", "vitaminc", "vitaminc2")]
     return sum(n > 1 for path in files if path.exists() for n in Counter(a["family"] for a in read_jsonl(path)).values())
 
 
@@ -192,13 +193,31 @@ def tuned_and_fresh() -> str:
             "The gap is what tuning adds to a score.") if known and new else ""
 
 
+def changes() -> str:
+    """Whether the new version does what it was changed for, kind by kind."""
+    now, then = run(CURRENT, AIMED, "C"), run(BEFORE, AIMED, "C")
+    if not now or not then:
+        return ""
+    kinds_of = {kind: (then["score"]["by_phenomenon"][kind], now["score"]["by_phenomenon"][kind]) for kind in now["score"]["by_phenomenon"]}
+    rows = [[kind[0].upper() + kind[1:], cell(a), cell(b)] for kind, (a, b) in kinds_of.items()]
+    return "\n\n".join([f"**{SETS[AIMED]}** ({now['score']['cases']} cases): {WHAT[AIMED]}.", results(AIMED, SYSTEMS), case_by_case(AIMED),
+                        table(["Kind of line", f"Right with {BEFORE}", f"Right with {CURRENT}"], rows)])
+
+
 def older() -> str:
     rows, order = [], VERSIONS[::-1]
     for split in SETS:
         found = [run(version, split, "C") for version in order]
-        if split not in FRESH and any(found):
+        if split not in (*FRESH, AIMED) and any(found):
             rows.append([SETS[split], WHAT[split], *(x for r in found for x in ((cell(r["score"]["correct"]), cell(r["score"]["false_approvals"])) if r else ("not run", "not run")))])
     return table(["Set", "What it was used for", *(f"{version}: {what}" for version in order for what in ("right", "false approved"))], rows, 2)
+
+
+def no_lead() -> str:
+    """The two versions on the pairs that neither had seen."""
+    then, now = run(BEFORE, "probe3", "C"), run(CURRENT, "probe3", "C")
+    return (f" On the third set of fresh pairs, which neither had seen, {BEFORE} got {cell(then['score']['correct'])} right and approved {cell(then['score']['false_approvals'])} false claims, "
+            f"and {CURRENT} got {cell(now['score']['correct'])} right and approved {cell(now['score']['false_approvals'])}.") if then and now else ""
 
 
 def story() -> str:
@@ -260,10 +279,11 @@ def compose() -> str:
     parts += ["## Which part does the work?", "One run each."] if studied else []
     for split in studied:
         parts += [f"**{SETS[split]}**", results(split, PARTS)]
+    parts += [f"## Does {CURRENT} do what it was changed for?", changes()] if changes() else []
     parts += ["## Targets", targets()]
     parts += ["## Why there are three versions",
               "v0.1 did well on its locked test and then lost to a prompt on pairs that were written after it was frozen. In v0.2 nothing passes because its words match. It did better on the next fresh pairs, and then it failed on examples "
-              "from the task itself: it did not know that OpenAI is an AI service, and it approved lines that join two facts which the record keeps apart. v0.3 looks at such links.",
+              "from the task itself: it did not know that OpenAI is an AI service, and it approved lines that join two facts which the record keeps apart. v0.3 looks at such links." + no_lead(),
               story(), "Repeats of the older versions, and of the prompt on the older sets:", stability((BEFORE, FIRST), (*FRESH, "probe2", "probe", "test"))] if any(run(v, s, "C") for v, s in NEW_TO) else []
     parts += ["## Older sets", "The system was built on these, so read them as a regression test and not as a score." + tuned_and_fresh(), older(),
               "## Plant tools", keel(), "## Forms", forms(), "## Rewriting", rewriting(),
