@@ -8,6 +8,7 @@ import json
 from typing import Any
 
 from .domains.keel_agent import (
+    UNREAD,
     MockPlant,
     Plan,
     PlantFacts,
@@ -16,10 +17,9 @@ from .domains.keel_agent import (
     model_plan,
     score_plan,
     score_v1,
-    sentence_is_true,
-    true_answer,
 )
 from .domains.keel_tools import KEEL_REVISION, validate
+from .domains.keel_truth import Key
 from .engine import verify
 from .grounding import GroundingJudge
 from .llm import ModelError, Models, prompt, prompt_id
@@ -40,6 +40,7 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     calls = [r for r in rows if r["score"]["tool"] is not None]
     out["ready_when_answerable"] = rate(sum(bool(r["score"]["ready"]) for r in calls), len(calls))
     out["wrong_calls_sent"] = rate(sum(r["call"] is not None and not r["score"]["ready"] for r in rows), len(rows))
+    out["needless_questions"] = rate(sum(bool(r["score"]["needless"]) for r in rows), len(rows))
     return out
 
 
@@ -66,12 +67,12 @@ def evaluate(models: Models, trials: int = 1, progress: bool = True) -> dict[str
         unanswered += sum(bool(p.error) for p in pairs)
         old_scores.append({"model": score_v1(v1["cases"], pairs),
                            "bound": score_v1(v1["cases"], [bind(c["question"], facts, p.call) for c, p in zip(v1["cases"], pairs, strict=True)])})
-        answers += [_answer(models, item, plant, facts, trial) for item in mock["answers"]]
+        answers += [_answer(models, item, plant, facts, trial, v2["plant"]) for item in mock["answers"]]
         if progress:
             print(f"  Keel trial {trial} of {trials} done", flush=True)
     unanswered += sum(bool(a["error"] or a["check_error"]) for a in answers)
     written = [a for a in answers if not a["error"]]
-    false = [a for a in written if not a["true"]]
+    false = [a for a in written if a["true"] is False]
     true = [a for a in written if a["true"]]
     return {
         **provenance("keel_eval"), "keel_revision": KEEL_REVISION, "models": models.names,
@@ -83,6 +84,8 @@ def evaluate(models: Models, trials: int = 1, progress: bool = True) -> dict[str
         "v1": old_scores[0], "v1_trials": old_scores,
         "latency_ms": {"p50": percentile(latency, 0.5), "p95": percentile(latency, 0.95)},
         "rows": first, "answers": answers,
+        # What the answer key cannot read, it does not guess. A person has to, and until then the numbers are not final.
+        "unread": [f"{r['id']}, trial {r['trial']}: {r['why'][UNREAD]}" for r in systems["model"] if UNREAD in r["ask"]] + [f"{a['sentence']} ({a['why']})" for a in written if a["true"] is None],
         "answer_summary": {"sentences": len(answers), "no_sentence": len(answers) - len(written), "distinct_questions": len(mock["answers"]), "false_sentences": len(false),
                            # When the checker itself fails, it has caught nothing.
                            "false_caught": rate(sum(a["verdict"] != SUPPORTED and not a["check_error"] for a in false), len(false)),
@@ -107,24 +110,23 @@ def _unstable(rows: list[dict[str, Any]]) -> list[str]:
     return sorted(k for k, v in seen.items() if len(v) > 1)
 
 
-def _answer(models: Models, item: dict[str, Any], plant: MockPlant, facts: PlantFacts, seed: int) -> dict[str, Any]:
+def _answer(models: Models, item: dict[str, Any], plant: MockPlant, facts: PlantFacts, seed: int, site: dict[str, Any]) -> dict[str, Any]:
     """The call is known to be right here, so any failure belongs to the sentence."""
     assert validate(item["call"]["tool"], item["call"]["args"]).ok
     rows = plant.execute(item["call"])
-    result, unit = describe(rows), rows[0]["unit"]
-    truth = true_answer(item["question"], rows)
-    base = {"question": item["question"], "call": item["call"], "result": result, "truth": truth, "unit": unit, "trial": seed}
+    result, key = describe(rows), Key.of(item["question"], item["call"], rows, site)
+    base = {"question": item["question"], "call": item["call"], "result": result, "truth": key.value, "unit": key.unit, "trial": seed}
     try:
         reply = models.chat.complete(prompt("keel-answer-v1"), f"REQUEST\n{item['question']}\n\nTOOL RESULT\n{result}", None, seed)
         sentence = " ".join(reply.text.split())
         if not sentence:
             raise ModelError("The model wrote nothing")
     except ModelError as error:
-        return {**base, "sentence": "", "true": False, "verdict": "insufficient", "claims": [], "error": str(error), "check_error": None}
+        return {**base, "sentence": "", "true": False, "why": "", "verdict": "insufficient", "claims": [], "error": str(error), "check_error": None}
     clock = f"Clock: {facts.site.plant.clock.isoformat()}. Readings older than one hour are stale."
     evidence = {"e1": result, "e2": clock, "e3": facts.text}      # e3 says which boiler "the north boiler" is
     decision = verify({"domain": "keel", "proposal": sentence, "evidence": evidence, "citations": list(evidence)},
                       GroundingJudge(models, seed))
-    return {**base, "sentence": sentence, "true": sentence_is_true(sentence, truth, unit), "verdict": decision.verdict,
-            "error": None, "check_error": decision.error,
+    judged = key.judge(sentence)
+    return {**base, "sentence": sentence, "true": judged.true, "why": judged.why, "verdict": decision.verdict, "error": None, "check_error": decision.error,
             "claims": [{"text": c.text, "verdict": c.verdict, "reason_code": c.reason_code, "explanation": c.explanation} for c in decision.claims]}

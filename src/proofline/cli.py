@@ -1,4 +1,4 @@
-"""proofline check | run | diff | keel | rewrite | break | boundaries | report | gate | review | serve"""
+"""proofline check | run | diff | keel | rewrite | break | boundaries | planted | report | gate | review | serve"""
 from __future__ import annotations
 
 import argparse
@@ -101,6 +101,8 @@ def cmd_keel(args: argparse.Namespace) -> int:
               f" {old['cases_without_expected_arguments']} cases have none to check")
     s = result["answer_summary"]
     print(f"\nSentences about results: {s['false_sentences']} of {s['sentences']} were false. Caught {show_rate(s['false_caught'])}. True ones kept {show_rate(s['true_kept'])}")
+    for text in result["unread"]:
+        print(f"  a person has to read this: {text}")
     write_json(args.out, result)
     return finish(result["unanswered"])
 
@@ -136,6 +138,17 @@ def cmd_boundaries(args: argparse.Namespace) -> int:
         print(f"  {pair['source']} -> {pair['line']} expected {pair['expected']}, got {pair['given']}")
     write_json(args.out, result)
     return 0 if result["right"] == result["pairs"] else 1
+
+
+def cmd_planted(args: argparse.Namespace) -> int:
+    from .planted import evaluate
+    result = evaluate()
+    for what in ("sentences", "calls and questions"):
+        r = result[what]
+        print(f"{what}: {r['passed']} of {r['planted']} planted mistakes got past the scorer, {r['right_accepted']} of {r['right']} right ones accepted")
+    print("\n".join(result["mistakes_of_the_scorers"][:20]))
+    write_json(args.out, result)
+    return 1 if result["mistakes_of_the_scorers"] else 0
 
 
 def cmd_report(args: argparse.Namespace) -> int:
@@ -254,6 +267,10 @@ def main(argv: list[str] | None = None) -> int:
     p = commands.add_parser("boundaries", help="try every way of telling a limit against every other, on both sides of the point where the answer changes")
     p.add_argument("--out")
     p.set_defaults(run=cmd_boundaries)
+
+    p = commands.add_parser("planted", help="give the scorers answers with one mistake planted in each, and count what gets past them")
+    p.add_argument("--out")
+    p.set_defaults(run=cmd_planted)
 
     p = commands.add_parser("report", help="write docs/REPORT.md and the README's results from the run files")
     p.add_argument("--check", action="store_true", help="only say whether they are up to date")

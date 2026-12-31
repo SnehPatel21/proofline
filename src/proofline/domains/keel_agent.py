@@ -11,7 +11,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .. import quantity as qty
 from ..llm import Session, prompt
 from ..stats import rate
 from .keel import (
@@ -27,9 +26,9 @@ from .keel import (
     wanted_parameters,
     wanted_tool,
 )
-from .keel_results import ROWS_COUNTED, SAYS_AMENDED, reads
 from .keel_time import Plant, Window, fixed_offset, minutes, window
-from .keel_tools import ASSET, catalog, parse_time, requested_assets, validate
+from .keel_tools import catalog, parse_time, validate
+from .keel_truth import UNREAD, asked_for
 
 CHANGES = r"(?:set(?!\s*-?\s*points?\b)|change|raise|lower|adjust|increase|reduce|email|send|delete|remove|close|sign|approve|reject|reset|acknowledge|silence|start|stop|shut)"
 WRITES = re.compile(rf"^\W*(?:please\s+|(?:can|could|would|will) you\s+(?:please\s+)?)?{CHANGES}\b", re.I)
@@ -89,9 +88,12 @@ def model_plan(session: Session, question: str, facts: PlantFacts, seed: int) ->
     data = json.loads(reply.text)
     if len(data["calls"]) == 1:
         return Plan(data["calls"][0], tool=data["calls"][0]["tool"]), reply
+    # One request is one call here. Several calls are read as the question which of them is meant, so they raise the arguments in which they differ.
+    slots = sorted({slot for call in data["calls"] for slot in call["args"]})
+    differ = [slot for slot in slots if len({json.dumps(call["args"].get(slot)) for call in data["calls"]}) > 1]
     if data["calls"]:
-        return Plan(None, ["asset_code"], why={"asset_code": "The model wanted several calls."}), reply
-    return Plan(None, ["unspecified"], why={"unspecified": data["text"][:300]}), reply
+        return Plan(None, differ or ["tool"], why=dict.fromkeys(differ or ["tool"], f"The model wanted {len(data['calls'])} calls.")), reply
+    return Plan(None, slots := asked_for(data["text"]), why=dict.fromkeys(slots, data["text"][:300])), reply
 
 
 # --- binding: what the wording settles without a model ------------------------------------------------------
@@ -208,11 +210,17 @@ def score_v1(cases: list[dict[str, Any]], plans: list[Plan]) -> dict[str, Any]:
 
 
 def score_plan(case: dict[str, Any], plan: Plan) -> dict[str, Any]:
-    """Each component is True, False or None. None means the case does not test it, and it is left out of the rate."""
-    if "clarify" in case:
-        asked = plan.call is None and not plan.error
-        return {"tool": None, "schema": None, "asset": None, "parameter": None, "time": None, "other": None, "clarified": asked, "ready": asked,
-                "failure": "" if asked else "Made a call when it should have asked."}
+    """Each component is True, False or None. None means the case does not test it, and it is left out of the rate.
+
+    A question counts for what it asks. `clarified` needs every argument that is missing. `needless` lists what was asked
+    although the request gives it, so that a system which asks about everything does not look careful."""
+    missing, asked = set(case.get("clarify", [])), set(plan.ask) if plan.call is None else set()
+    needless = sorted(asked - missing)
+    if missing:
+        clarified = plan.call is None and not plan.error and missing <= asked
+        return {"tool": None, "schema": None, "asset": None, "parameter": None, "time": None, "other": None, "clarified": clarified, "needless": needless, "ready": clarified and not needless,
+                "failure": "Made a call when it should have asked." if plan.call else "No answer." if plan.error else
+                           f"Did not ask for: {', '.join(sorted(missing - asked))}." if missing - asked else f"Asked for what the request gives: {', '.join(needless)}." if needless else ""}
     call = plan.call or {"tool": None, "args": {}}
     want, args, options = case["args"], call["args"], case.get("any_of", {})
     good = {slot: slot in args and _equal(slot, args[slot], value, options.get(slot, [])) for slot, value in want.items()}
@@ -221,10 +229,10 @@ def score_plan(case: dict[str, Any], plan: Plan) -> dict[str, Any]:
               "time": [s for s in want if s in TIME_SLOTS], "other": [s for s in want if s not in (*TIME_SLOTS, "asset_code", "parameter_code")]}
     out: dict[str, Any] = {"tool": call["tool"] == case["tool"], "schema": bool(plan.call) and validate(call["tool"], args).ok}
     out |= {name: all(good[s] for s in slots) if slots else None for name, slots in groups.items()}
-    out["clarified"] = None
+    out["clarified"], out["needless"] = None, needless
     out["ready"] = out["tool"] and out["schema"] and all(good.values()) and not extra
     wrong = [s for s, ok in good.items() if not ok]
-    out["failure"] = ("" if out["ready"] else "Asked instead of calling." if plan.call is None else
+    out["failure"] = ("" if out["ready"] else "No answer." if plan.error else "Asked instead of calling." if plan.call is None else
                       f"Chose {call['tool']}." if not out["tool"] else "Rejected by the schema." if not out["schema"] else
                       f"Wrong or missing: {', '.join(wrong)}." if wrong else f"Added: {', '.join(extra)}.")
     return out
@@ -249,24 +257,6 @@ class MockPlant:
             return [r for r in rows if parse_time(r["at"]) == newest]
         start, end = parse_time(args["from"]), parse_time(args["to"])
         return [r for r in rows if start <= parse_time(r["at"]) < end]
-
-
-def usable(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [r for r in rows if r["value"] is not None and r.get("status") != "AMENDED" and r.get("quality") != "BAD_QUALITY"]
-
-
-def true_answer(question: str, rows: list[dict[str, Any]]) -> float | None:
-    """What a correct sentence has to say. None means there is no value to report."""
-    values = [r["value"] for r in usable(rows)]
-    if not values:
-        return None
-    if re.search(r"\b(?:highest|maximum|max|peak)\b", question, re.I):
-        return max(values)
-    if re.search(r"\b(?:lowest|minimum|min)\b", question, re.I):
-        return min(values)
-    if re.search(r"\b(?:average|mean)\b", question, re.I):
-        return sum(values) / len(values)
-    return values[-1]
 
 
 def describe(rows: list[dict[str, Any]]) -> str:
@@ -298,18 +288,4 @@ def describe(rows: list[dict[str, Any]]) -> str:
     return text
 
 
-CELSIUS = re.compile(r"\s*\bdegrees? (?:celsius|c)\b", re.I)
-
-
-def sentence_is_true(sentence: str, truth: float | None, unit: str) -> bool:
-    """Ground truth for a model-written answer: the right number in the right unit and no other reading, or no number when there is none."""
-    said = [q for q in qty.extract(CELSIUS.sub(" degC", ASSET.sub(" ", sentence))) if q.dimension not in ("calendar", "rank", "time") and q.noun not in ROWS_COUNTED]
-    if truth is None:
-        return not said
-    target = (qty.extract(f"{truth!r} {unit}") or [qty.Quantity(truth, "count")])[0]
-    same = [q for q in said if q.dimension == target.dimension]
-    wrong = [q for q in same if not reads(q, target.value, 0.0)]
-    return len(same) > len(wrong) and (not wrong or SAYS_AMENDED.search(sentence) is not None)
-
-
-__all__ = ["MockPlant", "Plan", "PlantFacts", "bind", "describe", "model_plan", "requested_assets", "score_plan", "sentence_is_true", "true_answer"]
+__all__ = ["UNREAD", "MockPlant", "Plan", "PlantFacts", "bind", "describe", "model_plan", "score_plan", "score_v1"]

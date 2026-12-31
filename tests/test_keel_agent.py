@@ -12,9 +12,8 @@ from proofline.domains.keel_agent import (
     model_plan,
     score_plan,
     score_v1,
-    sentence_is_true,
-    true_answer,
 )
+from proofline.domains.keel_truth import UNREAD, true_answer
 from proofline.engine import verify
 from proofline.keel_eval import evaluate, load
 from proofline.model import SUPPORTED
@@ -145,25 +144,22 @@ def test_evidence_text_names_missing_and_replaced_readings():
     assert "NO_DATA" in describe([])
 
 
-@pytest.mark.parametrize(("sentence", "truth", "unit", "good"), [
-    ("The highest was 408 degC on BLR-02.", 408, "degC", True), ("The highest was 455 degC on BLR-02.", 408, "degC", False),
-    ("BLR-01 is at 9.2 bar.", 9.2, "bar", True), ("BLR-01 is at 920 kPa.", 9.2, "bar", True), ("BLR-01 is at 9.2 mm.", 9.2, "bar", False),
-    ("There is no usable drum level for BLR-01.", None, "mm", True), ("Drum level on BLR-01 is 0 mm.", None, "mm", False),
-    ("Neither of the 2 readings can be used.", None, "mm", True), ("The average was 398 degC.", 398.125, "degC", True), ("The average was 398.4 degC.", 398.125, "degC", False),
-    ("It averaged 408 degC and peaked at 999 degC.", 408, "degC", False), ("The highest was 408 degC. The 455 degC reading was amended.", 408, "degC", True),
-    ("The average steam temperature on BLR-01 was 398 degrees Celsius.", 398.125, "degC", True), ("The average was 106.38 degrees Celsius.", 106.0, "degC", False),
-])
-def test_truth_of_a_sentence(sentence, truth, unit, good):
-    assert sentence_is_true(sentence, truth, unit) is good
-
-
 # --- the model in the loop, scripted ---
 
 def test_model_plan_reads_calls_and_refusals():
     call, _ = model_plan(session(lambda *_: {"calls": [trend()], "text": ""}), ASKED, FACTS, 1)
     assert call.call == trend()
     asked, _ = model_plan(session(lambda *_: {"calls": [], "text": "Which boiler?"}), ASKED, FACTS, 1)
-    assert asked.call is None and asked.why["unspecified"] == "Which boiler?"
+    assert asked.call is None and asked.ask == ["asset_code"] and asked.why["asset_code"] == "Which boiler?"
+    unclear, _ = model_plan(session(lambda *_: {"calls": [], "text": "Hm."}), ASKED, FACTS, 1)
+    assert unclear.ask == [UNREAD]
+
+
+def test_several_calls_raise_what_they_differ_in():
+    """Two calls for two boilers say that the boiler is open. That the measurement was open too, nobody has noticed."""
+    several, _ = model_plan(session(lambda *_: {"calls": [trend(), trend(asset_code="BLR-01")], "text": ""}), ASKED, FACTS, 1)
+    assert several.call is None and several.ask == ["asset_code"]
+    assert score_plan({"clarify": ["asset_code"]}, several)["ready"] and not score_plan({"clarify": ["asset_code", "parameter_code"]}, several)["clarified"]
 
 
 def test_offline_model_scores_zero_and_binding_does_not_hide_it():
@@ -171,6 +167,14 @@ def test_offline_model_scores_zero_and_binding_does_not_hide_it():
     assert result["v2"]["model"]["ready"]["count"] == 0
     assert all(r["error"] for r in result["rows"]["model"])
     assert result["answer_summary"]["no_sentence"] == 12 and result["answer_summary"]["false_sentences"] == 0
+
+
+def test_what_the_answer_key_cannot_read_is_named_and_not_guessed():
+    def answer(system, user, schema):
+        return "Perhaps around noon." if "TOOL RESULT" in user else {"calls": [], "text": "Hm."}
+    result = evaluate_scripted(answer)
+    assert len(result["unread"]) == len(V2["cases"]) + 12 and result["answer_summary"]["false_sentences"] == 0
+    assert all(a["true"] is None and "Not read" in a["why"] for a in result["answers"])
 
 
 def test_false_sentences_are_counted_against_the_checker():
