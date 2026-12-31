@@ -7,7 +7,9 @@ from dataclasses import dataclass
 
 WORD = re.compile(r"[A-Za-z]+(?:[.'’][A-Za-z]+)*[+#]*|\d+(?:[.,]\d+)*", re.UNICODE)
 # A full stop and a capital, a blank line, a bullet, or a line that ends a thought. Pasted notes often have no full stops at all.
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(£$€₹])|\s*\n\s*\n\s*|\s*\n\s*(?=(?:[-•*–·▪◦]|\d{1,2}[.)])\s)|(?<=[.:;!?])\s*\n\s*|\n\s*(?=[A-Z0-9\"“£$€₹])")
+_LABEL = r"[A-Za-z][\w ,()/&'-]{0,40}:\s"
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(£$€₹])|\s*\n\s*\n\s*|\s*\n\s*(?=(?:[-•*–·▪◦]|\d{1,2}[.)])\s)|(?<=[.:;!?])\s*\n\s*|\n\s*(?=[A-Z0-9\"“£$€₹])|\n\s*(?=" + _LABEL + ")")
+LABELLED = re.compile(_LABEL)     # "city: Leeds"
 ABBREVIATION = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Mx|Prof|St|Sr|Jr|No|approx|vs|Inc|Ltd|Co|Dept|Fig|Eng|Univ|Sgt|Rev|Hon|e\.g|i\.e|[A-Z])\.$")
 CARRIES_ON = re.compile(r"(?:,|\b(?:the|an?|of|and|or|to|in|for|with|by|at|on|from|my|our|their|his|her|as|that|which))$", re.I)
 
@@ -104,8 +106,9 @@ def sentences(text: str) -> list[tuple[int, int]]:
             if ABBREVIATION.search(before):
                 continue
         elif gap.count("\n") == 1 and not re.search(r"[.:;!?]$", before) and not re.match(r"(?:[-•*–·▪◦]|\d{1,2}[.)])\s", text[match.end():]):
-            line = before.rsplit("\n", 1)[-1]
-            if len(line) >= 60 or CARRIES_ON.search(line):   # a long line was wrapped, not ended
+            line, after = before.rsplit("\n", 1)[-1].lstrip(), text[match.end():]
+            sheet = LABELLED.match(line) and LABELLED.match(after)      # one labelled line after another is data, and each holds its own statement
+            if not sheet and (after[0].islower() or len(line) >= 60 or CARRIES_ON.search(line)):   # a long line was wrapped, not ended
                 continue
         if before.strip():
             spans.append((start, match.start()))

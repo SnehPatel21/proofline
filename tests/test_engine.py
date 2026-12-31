@@ -211,6 +211,17 @@ def test_approval_points_at_a_genuine_sentence():
     assert decision.verdict == SUPPORTED and [q.text for q in decision.claims[-1].quotes] == [SOURCE]
 
 
+def test_a_sheet_of_data_is_read_line_by_line():
+    """A model that copies three lines runs them together. Taken for one long sentence, the sheet had none of them in it."""
+    from proofline.text import sentences
+    sheet = "name: Mika\naddress: 7020 Market Place\nopening hours, Monday: 9:00 to 17:30\nbusiness_stars: 2.5\nattributes, Ambience, casual: yes"
+    assert [sheet[a:b] for a, b in sentences(sheet)] == sheet.split("\n")
+    assert len(sentences("We were looking after the\nfollowing: pumps and valves")) == 1                    # one label alone may be a line that was wrapped
+    case = {"domain": "general", "proposal": "Mika has 2.5 stars.", "evidence": {"e1": sheet}, "citations": ["e1"]}
+    decision = verify(case, GroundingJudge(models(grounding=reader(lambda *_: reply(True, "name: Mika business_stars: 2.5")))))
+    assert decision.verdict == SUPPORTED and [q.text for q in decision.claims[0].quotes] == ["name: Mika", "business_stars: 2.5"]
+
+
 def test_approval_with_an_invented_sentence_is_refused():
     decision = run("Painted houses.", SOURCE, read=lambda *_: reply(True, "Managed a budget."))
     assert decision.verdict == INSUFFICIENT and "QUOTE_NOT_FOUND" in codes(decision)
