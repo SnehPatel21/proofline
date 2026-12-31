@@ -24,7 +24,7 @@ function take(module) {
   if (files[name]) return;
   files[name] = fs.readFileSync(path.join(source, name), "utf-8");
   const here = module.endsWith("__init__") || !module.includes("/") ? "" : path.posix.dirname(module);
-  for (const [, dots, from, names] of files[name].matchAll(/^\s*from (\.+)([\w.]*) import (.*)$/gm)) {
+  for (const [, dots, from, names] of files[name].replace(/^if TYPE_CHECKING:\n(?: .*\n)+/gm, "").matchAll(/^\s*from (\.+)([\w.]*) import (.*)$/gm)) {
     const base = path.posix.join(here, "../".repeat(dots.length - 1), from.replaceAll(".", "/"));
     const wanted = fs.existsSync(path.join(source, `${base}.py`)) ? [base] : names.split(",").map((n) => path.posix.join(base, n.trim().split(" ")[0])).filter((m) => fs.existsSync(path.join(source, `${m}.py`)));
     wanted.forEach(take);

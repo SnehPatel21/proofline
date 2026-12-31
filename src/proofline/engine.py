@@ -28,13 +28,12 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from functools import partial
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 from .domains import amounts, keel, resume
 from .domains.parts import Part, parts
 from .evidence import Record, read
 from .facts import Fact, compare, work_out
-from .llm import Reply
 from .model import (
     CONTRADICTED,
     INSUFFICIENT,
@@ -47,6 +46,9 @@ from .model import (
 )
 from .quantity import read_once
 from .trace import PASSED, REFUSED, SILENT, Trace
+
+if TYPE_CHECKING:
+    from .llm import Reply
 
 # The typed checks of each domain, in the stages that a trace shows. "general" is a statement about anything, with nobody it speaks for.
 STAGES: dict[str, dict[str, Callable[[Any, Record], list[Claim]]]] = {

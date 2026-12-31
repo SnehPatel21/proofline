@@ -1,5 +1,7 @@
 """The decision contract, tested with wording that appears in no benchmark file."""
 import re
+import subprocess
+import sys
 
 import pytest
 
@@ -344,3 +346,12 @@ def test_editing_the_source_invalidates_a_quote():
 @pytest.mark.parametrize("text", ["[e1] Answered phones", "e1: answered  phones", '"Answered phones"'])
 def test_copied_source_labels_do_not_break_a_genuine_quote(text):
     assert Quote.find({"e1": SOURCE}, text).text == "Answered phones"
+
+
+def test_the_checks_run_where_there_is_no_database_and_no_network():
+    """The website runs this code in the visitor's browser, and Python has neither there."""
+    code = ("import sys\nfor name in ('sqlite3', 'ssl', 'urllib.request', 'http.client', 'socket', 'playwright', 'fastapi'):\n    sys.modules[name] = None\n"
+            "from proofline.additions import additions\nfrom proofline.engine import verify\n"
+            "print(verify({'id': 'x', 'domain': 'resume', 'proposal': 'Built 4 reports', 'evidence': {'notes': 'Built 3 reports.'}, 'citations': ['notes']}).verdict)")
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, encoding="utf-8")
+    assert done.stdout.strip() == "contradicted", done.stderr
