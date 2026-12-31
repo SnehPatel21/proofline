@@ -15,7 +15,7 @@ RUN NEXT_PUBLIC_API=same-origin npm run build
 
 FROM python:3.13-slim
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE ./
 COPY src src
 RUN pip install --no-cache-dir -e ".[server,pdf,models]"
 COPY starter starter

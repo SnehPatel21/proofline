@@ -61,7 +61,7 @@ def a_case():
 def test_every_page_fits_a_phone_and_passes_the_accessibility_rules(visit, a_case, path):
     page = visit(a_case if path == "case" else path, width=390, height=844)
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), "wider than the screen"
-    expect(page.locator("h1")).to_have_count(0 if path == "case" else 1)
+    expect(page.locator("h1")).to_have_count(1)
     assert "Proofline" in page.title()
     if path == "case":
         page.get_by_role("button", name="Just show me").click()

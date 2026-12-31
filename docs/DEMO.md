@@ -1,6 +1,6 @@
 # A demo in 90 seconds
 
-Open the site on the first page. Each step says what to click and what to say.
+Open [the site](https://snehpatel21.github.io/proofline/) on the first page. Each step says what to click and what to say.
 
 | Time | Click | Say |
 | --- | --- | --- |

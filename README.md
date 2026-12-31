@@ -78,9 +78,10 @@ and a claim nobody can settle becomes a question to the person.
 
 ## Try it
 
-**In the browser.** The site needs no key and no account. Judge a claim before the verdict is shown, follow a wrong
-verdict to the step where it started, replay a form in Chromium and Firefox, or try to fool the checks on *Break my AI*.
-The checks run in the page. Verdicts that need a language model are saved runs and say so.
+**In the browser.** [The site](https://snehpatel21.github.io/proofline/) needs no key and no account. Judge a claim
+before the verdict is shown, follow a wrong verdict to the step where it started, replay a form in Chromium and Firefox,
+or try to fool the checks on *Break my AI*. The checks run in the page. Verdicts that need a language model are saved
+runs and say so.
 
 **On your computer.** Python 3.11 or newer. The checks need nothing else:
 
@@ -139,8 +140,15 @@ Sneh Patel set the task and owns the project, and Keel, the plant logbook, is th
 assistant wrote most of the code, the cases and this text under their direction. The 24 starter cases and the first form
 came with the assignment. VitaminC's claims are the work of its authors.
 
-## Licences of what it builds on
+## Licence
 
-VitaminC (Schuster, Fisch and Barzilay, NAACL 2021) and the samples in this repository: CC BY-SA 3.0, see
-[benchmark](benchmark). Granite Guardian, Qwen and the DeBERTa inference model: Apache 2.0, and none of their weights
-are in this repository. IBM Plex: SIL Open Font License.
+The code, the texts and the cases written for this project are under the [MIT licence](LICENSE). It does not cover what
+belongs to others:
+
+- [starter](starter) came with the assignment, which states no licence.
+- The samples of VitaminC (Schuster, Fisch and Barzilay, NAACL 2021) in [benchmark](benchmark) and the runs on them are
+  under CC BY-SA 3.0.
+- The site is built with React and Next.js (MIT) and shows IBM Plex (SIL Open Font License). Its checks run in
+  [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0).
+- Granite Guardian, Qwen and the DeBERTa inference model are under Apache 2.0. None of their weights are in this
+  repository.

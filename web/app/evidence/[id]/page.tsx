@@ -27,6 +27,7 @@ export default async function CasePage({ params }: Props) {
   return (
     <div className="stack-lg">
       <div className="stack">
+        <h1 className="unseen">Does the record back this {typeof item.proposal === "string" ? "claim" : "call"}?</h1>
         <p className="note"><Link href="/evidence/">All cases</Link></p>
         <CaseReveal item={item} row={row} pair={item.pair ? allCases().get(item.pair) : undefined} />
       </div>
