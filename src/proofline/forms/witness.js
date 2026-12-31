@@ -14,16 +14,18 @@ window.__witness = window.__witness || (() => {
   // What the page put there before anybody touched it: the same control, built once more from its own markup.
   const preset = el => held(new DOMParser().parseFromString(el.outerHTML, "text/html").querySelector("input,select,textarea"));
 
+  const QUESTIONS = "input:not([type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea";
   const fields = () => {
     const out = [], radios = new Map();
-    for (const el of document.querySelectorAll("input,select,textarea")) {
+    for (const [at, el] of [...document.querySelectorAll(QUESTIONS)].entries()) {
+      if (!el.getClientRects().length || el.disabled || el.readOnly) continue;       // nobody can see it or change it, so nobody is asked
       if (el.type === "radio") {
-        if (!radios.has(el.name)) { radios.set(el.name, { title: group(el) || label(el), type: "radio", value: "", preset: "" }); out.push(radios.get(el.name)); }
-        if (el.checked) radios.get(el.name).value = label(el);
-        if (el.defaultChecked) radios.get(el.name).preset = label(el);
+        if (!radios.has(el.name)) { radios.set(el.name, { at, title: group(el) || label(el), type: "radio", value: "", preset: "", valid: true }); out.push(radios.get(el.name)); }
+        if (el.checked) radios.get(el.name).value = label(el) || el.value;
+        if (el.defaultChecked) radios.get(el.name).preset = label(el) || el.value;
       } else {
         const title = group(el) && el.type !== "checkbox" ? `${group(el)} / ${label(el)}` : label(el);
-        out.push({ title, type: el.tagName === "SELECT" ? "select" : el.type, value: held(el), preset: preset(el) });
+        out.push({ at, title, type: el.tagName === "SELECT" ? "select" : el.type, value: held(el), preset: preset(el), valid: el.validity.valid });
       }
     }
     return out;
@@ -34,5 +36,9 @@ window.__witness = window.__witness || (() => {
   }, true);
   document.addEventListener("submit", () => seen.previewed.push(fields()), true);      // what would go out at this moment
   document.addEventListener("change", event => { if (event.target.type === "checkbox") seen.ticked.push(label(event.target)); }, true);
-  return { look: () => ({ ...seen, now: fields() }) };
+  // What stood there when the page had loaded and nobody had touched it. A page's own script may have put it there.
+  let start = null;
+  addEventListener("load", () => setTimeout(() => { start = fields(); }));
+  const placeOf = el => [...document.querySelectorAll(QUESTIONS)].indexOf(el);      // many pages leave their fields without a name, and then only the place tells them apart
+  return { look: () => ({ ...seen, now: fields() }), began: () => start, placeOf };
 })();
