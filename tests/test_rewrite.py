@@ -16,6 +16,7 @@ from proofline.rewrite import (
     drops_a_detail,
     show_sources,
     specifics_gained,
+    twins,
 )
 from proofline.rewrite_eval import evaluate
 
@@ -53,6 +54,15 @@ def test_the_two_best_true_drafts_are_offered_and_every_addition_has_a_source():
 
 def test_the_second_version_is_the_one_that_adds_something_else():
     assert [v.text for v in run(writer(SHORT, OTHER, "Built a stock counter in Python for the lab.")).versions] == [SHORT, OTHER]
+
+
+def test_the_same_line_in_other_words_is_no_second_choice():
+    again = "In Python, built a stock counter."
+    assert twins(SHORT, again) and not twins(SHORT, OTHER)
+    assert twins(FULL, FULL.replace("120 ", "")) and not twins(FULL.replace("120 ", ""), FULL)       # the longer one has a number to offer
+    assert [v.text for v in run(writer(SHORT, again, again)).versions] == [SHORT]
+    result = run(writer(SHORT, again, FALSE))
+    assert result.repairs == 1 and [v.text for v in result.versions] == [FULL, SHORT]                # so the failed draft gets its repair after all
 
 
 def test_a_false_draft_is_only_repaired_when_there_are_too_few_good_ones():

@@ -1,12 +1,14 @@
 """Stronger résumé lines that can still be defended.
 
 One request writes three drafts, and a separate check reads each of them as if a stranger had sent it. A draft that
-fails can be repaired once, on the disputed words only, and is then checked again. The two best that passed are offered.
-When the records hold nothing more, the original stays and the applicant gets a question.
+fails can be repaired once, on the disputed words only, and is then checked again. The two best that passed are offered,
+unless they are one line in two wordings. When the records hold nothing more, the original stays and the applicant gets a
+question.
 """
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -81,6 +83,12 @@ def drops_a_detail(original: str, text: str) -> bool:
         t.lower() not in names and t.lower() not in text.lower() for t, _, _ in named_terms(original))
 
 
+def twins(first: str, other: str) -> bool:
+    """The same line in other words is no second choice: nearly the same words, and no detail that the first one lacks."""
+    a, b = (set(re.findall(r"\w+", text.lower())) for text in (first, other))
+    return not details(other) - details(first) and len(a & b) >= 0.7 * len(a | b)
+
+
 class Rewriter:
     def __init__(self, models: Models, seed: int = 1, style: str = "rewrite-v2") -> None:
         self.models, self.seed, self.style = models, seed, style
@@ -119,7 +127,7 @@ class Rewriter:
         failed = [(text, d) for text, d in dict(checked).items() if d.verdict != SUPPORTED]
         repairs = 0
         for text, d in failed:
-            if len(good) >= OFFERED:
+            if len(self._best(line, list(good.values()))) == OFFERED:
                 break
             repairs += 1
             try:
@@ -140,7 +148,7 @@ class Rewriter:
         if not good:
             return []
         first = max(good, key=lambda v: (v.details, v.status == ACCEPT))
-        rest = [v for v in good if v is not first]
+        rest = [v for v in good if not twins(first.text, v.text)]
         return [first, *([max(rest, key=lambda v: (len(details(v.text) - details(line) - details(first.text)), v.details, v.status == ACCEPT))] if rest else [])]
 
     @staticmethod

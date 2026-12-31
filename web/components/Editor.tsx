@@ -191,7 +191,7 @@ function OwnLine({ onDone }: { onDone: (item: Item) => void }) {
   return (
     <section className="panel stack">
       <h2>Try a line of your own</h2>
-      <p className="note">This runs on your computer and nothing is stored. Use invented details all the same.</p>
+      <p className="note">This runs on your computer and nothing is stored. Use invented details all the same. It takes about a minute when the graphics card holds one model at a time.</p>
       <label className="field">The line<input maxLength={1000} value={original} onChange={(e) => setOriginal(e.target.value)} /></label>
       <label className="field">What really happened<textarea rows={4} maxLength={20000} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
       <label className="field">Or read the notes from a PDF<input type="file" accept="application/pdf" onChange={(e) => { const file = e.target.files?.[0]; if (file) read(file); }} /></label>
