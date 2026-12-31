@@ -431,6 +431,69 @@
       "risk": "“Teacher/translator” on a résumé claims both."
     },
     {
+      "id": "forty-is-fewer-than-forty-one",
+      "title": "The model said 40 is not fewer than 41",
+      "layer": "reasoning",
+      "version": "v0.4",
+      "found_by": "200 claims by other people, third sample",
+      "status": "open",
+      "evidence": {
+        "e1": "Washington has the highest number of cases and deaths of any state in the country, with 642 confirmed cases and 40 deaths linked to the disease, as of 2:45 p.m. March 14, 2020."
+      },
+      "claim": "Washington state had under 700 coronavirus cases and fewer than 41 fatalities, as of March 14, 2020.",
+      "disputed": "fewer than 41 fatalities",
+      "source": "e1",
+      "deciding": "40 deaths",
+      "said": "contradicted",
+      "should": "supported",
+      "cause": "The program compares limits correctly, but it checked only the first one here, because the source says “deaths” and the claim says “fatalities”. Even a finished sum could not have helped: a check may object to an approval, and it can never overrule a refusal by the model.",
+      "fix": "Work out every limit in the claim and give the model the results before it answers.",
+      "risk": "If a sum could overrule the model, a right number about the wrong thing would be approved. That is the worse mistake.",
+      "case": "v-717237c42c"
+    },
+    {
+      "id": "over-10500",
+      "title": "10,056 deaths passed as “over 10,500”",
+      "layer": "reasoning",
+      "version": "v0.4",
+      "found_by": "200 claims by other people, third sample",
+      "status": "open",
+      "evidence": {
+        "e1": "there have been 195,031 confirmed cases (an increase of 5,616 from the day before) in the state, and of those, 10,056 people have died (up 671 overnight)."
+      },
+      "claim": "With over 10,500 deaths, New York state's coronavirus deaths increased by more than 700.",
+      "disputed": "over 10,500 deaths",
+      "source": "e1",
+      "deciding": "10,056 people have died",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "The model wrote that 10,056 is over 10,500 and that 671 is more than 700. The program would have objected to the first, but it did not see that “10,056 people have died” and “10,500 deaths” count the same thing, so it stayed silent.",
+      "fix": "Read “people have died” as deaths. When a limit finds no partner in the source, say so and do not leave the sum to the model.",
+      "risk": "A program that objects to every limit without a partner would refuse many true claims.",
+      "case": "v-f6cbe721ef"
+    },
+    {
+      "id": "fifteen-out-of-28",
+      "title": "“15 out of 28” passed as “over 15”",
+      "layer": "extraction",
+      "version": "v0.4",
+      "found_by": "200 claims by other people, third sample",
+      "status": "open",
+      "evidence": {
+        "e1": "As of 22 March 2020, there are 185 confirmed cases in 15 out of 28 Bulgarian provinces, with three recorded deaths."
+      },
+      "claim": "By March 22, 2020, over 15 Bulgarian provinces have reported Covid-19 cases.",
+      "disputed": "over 15 Bulgarian provinces",
+      "source": "e1",
+      "deciding": "15 out of 28 Bulgarian provinces",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "In “15 out of 28 provinces” the noun stands next to the 28. The program took 28 for the number of provinces with cases, found it to be more than 15, and agreed. The model agreed too.",
+      "fix": "In “A out of B things”, the count is A. B is only the whole.",
+      "risk": "“28 provinces, 15 of them with cases” says the same in another order.",
+      "case": "v-f730b5e8c9"
+    },
+    {
       "id": "two-dollars",
       "title": "“$2.3 M” was read as two dollars",
       "layer": "extraction",

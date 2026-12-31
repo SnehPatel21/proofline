@@ -143,7 +143,8 @@ def test_quality_and_cost_stand_side_by_side(all_fresh):
     all_fresh("v0.3", "C", "supported", "supported", "supported", "insufficient", ms=10000)
     lines = report.costs().splitlines()[2:]
     assert lines == ["| **Proofline v0.4** | 12/12 | 0/6 | 6/6 | 5.0 s | 5.0 s | 20,000 | 0 |", "| Proofline v0.3 | 9/12 | 3/6 | 6/6 | 10.0 s | 10.0 s | 10,000 | 0 |"]
-    assert "starts at 5.0 s instead of 10.0 s, which is 50% less" in report.worth_it()
+    said = report.worth_it()
+    assert "starts at 5.0 s instead of 10.0 s, which is 50% less" in said and "0 of 4 (fresh pairs, fourth set)" in said
     [asked] = [line for line in report.review_asked().splitlines() if "95th percentile" in line]
     assert "−50% on the fresh pairs, −50% on all fresh sets together" in asked and asked.endswith("| yes |")
 

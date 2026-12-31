@@ -53,6 +53,7 @@ COSTS = [(CURRENT, "C", f"**Proofline {CURRENT}**"), (CURRENT, "C-in-full", f"{C
          (CURRENT, "C-brief-reader", "Grounding model, a score without reasons"), (CURRENT, "B", PROMPT)]
 FRESH = ("probe4", "vitaminc3", "ragtruth")
 BY_OTHERS = ("vitaminc3", "ragtruth")       # nobody who works on Proofline wrote or labelled these
+FOLLOW_UPS = ("overstatement", "doubts", "each")
 FASTER = 0.4        # what v0.4 was asked for: 40% off the 95th percentile
 NEW_TO = (("v0.1", "test"), ("v0.1", "probe"), ("v0.2", "probe2"), ("v0.3", "probe3"), ("v0.4", "probe4"))       # each version and the pairs it had never seen
 SLOTS = {"tool": "Right tool", "schema": "Arguments the tool accepts", "asset": "Right equipment", "parameter": "Right measurement", "time": "Right time range", "other": "Right filters",
@@ -127,13 +128,21 @@ def saved(splits: tuple[str, ...] = FRESH) -> float | None:
     return 1 - now["latency_ms"]["p95"] / then["latency_ms"]["p95"] if now and then else None
 
 
+def asked_again(split: str) -> str:
+    """How many claims needed a second question. Only those can be checked faster than before."""
+    rows = run(CURRENT, split, "C")["rows"].values()
+    return f"{sum(any(step['stage'] in FOLLOW_UPS for step in row.get('trace', [])) for row in rows)} of {len(rows)} ({SETS[split][0].lower()}{SETS[split][1:]})"
+
+
 def worth_it() -> str:
-    now, then, less = pooled(CURRENT, "C"), pooled(BEFORE, "C"), saved()
-    if less is None:
+    now, then, less, pairs = pooled(CURRENT, "C"), pooled(BEFORE, "C"), saved(), saved(FRESH[:1])
+    if less is None or pairs is None:
         return ""
     return (f"Against {BEFORE}, the slowest twentieth of the checks starts at {seconds(now['latency_ms']['p95'])} instead of {seconds(then['latency_ms']['p95'])}, which is {abs(less):.0%} {'less' if less >= 0 else 'more'}. "
-            f"{CURRENT} gets {cell(now['correct'])} right and approves {cell(now['false_approvals'])} false claims, and {BEFORE} {cell(then['correct'])} and {cell(then['false_approvals'])}. "
-            "The time goes down because a follow-up question is first asked for its score alone. Only when the score is not close to certain does the model write its reasons.")
+            f"On the fresh pairs alone it is {abs(pairs):.0%} {'less' if pairs >= 0 else 'more'}. "
+            f"{CURRENT} gets {cell(now['correct'])} right and approves {cell(now['false_approvals'])} false claims, and {BEFORE} {cell(then['correct'])} and {cell(then['false_approvals'])}.\n\n"
+            f"{CURRENT} saves time on second questions only. It first asks for a score alone, and the model writes its reasons only when that score is not close to certain. "
+            f"The number of claims that needed a second question was {', '.join(asked_again(s) for s in FRESH)}. Where few claims need one, there is little to save.")
 
 
 def moved(runs: list[dict[str, Any]]) -> int:
