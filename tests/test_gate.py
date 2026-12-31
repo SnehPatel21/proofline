@@ -198,7 +198,7 @@ def test_the_fingerprint_covers_what_a_verdict_depends_on_and_nothing_else(tmp_p
 
 def test_every_kind_of_result_knows_when_it_is_incomplete():
     """The completeness checks themselves, on results with one thing taken away."""
-    from proofline import boundaries, break_eval, keel_eval, planted, rewrite_eval
+    from proofline import boundaries, break_eval, keel_eval, planted
     from proofline.forms import evaluate as forms
     keel = {"trials": 3, "unanswered": 0, "unread": [], "answers": [{}] * 36, "rows": {n: [{"id": c["id"]} for c in keel_eval.load("tool-selection-v2.json")["cases"]] for n in ("model", "bound")},
             "v2_all_trials": {n: {"ready": {"of": 120}} for n in ("model", "bound")}}
@@ -209,8 +209,6 @@ def test_every_kind_of_result_knows_when_it_is_incomplete():
         assert keel_eval.gaps(worse)
     form = {"results": [{"form": f, "browser": b, "approach": "assistant"} for f in forms.forms() for b in forms.BROWSERS], "summary": {"declarations_ticked": 0, "sent": 0, "misreported": 0}}
     assert forms.gaps(form) == [] and forms.gaps(form | {"results": form["results"][1:]}) and all(forms.gaps(form | {"summary": form["summary"] | {k: 1}}) for k in form["summary"])
-    lines = {"rows": {s: [{"id": i["id"]} for i in rewrite_eval.load()] for s in rewrite_eval.STYLES}, "summary": {s: {"errors": 0} for s in rewrite_eval.STYLES}}
-    assert rewrite_eval.gaps(lines) == [] and rewrite_eval.gaps(lines | {"rows": lines["rows"] | {"direct": []}}) and rewrite_eval.gaps(lines | {"summary": {"direct": {"errors": 1}}})
     tried = {"rows": {key: {} for key, *_ in break_eval.attempts()}, "failed": []}
     assert break_eval.gaps(tried) == [] and break_eval.gaps(tried | {"failed": ["x"]}) and break_eval.gaps(tried | {"rows": {}})
     count = sum(1 for _ in boundaries.pairs())

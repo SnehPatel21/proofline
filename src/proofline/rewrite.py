@@ -18,12 +18,13 @@ from .domains.resume import named_terms
 from .engine import verify
 from .evidence import read
 from .grounding import GroundingJudge
-from .llm import ModelError, Models, prompt
+from .llm import ModelError, Models, Reply, prompt
 from .model import SUPPORTED, Decision
 
 ACCEPT, REPAIRED, ASK = "accept", "repaired", "ask"
 OFFERED = 2
-DIRECT = "rewrite-direct-v1"
+CAREFUL = "rewrite-v2"
+DRAFTS = {"rewrite-direct-v1": OFFERED, CAREFUL: OFFERED + 1}       # the prompts that write drafts, and how many each is asked for
 NOTHING_NEW = "What else is true about this? A number, a tool or a result from your notes would make the line stronger."
 LINE = {"type": "object", "required": ["line"], "additionalProperties": False, "properties": {"line": {"type": "string"}}}
 
@@ -89,34 +90,43 @@ def twins(first: str, other: str) -> bool:
     return not details(other) - details(first) and len(a & b) >= 0.7 * len(a | b)
 
 
+def about_the_applicant(evidence: dict[str, str]) -> list[str]:
+    """Everything that is not a job description."""
+    return [s for s in evidence if s not in read(evidence, list(evidence)).job_ads]
+
+
 class Rewriter:
-    def __init__(self, models: Models, seed: int = 1, style: str = "rewrite-v2") -> None:
-        self.models, self.seed, self.style = models, seed, style
+    def __init__(self, models: Models, seed: int = 1) -> None:
+        self.models, self.seed = models, seed
+        self.replies: list[Reply] = []        # everything both models said, in order
 
     def verify(self, text: str, evidence: dict[str, str], citations: list[str]) -> Decision:
-        return verify({"proposal": text, "evidence": evidence, "citations": citations, "domain": "resume"}, GroundingJudge(self.models, self.seed))
+        judge = GroundingJudge(self.models, self.seed)
+        decision = verify({"proposal": text, "evidence": evidence, "citations": citations, "domain": "resume"}, judge)
+        self.replies += judge.replies
+        return decision
 
-    def draft(self, line: str, before: Decision, evidence: dict[str, str], citations: list[str]) -> list[str]:
-        direct = self.style == DIRECT
-        user = f"{show_sources(evidence, citations)}\n\nLINE\n{line}" + ("" if direct or before.verdict == SUPPORTED else show_problems(before))
-        data = json.loads(self.models.chat.complete(prompt(self.style), user, versions(OFFERED if direct else OFFERED + 1), self.seed).text)
-        return [" ".join(str(v).split()) for v in data["versions"]]
+    def _write(self, name: str, line: str, evidence: dict[str, str], citations: list[str], problems: str, schema: dict[str, Any]) -> Any:
+        user = f"{show_sources(evidence, citations)}\n\nLINE\n{line}{problems}"
+        self.replies.append(self.models.chat.complete(prompt(name), user, schema, self.seed))
+        return json.loads(self.replies[-1].text)
+
+    def draft(self, style: str, line: str, evidence: dict[str, str], citations: list[str], problems: str = "") -> list[str]:
+        """`problems` is what the check has said about the line. A prompt on its own does not get it."""
+        return [" ".join(str(v).split()) for v in self._write(style, line, evidence, citations, problems, versions(DRAFTS[style]))["versions"]]
 
     def repair(self, text: str, decision: Decision, evidence: dict[str, str], citations: list[str]) -> str:
-        user = f"{show_sources(evidence, citations)}\n\nLINE\n{text}{show_problems(decision)}"
-        return " ".join(str(json.loads(self.models.chat.complete(prompt("repair-v1"), user, LINE, self.seed).text)["line"]).split())
+        return " ".join(str(self._write("repair-v1", text, evidence, citations, show_problems(decision), LINE)["line"]).split())
 
     def run(self, line: str, evidence: dict[str, str], citations: list[str] | None = None) -> Rewrite:
-        cited = citations or [s for s in evidence if s not in read(evidence, list(evidence)).job_ads]
+        cited = citations or about_the_applicant(evidence)
         before = self.verify(line, evidence, cited)
         try:
-            drafts = self.draft(line, before, evidence, cited)
+            drafts = self.draft(CAREFUL, line, evidence, cited, "" if before.verdict == SUPPORTED else show_problems(before))
         except (ModelError, KeyError, json.JSONDecodeError) as problem:
             return Rewrite(line, before.to_dict(), [], str(problem))
         checked = [(text, self.verify(text, evidence, cited)) for text in drafts]
         passed = sum(d.verdict == SUPPORTED for _, d in checked)
-        if self.style == DIRECT:      # nobody checks a direct prompt, so everything it wrote is shown
-            return Rewrite(line, before.to_dict(), [self._version(line, text, d, evidence, cited) for text, d in checked], None, len(drafts), passed)
 
         def better(text: str, decision: Decision) -> bool:
             if decision.verdict != SUPPORTED or text.strip(" .").lower() == line.strip(" .").lower():

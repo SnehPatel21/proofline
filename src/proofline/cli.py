@@ -110,16 +110,16 @@ def cmd_keel(args: argparse.Namespace) -> int:
 def cmd_rewrite(args: argparse.Namespace) -> int:
     from .rewrite_eval import evaluate
     result = evaluate(load_models(args), args.seed)
-    for style, s in result["summary"].items():
-        print(f"\n{style}: {result['lines']} lines, {s['errors']} errors")
-        for key in ("passed_first_check", "repaired", "shown_without_backing", "left_with_a_question"):
-            print(f"  {key.replace('_', ' '):24} {show_rate(s[key])}")
-        print(f"  verified details added   {s['verified_details_added']}")
+    for name, s in result["summary"].items():
+        print(f"\n{name}: {result['conditions'][name]}\n  {s['drafts']} drafts shown, {show_rate(s['lines_served'])} of the lines served, {s['new_details_each']} new details each, {s['seconds']['p50']} s a line")
+        for key, cell in s.items():
+            if isinstance(cell, dict) and "of" in cell and key != "lines_served":
+                print(f"  {key.replace('_', ' '):24} {show_rate(cell)}")
     print("\nThe lines before the rewrite")
     for key, cell in result["originals"].items():
         print(f"  {key.replace('_', ' '):24} {show_rate(cell)}")
     write_json(args.out, result)
-    return finish(sum(s["errors"] for s in result["summary"].values()))
+    return finish(sum(bool(row["errors"]) for row in result["rows"]))
 
 
 def cmd_break(args: argparse.Namespace) -> int:
@@ -185,18 +185,17 @@ def cmd_review(args: argparse.Namespace) -> int:
     from . import review
     from .report import CURRENT
     from .runner import ROOT
+    rewriting = json.loads((ROOT / "runs/rewrite.json").read_text("utf-8"))
     if args.what == "sheets":
         runs = {split: json.loads(path.read_text("utf-8")) for split in review.CITED_IN if (path := ROOT / f"runs/{CURRENT}/{split}-C-t1.json").exists()}
-        filled = [name for name in review.COLUMNS if any(cell.strip() for row in review.read(name) for cell in row[-3 if name == "rewrites" else -2:])]
-        if filled and not args.force:
-            print(f"Somebody has already filled in {', '.join(filled)}. Score it first, or pass --force to start again.", file=sys.stderr)
+        if filled := [name for name in review.COLUMNS if review.filled_in(name)]:
+            print(f"Somebody has written into {', '.join(filled)}. Move it to review/filled/<sheet>.<name>.csv first.", file=sys.stderr)
             return 2
-        rewrites = json.loads((ROOT / "runs/rewrite.json").read_text("utf-8"))
-        for name, rows in (("labels", review.label_rows()), ("citations", review.citation_rows(runs)), ("rewrites", review.rewrite_rows(rewrites))):
+        for name, rows in (("labels", review.label_rows()), ("citations", review.citation_rows(runs)), ("drafts", review.draft_rows(rewriting))):
             print(f"wrote {review.write(name, rows)} with {len(rows)} rows")
         return 0
     try:
-        result = review.score()
+        result = review.score(rewriting)
     except ValueError as problem:
         print(problem, file=sys.stderr)
         return 2
@@ -263,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
     model_flags(p)
     p.set_defaults(run=cmd_keel)
 
-    p = commands.add_parser("rewrite", help="compare direct rewriting with the checked pipeline")
+    p = commands.add_parser("rewrite", help="compare four ways to strengthen a résumé line, and the product's own loop")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--out")
     model_flags(p)
@@ -294,7 +293,6 @@ def main(argv: list[str] | None = None) -> int:
 
     p = commands.add_parser("review", help="blind sheets for the questions only people can answer")
     p.add_argument("what", choices=("sheets", "score"))
-    p.add_argument("--force", action="store_true", help="overwrite sheets that somebody has filled in")
     p.set_defaults(run=cmd_review)
 
     p = commands.add_parser("serve", help="start the HTTP interface")

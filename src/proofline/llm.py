@@ -84,6 +84,13 @@ def _post(url: str, body: dict[str, Any], headers: dict[str, str], timeout: floa
     return data
 
 
+def _took(started: float, data: dict[str, Any]) -> float:
+    """Milliseconds since `started`. Loading a model is the price of a first question, or of a card that is too small for
+    both models at once. It is not the price of this question, so it is taken out."""
+    loading = data.get("load_duration") or 0        # nanoseconds. A model that is there already reports a few milliseconds
+    return (time.perf_counter() - started) * 1000 - (loading / 1e6 if loading > 1e9 else 0)
+
+
 def _read(message: Any, tools: list[dict[str, Any]] | None) -> str:
     """The text of a chat message, or with tools the calls as JSON. Ollama sends arguments as an object, others as JSON text."""
     if not isinstance(message, dict):
@@ -126,8 +133,7 @@ class Ollama:
         if tools:
             body["tools"] = [{"type": "function", "function": tool} for tool in tools]
         data = _post(f"{self.host}/api/chat", body, {}, self.timeout)
-        return Reply(_read(data.get("message"), tools), (time.perf_counter() - started) * 1000,
-                     {"prompt": data.get("prompt_eval_count", 0), "completion": data.get("eval_count", 0)})
+        return Reply(_read(data.get("message"), tools), _took(started, data), {"prompt": data.get("prompt_eval_count", 0), "completion": data.get("eval_count", 0)})
 
 
 @dataclass
@@ -164,7 +170,7 @@ class Guardian:
             if data.get("done_reason") != "length":   # without randomness it can repeat one sentence until it is cut off, so that gets a second try
                 break
         verdict = _read(data.get("message"), None)
-        return Reply(f"{data['message'].get('thinking') or ''}\n{verdict}".strip(), (time.perf_counter() - started) * 1000,
+        return Reply(f"{data['message'].get('thinking') or ''}\n{verdict}".strip(), _took(started, data),
                      {"prompt": data.get("prompt_eval_count", 0), "completion": data.get("eval_count", 0)})
 
 
@@ -188,7 +194,7 @@ class BriefGuardian(Guardian):
                     chance[word] += math.exp(other["logprob"])
         except (KeyError, TypeError, AttributeError) as error:
             raise ModelError(f"Unreadable probabilities: {error!r}") from error
-        return Reply(json.dumps({"text": _read(data.get("message"), None), "risk": chance["yes"], "fine": chance["no"]}), (time.perf_counter() - started) * 1000,
+        return Reply(json.dumps({"text": _read(data.get("message"), None), "risk": chance["yes"], "fine": chance["no"]}), _took(started, data),
                      {"prompt": data.get("prompt_eval_count", 0), "completion": data.get("eval_count", 0)})
 
 
