@@ -107,6 +107,12 @@ def plans(case: dict[str, Any]) -> Iterator[tuple[str, Plan]]:
         yield "a filter nobody asked for", Plan(call | {"args": {**case["args"], spare: "x"}})
 
 
+def gaps(result: dict[str, Any]) -> list[str]:
+    """Why this result cannot be published: a scorer that misses a planted mistake may have missed real ones."""
+    found = ["holds no planted mistakes"] if not all(result[what]["planted"] for what in ("sentences", "calls and questions")) else []
+    return found + ([f"shows {len(result['mistakes_of_the_scorers'])} mistakes of the scorers"] if result["mistakes_of_the_scorers"] else [])
+
+
 def evaluate(judge: Callable[[Key, str], bool | None] = lambda key, sentence: key.judge(sentence).true,
              ready: Callable[[dict[str, Any], Plan], bool] = lambda case, plan: bool(score_plan(case, plan)["ready"])) -> dict[str, Any]:
     """The two scorers can be exchanged, so an older version can be tried on the same mistakes."""

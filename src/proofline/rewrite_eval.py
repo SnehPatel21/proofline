@@ -40,6 +40,13 @@ def originals(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {"overstated_stopped": rate(approved["overstated"].count(False), len(approved["overstated"])), "true_recognised": rate(sum(approved["weak"]), len(approved["weak"]))}
 
 
+def gaps(result: dict[str, Any]) -> list[str]:
+    """Why this result cannot be published."""
+    ids = [item["id"] for item in load()]
+    found = [f"leaves out lines of {style}" for style in STYLES if [r["id"] for r in result["rows"].get(style, [])] != ids]
+    return found + [f"has no answer for {s['errors']} lines of {style}" for style, s in result["summary"].items() if s["errors"]]
+
+
 def evaluate(models: Models, seed: int = 1, progress: bool = True) -> dict[str, Any]:
     lines = load()
     out: dict[str, Any] = {

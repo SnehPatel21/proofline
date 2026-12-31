@@ -21,7 +21,7 @@ from .stats import score
 ROOT = Path(__file__).resolve().parents[2]
 SPLITS = ("starter", "development", "validation", "test", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long", "vitaminc-dev", "vitaminc", "vitaminc2")
 # Everything a result depends on. The log of openings is left out, because opening the test adds a line to it.
-SYSTEM = ("src", "starter", "benchmark", "evals", "sandbox", "pyproject.toml", ":(exclude)benchmark/test-openings.jsonl")
+SYSTEM = ("src", "starter", "benchmark", "evals", "sandbox", "releases", "pyproject.toml", ":(exclude)benchmark/test-openings.jsonl")
 
 
 class LockedSplit(RuntimeError):
@@ -32,15 +32,21 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text("utf-8").splitlines() if line.strip()]
 
 
-def paths(split: str) -> tuple[Path, Path]:
+def paths(split: str, root: Path | None = None) -> tuple[Path, Path]:
+    root = root or ROOT
     if split == "starter":
-        return ROOT / "starter/cases.jsonl", ROOT / "starter/answers.jsonl"
-    return ROOT / f"benchmark/cases.{split}.jsonl", ROOT / f"benchmark/answers.{split}.jsonl"
+        return root / "starter/cases.jsonl", root / "starter/answers.jsonl"
+    return root / f"benchmark/cases.{split}.jsonl", root / f"benchmark/answers.{split}.jsonl"
 
 
-def load_answers(split: str) -> list[dict[str, Any]]:
+def load_answers(split: str, root: Path | None = None) -> list[dict[str, Any]]:
     return [{"phenomenon": row["family"], **row, "family": row["family"] if "/" in row["family"] else f"starter/{row['family']}"}
-            for row in read_jsonl(paths(split)[1])]
+            for row in read_jsonl(paths(split, root)[1])]
+
+
+def fingerprint(path: Path) -> str:
+    """Of the text and not of the bytes, so that a checkout with other line endings has the same one."""
+    return hashlib.sha256(path.read_text("utf-8").encode()).hexdigest()
 
 
 def git(*args: str) -> str | None:
@@ -92,7 +98,7 @@ def open_test_split(names: list[str]) -> None:
 
 
 def run(name: str, split: str, models: Models | None = None, trial: int = 1, progress: bool = True) -> dict[str, Any]:
-    case_file, _ = paths(split)
+    case_file, answer_file = paths(split)
     cases = read_jsonl(case_file)
     if uses_model(name) and models is None:
         raise ValueError(f"{name} needs a model")
@@ -110,7 +116,7 @@ def run(name: str, split: str, models: Models | None = None, trial: int = 1, pro
     return {
         "run_id": f"{split}-{name}-t{trial}", "approach": name, "label": APPROACHES[name], "split": split, "trial": trial,
         **provenance("approaches"),
-        "dataset_sha256": hashlib.sha256(case_file.read_text("utf-8").encode()).hexdigest(),
+        "dataset_sha256": fingerprint(case_file), "answers_sha256": fingerprint(answer_file), "scorer": code_id("stats"),
         "models": models_used(name, models), "seed": trial if uses_model(name) else None, "prompts": prompts_used(name),
         "score": score(load_answers(split), rows), "rows": rows,
     }

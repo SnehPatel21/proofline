@@ -92,6 +92,12 @@ def answer(source: str, line: str) -> str:
     return next(iter(found)) if len(found) == 1 else "silent" if not found else "divided"
 
 
+def gaps(result: dict[str, Any]) -> list[str]:
+    """Why this result cannot be published. Every pair has an answer that follows from counting, so nothing less than all of them will do."""
+    wanted = sum(1 for _ in pairs())
+    return ([f"covers {result['pairs']:,} of {wanted:,} pairs"] if result["pairs"] != wanted else []) + ([f"has {result['pairs'] - result['right']} pairs wrong"] if result["right"] != result["pairs"] else [])
+
+
 def evaluate() -> dict[str, Any]:
     total, right, confusion, wrong, made_by = Counter(), Counter(), Counter(), [], provenance("boundaries")
     for kinds, source, line, answer_expected, _ in pairs():

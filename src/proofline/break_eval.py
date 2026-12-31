@@ -26,6 +26,12 @@ def attempts() -> list[tuple[str, dict[str, Any], bool]]:
     return out
 
 
+def gaps(result: dict[str, Any]) -> list[str]:
+    """Why this result cannot be published."""
+    missing = {key for key, *_ in attempts()} ^ set(result["rows"])
+    return ([f"differs from the attempts of the page in {len(missing)} places"] if missing else []) + ([f"has no answer for {len(result['failed'])} attempts"] if result["failed"] else [])
+
+
 def evaluate(models: Models, progress: bool = True) -> dict[str, Any]:
     rows, wrong, failed = {}, [], []
     for key, case, backed in attempts():

@@ -1,4 +1,4 @@
-"""proofline check | run | diff | keel | rewrite | break | boundaries | planted | report | gate | review | serve"""
+"""proofline check | run | diff | keel | rewrite | break | boundaries | planted | report | manifest | gate | review | serve"""
 from __future__ import annotations
 
 import argparse
@@ -164,6 +164,16 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_manifest(args: argparse.Namespace) -> int:
+    from .gate import write
+    try:
+        print("wrote", write(load_models(args)))
+    except ValueError as problem:
+        print(problem, file=sys.stderr)
+        return 2
+    return 0
+
+
 def cmd_gate(args: argparse.Namespace) -> int:
     from .gate import blockers
     found = blockers()
@@ -276,7 +286,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--check", action="store_true", help="only say whether they are up to date")
     p.set_defaults(run=cmd_report)
 
-    commands.add_parser("gate", help="fail if a published result is out of date or a false claim is newly approved").set_defaults(run=cmd_gate)
+    p = commands.add_parser("manifest", help="write down what this release has to show, before it is measured")
+    model_flags(p)
+    p.set_defaults(run=cmd_manifest)
+
+    commands.add_parser("gate", help="fail if a promised result is missing, incomplete or changed, or a false claim is newly approved").set_defaults(run=cmd_gate)
 
     p = commands.add_parser("review", help="blind sheets for the questions only people can answer")
     p.add_argument("what", choices=("sheets", "score"))

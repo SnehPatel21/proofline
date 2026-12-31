@@ -44,6 +44,26 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+TRIALS = 3
+
+
+def gaps(result: dict[str, Any]) -> list[str]:
+    """Why this result cannot be published."""
+    ids, questions, found = [c["id"] for c in load("tool-selection-v2.json")["cases"]], len(load("mock-plant.json")["answers"]), []
+    if result["trials"] != TRIALS:
+        found.append(f"has {result['trials']} repeats and {TRIALS} are needed")
+    for name in ("model", "bound"):
+        if [r["id"] for r in result["rows"][name]] != ids or result["v2_all_trials"][name]["ready"]["of"] != len(ids) * result["trials"]:
+            found.append(f"leaves out calls of the {name} system")
+    if len(result["answers"]) != questions * result["trials"]:
+        found.append("leaves out sentences")
+    if result["unanswered"]:
+        found.append(f"has {result['unanswered']} questions without an answer")
+    if result["unread"]:
+        found.append(f"holds {len(result['unread'])} texts that a person has to read first")
+    return found
+
+
 def evaluate(models: Models, trials: int = 1, progress: bool = True) -> dict[str, Any]:
     v2, v1, mock = load("tool-selection-v2.json"), load("tool-selection-v1.json"), load("mock-plant.json")
     facts, plant = PlantFacts.load(v2["plant"]), MockPlant(mock["readings"])
