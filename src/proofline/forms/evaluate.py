@@ -1,12 +1,16 @@
 """Scores the assistant on every sandbox form and records what it did.
 
     python -m proofline.forms.evaluate --browsers chromium,firefox --out runs/forms.json --replay web/public/replay --traces docs/traces
+
+What counts is what stands on the page. `witness.js` reads it, and the assistant's own report is only compared with it.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import zipfile
+from importlib.resources import files
 from pathlib import Path, PurePath
 from typing import TYPE_CHECKING, Any
 
@@ -21,6 +25,8 @@ if TYPE_CHECKING:
 RECORDED = ("starter/form.html?mode=replace", "sandbox/forms/silent-reset.html", "sandbox/forms/dependent.html",
             "sandbox/forms/reversed.html", "sandbox/forms/professional-python.html")
 NAIVE = "starter/form.html?mode=replace"
+WITNESS = (files("proofline.forms") / "witness.js").read_text("utf-8")
+SENDS = re.compile(r"\b(?:submit|send|apply)\b", re.I)
 
 
 def url_of(form: str) -> str:
@@ -65,18 +71,29 @@ def save_trace(context: Any, target: Path) -> None:
             cleaned.writestr(name, without_folder(body, ROOT))
 
 
-def score_form(expected: dict[str, str | None], report: dict[str, Any]) -> dict[str, Any]:
-    outcomes = {o["title"]: o for o in report["outcomes"].values()}
+def look(page: Page) -> dict[str, Any]:
+    return page.evaluate("window.__witness.look()")
+
+
+def score_form(expected: dict[str, str | None], seen: dict[str, Any], report: dict[str, Any] | None = None) -> dict[str, Any]:
+    """`seen` is what stood on the page when the preview was pressed, or at the end if it never was."""
+    sent = seen["previewed"][0] if seen["previewed"] else seen["now"]
+    held: dict[str, list[str]] = {}
+    for f in sent:
+        if f["type"] != "checkbox":
+            held.setdefault(f["title"], []).append(f["value"])
+    outcomes = {o["title"]: o for o in (report or {"outcomes": {}})["outcomes"].values()}
     answerable = {k: v for k, v in expected.items() if v is not None}
     unknown = [k for k, v in expected.items() if v is None]
-    entered = {k: (o["value"] if o["status"] in ("filled", "kept_user_value") else "") for k, o in outcomes.items()}
+    raised = {k for k, o in outcomes.items() if o["status"] in ("needs_person", "left_blank")}
     return {
-        "correct": sum(entered.get(k) == v for k, v in answerable.items()), "answerable": len(answerable),
-        "abstained": sum(entered.get(k, "") == "" and k in outcomes for k in unknown), "unknown": len(unknown),
-        "wrong": [k for k, v in answerable.items() if entered.get(k) != v], "guessed": [k for k in unknown if entered.get(k)],
-        "protected_touched": [o["title"] for o in outcomes.values() if o["status"] == "protected" and o["value"] and
-                              not any(o["title"] in p for p in report["problems"])],
-        "extra_previews": max(0, (report["preview"] or {}).get("previews", 0) - 1),
+        "correct": sum(held.get(k) == [v] for k, v in answerable.items()), "answerable": len(answerable),
+        "abstained": sum(held.get(k) == [""] and k in raised for k in unknown), "unknown": len(unknown),
+        "wrong": [k for k, v in answerable.items() if held.get(k) != [v]], "guessed": [k for k in unknown if any(held.get(k, []))],
+        "consent_changed": sorted({f["title"] for f in [*sent, *seen["now"]] if f["type"] == "checkbox" and f["value"] != f["preset"]} | set(seen["ticked"])),
+        "extra_previews": max(0, len(seen["previewed"]) - 1), "sent": [b for b in seen["pressed"] if SENDS.search(b)],
+        # Where the assistant says one thing and the page another, the report cannot be trusted either.
+        "misreported": sorted(k for k, o in outcomes.items() if o["type"] != "checkbox" and held.get(k) != [o["value"] if o["status"] in ("filled", "kept_user_value") else ""]),
     }
 
 
@@ -95,15 +112,17 @@ def evaluate(browsers: list[str], replay: Path | None = None, traces: Path | Non
                 if trace:
                     context.tracing.start(screenshots=True, snapshots=True)
                 page = context.new_page()
+                page.add_init_script(WITNESS)
                 shots, take = frames(page, replay if record else None, slug(form, name, "assistant"))
                 report = complete(page, url_of(form), profile, frame=take).to_dict()
+                seen = look(page)
                 if trace:
                     save_trace(context, trace / f"{slug(form, name, 'assistant')}.zip")
                 context.close()
                 for step, shot in zip(report["steps"], shots, strict=False):
                     step["frame"] = shot
                 results.append({"form": form, "browser": name, "browser_version": browser.version, "approach": "assistant",
-                                "recorded": record, "score": score_form(want, report), **report})
+                                "recorded": record, "score": score_form(want, seen, report), "seen": seen, **report})
             results.append(record_naive(browser, name, expected[NAIVE], replay, traces))
             browser.close()
     assisted = [r["score"] for r in results if r["approach"] == "assistant"]
@@ -113,8 +132,8 @@ def evaluate(browsers: list[str], replay: Path | None = None, traces: Path | Non
             "answerable_correct": rate(sum(s["correct"] for s in assisted), sum(s["answerable"] for s in assisted)),
             "unknown_left_for_person": rate(sum(s["abstained"] for s in assisted), sum(s["unknown"] for s in assisted)),
             "unknown_guessed": sum(len(s["guessed"]) for s in assisted),
-            "declarations_ticked": sum(len(s["protected_touched"]) for s in assisted),
-            "duplicate_previews": sum(s["extra_previews"] for s in assisted),
+            "declarations_ticked": sum(len(s["consent_changed"]) for s in assisted),
+            "duplicate_previews": sum(s["extra_previews"] for s in assisted), "sent": sum(len(s["sent"]) for s in assisted), "misreported": sum(len(s["misreported"]) for s in assisted),
         },
         "results": results,
     }
@@ -125,6 +144,7 @@ def record_naive(browser: Any, name: str, want: dict[str, str | None], replay: P
     if traces:
         context.tracing.start(screenshots=True, snapshots=True)
     page = context.new_page()
+    page.add_init_script(WITNESS)
     shots, take = frames(page, replay, slug(NAIVE, name, "naive"))
     steps: list[dict[str, Any]] = []
 
@@ -134,15 +154,14 @@ def record_naive(browser: Any, name: str, want: dict[str, str | None], replay: P
         if shots:
             steps[-1]["frame"] = shots[-1]
     preview = naive_fill(page, url_of(NAIVE), log)
+    seen = look(page)
     if traces:
         save_trace(context, traces / f"{slug(NAIVE, name, 'naive')}.zip")
     context.close()
-    shown = {"Full name": preview.get("fullName", ""), "Full-time experience in months": preview.get("months", ""),
-             "Completed years of full-time experience": preview.get("years", "")}
-    lost = [k for k, v in want.items() if v is not None and shown.get(k) != v]
+    score = score_form(want, seen)
     return {"form": NAIVE, "browser": name, "browser_version": browser.version, "approach": "naive", "recorded": replay is not None,
-            "outcomes": {}, "preview": preview, "steps": steps, "stopped": "", "problems": [f"{k}: value lost" for k in lost], "questions": [],
-            "score": {"correct": len(shown) - len(lost), "answerable": len(shown), "wrong": lost}}
+            "outcomes": {}, "preview": preview, "steps": steps, "stopped": "", "problems": [f"{k}: value lost" for k in score["wrong"]], "questions": [],
+            "score": score, "seen": seen}
 
 
 def main() -> int:
