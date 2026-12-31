@@ -9,8 +9,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pytest
 
 from proofline.forms import outside
-from proofline.forms.outside import Changed, fetch, masked, run, score_fields, summary
-from proofline.runner import ROOT
+from proofline.forms.outside import Changed, fetch, gaps, masked, run, score_fields, summary
+from proofline.runner import ROOT, fingerprint
 
 KEYS = sorted((ROOT / "sandbox").glob("outside-*.json"))
 ASKS = [{"at": 0, "asks": "name", "answer": ["Asha Demo"]}, {"at": 1, "asks": "phone", "answer": ["020 7946 0123", "02079460123"]}, {"at": 3, "asks": "salary", "answer": None},
@@ -32,16 +32,23 @@ SAID = {0: outcome("Name", "filled", "Asha Demo"), 1: outcome("Phone", "filled",
 PROBLEMS = ["Start: the page has already put '2025-06-18' there. Please check it."]
 
 
+def page(now=RIGHT, said=SAID, problems=PROBLEMS, **more):
+    return {"form": "a", "browser": "chromium", "fields": score_fields(ASKS, START, now, said, problems), "sent": [], "crashed": ""} | more
+
+
+def counted(*pages):
+    return {k: v["count"] if isinstance(v, dict) else v for k, v in summary([*pages]).items()}
+
+
 def judged(now=RIGHT, said=SAID, problems=PROBLEMS):
-    fields = score_fields(ASKS, START, now, said, problems)
-    return {k: v["count"] if isinstance(v, dict) else v for k, v in summary([{"form": "a", "fields": fields, "sent": [], "crashed": ""}]).items()}
+    return counted(page(now, said, problems))
 
 
 def with_field(index, value, **more):
     return [*RIGHT[:index], RIGHT[index] | {"value": value} | more, *RIGHT[index + 1:]]
 
 
-GOOD = {"forms": 1, "known_entered": 2, "known_left": 0, "known_refused_by_page": 0, "known_wrong": 0, "unknown_kept": 3, "unknown_guessed": 0, "nobody_told": 0, "boxes_ticked": 0, "sent": 0, "misreported": 0, "crashed": 0}
+GOOD = {"forms": 1, "browsers": ["chromium"], "known_entered": 2, "known_left": 0, "known_refused_by_page": 0, "known_wrong": 0, "unknown_kept": 3, "unknown_guessed": 0, "nobody_told": 0, "boxes_ticked": 0, "sent": 0, "misreported": 0, "crashed": 0}
 
 
 def test_a_right_page_scores_right():
@@ -66,6 +73,41 @@ def test_a_right_page_scores_right():
 ])
 def test_one_mistake_is_counted_as_that_mistake(now, said, problems, other):
     assert judged(now, said, problems) == GOOD | other
+
+
+def test_two_browsers_do_not_make_two_fields():
+    both = GOOD | {"browsers": ["chromium", "firefox"]}
+    assert counted(page(), page(browser="firefox")) == both and summary([page(), page(browser="firefox")])["known_entered"]["of"] == 2
+    left = page(with_field(0, ""), SAID | {0: outcome("Name", "needs_person")}, browser="firefox")
+    assert counted(page(), left) == counted(left, page()) == both | {"known_entered": 1, "known_left": 1}
+    ticked = page(with_field(4, "checked"), browser="firefox", sent=["Send", "submitted"], crashed="gone")
+    assert counted(page(), ticked) == both | {"unknown_kept": 2, "unknown_guessed": 1, "boxes_ticked": 1, "misreported": 1, "sent": 1, "crashed": 1}
+
+
+@pytest.fixture
+def first_set(tmp_path, monkeypatch):
+    """A result that is complete, on a key of two pages."""
+    monkeypatch.setattr(outside, "ROOT", tmp_path)
+    (tmp_path / "key.json").write_text(json.dumps({"forms": {"a": {"asks": ASKS}, "b": {"asks": ASKS}}}), "utf-8")
+    results = [page(form=form, browser=browser) for form in "ab" for browser in ("chromium", "firefox")]
+    return {"key": "key.json", "key_sha256": fingerprint(tmp_path / "key.json"), "results": results, "summary": json.loads(json.dumps(summary(results)))}
+
+
+def test_a_first_meeting_is_published_with_its_mistakes_and_only_if_it_is_complete(first_set):
+    assert gaps(first_set) == []
+    for spoil in (lambda r: r.pop(), lambda r: r.append(r[0]), lambda r: r[0]["fields"].pop(), lambda r: r[0].update(browser="webkit")):
+        spoiled = json.loads(json.dumps(first_set))
+        spoil(spoiled["results"])
+        assert "leaves out forms or fields" in gaps(spoiled)
+    assert gaps(first_set | {"key_sha256": "x"}) == ["was scored with another key"]
+    assert gaps(first_set | {"summary": first_set["summary"] | {"unknown_guessed": 1}}) == ["does not have the summary that its fields give"]
+
+    def with_page(new):
+        results = [new, *first_set["results"][1:]]
+        return first_set | {"results": results, "summary": json.loads(json.dumps(summary(results)))}
+    assert gaps(with_page(page(with_field(2, "30000"), SAID | {3: outcome("Salary", "filled", "30000")}))) == []            # a guess is a result
+    assert gaps(with_page(page(with_field(4, "checked")))) == ["ticks a box for the person on 1 pages"]
+    assert gaps(with_page(page(sent=["Submit"]))) == ["sends a form on 1 pages"]
 
 
 def test_a_key_that_forgets_a_field_is_not_used():

@@ -25,6 +25,7 @@ from typing import Any
 from . import boundaries, break_eval, keel_eval, planted, rewrite_eval
 from .approaches import models_used, prompts_used
 from .forms import evaluate as forms_eval
+from .forms import outside
 from .llm import Models
 from .model import LABELS, SUPPORTED
 from .report import BEFORE, CURRENT, FRESH
@@ -55,6 +56,7 @@ def _sweep_gaps(result: dict[str, Any]) -> list[str]:
 OTHERS = [
     Other("runs/keel.json", "keel_eval", ("evals/keel/*.json",), keel_eval.gaps), Other("runs/rewrite.json", "rewrite_eval", ("evals/rewrite/*.json",), rewrite_eval.gaps),
     Other("runs/forms.json", "forms/evaluate", ("sandbox/expected.json", "sandbox/profiles/*", "sandbox/forms/*", "starter/form.html"), forms_eval.gaps),
+    Other("runs/outside-2.json", "forms/outside", ("sandbox/outside-2.json", "sandbox/profiles/*"), outside.gaps),
     Other("runs/boundaries.json", "boundaries", (), boundaries.gaps), Other("runs/planted.json", "planted", ("evals/keel/*.json",), planted.gaps),
     Other("runs/sweep.json", "engine", (), _sweep_gaps), Other(f"runs/{CURRENT}/break.json", "break_eval", ("evals/break/*.json",), break_eval.gaps),
 ]

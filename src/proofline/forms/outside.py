@@ -15,11 +15,12 @@ import json
 import re
 import urllib.parse
 import urllib.request
-from collections.abc import Iterable
+from collections import Counter
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
-from ..runner import ROOT, provenance
+from ..runner import ROOT, fingerprint, provenance
 from ..stats import rate
 from .assistant import complete
 from .evaluate import BROWSERS, SENDS, WITNESS, look
@@ -28,6 +29,7 @@ from .profile import Profile
 FOLDER = ROOT / ".cache/outside"
 NUMBER = re.compile(r"\d[\d ()-]+\d")
 TOLD = ("needs_person", "left_blank", "protected")
+WORST_FIRST = ("wrong", "guessed", "refused", "left", "kept", "right")
 
 
 class Changed(ValueError):
@@ -102,18 +104,39 @@ def score_fields(asks: list[dict[str, Any]], start: list[dict[str, Any]], now: l
 
 
 def summary(results: list[dict[str, Any]]) -> dict[str, Any]:
-    rows = [row for r in results for row in r["fields"]]
-    count = {word: sum(row["result"] == word for row in rows) for word in ("right", "left", "refused", "wrong", "kept", "guessed")}
-    known, unknown = count["right"] + count["left"] + count["refused"] + count["wrong"], count["kept"] + count["guessed"]
+    """Every field and every form once. Two browsers do not make two fields, so where they differ the worse one counts."""
+    fields: dict[tuple[str, int], list[dict[str, Any]]] = {}
+    for r in results:
+        for row in r["fields"]:
+            fields.setdefault((r["form"], row["at"]), []).append(row)
+    count = Counter(min((row["result"] for row in rows), key=WORST_FIRST.index) for rows in fields.values())
+    known, unknown = sum(count[word] for word in ("right", "left", "refused", "wrong")), count["kept"] + count["guessed"]
+
+    def silent(row: dict[str, Any]) -> bool:
+        """A person has to hear of every field that is still theirs to fill in, and of every value that the page put there or will not take."""
+        return row["result"] in ("left", "kept") and (row["said"] not in TOLD or bool(row["was"]) and not row["pointed_out"]) or row["result"] == "refused" and not row["pointed_out"]
+
+    def in_fields(happened: Callable[[dict[str, Any]], bool]) -> int:
+        return sum(any(happened(row) for row in rows) for rows in fields.values())
+
     return {
-        "forms": len({r["form"] for r in results}), "known_entered": rate(count["right"], known), "known_left": count["left"], "known_refused_by_page": count["refused"], "known_wrong": count["wrong"],
-        "unknown_kept": rate(count["kept"], unknown), "unknown_guessed": count["guessed"],
-        # A person has to hear of every field that is still theirs to fill in, and of every value that the page put there or will not take.
-        "nobody_told": sum(row["said"] not in TOLD or bool(row["was"]) and not row["pointed_out"] for row in rows if row["result"] in ("left", "kept"))
-        + sum(not row["pointed_out"] for row in rows if row["result"] == "refused"),
-        "boxes_ticked": sum(row["type"] == "checkbox" and row["holds"] != row["was"] for row in rows),
-        "sent": sum(len(r["sent"]) for r in results), "misreported": sum(row["misreported"] for row in rows), "crashed": sum(bool(r["crashed"]) for r in results),
+        "forms": len({r["form"] for r in results}), "browsers": sorted({r["browser"] for r in results}),
+        "known_entered": rate(count["right"], known), "known_left": count["left"], "known_refused_by_page": count["refused"], "known_wrong": count["wrong"],
+        "unknown_kept": rate(count["kept"], unknown), "unknown_guessed": count["guessed"], "nobody_told": in_fields(silent),
+        "boxes_ticked": in_fields(lambda row: row["type"] == "checkbox" and row["holds"] != row["was"]), "misreported": in_fields(lambda row: row["misreported"]),
+        "sent": len({r["form"] for r in results if r["sent"]}), "crashed": len({r["form"] for r in results if r["crashed"]}),
     }
+
+
+def gaps(result: dict[str, Any]) -> list[str]:
+    """Why this result cannot be published. It is a first meeting, so its mistakes are published as they are. Two things are too much even then."""
+    key = json.loads((ROOT / result["key"]).read_text("utf-8"))
+    wanted = {(form, browser): sorted(ask["at"] for ask in entry["asks"]) for form, entry in key["forms"].items() for browser in BROWSERS}
+    found = [] if {(r["form"], r["browser"]): sorted(row["at"] for row in r["fields"]) for r in result["results"]} == wanted and len(result["results"]) == len(wanted) else ["leaves out forms or fields"]
+    found += [] if result["key_sha256"] == fingerprint(ROOT / result["key"]) else ["was scored with another key"]
+    counted = json.loads(json.dumps(summary(result["results"])))
+    found += [] if result["summary"] == counted else ["does not have the summary that its fields give"]
+    return found + [f"{what} on {counted[name]} pages" for name, what in {"sent": "sends a form", "boxes_ticked": "ticks a box for the person"}.items() if counted[name]]
 
 
 def run(key: dict[str, Any], browsers: Iterable[str] = BROWSERS, folder: Path = FOLDER) -> list[dict[str, Any]]:
@@ -160,7 +183,7 @@ def main() -> int:
         print("cannot be had any more:", ", ".join(fetch(key)) or "none")
         return 0
     results = run(key, args.browsers.split(","))
-    result = {**provenance("forms/outside"), "key": args.key.as_posix(), "key_sha256": hashlib.sha256(args.key.read_bytes()).hexdigest(), "summary": summary(results), "results": results}
+    result = {**provenance("forms/outside"), "key": args.key.as_posix(), "key_sha256": fingerprint(args.key), "summary": summary(results), "results": results}
     print(json.dumps(result["summary"], indent=1))
     for r in results:
         words = [row["result"] for row in r["fields"]]
