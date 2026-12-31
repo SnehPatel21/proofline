@@ -26,6 +26,7 @@ class Field:
     checked: bool = False
     step: str = ""
     required: bool = False
+    invalid: str = ""       # what the page itself says against the value in it
     context: str = ""       # the question whose answer revealed this field
 
     @property
@@ -42,7 +43,7 @@ class Answer:
     quotes: tuple[Quote, ...] = field(default=())
 
 
-CONSENT = re.compile(r"\b(?:certif\w+|declar\w+|consent\w*|agree\w*|accept\w*|acknowledg\w+|I (?:hereby )?authori[sz]e|confirm\w*|attest\w*|swear)\b", re.I)
+CONSENT = re.compile(r"\b(?:certif\w+|declar\w+|consent\w*|agree\w*|accept\w*|acknowledg\w+|I (?:hereby )?authori[sz]e|confirm\w*(?!\s+(?:your\s+)?e-?mail\b)|attest\w*|swear)\b", re.I)
 OPTIONAL = re.compile(r"\boptional\b", re.I)
 NEGATIVE = re.compile(r"\b(?:not|never|without|no longer|cannot|none|unable)\b|n't\b", re.I)
 LATEST = re.compile(r"\b(?:current|most recent|latest|present|last|employer 1|position 1|job 1)\b", re.I)
@@ -50,6 +51,19 @@ EARLIER = re.compile(r"\b(?:previous|prior|earlier|former|employer 2|position 2|
 SCOPES = [("internship", re.compile(r"\bintern\w*", re.I)), ("part-time", re.compile(r"\bpart[- ]time\b", re.I)),
           ("full-time", re.compile(r"\bfull[- ]time\b|\bprofessional\w*\b", re.I)), ("freelance", re.compile(r"\bfreelanc\w*", re.I)),
           ("volunteer", re.compile(r"\bvolunt\w*", re.I))]
+# Labels are matched as a whole. "Name" asks for the applicant's, and "Name on card", "User name" or "Name of your school" do not.
+ASIDE = re.compile(r"\([^)]*\)|\b(?:required|optional)\b|^\W*(?:please )?(?:enter|type|provide|give|what is|what's)\b|[*:?.!]", re.I)
+YOURS = r"(?:(?:your|my|customer(?:'s)?|applicant['’]?s?|candidate['’]?s?|contact|personal|current|home) )*"
+OWN = {name: re.compile(rf"{YOURS}(?:{pattern})", re.I) for name, pattern in {
+    "name": r"(?:(?:full|legal|complete) )*names?|first (?:name )?and last names?|given (?:name )?and family names?",
+    "given_name": r"(?:first|given)[- ]?names?|forenames?", "family_name": r"(?:last|family)[- ]?names?|surname",
+    "email": r"(?:(?:confirm|repeat|verify|re-?enter|re-?type) (?:your )?)?e-?mail(?: address| id)?(?: again)?", "phone": r"(?:(?:daytime|mobile|cell|tele) ?)*(?:phone|telephone)(?: number| no)?|mobile(?: number| no)?|cell(?: number)?|tel|number|phone or mobile number",
+    "street": r"(?:(?:street|postal|mailing|residential|permanent) )?address(?: line)?(?: ?1)?|street(?: name)?(?: and (?:house )?number)?|(?:street )?line 1|house number and street(?: name)?",
+    "town": r"town|city|(?:town|city) ?(?:/|or|and) ?(?:town|city)|town/village", "postcode": r"post ?code|(?:postal|zip)(?: ?/ ?| or )?(?:postal|zip)?(?: ?code)?|post ?code ?/ ?zip(?: code)?",
+    "country": r"country(?: of residence| or region| ?/ ?region)?"}.items()}
+SOMEBODY_ELSE = re.compile(r"\b(?:emergency|next of kin|refer(?:ee|ences?)|employer|company|organi[sz]ation|business|school|university|college|manager|supervisor|recipient|recommend\w*|friend|guest|parent|guardian|spouse|partner|"
+                           r"child|dependant|dependent|beneficiary|landlord|doctor|sender|gift)s?\b", re.I)
+MONEY = re.compile(r"\b(?:card|cvv|cvc|cv2|security code|expiry|expiration|iban|bic|swift code|sort code|routing number|account number|bank|payment|billing)\b", re.I)
 TENURE = re.compile(r"\b(?:experience|tenure|worked|work|employment|how long|how many (?:months|years)|months|years|length)\b", re.I)
 SKILL_WORDS = re.compile(
     r"\b(python|java(?:script)?|typescript|react|sql|postgres\w*|c\+\+|c#|\.net|go|rust|kotlin|swift|docker|kubernetes|aws|azure|gcp|"
@@ -65,18 +79,21 @@ UNKNOWN = [(re.compile(p, re.I), q) for p, q in [
 ]]
 
 
-def understand(f: Field, profile: Profile) -> Answer:
+def understand(f: Field, profile: Profile, others: tuple[str, ...] = ()) -> Answer:
+    """`others` are the labels of the other fields. Whether "Address" means one line of it or all of it depends on what else is asked."""
     text = f"{f.context} {f.label} {f.help}".strip()
     if f.type == "checkbox" or CONSENT.search(f.label):
         why = "Consent and declarations are only ever given by a person."
         return Answer(PROTECTED, why=why, question=f"Please decide this yourself: {f.label}")
+    if f.type in ("password", "file") or MONEY.search(f"{f.section} {f.label}"):
+        return Answer(PROTECTED, why="Passwords, payment details and attachments are only ever given by a person.", question=f"Please do this yourself: {f.label}")
+    if answer := _own(f, profile, others):
+        return answer
     for pattern, question in UNKNOWN:
         if pattern.search(text):
             if OPTIONAL.search(text) and not f.required:
                 return Answer(LEAVE, why="Optional, and nothing on record answers it.")
             return Answer(ASK, why="Nothing on record answers this.", question=question)
-    if re.search(r"\b(?:full |legal |your )*name\b", f.label, re.I) and not re.search(r"\b(?:company|employer|manager|referee|school)\b", text, re.I):
-        return Answer(FILL, profile.name, "Name on record.", quotes=(profile.identity,))
     if f.options and {o.lower() for o in f.options} & {"yes", "no"}:
         return _yes_no(f, text, profile)
     if (job := _job_for(f, profile)) and (answer := _job_field(f, job)):
@@ -85,6 +102,28 @@ def understand(f: Field, profile: Profile) -> Answer:
         return _tenure(f, text, profile)
     return Answer(LEAVE if OPTIONAL.search(text) else ASK, why="The question is not understood well enough to answer.",
                   question=f"How should this be answered: {f.label}")
+
+
+def _own(f: Field, profile: Profile, others: tuple[str, ...]) -> Answer | None:
+    """The applicant's own name and contact details, where the field plainly asks for them and for nobody else's."""
+    if f.type in ("radio", "number", "date", "month") or SOMEBODY_ELSE.search(f"{f.section} {f.context} {f.label}"):
+        return None
+    label = " ".join(ASIDE.sub(" ", f.label).split())
+    wanted = next((name for name, pattern in OWN.items() if label and pattern.fullmatch(label)), None)
+    if wanted == "name":
+        return None if f.options else Answer(FILL, profile.name, "Name on record.", quotes=(profile.identity,))
+    if wanted not in profile.known or (label.lower() == "number" and f.type != "tel"):
+        return None
+    value, quote = profile.known[wanted]
+    if wanted == "street" and "town" in profile.known and "1" not in label and not any(OWN["town"].fullmatch(" ".join(ASIDE.sub(" ", o).split())) for o in others):
+        # Nothing else asks for the town, so the whole address belongs here.
+        parts = [profile.known[k] for k in ("street", "town", "postcode", "country") if k in profile.known]
+        return Answer(FILL, ("\n" if f.type == "textarea" else ", ").join(v for v, _ in parts), "Address on record.", quotes=tuple(q for _, q in parts))
+    if f.options:
+        value = next((o for o in f.options if o.lower() == value.lower()), "")
+        if not value:
+            return Answer(ASK, why=f"The record says {profile.known[wanted][0]}, and the form does not offer it.", question=f.label, quotes=(quote,))
+    return Answer(FILL, value, "On the contact card." if wanted not in ("given_name", "family_name") else "Name on record.", quotes=(quote,))
 
 
 def _choose(f: Field, truth: bool, why: str, quotes: tuple[Quote, ...]) -> Answer:

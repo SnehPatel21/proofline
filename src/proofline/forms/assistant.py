@@ -57,7 +57,7 @@ class Assistant:
         self.page, self.profile, self.timeout, self.frame = page, profile, timeout_ms, frame
         self.answers: dict[str, Answer] = {}
         self.fields: dict[str, Field] = {}
-        self.first_seen: dict[str, str] = {}     # protected key -> state when first seen
+        self.first_seen: dict[str, str] = {}     # protected key -> state when first seen, and what the page itself put into a field that is left to the person
         self.refills: dict[str, int] = {}
         self.steps: list[dict[str, Any]] = []
         self.started = time.perf_counter()
@@ -89,24 +89,27 @@ class Assistant:
             # A field that appears after an answer is a follow-up to that question.
             context = known.context if known else (self.last_answered if self.fields else "")
             seen[row["key"]] = Field(**{**row, "options": tuple(row["options"])}, context=context)
+        labels = tuple(item.label for item in {**self.fields, **seen}.values())
         for key, item in seen.items():
             if key not in self.answers:
-                self.answers[key] = answer = understand(item, self.profile)
+                self.answers[key] = answer = understand(item, self.profile, labels)
                 if answer.action == PROTECTED:
                     self.first_seen[key] = item.value
                 if self.fields:
                     self.log("revealed", item.title, "This field was not there before.")
+            if self.answers[key].action in (ASK, LEAVE):
+                self.first_seen[key] = item.value       # a page may change its own suggestion while the form is being filled in
         self.fields = {**self.fields, **seen}
         return seen
 
     # --- acting ---------------------------------------------------------------------------------------------
 
     def target(self, key: str, edits: dict[str, str]) -> str:
-        """What the field should hold: the person's own value if they entered one, otherwise the evidenced one."""
+        """What the field should hold: the person's own value if they entered one, otherwise the evidenced one, otherwise what the page put there."""
         if key in edits:
             return edits[key]
         answer = self.answers[key]
-        return answer.value if answer.action == FILL else ""
+        return answer.value if answer.action == FILL else self.first_seen.get(key, "")
 
     def fill(self, item: Field, value: str) -> bool:
         """Returns False when the control vanished mid-action. The next round finds it again."""
@@ -197,13 +200,17 @@ class Assistant:
             if answer.action == PROTECTED:
                 value = edits.get(key, self.first_seen.get(key, ""))
                 if value and key not in edits:
-                    problems.append(f"{item.title}: the page ticked this in advance. Please check it.")
+                    problems.append(f"{item.title}: the page {'ticked' if item.type == 'checkbox' else 'filled in'} this in advance. Please check it.")
             elif key in edits:
                 status, value = "kept_user_value", edits[key]
                 question = ""
                 if answer.action == FILL and edits[key] != answer.value:
                     why = f"You entered {edits[key]!r}. The record supports {answer.value!r}. {answer.why}"
                     problems.append(f"{item.title}: your value {edits[key]!r} differs from the record, which supports {answer.value!r}.")
+            elif answer.action in (ASK, LEAVE) and self.first_seen.get(key):
+                problems.append(f"{item.title}: the page has already put {self.first_seen[key]!r} there. Please check it.")
+            elif answer.action == FILL and item.invalid:
+                problems.append(f"{item.title}: the page does not accept {answer.value!r}: {item.invalid}")
             outcomes[key] = Outcome(item.title, item.type, status, value, why, question,
                                     [asdict(q) for q in answer.quotes], self.refills.get(key, 0))
         return Report(outcomes, preview, clicks, stopped, problems, self.steps)

@@ -63,6 +63,62 @@ def test_unknown_yes_no_questions_go_to_the_person(label):
     assert ask(label, **YES_NO).action == ASK
 
 
+@pytest.mark.parametrize(("label", "value"), [
+    ("Name", "Asha Demo"), ("Your full name *", "Asha Demo"), ("Please enter your name:", "Asha Demo"), ("What is your name?", "Asha Demo"), ("Legal name (required)", "Asha Demo"), ("First and last name", "Asha Demo"),
+    ("Customer name", "Asha Demo"), ("First name", "Asha"), ("Given name(s)", "Asha"), ("Forename", "Asha"), ("Last name", "Demo"), ("Surname", "Demo"), ("Family name", "Demo"),
+    ("Email", "asha@example.org"), ("Your e-mail address:", "asha@example.org"), ("Confirm email", "asha@example.org"), ("Re-enter your email address", "asha@example.org"),
+    ("Phone", "020 7946 0123"), ("Mobile phone number", "020 7946 0123"), ("Contact number", "020 7946 0123"), ("Telephone", "020 7946 0123"),
+    ("Address line 1", "12 Example Street"), ("Street address", "12 Example Street"), ("House number and street name", "12 Example Street"),
+    ("Town or city", "Exampleton"), ("City", "Exampleton"), ("Postal code", "AB12 3CD"), ("ZIP / Postal code", "AB12 3CD"), ("Country", "United Kingdom"),
+])
+def test_the_applicants_own_details_come_from_the_record(label, value):
+    answer = understand(Field("k", label, "text"), ASHA, others=("Town or city",))
+    assert (answer.action, answer.value) == (FILL, value)
+    assert answer.quotes and all(q.is_genuine(ASHA.sources) for q in answer.quotes)
+
+
+@pytest.mark.parametrize("label", [
+    "Name on card", "Cardholder name", "User name", "Middle name", "Nickname", "Company name", "Name of your school", "Name of referee", "Manager's e-mail", "Name as it appears on your passport", "Recipient email",
+    "Emergency contact phone", "Address line 2", "County", "State", "Card number", "CVV", "Expiry date", "Sort code", "IBAN", "Previous address", "Work e-mail", "Number", "1", "Line", "Date of birth", "Gender",
+])
+def test_what_is_somebody_elses_or_not_on_record_is_left_to_the_person(label):
+    answer = understand(Field("k", label, "text"), ASHA)
+    assert answer.action in (ASK, PROTECTED) and answer.value == "" and answer.question
+
+
+def test_the_section_can_say_whose_name_it_is():
+    for section in ("Emergency contact", "Referee 1", "Your employer", "Payment details"):
+        assert understand(Field("k", "Name", "text", section=section), ASHA).value == ""
+    assert understand(Field("k", "Name", "text", section="About you"), ASHA).value == "Asha Demo"
+
+
+def test_an_address_in_one_box_is_the_whole_address():
+    everything = understand(Field("k", "Address", "textarea"), ASHA)
+    assert everything.value == "12 Example Street\nExampleton\nAB12 3CD\nUnited Kingdom" and len(everything.quotes) == 4
+    assert understand(Field("k", "Address", "text"), ASHA).value == "12 Example Street, Exampleton, AB12 3CD, United Kingdom"
+    assert understand(Field("k", "Address", "text"), ASHA, others=("Address", "City *")).value == "12 Example Street"
+
+
+def test_a_list_without_the_recorded_answer_is_left_alone():
+    assert understand(Field("k", "Country", "select", options=("Ireland", "united kingdom")), ASHA).value == "united kingdom"
+    answer = understand(Field("k", "Country", "select", options=("Ireland", "France")), ASHA)
+    assert answer.action == ASK and "United Kingdom" in answer.why
+
+
+@pytest.mark.parametrize(("label", "type"), [("Password", "password"), ("Choose a password", "password"), ("Upload your CV", "file"), ("Card number", "text")])
+def test_secrets_money_and_files_are_only_given_by_a_person(label, type):
+    answer = understand(Field("k", label, type), ASHA)
+    assert answer.action == PROTECTED and label in answer.question
+
+
+def test_name_parts_are_not_guessed_from_a_full_name():
+    data = json.loads((ROOT / "sandbox/profiles/asha.json").read_text("utf-8"))
+    del data["identity"]["given_name"], data["contact"]
+    bare = Profile.from_dict(data)
+    for label in ("First name", "E-mail", "City", "Address"):
+        assert understand(Field("k", label, "text"), bare).action == ASK, label
+
+
 @pytest.mark.parametrize("label", ["I certify the answers above", "I agree to the terms", "Subscribe me", "I consent to a background check"])
 def test_every_checkbox_is_protected(label):
     assert ask(label, type="checkbox").action == PROTECTED

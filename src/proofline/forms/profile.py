@@ -40,6 +40,7 @@ class Profile:
     skills: list[Skill]
     identity: Quote
     yes_no: dict[str, bool] = field(default_factory=dict)
+    known: dict[str, tuple[str, Quote]] = field(default_factory=dict)      # name parts and contact details, each with the words on record
 
     @classmethod
     def load(cls, path: Path) -> Profile:
@@ -57,8 +58,12 @@ class Profile:
 
         jobs = [Job(r["kind"], r["employer"], r["title"], r["start"], r["end"], quote(r)) for r in data.get("employment", [])]
         skills = [Skill(r["name"], r["setting"], r.get("months"), quote(r)) for r in data.get("skills", [])]
+        # Nobody can tell from "Maria del Carmen Lopez" where the family name starts, so the parts are only known when the profile names them.
+        parts = {k: {"source": data["identity"]["source"], "quote": v} for k, v in data["identity"].items() if k in ("given_name", "family_name")}
+        contact = {k: {"source": data["contact"]["source"], "quote": v} for k, v in data.get("contact", {}).items() if k != "source"}
+        known = {k: (row["quote"], quote(row)) for k, row in {**parts, **contact}.items()}
         return cls(data["name"], sources, sorted(jobs, key=lambda j: j.end, reverse=True), skills, quote(data["identity"]),
-                   data.get("yes_no", {}))
+                   data.get("yes_no", {}), known)
 
     def months(self, kinds: set[str] | None = None) -> int:
         """Distinct calendar months. Two jobs in the same month count once."""

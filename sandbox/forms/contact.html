@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofline sandbox · Whose details are these?</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Whose details are these?</h1>
+<small>Local practice only. Nothing is sent.</small> <small id="state" role="status"></small>
+<form autocomplete="off">
+<label for="a">First name *</label><input id="a" name="first" aria-label="First name" required>
+<label for="b">Surname</label><input id="b" name="last">
+<label for="c">E-mail</label><input id="c" name="mail" type="email">
+<label for="d">Confirm your e-mail</label><input id="d" name="mail2" type="email">
+<label for="e">Phone number</label><input id="e" name="phone" type="tel" maxlength="20">
+<label for="f">Address line 1</label><input id="f" name="street">
+<label for="g">Town or city</label><input id="g" name="town">
+<label for="h">Postcode</label><input id="h" name="code">
+<label for="i">Country</label><select id="i" name="country"><option value="">Choose</option><option value="IE">Ireland</option><option value="GB">United Kingdom</option></select>
+<fieldset><legend>Emergency contact</legend>
+<label for="j">Name</label><input id="j" name="other_name">
+<label for="k">Phone</label><input id="k" name="other_phone" type="tel">
+</fieldset>
+<label for="l">User name</label><input id="l" name="user">
+<label for="m">Password</label><input id="m" name="secret" type="password">
+<label for="n">Upload your CV</label><input id="n" name="cv" type="file">
+<label for="o">How often may we write to you?</label><select id="o" name="often"><option>Weekly</option><option>Never</option></select>
+<label for="p">Name on card</label><input id="p" name="card">
+<label><input type="checkbox" name="news" checked> Send me the newsletter</label>
+<button>Preview</button>
+</form>
+<output></output>
+</main>
+<script src="common.js"></script>
+<script>sandbox.attach(document.querySelector("form")); sandbox.status("Ready");</script>
+</html>

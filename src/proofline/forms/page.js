@@ -21,8 +21,8 @@ window.__proofline = window.__proofline || (() => {
   const controls = () => {
     const seen = new Map(), out = [];
     for (const el of document.querySelectorAll("input,select,textarea")) {
-      const type = el.tagName === "SELECT" ? "select" : (el.getAttribute("type") || "text").toLowerCase();
-      if (["hidden", "submit", "button", "reset", "file", "password", "image"].includes(type) || el.disabled || !visible(el)) continue;
+      const type = el.tagName === "SELECT" ? "select" : el.tagName === "TEXTAREA" ? "textarea" : (el.getAttribute("type") || "text").toLowerCase();
+      if (["hidden", "submit", "button", "reset", "image"].includes(type) || el.disabled || !visible(el)) continue;
       let label = labelOf(el), section = legend(el), members = [el];
       if (type === "radio") {
         members = [...document.querySelectorAll('input[type="radio"]')].filter(r => r.name === el.name && r.form === el.form);
@@ -40,6 +40,7 @@ window.__proofline = window.__proofline || (() => {
   const read = c => {
     if (c.type === "radio") { const on = c.members.find(m => m.checked); return on ? optionText(on) : ""; }
     if (c.type === "checkbox") return c.el.checked ? "checked" : "";
+    if (c.type === "password") return c.el.value ? "(entered)" : "";       // what it is stays in the page
     if (c.type === "select") return c.el.value === "" ? "" : clean(c.el.selectedOptions[0]?.textContent);
     return c.el.value;
   };
@@ -51,7 +52,7 @@ window.__proofline = window.__proofline || (() => {
   // remembered rather than the moment, because browsers fire `change` later, when focus has already moved on.
   for (const kind of ["input", "change"]) {
     document.addEventListener(kind, event => {
-      if (!event.isTrusted) return;
+      if (!event.isTrusted && event.target.type !== "file") return;      // the assistant never attaches a file, so somebody else did
       const c = holding(event.target);
       if (!c || (written.get(c.key) === read(c) && !edits.has(c.key))) return;
       edits.set(c.key, read(c));
@@ -64,7 +65,7 @@ window.__proofline = window.__proofline || (() => {
       .some(el => visible(el) && (el.tagName === "PROGRESS" || BUSY.test(el.textContent)));
 
   const previewButton = () => [...document.querySelectorAll("button,input[type=submit],input[type=button]")]
-    .find(b => visible(b) && !b.disabled && /\b(?:preview|review)\b/i.test(b.textContent || b.value) && !/\b(?:submit|send|apply)\b/i.test(b.textContent || b.value));
+    .find(b => visible(b) && !b.disabled && b.form && /\b(?:preview|review)\b/i.test(b.textContent || b.value) && !/\b(?:submit|send|apply)\b/i.test(b.textContent || b.value));
 
   return {
     settled,
@@ -73,6 +74,7 @@ window.__proofline = window.__proofline || (() => {
       options: c.type === "radio" ? c.members.map(optionText) : c.type === "select" ? [...c.el.options].filter(o => o.value !== "").map(o => clean(o.textContent)) : [],
       value: read(c), checked: c.type === "checkbox" && c.el.checked, step: c.el.getAttribute("step") || "",
       required: c.el.required || c.el.getAttribute("aria-required") === "true",
+      invalid: c.type !== "radio" && c.type !== "checkbox" && c.el.value !== "" && c.el.willValidate && !c.el.validity.valid ? clean(c.el.title) || c.el.validationMessage || "wrong format" : "",
     })),
     edits: () => Object.fromEntries(edits),
     announce: (key, value) => { written.set(key, value); },

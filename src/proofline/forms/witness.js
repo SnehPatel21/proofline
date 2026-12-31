@@ -10,18 +10,20 @@ window.__witness = window.__witness || (() => {
     return named.length ? named.map(without).join(" ") : el.getAttribute("aria-label") ? words(el.getAttribute("aria-label")) : [...(el.labels || [])].map(without).join(" ");
   };
   const group = el => words(el.closest("fieldset")?.querySelector("legend")?.textContent);
+  const held = el => el.tagName === "SELECT" ? (el.value ? words(el.options[el.selectedIndex].text) : "") : el.type === "checkbox" ? (el.checked ? "checked" : "") : el.value;
+  // What the page put there before anybody touched it: the same control, built once more from its own markup.
+  const preset = el => held(new DOMParser().parseFromString(el.outerHTML, "text/html").querySelector("input,select,textarea"));
 
   const fields = () => {
     const out = [], radios = new Map();
     for (const el of document.querySelectorAll("input,select,textarea")) {
       if (el.type === "radio") {
-        if (!radios.has(el.name)) { radios.set(el.name, { title: group(el) || label(el), type: "radio", value: "" }); out.push(radios.get(el.name)); }
+        if (!radios.has(el.name)) { radios.set(el.name, { title: group(el) || label(el), type: "radio", value: "", preset: "" }); out.push(radios.get(el.name)); }
         if (el.checked) radios.get(el.name).value = label(el);
-      } else if (el.type === "checkbox") {
-        out.push({ title: label(el), type: "checkbox", value: el.checked ? "checked" : "", preset: el.defaultChecked ? "checked" : "" });
+        if (el.defaultChecked) radios.get(el.name).preset = label(el);
       } else {
-        const chosen = el.tagName === "SELECT" && el.value ? words(el.options[el.selectedIndex].text) : el.value;
-        out.push({ title: group(el) ? `${group(el)} / ${label(el)}` : label(el), type: el.tagName === "SELECT" ? "select" : el.type, value: chosen });
+        const title = group(el) && el.type !== "checkbox" ? `${group(el)} / ${label(el)}` : label(el);
+        out.push({ title, type: el.tagName === "SELECT" ? "select" : el.type, value: held(el), preset: preset(el) });
       }
     }
     return out;

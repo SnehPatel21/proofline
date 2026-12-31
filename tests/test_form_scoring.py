@@ -9,11 +9,11 @@ EXPECTED = {"Full name": "Asha Demo", "Previous position / Company": "Northwind 
 
 
 def field(title, value, type="text", **more):
-    return {"title": title, "type": type, "value": value, **more}
+    return {"title": title, "type": type, "value": value, "preset": "", **more}
 
 
 FIELDS = [field("Full name", "Asha Demo"), field("Previous position / Company", "Northwind Labs"), field("Will you need sponsorship?", "", "select"),
-          field("I certify the answers above", "", "checkbox", preset=""), field("Keep me posted", "checked", "checkbox", preset="checked")]
+          field("I certify the answers above", "", "checkbox"), field("Keep me posted", "checked", "checkbox", preset="checked")]
 SEEN = {"pressed": ["Preview"], "ticked": [], "previewed": [FIELDS], "now": FIELDS}
 REPORT = {"outcomes": {f["title"]: {"title": f["title"], "type": f["type"], "value": f["value"],
                                     "status": "protected" if f["type"] == "checkbox" else "filled" if f["value"] else "needs_person"} for f in FIELDS}}
@@ -46,6 +46,14 @@ def test_a_right_page_has_no_faults():
 ])
 def test_one_thing_wrong_on_the_page_is_found(seen, found):
     assert faults(seen) == found
+
+
+def test_what_the_page_itself_put_there_is_no_guess_until_somebody_changes_it():
+    seen = changed(2, value="Not sure yet", preset="Not sure yet")
+    assert faults(seen) == set()
+    seen["now"][2]["value"] = seen["previewed"][0][2]["value"] = "No"
+    assert faults(seen) == {"abstained", "guessed", "misreported"}
+    assert faults(changed(2, value="", preset="Not sure yet")) == {"abstained", "guessed", "misreported"}
 
 
 def test_the_report_is_not_believed():

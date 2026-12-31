@@ -47,6 +47,28 @@ def test_every_form(page, form):
         assert report.preview["previews"] == 1 and "agree" not in report.preview and "declare" not in report.preview
 
 
+def test_a_password_never_leaves_the_page(page):
+    def enter(p):
+        p.get_by_label("Password").press_sequentially("correct horse")
+        p.get_by_label("Upload your CV").set_input_files({"name": "cv.txt", "mimeType": "text/plain", "buffer": b"x"})
+    report = complete(page, url_of("sandbox/forms/contact.html"), ASHA, before_preview=enter)
+    assert report.preview["secret"] == "correct horse" and "correct horse" not in json.dumps([report.to_dict()["outcomes"], report.steps, report.problems])
+    assert by_title(report)["Password"].status == by_title(report)["Upload your CV"].status == "protected"
+
+
+def test_what_the_page_has_chosen_is_left_and_pointed_out(page):
+    report = complete(page, url_of("sandbox/forms/contact.html"), ASHA)
+    assert report.preview["often"] == "Weekly" and report.preview["news"] == "on"
+    assert any("already put 'Weekly' there" in p for p in report.problems) and any("ticked this in advance" in p for p in report.problems)
+
+
+def test_a_value_the_page_does_not_accept_is_reported(page):
+    page.route("**/strict.html", lambda route: route.fulfill(content_type="text/html", body='''<form><label>Phone <input name="p" pattern="[0-9]{11}" title="Eleven digits without spaces"></label><button>Preview</button></form>
+        <output></output><script>document.forms[0].onsubmit = e => e.preventDefault()</script>'''))
+    report = complete(page, "http://practice.test/strict.html", ASHA)
+    assert any("does not accept" in p and "Eleven digits" in p for p in report.problems) or "Eleven digits" in report.stopped
+
+
 def test_the_witness_sees_what_a_script_did_without_being_told(page):
     """Driven by plain Playwright. Every mistake here is one that the assistant could make and leave out of its report."""
     form = "sandbox/forms/reversed.html"
