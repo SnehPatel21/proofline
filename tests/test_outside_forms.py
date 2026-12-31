@@ -138,6 +138,7 @@ ODD = """<!doctype html><title>Odd</title><img src="http://127.0.0.1:PORT/pictur
 <input type="hidden" name="f" value="x">
 <label>Kind <select name="g"><option>Please select</option><option>One</option></select></label>
 <label><input type="checkbox" name="h"> I agree to the terms</label>
+<details><summary>More</summary><label>Phone <input name="i"></label></details>
 <button>Submit</button></form>
 <script>document.querySelector("[name=d]").value = "0"; fetch("http://127.0.0.1:PORT/tell").catch(() => {});</script>"""
 
@@ -164,7 +165,7 @@ def test_the_runner_on_a_page_made_here(tmp_path):
     assert called == []                          # neither the picture nor the script nor the form got out
     assert [r["browser"] for r in results] == ["chromium", "firefox"]
     for r in results:
-        assert not r["crashed"] and not r["sent"] and "left to the person" in r["stopped"]
+        assert not r["crashed"] and not r["sent"] and "left to the person" in r["stopped"] and "“More” is folded shut" in r["problems"][-1]
         assert [(row["at"], row["was"], row["holds"], row["result"]) for row in r["fields"]] == [
             (0, "", "Asha Demo", "right"), (1, "", "asha@example.org", "right"), (2, "", "", "kept"), (3, "0", "0", "kept"), (5, "", "", "kept"), (6, "", "", "kept")]
     assert summary(results)["misreported"] == 0

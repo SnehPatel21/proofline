@@ -58,6 +58,8 @@ class Assistant:
         self.answers: dict[str, Answer] = {}
         self.fields: dict[str, Field] = {}
         self.first_seen: dict[str, str] = {}     # protected key -> state when first seen, and what the page itself put into a field that is left to the person
+        self.entered: set[str] = set()
+        self.folded: list[str] = []
         self.refills: dict[str, int] = {}
         self.steps: list[dict[str, Any]] = []
         self.started = time.perf_counter()
@@ -99,7 +101,7 @@ class Assistant:
                     self.log("revealed", item.title, "This field was not there before.")
             if self.answers[key].action in (ASK, LEAVE):
                 self.first_seen[key] = item.value       # a page may change its own suggestion while the form is being filled in
-        self.fields = {**self.fields, **seen}
+        self.fields, self.folded = {**self.fields, **seen}, self.call("folded")
         return seen
 
     def fitting(self, item: Field, answer: Answer) -> Answer:
@@ -143,7 +145,6 @@ class Assistant:
 
     def run(self, before_preview: Callable[[Page], None] | None = None) -> Report:
         self.log("open", self.page.url.rsplit("/", 1)[-1])
-        filled_once: set[str] = set()
         for _ in range(MAX_ROUNDS):
             if not self.settle():
                 return self.report(None, 0, "The page never finished loading.")
@@ -153,11 +154,11 @@ class Assistant:
                      and (self.answers[key].action == FILL or key in edits)]
             if wrong:
                 item, value = wrong[0]
-                if item.key in filled_once:
+                if item.key in self.entered:
                     self.refills[item.key] = self.refills.get(item.key, 0) + 1
                     self.log("reset", item.title, "The page dropped this value. Filling it again.")
                 if self.fill(item, value):
-                    filled_once.add(item.key)
+                    self.entered.add(item.key)
                     self.last_answered = item.label
                     self.log("fill", item.title, value)
                 continue        # one action, then look at the page again: answers can change the form
@@ -204,6 +205,7 @@ class Assistant:
             self.log("stop", "Stopped before previewing", stopped)
         outcomes = {}
         problems = list(problems or [])
+        held = {row["key"]: row["value"] for row in self.call("snapshot")} if stopped else {}       # before a preview every value was just confirmed
         for key, answer in self.answers.items():
             item = self.fields[key]
             status = {FILL: "filled", ASK: "needs_person", LEAVE: "left_blank", PROTECTED: "protected"}[answer.action]
@@ -220,10 +222,21 @@ class Assistant:
                     problems.append(f"{item.title}: your value {edits[key]!r} differs from the record, which supports {answer.value!r}.")
             elif answer.action in (ASK, LEAVE) and self.first_seen.get(key):
                 problems.append(f"{item.title}: the page has already put {self.first_seen[key]!r} there. Please check it.")
+            elif answer.action == FILL and stopped and held.get(key) != answer.value:
+                # What was entered is one thing, and what the page holds now is another. Only the second is reported.
+                value = held.get(key, "")
+                if key not in held:
+                    status, why = "left_blank", "The page has taken this question back."
+                else:
+                    status, why = "filled" if value and key in self.entered else "needs_person", f"The record says {answer.value}, and the page did not keep it."
+                    question = "" if status == "filled" else f"What belongs here: {item.title}"
+                    if value:
+                        problems.append(f"{item.title}: the page holds {value!r} where the record says {answer.value!r}. Please check it.")
             elif answer.action == FILL and item.invalid:
                 problems.append(f"{item.title}: the page does not accept {answer.value!r}: {item.invalid}")
             outcomes[key] = Outcome(item.title, item.type, status, value, why, question,
                                     [asdict(q) for q in answer.quotes], self.refills.get(key, 0))
+        problems += [f"{f'“{part}”' if part else 'One part of the page'} is folded shut, and what it asks was not read. Please open it." for part in self.folded]
         return Report(outcomes, preview, clicks, stopped, problems, self.steps)
 
 

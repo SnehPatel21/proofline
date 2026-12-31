@@ -59,6 +59,7 @@ def filled(browser, tmp_path):
         target = tmp_path / "page.html"
         target.write_text(f"<!doctype html><meta charset=utf-8><title>x</title><form>{body}<button>Submit</button></form>", "utf-8")
         page = browser.new_page()
+        page.set_default_timeout(1000)
         report = complete(page, target.as_uri(), ASHA)
         values = page.evaluate("Object.fromEntries([...document.querySelectorAll('input,select,textarea')].map(e => [e.name, e.value]))")
         page.close()
@@ -113,3 +114,31 @@ def test_why_a_number_was_not_entered(filled):
     _, report = filled(LAYOUTS["ten digits, which it does not have"][0])
     outcome = next(iter(report.outcomes.values()))
     assert outcome.status == "needs_person" and "020 7946 0123" in outcome.why and "ten digits" in outcome.why and outcome.quotes
+
+
+def test_what_nobody_can_see_or_change_is_left_alone(filled):
+    """A field in a closed section has its place on the page, and still nobody can type into it. A read-only one cannot be changed either."""
+    values, report = filled(f"<label>First name {FIRST}</label><details><summary>More about you</summary><label>Last name {LAST}</label></details><label>Email <input name=q5 readonly></label>"
+                            "<details open><summary>Reach you</summary><label>Phone <input name=q4></label></details><details><summary>Help</summary><p>Write to us.</p></details>")
+    assert values == {"q1": "Asha", "q3": "", "q4": "020 7946 0123", "q5": ""}
+    assert [o.title for o in report.outcomes.values()] == ["First name", "Phone"]
+    assert report.problems == ["“More about you” is folded shut, and what it asks was not read. Please open it."]
+
+
+@pytest.mark.parametrize(("change", "holds", "status", "said"), [
+    ("e.target.value = e.target.value.toUpperCase()", "DEMO", "filled", ["Last name: the page holds 'DEMO' where the record says 'Demo'. Please check it."]),
+    ("e.target.value = ''", "", "needs_person", []),
+])
+def test_what_the_page_does_not_keep_is_not_called_filled(filled, change, holds, status, said):
+    values, report = filled(f"<label>First name {FIRST}</label><label>Last name {LAST}</label><script>document.querySelector('[name=q3]').oninput = e => {{ {change}; }}</script>")
+    last = list(report.outcomes.values())[-1]
+    assert "still changing" in report.stopped and values["q3"] == holds
+    assert (last.status, last.value, bool(last.question)) == (status, holds, status == "needs_person") and "did not keep" in last.why
+    assert report.problems == said
+
+
+def test_a_question_that_the_page_took_back_is_not_called_filled(filled):
+    """The next answer makes the page drop the question before it."""
+    _, report = filled(f"<div id=a><label>First name {FIRST}</label></div><label>Last name {LAST}</label><script>document.querySelector('[name=q3]').oninput = () => document.querySelector('#a').remove()</script>")
+    first, last = report.outcomes.values()
+    assert (first.status, first.value, last.status, last.value) == ("left_blank", "", "filled", "Demo") and "taken" in first.why and not first.question

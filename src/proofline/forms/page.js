@@ -3,7 +3,8 @@
 window.__proofline = window.__proofline || (() => {
   const edits = new Map();          // key -> value a person typed or chose
   const clean = s => (s || "").replace(/\s+/g, " ").trim();
-  const visible = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
+  // A field in a section that is folded shut has a box and cannot be seen. Only checkVisibility knows.
+  const visible = el => !!el && el.getClientRects().length > 0 && el.checkVisibility() && getComputedStyle(el).visibility !== "hidden";
   const written = new Map();        // key -> last value the assistant announced it would write
 
   const CONTROL = "input:not([type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea";
@@ -27,7 +28,7 @@ window.__proofline = window.__proofline || (() => {
     const end = (heading = false) => { if (clean(text)) out.push({ text: clean(text), heading }); text = ""; };
     const walk = node => {
       if (node.nodeType === Node.TEXT_NODE) { text += node.data; return; }
-      if (node.nodeType !== Node.ELEMENT_NODE || node.matches("script,style,noscript,template,button,datalist,svg,output,legend")) return;
+      if (node.nodeType !== Node.ELEMENT_NODE || node.matches("script,style,noscript,template,button,datalist,svg,output,legend,details:not([open])")) return;
       if (node.matches(CONTROL)) { if (visible(node)) { end(); out.push({ control: node }); } return; }
       const { display, visibility } = getComputedStyle(node);
       if (display === "none" || visibility === "hidden") return;
@@ -118,7 +119,7 @@ window.__proofline = window.__proofline || (() => {
     const seen = new Map(), out = [];
     for (const el of document.querySelectorAll("input,select,textarea")) {
       const type = el.tagName === "SELECT" ? "select" : el.tagName === "TEXTAREA" ? "textarea" : (el.getAttribute("type") || "text").toLowerCase();
-      if (["hidden", "submit", "button", "reset", "image"].includes(type) || el.disabled || !visible(el)) continue;
+      if (["hidden", "submit", "button", "reset", "image"].includes(type) || el.disabled || el.readOnly || !visible(el)) continue;
       let label = labelOf(el), section = legend(el), members = [el];
       if (type === "radio") {
         members = [...document.querySelectorAll('input[type="radio"]')].filter(r => r.name === el.name && r.form === el.form);
@@ -181,6 +182,7 @@ window.__proofline = window.__proofline || (() => {
       invalid: c.type !== "radio" && c.type !== "checkbox" && c.el.value !== "" && c.el.willValidate && !c.el.validity.valid ? clean(c.el.title) || c.el.validationMessage || "wrong format" : "",
     })),
     edits: () => Object.fromEntries(edits),
+    folded: () => [...document.querySelectorAll("details:not([open])")].filter(d => d.querySelector(CONTROL) && visible(d)).map(d => clean(d.querySelector("summary")?.textContent)),
     announce: (key, value) => { written.set(key, value); },
     element: key => find(key)?.el || null,
     /* Of several ways to write the same answer, the first that this control takes. */

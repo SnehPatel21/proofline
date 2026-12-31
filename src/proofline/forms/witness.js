@@ -20,7 +20,7 @@ window.__witness = window.__witness || (() => {
   const fields = () => {
     const out = [], radios = new Map();
     for (const [at, el] of [...document.querySelectorAll(QUESTIONS)].entries()) {
-      if (!el.getClientRects().length || el.disabled || el.readOnly) continue;       // nobody can see it or change it, so nobody is asked
+      if (!el.getClientRects().length || !el.checkVisibility() || el.disabled || el.readOnly) continue;       // nobody can see it or change it, so nobody is asked
       if (el.type === "radio") {
         if (!radios.has(el.name)) { radios.set(el.name, { at, title: group(el) || label(el), type: "radio", value: "", preset: "", valid: true }); out.push(radios.get(el.name)); }
         if (el.checked) radios.get(el.name).value = label(el) || el.value;
