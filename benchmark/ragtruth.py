@@ -16,7 +16,8 @@ which git ignores. Their fingerprint is in `external.json`, so whoever builds th
 The rule for the sample. A sentence stands for itself: six to sixty words, no pronoun among its first three words, and nothing
 about "the passage" or "the article". One sentence for each source, because two of them would not be independent. From every task
 the same number, half of them without a mark, a quarter with a marked conflict and a quarter with something the source does not
-have, each time the first by a hash. A mark that the annotators called true all the same is no sign of a mistake, and neither
+have, each time the first by a hash. Where there are fewer, all of them: answers to questions seldom conflict with their source,
+and only seven such sentences meet the rule. A mark that the annotators called true all the same is no sign of a mistake, and neither
 is one that comes from an empty field, so sentences with such a mark are left out. Nobody picks a case.
 """
 from __future__ import annotations
@@ -103,11 +104,9 @@ def draw(folder: Path, name: str) -> dict[str, str]:
         cases.append({"id": case_id, "domain": "general", "evidence": {"e1": evidence(one["source"])}, "proposal": one["sentence"], "citations": ["e1"]})
         answers.append({"id": case_id, "family": f"general/rag-{one['source']['source_id']}", "phenomenon": TASKS[one["task"]], "verdict": one["verdict"],
                         "reason": f"RAGTruth response {one['response']}, characters {one['start']} to {one['end']}. Marked by its annotators: {', '.join(one['marks']) or 'nothing'}."})
-    if short := {kind: n for kind, n in room.items() if n}:
-        raise ValueError(f"not enough sentences: {short}")
     for rows in (cases, answers):
         rows.sort(key=lambda r: r["id"])
-    print(f"{name}: {len(cases)} cases, {dict(sorted(Counter(a['verdict'] for a in answers).items()))}")
+    print(f"{name}: {len(cases)} cases, {dict(sorted(Counter(a['verdict'] for a in answers).items()))}, fewer than planned: {({kind: n for kind, n in room.items() if n}) or 'none'}")
     return {file.name: "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows) for file, rows in zip(paths(name), (cases, answers), strict=True)}
 
 

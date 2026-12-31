@@ -122,7 +122,7 @@ def test_the_name_of_a_drawn_case_does_not_give_its_label_away():
             answers = load_answers(split)
             by_name = [a["verdict"] == SUPPORTED for a in sorted(answers, key=lambda a: a["id"])]
             half = len(by_name) // 2
-            assert len(answers) in (48, 144) and abs(sum(by_name[:half]) - sum(by_name[half:])) < half / 2
+            assert len(answers) in (48, 139) and abs(sum(by_name[:half]) - sum(by_name[half:])) < half / 2
 
 
 def test_a_published_run_holds_no_word_of_a_text_that_belongs_to_others():
