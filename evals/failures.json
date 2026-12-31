@@ -42,6 +42,80 @@
       "risk": "A set is fresh only once. The failures of the first one shaped v0.2, so it counts as development data from then on."
     },
     {
+      "id": "no-gain",
+      "title": "Version 0.3 is no better than 0.2 on new lines",
+      "layer": "evaluation",
+      "version": "v0.3",
+      "found_by": "Third fresh set and a set aimed at v0.3",
+      "status": "open",
+      "cause": "Version 0.3 was built with the examples from the task and with long lines. On those two sets it gained 23 and 4 right verdicts. On 140 new cases it got 120 right and version 0.2 got 121. 60 of the 140 are of the very kinds that v0.3 was changed for. On 200 claims by other people both got 165. The changes fit the lines they were made with.",
+      "fix": "Try a change on lines nobody has read before it is built in, and not after the freeze. Keep only what helps there.",
+      "risk": "340 cases can't show a small gain, so “no gain measured” does not mean “no gain”."
+    },
+    {
+      "id": "under-a-minute",
+      "title": "“Under a minute” was read as exactly a minute",
+      "layer": "extraction",
+      "version": "v0.3",
+      "found_by": "Set aimed at v0.3",
+      "status": "open",
+      "case": "c-f9759bc7bd",
+      "evidence": {
+        "e1": "I answer the phone for nine doctors. My callers wait 48 seconds on average."
+      },
+      "claim": "Answers the phone for nine doctors with an average wait of under a minute.",
+      "disputed": "under a minute",
+      "source": "e1",
+      "deciding": "48 seconds on average",
+      "said": "contradicted",
+      "should": "supported",
+      "cause": "Version 0.3 learned that “a minute” and “an hour” are amounts. It looks for “under” in front of “one minute” and forgets to look in front of “a minute”. So the limit was lost, 48 seconds seemed to rule the line out, and no model may overrule that. Version 0.2 could not read the words at all and got the line right.",
+      "fix": "Read limits in front of amounts that are written as words.",
+      "risk": "“A minute under the record” is a difference and not a limit."
+    },
+    {
+      "id": "half-a-minute",
+      "title": "The model says that 0.8 minutes is less than 0.5 minutes",
+      "layer": "reasoning",
+      "version": "v0.2",
+      "found_by": "Set aimed at v0.3",
+      "status": "open",
+      "case": "c-f43cc914a2",
+      "evidence": {
+        "e1": "I answer the phone for nine doctors. My callers wait 48 seconds on average."
+      },
+      "claim": "Answers the phone for nine doctors with an average wait of under half a minute.",
+      "disputed": "under half a minute",
+      "source": "e1",
+      "deciding": "48 seconds on average",
+      "said": "supported",
+      "should": "contradicted",
+      "cause": "No check reads “half a minute”, so none objected. The model turned 48 seconds into 0.8 minutes and wrote: “Since 0.8 minutes is less than half a minute (0.5 minutes), the claim is supported.” It is the only false line on the aimed set that either version approved.",
+      "fix": "Read “half a minute” as 30 seconds, and let code compare.",
+      "risk": "“Half an hour later” is a point in time."
+    },
+    {
+      "id": "unfilled-shifts",
+      "title": "The program turned true lines into wrong sentences",
+      "layer": "extraction",
+      "version": "v0.2",
+      "found_by": "Third fresh set",
+      "status": "open",
+      "case": "c-69e6a3e755",
+      "evidence": {
+        "e1": "The jury put me on the longlist for the radio prize. It went to a station in Turku."
+      },
+      "claim": "Longlisted for a radio prize.",
+      "disputed": "Longlisted",
+      "source": "e1",
+      "deciding": "The jury put me on the longlist",
+      "said": "insufficient",
+      "should": "supported",
+      "cause": "A résumé line often has no subject or no verb, so the program adds them before the model reads it. Here it wrote “I longlisted for a radio prize”, and the model refused: nobody says the applicant drew up the list. “Unfilled shifts down by a third” became “I unfilled shifts down by a third”, and an apprenticeship that starts next year became “I was an apprentice”. These are three of the five true lines that v0.3 refused on the third fresh set.",
+      "fix": "Leave a line as it is when it is not clear what kind of sentence it is, and tell the model that it comes from a résumé.",
+      "risk": "Without a subject the model sometimes gives a colleague's work to the applicant."
+    },
+    {
       "id": "the-landlady",
       "title": "The landlady's cake was given to the applicant",
       "layer": "extraction",

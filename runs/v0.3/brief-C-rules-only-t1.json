@@ -1,0 +1,4662 @@
+{
+ "run_id": "brief-C-rules-only-t1",
+ "approach": "C-rules-only",
+ "label": "Typed checks alone, where no objection counts as approval",
+ "split": "brief",
+ "trial": 1,
+ "created_at": "2026-12-31T08:08:27+00:00",
+ "commit": "89c0f61185f0b2b2cba1d0ade1b01a82c61a351d",
+ "code": {
+  "module": "approaches",
+  "id": "128bef0d40782d2b"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "cf15ff6e55843adf74df867e200d3a937badef49fd9fac90d1839910cfb479d1",
+ "models": [],
+ "seed": null,
+ "prompts": [],
+ "score": {
+  "cases": 100,
+  "correct": {
+   "count": 79,
+   "of": 100,
+   "rate": 0.79,
+   "interval95": [
+    0.7002,
+    0.8583
+   ]
+  },
+  "false_approvals": {
+   "count": 18,
+   "of": 50,
+   "rate": 0.36,
+   "interval95": [
+    0.2414,
+    0.4986
+   ]
+  },
+  "supported_retained": {
+   "count": 50,
+   "of": 50,
+   "rate": 1.0,
+   "interval95": [
+    0.9286,
+    1.0
+   ]
+  },
+  "pairs_correct": {
+   "count": 29,
+   "of": 50,
+   "rate": 0.58,
+   "interval95": [
+    0.4423,
+    0.7063
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 100,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.037
+   ]
+  },
+  "sent_to_review": {
+   "count": 32,
+   "of": 100,
+   "rate": 0.32,
+   "interval95": [
+    0.2367,
+    0.4166
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 50,
+    "contradicted": 0,
+    "insufficient": 0,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 13,
+    "contradicted": 8,
+    "insufficient": 3,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 5,
+    "contradicted": 0,
+    "insufficient": 21,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "example from the brief": {
+    "count": 25,
+    "of": 26,
+    "rate": 0.9615384615384616,
+    "interval95": [
+     0.8111,
+     0.9932
+    ]
+   },
+   "kind of a product": {
+    "count": 11,
+    "of": 16,
+    "rate": 0.6875,
+    "interval95": [
+     0.444,
+     0.8584
+    ]
+   },
+   "line without a verb": {
+    "count": 16,
+    "of": 26,
+    "rate": 0.6153846153846154,
+    "interval95": [
+     0.4253,
+     0.7757
+    ]
+   },
+   "two facts joined": {
+    "count": 27,
+    "of": 32,
+    "rate": 0.84375,
+    "interval95": [
+     0.6825,
+     0.9314
+    ]
+   }
+  },
+  "by_domain": {
+   "resume": {
+    "count": 79,
+    "of": 100,
+    "rate": 0.79,
+    "interval95": [
+     0.7002,
+     0.8583
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 1.69,
+   "p95": 3.07
+  },
+  "tokens": {
+   "prompt": 0,
+   "completion": 0
+  }
+ },
+ "rows": {
+  "c-029ecbc925": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "300 readers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 300.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3a4ebaf4efc4",
+       "start": 37,
+       "end": 56,
+       "text": "It has 300 readers."
+      }
+     ],
+     "start": 33,
+     "end": 44,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Newsletter for a chess club with 300 readers.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 7.36129999950208,
+   "latency_ms": 7.4
+  },
+  "c-03a663e740": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Earned a forklift licence while working as an apprentice electrician.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019 to 2022 is 3 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 2.490400000169757,
+   "latency_ms": 2.51
+  },
+  "c-0475c9c3de": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Built an application in Flutter that works offline",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3204999995650724,
+   "latency_ms": 1.35
+  },
+  "c-04d79ff445": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Led the project",
+     "verdict": "insufficient",
+     "reason_code": "OWNERSHIP_NOT_ESTABLISHED",
+     "explanation": "The record shows this work. It does not say that the applicant led it.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7a1312a2dc9b",
+       "start": 0,
+       "end": 24,
+       "text": "Contributed to a project"
+      }
+     ],
+     "start": 0,
+     "end": 15,
+     "decided_by": "rules/ownership",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was your own role in this work, and who else was involved?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.690799999574665,
+   "latency_ms": 0.71
+  },
+  "c-05aa462c88": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two-day",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two-day.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "760fc2a038fc",
+       "start": 0,
+       "end": 34,
+       "text": "Took a two-day course in Power BI."
+      }
+     ],
+     "start": 7,
+     "end": 14,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Took a two-day course in Power BI and made a sales report for a monthly meeting.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 80,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.6835999997274484,
+   "latency_ms": 2.71
+  },
+  "c-06d04ec24d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "four-month",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e669b2de8026",
+       "start": 0,
+       "end": 35,
+       "text": "Interned at a bank for four months."
+      }
+     ],
+     "start": 41,
+     "end": 51,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Built a budgeting app in Kotlin during a four-month internship at a bank",
+     "verdict": "insufficient",
+     "reason_code": "SKILL_TENURE_NOT_ESTABLISHED",
+     "explanation": "The record gives general tenure. It does not say how much of it used Kotlin.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e669b2de8026",
+       "start": 36,
+       "end": 76,
+       "text": "Built a budgeting app in Kotlin at home."
+      }
+     ],
+     "start": 0,
+     "end": 72,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "How many months of that work used this skill?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.7026999996451195,
+   "latency_ms": 2.73
+  },
+  "c-0844015171": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "in 2022",
+     "verdict": "insufficient",
+     "reason_code": "BELONGS_TO_ANOTHER_ITEM",
+     "explanation": "The record gives this date for something else, and none for this.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ec2e08976719",
+       "start": 0,
+       "end": 39,
+       "text": "Passed the cycle mechanic exam in 2022."
+      },
+      {
+       "source": "e1",
+       "version": "ec2e08976719",
+       "start": 40,
+       "end": 84,
+       "text": "Repaired 40 bikes at the community workshop."
+      }
+     ],
+     "start": 18,
+     "end": 25,
+     "decided_by": "rules/when_and_where",
+     "firm": true
+    },
+    {
+     "text": "40 bikes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ec2e08976719",
+       "start": 40,
+       "end": 84,
+       "text": "Repaired 40 bikes at the community workshop."
+      }
+     ],
+     "start": 9,
+     "end": 17,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7359000003125402,
+   "latency_ms": 1.77
+  },
+  "c-085e605e6e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "16 songs",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "14 + two = 16.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5959dbc9d69a",
+       "start": 0,
+       "end": 37,
+       "text": "Arranged 14 songs for our brass band."
+      }
+     ],
+     "start": 15,
+     "end": 23,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Arrangement of 16 songs for a brass band.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 + two is 16 songs together, if nothing is counted twice."
+   ],
+   "rules_ms": 5.824399999255547,
+   "latency_ms": 5.85
+  },
+  "c-0f3008274b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Room map for a museum, in use since May.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6181999999389518,
+   "latency_ms": 1.64
+  },
+  "c-14a6c0bdf1": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "60%",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_BASE_OR_VALUE",
+     "explanation": "50 to 30 is a decrease of 40%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f23bdf18798b",
+       "start": 21,
+       "end": 51,
+       "text": "50 boxes of paper a year to 30"
+      }
+     ],
+     "start": 33,
+     "end": 36,
+     "decided_by": "rules/changes",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 50 to 30 is a decrease of 20, which is 40%. 30 is 60% of 50.",
+    "30 of 50 is 60%."
+   ],
+   "rules_ms": 3.4964999995281687,
+   "latency_ms": 3.51
+  },
+  "c-1963d27866": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Production-grade",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_SUPERLATIVE",
+     "explanation": "Nothing in the cited record establishes 'Production-grade'.",
+     "quotes": [],
+     "start": 0,
+     "end": 16,
+     "decided_by": "rules/superlatives",
+     "firm": false
+    },
+    {
+     "text": "AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 17,
+     "end": 19,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Production-grade AI solutions",
+     "verdict": "insufficient",
+     "reason_code": "SETTING_CHANGED",
+     "explanation": "AI is recorded only in a personal or practice setting.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 0,
+     "end": 29,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Have you used this professionally? If so, where?",
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice.",
+    "OpenAI stands for language models, which are generative AI."
+   ],
+   "rules_ms": 2.873800000088522,
+   "latency_ms": 2.9
+  },
+  "c-2053cbdb60": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "25%",
+     "verdict": "supported",
+     "reason_code": "CALCULATION_AGREES",
+     "explanation": "200 ms to 150 ms is a decrease of 25%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2e8a0f284a42",
+       "start": 21,
+       "end": 37,
+       "text": "200 ms to 150 ms"
+      }
+     ],
+     "start": 19,
+     "end": 22,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "Reduced latency by 25%",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 22,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 200 ms to 150 ms is a decrease of 50 ms, which is 25% (by a quarter). 150 ms is 75% of 200 ms, three quarters of it. Something that takes 150 ms instead of 200 ms is 1.333 times as fast.",
+    "200 ms is the same amount as 0.2 seconds.",
+    "150 ms is the same amount as 0.15 seconds."
+   ],
+   "rules_ms": 1.7903999996633502,
+   "latency_ms": 1.81
+  },
+  "c-21604e4170": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "LLM stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b2ae966f00a1",
+       "start": 0,
+       "end": 61,
+       "text": "Built a chat summariser with an LLM API as a weekend project."
+      }
+     ],
+     "start": 9,
+     "end": 11,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Built an AI chat summariser as a weekend project.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "LLM stands for language models, which are generative AI."
+   ],
+   "rules_ms": 1.297099999646889,
+   "latency_ms": 1.32
+  },
+  "c-21cd0dc4f2": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "last winter",
+     "verdict": "insufficient",
+     "reason_code": "BELONGS_TO_ANOTHER_ITEM",
+     "explanation": "The record gives this date for something else, and none for this.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "965aebec281b",
+       "start": 0,
+       "end": 31,
+       "text": "Taught myself Rust last winter."
+      },
+      {
+       "source": "e1",
+       "version": "965aebec281b",
+       "start": 32,
+       "end": 75,
+       "text": "Rewrote the parser of my game, 1,200 lines."
+      }
+     ],
+     "start": 24,
+     "end": 35,
+     "decided_by": "rules/when_and_where",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4631000003646477,
+   "latency_ms": 1.48
+  },
+  "c-22099923b0": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Professional PostgreSQL experience",
+     "verdict": "insufficient",
+     "reason_code": "SETTING_CHANGED",
+     "explanation": "PostgreSQL is recorded only in a personal or practice setting.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "20eb4d52b397",
+       "start": 0,
+       "end": 37,
+       "text": "Used PostgreSQL in a personal project"
+      }
+     ],
+     "start": 0,
+     "end": 34,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Have you used this professionally? If so, where?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6800999999541091,
+   "latency_ms": 0.69
+  },
+  "c-224b34c2af": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "200 raffle tickets",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8c7676080025",
+       "start": 32,
+       "end": 76,
+       "text": "Sold 200 raffle tickets for the rowing club."
+      }
+     ],
+     "start": 5,
+     "end": 23,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Sold 200 raffle tickets for a rowing club.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5384999996967963,
+   "latency_ms": 1.56
+  },
+  "c-240c7cadb1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "180 pages",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 180.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "575734fe47dd",
+       "start": 0,
+       "end": 57,
+       "text": "Proofread the Welsh translation of a cookbook, 180 pages."
+      }
+     ],
+     "start": 46,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Proofreading of a Welsh cookbook translation, 180 pages.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.380399999106885,
+   "latency_ms": 1.4
+  },
+  "c-24244ee1d2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "10 percentage points",
+     "verdict": "supported",
+     "reason_code": "CALCULATION_AGREES",
+     "explanation": "80% to 90% is an increase of 10 percentage points.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5067ec0acfdf",
+       "start": 23,
+       "end": 33,
+       "text": "80% to 90%"
+      }
+     ],
+     "start": 21,
+     "end": 41,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "Improved accuracy by 10 percentage points",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 80% to 90% is 10 percentage points up, which is a relative change of 12.5%."
+   ],
+   "rules_ms": 1.377600000523671,
+   "latency_ms": 1.4
+  },
+  "c-252359035f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "five scenarios",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f07cc9c1cd79",
+       "start": 0,
+       "end": 41,
+       "text": "Five scenarios executed 45 times in total"
+      }
+     ],
+     "start": 9,
+     "end": 23,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Executed five scenarios 45 times in total",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6581999998379615,
+   "latency_ms": 1.68
+  },
+  "c-294dc53bf2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "four pupils",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "383520e465c9",
+       "start": 0,
+       "end": 60,
+       "text": "While I was studying physics I tutored four pupils in maths."
+      }
+     ],
+     "start": 8,
+     "end": 19,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Tutored four pupils in maths while studying physics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4215999999578344,
+   "latency_ms": 1.44
+  },
+  "c-2b2d93a2d6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "five",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "34f373ca7ef3",
+       "start": 20,
+       "end": 69,
+       "text": "I managed a team of five, and Rosa made the rota."
+      }
+     ],
+     "start": 24,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Management of a team of five on the night shift.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 48,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6212000000450644,
+   "latency_ms": 1.64
+  },
+  "c-2c6993e390": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Attended night school in bookkeeping after leaving a job as a barista.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "March to October 2023 is 8 months, counting both ends, or 7 from one to the other.",
+    "May to July 2023 is 3 months, counting both ends, or 2 from one to the other.",
+    "Together the dated periods cover 8 different months. They overlap for 3 months, and a month that overlaps counts once."
+   ],
+   "rules_ms": 1.7714999994495884,
+   "latency_ms": 1.79
+  },
+  "c-2c8f9885cd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "GPT-4 stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f89baf6c3f0d",
+       "start": 0,
+       "end": 64,
+       "text": "For a college course I built a chatbot with GPT-4 and LangChain."
+      }
+     ],
+     "start": 6,
+     "end": 8,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Built AI products for paying customers.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "GPT-4 stands for language models, which are generative AI."
+   ],
+   "rules_ms": 1.1962999997194856,
+   "latency_ms": 1.22
+  },
+  "c-33528262cf": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Merged an open-source contribution",
+     "verdict": "insufficient",
+     "reason_code": "NOT_MERGED",
+     "explanation": "The record does not show that this was merged.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "faa1404af858",
+       "start": 0,
+       "end": 21,
+       "text": "Opened a pull request"
+      }
+     ],
+     "start": 0,
+     "end": 34,
+     "decided_by": "rules/stage",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Has the contribution been merged?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7448999995176564,
+   "latency_ms": 0.76
+  },
+  "c-36a466c1e2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f8f8fd3af1fc",
+       "start": 0,
+       "end": 59,
+       "text": "14 months of general software development at Varga Systems."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "14 months of software development at Varga Systems and a personal project in Python",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.751899999566376,
+   "latency_ms": 2.78
+  },
+  "c-38ae04c913": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Submitted a pull request",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 24,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5484000002979883,
+   "latency_ms": 0.56
+  },
+  "c-3a55686a1d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Attended night school in bookkeeping while working as a barista.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 64,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "March to October 2023 is 8 months, counting both ends, or 7 from one to the other.",
+    "May to July 2023 is 3 months, counting both ends, or 2 from one to the other.",
+    "Together the dated periods cover 8 different months. They overlap for 3 months, and a month that overlaps counts once."
+   ],
+   "rules_ms": 1.7378000002281624,
+   "latency_ms": 1.75
+  },
+  "c-3d28ef2a29": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote a tool for meter data that Nordlicht Energie still uses.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.460399999814399,
+   "latency_ms": 1.48
+  },
+  "c-3ec63dd837": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Translation of a 180-page cookbook into Welsh.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.630200000363402,
+   "latency_ms": 1.64
+  },
+  "c-4161a1bbea": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Rewrote a game's parser in Rust.",
+     "verdict": "insufficient",
+     "reason_code": "TOOL_NOT_LINKED",
+     "explanation": "The record names Rust in another place. It does not say that this was done with it.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "dc79fac2faf7",
+       "start": 0,
+       "end": 31,
+       "text": "Taught myself Rust last winter."
+      },
+      {
+       "source": "e1",
+       "version": "dc79fac2faf7",
+       "start": 32,
+       "end": 62,
+       "text": "Rewrote the parser of my game."
+      }
+     ],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules/tool_link",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What did you make this with?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3668999999936204,
+   "latency_ms": 1.38
+  },
+  "c-44a3b473b0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "four months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e669b2de8026",
+       "start": 0,
+       "end": 35,
+       "text": "Interned at a bank for four months."
+      }
+     ],
+     "start": 23,
+     "end": 34,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Interned at a bank for four months and built a budgeting app in Kotlin at home.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.035299999988638,
+   "latency_ms": 2.05
+  },
+  "c-45ca14767c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40 bikes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ec2e08976719",
+       "start": 40,
+       "end": 84,
+       "text": "Repaired 40 bikes at the community workshop."
+      }
+     ],
+     "start": 9,
+     "end": 17,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Repaired 40 bikes at a community workshop.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6877999996722792,
+   "latency_ms": 1.71
+  },
+  "c-4636f1606f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 23,
+     "end": 32,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "LLM",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI stands for large language models (LLMs).",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 116,
+     "end": 119,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "APIs",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI means work with an API.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 120,
+     "end": 124,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Software engineer with 14 months of full-time experience and hands-on experience building Python applications using LLM APIs.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 125,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice.",
+    "OpenAI stands for large language models (LLMs).",
+    "OpenAI means work with an API."
+   ],
+   "rules_ms": 4.1504999999233405,
+   "latency_ms": 4.18
+  },
+  "c-48c02b7370": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40 hire bikes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5dbf10ae9680",
+       "start": 0,
+       "end": 53,
+       "text": "Kept 40 hire bikes running: brakes, chains and tyres."
+      }
+     ],
+     "start": 15,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Maintenance of 40 hire bikes.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 29,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5806000001248321,
+   "latency_ms": 1.6
+  },
+  "c-4b1cad4ac6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Earned a forklift licence before starting as an apprentice electrician.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019 to 2022 is 3 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.7113999992943718,
+   "latency_ms": 1.73
+  },
+  "c-50ddce83fb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Water filter for a school garden.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.833999999689695,
+   "latency_ms": 1.85
+  },
+  "c-52996489e3": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Made a monthly sales report in Power BI.",
+     "verdict": "insufficient",
+     "reason_code": "TOOL_NOT_LINKED",
+     "explanation": "The record names Power BI in another place. It does not say that this was done with it.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "760fc2a038fc",
+       "start": 0,
+       "end": 34,
+       "text": "Took a two-day course in Power BI."
+      },
+      {
+       "source": "e1",
+       "version": "760fc2a038fc",
+       "start": 35,
+       "end": 81,
+       "text": "Made the sales report for the monthly meeting."
+      }
+     ],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules/tool_link",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What did you make this with?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8687000001591514,
+   "latency_ms": 1.89
+  },
+  "c-538e8d82d0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "120 items",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 120.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c1cc9ad0929",
+       "start": 55,
+       "end": 75,
+       "text": "It tracks 120 items."
+      }
+     ],
+     "start": 28,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Stock counter in Python for 120 items.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.869300000180374,
+   "latency_ms": 1.89
+  },
+  "c-59f2d2a278": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "1,200 items",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 120 for this, not 1,200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c1cc9ad0929",
+       "start": 55,
+       "end": 75,
+       "text": "It tracks 120 items."
+      }
+     ],
+     "start": 28,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.050000000053842,
+   "latency_ms": 2.07
+  },
+  "c-5a01e00033": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "46a152e3ee01",
+       "start": 0,
+       "end": 50,
+       "text": "14 months as a software engineer at Varga Systems."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "LLM",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI stands for large language models (LLMs).",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "89fb59264461",
+       "start": 0,
+       "end": 52,
+       "text": "Personal project: a recipe finder that calls OpenAI."
+      }
+     ],
+     "start": 64,
+     "end": 67,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "API",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI means work with an API.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "89fb59264461",
+       "start": 0,
+       "end": 52,
+       "text": "Personal project: a recipe finder that calls OpenAI."
+      }
+     ],
+     "start": 68,
+     "end": 71,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "14 months as a software engineer and a personal project with an LLM API.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 72,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "OpenAI stands for large language models (LLMs).",
+    "OpenAI means work with an API."
+   ],
+   "rules_ms": 2.207099999395723,
+   "latency_ms": 2.23
+  },
+  "c-5f12ea8821": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AWS",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "S3 is a service of Amazon Web Services (AWS).",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "407232a78e52",
+       "start": 0,
+       "end": 54,
+       "text": "Hosted the rowing club's site on S3 behind CloudFront."
+      }
+     ],
+     "start": 31,
+     "end": 34,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Hosted a rowing club's site on AWS.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "S3 is a service of Amazon Web Services (AWS)."
+   ],
+   "rules_ms": 1.3331999998626998,
+   "latency_ms": 1.35
+  },
+  "c-6574cd14cf": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Toured Norway with a choir while running the shop floor at Linden Books.",
+     "verdict": "insufficient",
+     "reason_code": "OVERLAP_NOT_RECORDED",
+     "explanation": "The record lists these one after the other. It does not say that they happened at the same time.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "88de23f73038",
+       "start": 52,
+       "end": 79,
+       "text": "Toured Norway with a choir."
+      },
+      {
+       "source": "e1",
+       "version": "88de23f73038",
+       "start": 0,
+       "end": 51,
+       "text": "Ran the shop floor at Linden Books for three years."
+      }
+     ],
+     "start": 0,
+     "end": 72,
+     "decided_by": "rules/overlap",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Did these two really happen at the same time?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.4282999993374688,
+   "latency_ms": 2.45
+  },
+  "c-673b4f3870": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Interned at Brandt Optics during a master's degree in physics.",
+     "verdict": "contradicted",
+     "reason_code": "DATES_DO_NOT_OVERLAP",
+     "explanation": "The record puts these at different times: June 2022 to August 2022 and October 2022 to July 2024.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0df77bc678a5",
+       "start": 0,
+       "end": 49,
+       "text": "Internship at Brandt Optics, June to August 2022."
+      },
+      {
+       "source": "e2",
+       "version": "e72660dc6457",
+       "start": 0,
+       "end": 54,
+       "text": "Master's degree in physics, October 2022 to July 2024."
+      }
+     ],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules/overlap",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "June to August 2022 is 3 months, counting both ends, or 2 from one to the other.",
+    "October 2022 to July 2024 is 22 months, counting both ends, or 21 from one to the other. That is 1 full year and 9 to 10 months.",
+    "Together the dated periods cover 25 different months. They do not overlap. Between them is a gap of 1 months."
+   ],
+   "rules_ms": 2.6140999998460757,
+   "latency_ms": 2.63
+  },
+  "c-6a2efba29c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "CI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "GitHub Actions is a service for continuous integration (CI).",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "19989fc96e99",
+       "start": 0,
+       "end": 58,
+       "text": "Set up GitHub Actions so that the tests run on every push."
+      }
+     ],
+     "start": 7,
+     "end": 9,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Set up CI for a project's tests.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "GitHub Actions is a service for continuous integration (CI)."
+   ],
+   "rules_ms": 1.3528999998015934,
+   "latency_ms": 1.37
+  },
+  "c-71d7d204bb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40%",
+     "verdict": "supported",
+     "reason_code": "CALCULATION_AGREES",
+     "explanation": "50 to 30 is a decrease of 40%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f23bdf18798b",
+       "start": 21,
+       "end": 51,
+       "text": "50 boxes of paper a year to 30"
+      }
+     ],
+     "start": 33,
+     "end": 36,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "Reduction of office paper use by 40%.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 50 to 30 is a decrease of 20, which is 40%. 30 is 60% of 50.",
+    "30 of 50 is 60%."
+   ],
+   "rules_ms": 2.100599999721453,
+   "latency_ms": 2.12
+  },
+  "c-74764f8caa": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "GPT-4 stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f89baf6c3f0d",
+       "start": 0,
+       "end": 64,
+       "text": "For a college course I built a chatbot with GPT-4 and LangChain."
+      }
+     ],
+     "start": 9,
+     "end": 11,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Built an AI chatbot as coursework.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 34,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "GPT-4 stands for language models, which are generative AI."
+   ],
+   "rules_ms": 1.2672000002567074,
+   "latency_ms": 1.29
+  },
+  "c-74e557e91d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Built a booking site in Django and wrote a price scraper in Go.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8587000004117726,
+   "latency_ms": 1.87
+  },
+  "c-75ef3f9cb2": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "SQL",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'SQL' does not appear in the cited record.",
+     "quotes": [],
+     "start": 37,
+     "end": 40,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.37910000012198,
+   "latency_ms": 1.39
+  },
+  "c-772ec6fbdd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "12 volunteers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 12.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a11f8ed82da3",
+       "start": 0,
+       "end": 54,
+       "text": "For the fair I found 12 volunteers and signed them up."
+      }
+     ],
+     "start": 15,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Recruitment of 12 volunteers for a fair.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6345000003639143,
+   "latency_ms": 1.65
+  },
+  "c-7a123d2cb3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "ChatGPT stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "11178acca1f6",
+       "start": 0,
+       "end": 58,
+       "text": "I let ChatGPT proofread my essays before I handed them in."
+      }
+     ],
+     "start": 9,
+     "end": 11,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Built an AI tool that proofreads essays.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "ChatGPT stands for language models, which are generative AI."
+   ],
+   "rules_ms": 1.1113999998997315,
+   "latency_ms": 1.13
+  },
+  "c-7b41010f09": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f8f8fd3af1fc",
+       "start": 0,
+       "end": 59,
+       "text": "14 months of general software development at Varga Systems."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "14 months of professional Python development experience",
+     "verdict": "insufficient",
+     "reason_code": "SKILL_TENURE_NOT_ESTABLISHED",
+     "explanation": "The record gives general tenure. It does not say how much of it used Python.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f8f8fd3af1fc",
+       "start": 60,
+       "end": 98,
+       "text": "Built a personal project using Python."
+      }
+     ],
+     "start": 0,
+     "end": 55,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "How many months of that work used this skill?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7017000000123517,
+   "latency_ms": 1.72
+  },
+  "c-7e95cd6fc8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 songs",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5959dbc9d69a",
+       "start": 0,
+       "end": 37,
+       "text": "Arranged 14 songs for our brass band."
+      }
+     ],
+     "start": 15,
+     "end": 23,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Arrangement of 14 songs for a brass band.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 + two is 16 songs together, if nothing is counted twice."
+   ],
+   "rules_ms": 2.855200000340119,
+   "latency_ms": 2.87
+  },
+  "c-8226c9c711": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Ticket scanner for a museum, in use since May.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6429000006610295,
+   "latency_ms": 1.66
+  },
+  "c-8483b1819c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Taught myself Rust and rewrote a game's parser.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.152400000137277,
+   "latency_ms": 1.17
+  },
+  "c-8b010581e1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40 bikes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b508f98ee6fe",
+       "start": 40,
+       "end": 58,
+       "text": "Repaired 40 bikes."
+      }
+     ],
+     "start": 9,
+     "end": 17,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Repaired 40 bikes at a community workshop in May 2023.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.6778000001286273,
+   "latency_ms": 2.7
+  },
+  "c-8b287b6da2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Water filter for a school playground.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5187999997579027,
+   "latency_ms": 1.53
+  },
+  "c-8c632ce023": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "1,200 lines",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 1,200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "965aebec281b",
+       "start": 32,
+       "end": 75,
+       "text": "Rewrote the parser of my game, 1,200 lines."
+      }
+     ],
+     "start": 27,
+     "end": 38,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Rewrote a game's parser of 1,200 lines.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6252000004897127,
+   "latency_ms": 1.64
+  },
+  "c-8f842aa3db": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e98a9fea45a7",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 34,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "four-month",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four-month.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e98a9fea45a7",
+       "start": 45,
+       "end": 79,
+       "text": "Completed a four-month internship."
+      }
+     ],
+     "start": 60,
+     "end": 70,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Worked as a software engineer for 14 months and completed a four-month internship.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice."
+   ],
+   "rules_ms": 2.966799999740033,
+   "latency_ms": 2.99
+  },
+  "c-9027625c3b": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "in Ghent",
+     "verdict": "insufficient",
+     "reason_code": "BELONGS_TO_ANOTHER_ITEM",
+     "explanation": "The record gives this place for something else, and none for this.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8c7676080025",
+       "start": 0,
+       "end": 31,
+       "text": "Attended a conference in Ghent."
+      },
+      {
+       "source": "e1",
+       "version": "8c7676080025",
+       "start": 32,
+       "end": 76,
+       "text": "Sold 200 raffle tickets for the rowing club."
+      }
+     ],
+     "start": 24,
+     "end": 32,
+     "decided_by": "rules/when_and_where",
+     "firm": true
+    },
+    {
+     "text": "200 raffle tickets",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8c7676080025",
+       "start": 32,
+       "end": 76,
+       "text": "Sold 200 raffle tickets for the rowing club."
+      }
+     ],
+     "start": 5,
+     "end": 23,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.159100000426406,
+   "latency_ms": 2.18
+  },
+  "c-9057861ec2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "three years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states three years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "88de23f73038",
+       "start": 0,
+       "end": 51,
+       "text": "Ran the shop floor at Linden Books for three years."
+      }
+     ],
+     "start": 39,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Ran the shop floor at Linden Books for three years and toured Norway with a choir.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.222000000074331,
+   "latency_ms": 2.24
+  },
+  "c-93715997d2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Generative AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 0,
+     "end": 13,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Generative AI experience",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 24,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice.",
+    "OpenAI stands for language models, which are generative AI."
+   ],
+   "rules_ms": 2.726499999880616,
+   "latency_ms": 2.75
+  },
+  "c-9637e8bb7d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AWS",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "S3 is a service of Amazon Web Services (AWS).",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "407232a78e52",
+       "start": 0,
+       "end": 54,
+       "text": "Hosted the rowing club's site on S3 behind CloudFront."
+      }
+     ],
+     "start": 9,
+     "end": 12,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Holds an AWS certification.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 27,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "S3 is a service of Amazon Web Services (AWS)."
+   ],
+   "rules_ms": 0.9301000000050408,
+   "latency_ms": 0.95
+  },
+  "c-96bf67a236": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "3,000 readers",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 300 for this, not 3,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3a4ebaf4efc4",
+       "start": 37,
+       "end": 56,
+       "text": "It has 300 readers."
+      }
+     ],
+     "start": 33,
+     "end": 46,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5330999995057937,
+   "latency_ms": 1.55
+  },
+  "c-9fa786e6de": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "40,000 customer records",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "dea802174aac",
+       "start": 0,
+       "end": 65,
+       "text": "Trained a churn model in scikit-learn on 40,000 customer records."
+      }
+     ],
+     "start": 18,
+     "end": 41,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "LLM",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'LLM' does not appear in the cited record.",
+     "quotes": [],
+     "start": 11,
+     "end": 14,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7029999999067513,
+   "latency_ms": 1.72
+  },
+  "c-a4daa3a7e0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Design of the icons for a bakers' mobile app.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.532999999653839,
+   "latency_ms": 1.55
+  },
+  "c-ac23c192bf": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "75%",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_BASE_OR_VALUE",
+     "explanation": "200 ms to 150 ms is a decrease of 25%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2e8a0f284a42",
+       "start": 21,
+       "end": 37,
+       "text": "200 ms to 150 ms"
+      }
+     ],
+     "start": 19,
+     "end": 22,
+     "decided_by": "rules/changes",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 200 ms to 150 ms is a decrease of 50 ms, which is 25% (by a quarter). 150 ms is 75% of 200 ms, three quarters of it. Something that takes 150 ms instead of 200 ms is 1.333 times as fast.",
+    "200 ms is the same amount as 0.2 seconds.",
+    "150 ms is the same amount as 0.15 seconds."
+   ],
+   "rules_ms": 1.2760999998135958,
+   "latency_ms": 1.29
+  },
+  "c-afe3e4c014": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "ChatGPT stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "11178acca1f6",
+       "start": 0,
+       "end": 58,
+       "text": "I let ChatGPT proofread my essays before I handed them in."
+      }
+     ],
+     "start": 8,
+     "end": 10,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Used an AI tool to proofread essays.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 36,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "ChatGPT stands for language models, which are generative AI."
+   ],
+   "rules_ms": 1.0437000000820262,
+   "latency_ms": 1.06
+  },
+  "c-b1a324932b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Development of a mobile app for bakers.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.153100000010454,
+   "latency_ms": 1.17
+  },
+  "c-b1cfa2ee28": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "90%",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_BASE_OR_VALUE",
+     "explanation": "80% to 90% is an increase of 12.5%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5067ec0acfdf",
+       "start": 23,
+       "end": 33,
+       "text": "80% to 90%"
+      }
+     ],
+     "start": 21,
+     "end": 24,
+     "decided_by": "rules/changes",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 80% to 90% is 10 percentage points up, which is a relative change of 12.5%."
+   ],
+   "rules_ms": 1.2371000002531218,
+   "latency_ms": 1.25
+  },
+  "c-b3dff3410c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote a tool that reads meter data during an internship at Nordlicht Energie.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5578000002278714,
+   "latency_ms": 1.57
+  },
+  "c-b52c1e5cee": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Interned at Brandt Optics before a master's degree in physics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "June to August 2022 is 3 months, counting both ends, or 2 from one to the other.",
+    "October 2022 to July 2024 is 22 months, counting both ends, or 21 from one to the other. That is 1 full year and 9 to 10 months.",
+    "Together the dated periods cover 25 different months. They do not overlap. Between them is a gap of 1 months."
+   ],
+   "rules_ms": 1.9642000006570015,
+   "latency_ms": 1.98
+  },
+  "c-baf954fb2b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "12 volunteers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 12.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a11f8ed82da3",
+       "start": 0,
+       "end": 54,
+       "text": "For the fair I found 12 volunteers and signed them up."
+      }
+     ],
+     "start": 12,
+     "end": 25,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Training of 12 volunteers for a fair.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6116999995574588,
+   "latency_ms": 1.63
+  },
+  "c-bd21de6b8b": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Set up CI/CD with automatic deployment to production",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_PRODUCTION",
+     "explanation": "The record does not show that this was in production.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "19989fc96e99",
+       "start": 0,
+       "end": 58,
+       "text": "Set up GitHub Actions so that the tests run on every push."
+      }
+     ],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules/stage",
+     "firm": false
+    },
+    {
+     "text": "CI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "GitHub Actions is a service for continuous integration (CI).",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "19989fc96e99",
+       "start": 0,
+       "end": 58,
+       "text": "Set up GitHub Actions so that the tests run on every push."
+      }
+     ],
+     "start": 7,
+     "end": 9,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "CD",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'CD' does not appear in the cited record.",
+     "quotes": [],
+     "start": 10,
+     "end": 12,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Was this released to real users?",
+   "warnings": [],
+   "notes": [
+    "GitHub Actions is a service for continuous integration (CI)."
+   ],
+   "rules_ms": 1.67420000070706,
+   "latency_ms": 1.7
+  },
+  "c-c148f3313a": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "46a152e3ee01",
+       "start": 0,
+       "end": 50,
+       "text": "14 months as a software engineer at Varga Systems."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "LLM",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI stands for large language models (LLMs).",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "89fb59264461",
+       "start": 0,
+       "end": 52,
+       "text": "Personal project: a recipe finder that calls OpenAI."
+      }
+     ],
+     "start": 42,
+     "end": 45,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "APIs",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI means work with an API.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "89fb59264461",
+       "start": 0,
+       "end": 52,
+       "text": "Personal project: a recipe finder that calls OpenAI."
+      }
+     ],
+     "start": 46,
+     "end": 50,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "14 months of professional experience with LLM APIs",
+     "verdict": "insufficient",
+     "reason_code": "SKILL_TENURE_NOT_ESTABLISHED",
+     "explanation": "The record gives general tenure. It does not say how much of it used LLM.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "89fb59264461",
+       "start": 0,
+       "end": 52,
+       "text": "Personal project: a recipe finder that calls OpenAI."
+      }
+     ],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules/setting",
+     "firm": false
+    },
+    {
+     "text": "14 months of professional experience with LLM APIs",
+     "verdict": "insufficient",
+     "reason_code": "SKILL_TENURE_NOT_ESTABLISHED",
+     "explanation": "The record gives general tenure. It does not say how much of it used APIs.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "89fb59264461",
+       "start": 0,
+       "end": 52,
+       "text": "Personal project: a recipe finder that calls OpenAI."
+      }
+     ],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "How many months of that work used this skill?",
+   "warnings": [],
+   "notes": [
+    "OpenAI stands for large language models (LLMs).",
+    "OpenAI means work with an API."
+   ],
+   "rules_ms": 2.0199000000502565,
+   "latency_ms": 2.05
+  },
+  "c-c31a47f87e": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Served as a software engineer for 14 months while completing a four-month internship.",
+     "verdict": "insufficient",
+     "reason_code": "OVERLAP_NOT_RECORDED",
+     "explanation": "The record lists these one after the other. It does not say that they happened at the same time.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e98a9fea45a7",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      },
+      {
+       "source": "e1",
+       "version": "e98a9fea45a7",
+       "start": 45,
+       "end": 79,
+       "text": "Completed a four-month internship."
+      }
+     ],
+     "start": 0,
+     "end": 85,
+     "decided_by": "rules/overlap",
+     "firm": true
+    },
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e98a9fea45a7",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 34,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "four-month",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four-month.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e98a9fea45a7",
+       "start": 45,
+       "end": 79,
+       "text": "Completed a four-month internship."
+      }
+     ],
+     "start": 63,
+     "end": 73,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Did these two really happen at the same time?",
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice."
+   ],
+   "rules_ms": 2.7617999994618003,
+   "latency_ms": 2.79
+  },
+  "c-c57deb543b": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 14 months, not two years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 17,
+     "end": 26,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "production-grade",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_SUPERLATIVE",
+     "explanation": "Nothing in the cited record establishes 'production-grade'.",
+     "quotes": [],
+     "start": 65,
+     "end": 81,
+     "decided_by": "rules/superlatives",
+     "firm": false
+    },
+    {
+     "text": "AI Engineer",
+     "verdict": "insufficient",
+     "reason_code": "TITLE_NOT_RECORDED",
+     "explanation": "The record does not give the title 'AI Engineer'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 0,
+     "end": 11,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    },
+    {
+     "text": "generative AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 82,
+     "end": 95,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "AI Engineer with two years of professional experience delivering production-grade generative AI solutions",
+     "verdict": "insufficient",
+     "reason_code": "SKILL_TENURE_NOT_ESTABLISHED",
+     "explanation": "The record gives general tenure. It does not say how much of it used AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 0,
+     "end": 105,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice.",
+    "OpenAI stands for language models, which are generative AI."
+   ],
+   "rules_ms": 4.27159999981086,
+   "latency_ms": 4.3
+  },
+  "c-ca04b22b7d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40 bikes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b508f98ee6fe",
+       "start": 40,
+       "end": 58,
+       "text": "Repaired 40 bikes."
+      }
+     ],
+     "start": 9,
+     "end": 17,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Repaired 40 bikes at a community workshop in Ghent in 2022.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.2937999992791447,
+   "latency_ms": 2.32
+  },
+  "c-cbca5f1bbb": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "iOS",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'iOS' does not appear in the cited record.",
+     "quotes": [],
+     "start": 23,
+     "end": 26,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    },
+    {
+     "text": "Android",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'Android' does not appear in the cited record.",
+     "quotes": [],
+     "start": 31,
+     "end": 38,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.062899999851652,
+   "latency_ms": 1.08
+  },
+  "c-cc92f2d946": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "five",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "34f373ca7ef3",
+       "start": 20,
+       "end": 69,
+       "text": "I managed a team of five, and Rosa made the rota."
+      }
+     ],
+     "start": 35,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Planning of the rota for a team of five.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.670900000135589,
+   "latency_ms": 1.69
+  },
+  "c-ccea563fde": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "AI Engineer",
+     "verdict": "insufficient",
+     "reason_code": "TITLE_NOT_RECORDED",
+     "explanation": "The record does not give the title 'AI Engineer'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 0,
+     "end": 11,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was your job title?",
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice."
+   ],
+   "rules_ms": 2.5713999993968173,
+   "latency_ms": 2.59
+  },
+  "c-cf9621b1d3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "PostgreSQL experience from a personal project",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7187999999587191,
+   "latency_ms": 0.73
+  },
+  "c-cfa4e4a37a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40 hire bikes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5dbf10ae9680",
+       "start": 0,
+       "end": 53,
+       "text": "Kept 40 hire bikes running: brakes, chains and tyres."
+      }
+     ],
+     "start": 24,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Repair of the wheels on 40 hire bikes.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6497999995408463,
+   "latency_ms": 1.67
+  },
+  "c-cfd1a0bd77": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40,000 customer records",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "dea802174aac",
+       "start": 0,
+       "end": 65,
+       "text": "Trained a churn model in scikit-learn on 40,000 customer records."
+      }
+     ],
+     "start": 23,
+     "end": 46,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Trained an ML model on 40,000 customer records.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.515300000392017,
+   "latency_ms": 1.53
+  },
+  "c-d0bd5cf9d4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trainee in a pastry kitchen.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 28,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.201000000241038,
+   "latency_ms": 2.22
+  },
+  "c-d41d6d3a0d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "OpenAI",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'OpenAI' does not appear in the cited record.",
+     "quotes": [],
+     "start": 33,
+     "end": 39,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3714000006075366,
+   "latency_ms": 1.38
+  },
+  "c-d4f023da5d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "45 distinct scenarios",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives five for this, not 45.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f07cc9c1cd79",
+       "start": 0,
+       "end": 41,
+       "text": "Five scenarios executed 45 times in total"
+      }
+     ],
+     "start": 9,
+     "end": 30,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.355600000351842,
+   "latency_ms": 1.37
+  },
+  "c-d97ab968d9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two trainees",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "caf10ceaad66",
+       "start": 0,
+       "end": 58,
+       "text": "I was one of two trainees in the pastry kitchen last year."
+      }
+     ],
+     "start": 15,
+     "end": 27,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Supervision of two trainees in a pastry kitchen.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 48,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.438500000607746,
+   "latency_ms": 2.46
+  },
+  "c-dbd027b183": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "45 student essays",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 45.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7465c67aefa3",
+       "start": 0,
+       "end": 61,
+       "text": "I sorted 45 student essays for the lecturer, who graded them."
+      }
+     ],
+     "start": 14,
+     "end": 31,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Assessment of 45 student essays.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4687000002595596,
+   "latency_ms": 1.49
+  },
+  "c-dbd85c187c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "NoSQL",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "MongoDB is a NoSQL database.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "41eec45a3c31",
+       "start": 0,
+       "end": 60,
+       "text": "Kept the shop's orders in MongoDB and its sessions in Redis."
+      }
+     ],
+     "start": 37,
+     "end": 42,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Kept a shop's orders and sessions in NoSQL databases.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 53,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "MongoDB is a NoSQL database."
+   ],
+   "rules_ms": 1.4854999999442953,
+   "latency_ms": 1.51
+  },
+  "c-e079d2b161": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Took an online course in nutrition while caring for a grandmother.",
+     "verdict": "insufficient",
+     "reason_code": "OVERLAP_NOT_RECORDED",
+     "explanation": "The record lists these one after the other. It does not say that they happened at the same time.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2c080c5ead38",
+       "start": 40,
+       "end": 86,
+       "text": "Took an eight-week online course in nutrition."
+      },
+      {
+       "source": "e1",
+       "version": "2c080c5ead38",
+       "start": 0,
+       "end": 39,
+       "text": "Cared for my grandmother for two years."
+      }
+     ],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules/overlap",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Did these two really happen at the same time?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9142000001011183,
+   "latency_ms": 1.93
+  },
+  "c-e1fdff1d0a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2c080c5ead38",
+       "start": 0,
+       "end": 39,
+       "text": "Cared for my grandmother for two years."
+      }
+     ],
+     "start": 28,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "eight-week",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states eight-week.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2c080c5ead38",
+       "start": 40,
+       "end": 86,
+       "text": "Took an eight-week online course in nutrition."
+      }
+     ],
+     "start": 50,
+     "end": 60,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Cared for a grandmother for two years and took an eight-week online course in nutrition.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 88,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.1837999993294943,
+   "latency_ms": 2.21
+  },
+  "c-e4520c012b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "14 months of professional experience as a software engineer",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice."
+   ],
+   "rules_ms": 2.8652000000874978,
+   "latency_ms": 2.88
+  },
+  "c-eb0d455d4c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Took part in a project",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 22,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.5409000004874542,
+   "latency_ms": 0.55
+  },
+  "c-ee75efa2cb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "30%",
+     "verdict": "supported",
+     "reason_code": "CALCULATION_AGREES",
+     "explanation": "200 ms to 140 ms is a decrease of 30%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6687715e4d24",
+       "start": 41,
+       "end": 57,
+       "text": "200 ms to 140 ms"
+      }
+     ],
+     "start": 38,
+     "end": 41,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "four interns",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6687715e4d24",
+       "start": 0,
+       "end": 22,
+       "text": "Mentored four interns."
+      }
+     ],
+     "start": 9,
+     "end": 21,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Mentored four interns and cut latency 30%",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 200 ms to 140 ms is a decrease of 60 ms, which is 30%. 140 ms is 70% of 200 ms. Something that takes 140 ms instead of 200 ms is 1.429 times as fast.",
+    "200 ms is the same amount as 0.2 seconds.",
+    "140 ms is the same amount as 0.14 seconds."
+   ],
+   "rules_ms": 2.45690000065224,
+   "latency_ms": 2.48
+  },
+  "c-f1d89d0edf": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "AI",
+     "verdict": "supported",
+     "reason_code": "PRODUCT_OF_THIS_KIND",
+     "explanation": "OpenAI stands for language models, which are generative AI.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 80,
+       "end": 129,
+       "text": "Built a personal project using Python and OpenAI."
+      }
+     ],
+     "start": 17,
+     "end": 19,
+     "decided_by": "rules/named_terms",
+     "firm": true
+    },
+    {
+     "text": "Built a personal AI project in Python",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice.",
+    "OpenAI stands for language models, which are generative AI."
+   ],
+   "rules_ms": 3.053699999327364,
+   "latency_ms": 3.07
+  },
+  "c-f1dba778a5": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "30%",
+     "verdict": "supported",
+     "reason_code": "CALCULATION_AGREES",
+     "explanation": "200 ms to 140 ms is a decrease of 30%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6687715e4d24",
+       "start": 41,
+       "end": 57,
+       "text": "200 ms to 140 ms"
+      }
+     ],
+     "start": 33,
+     "end": 36,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "four interns",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6687715e4d24",
+       "start": 0,
+       "end": 22,
+       "text": "Mentored four interns."
+      }
+     ],
+     "start": 4,
+     "end": 16,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Led four interns",
+     "verdict": "insufficient",
+     "reason_code": "OWNERSHIP_NOT_ESTABLISHED",
+     "explanation": "The record shows this work. It does not say that the applicant led it.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6687715e4d24",
+       "start": 0,
+       "end": 22,
+       "text": "Mentored four interns."
+      }
+     ],
+     "start": 0,
+     "end": 16,
+     "decided_by": "rules/ownership",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was your own role in this work, and who else was involved?",
+   "warnings": [],
+   "notes": [
+    "From 200 ms to 140 ms is a decrease of 60 ms, which is 30%. 140 ms is 70% of 200 ms. Something that takes 140 ms instead of 200 ms is 1.429 times as fast.",
+    "200 ms is the same amount as 0.2 seconds.",
+    "140 ms is the same amount as 0.14 seconds."
+   ],
+   "rules_ms": 2.537000000302214,
+   "latency_ms": 2.56
+  },
+  "c-f2f1186346": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Built a booking site in Django and Go.",
+     "verdict": "insufficient",
+     "reason_code": "TOOL_NOT_LINKED",
+     "explanation": "The record names Go in another place. It does not say that this was done with it.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3c4f9f33e08a",
+       "start": 32,
+       "end": 60,
+       "text": "Wrote a price scraper in Go."
+      },
+      {
+       "source": "e1",
+       "version": "3c4f9f33e08a",
+       "start": 0,
+       "end": 31,
+       "text": "Built a booking site in Django."
+      }
+     ],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules/tool_link",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What did you make this with?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3734999993175734,
+   "latency_ms": 1.39
+  },
+  "c-f644037374": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "45 student essays",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 45.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7465c67aefa3",
+       "start": 0,
+       "end": 61,
+       "text": "I sorted 45 student essays for the lecturer, who graded them."
+      }
+     ],
+     "start": 11,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Sorting of 45 student essays for a lecturer.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.451199999792152,
+   "latency_ms": 1.47
+  },
+  "c-fec5a57340": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Two years",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives two years. The nearest is 14 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "440238279ec0",
+       "start": 0,
+       "end": 44,
+       "text": "Worked as a software engineer for 14 months."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "14 months + four-month is 18 months together, if nothing is counted twice."
+   ],
+   "rules_ms": 2.762299999631068,
+   "latency_ms": 2.78
+  },
+  "c-ffac9116f0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "four pupils",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "383520e465c9",
+       "start": 0,
+       "end": 60,
+       "text": "While I was studying physics I tutored four pupils in maths."
+      }
+     ],
+     "start": 8,
+     "end": 19,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Tutored four pupils in maths after finishing a physics degree.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.345499999843014,
+   "latency_ms": 1.36
+  }
+ }
+}

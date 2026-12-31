@@ -27,7 +27,8 @@ def test_the_tables_hold_the_counts_of_the_run_files(publish):
     publish("v0.3", "probe3", "C", "supported", "contradicted", "insufficient", "contradicted")
     publish("v0.3", "probe3", "B", "supported", "supported", "supported", "failed")
     text = report.compose()
-    [ours] = [line for line in text.splitlines() if line.startswith("| **Proofline v0.3** ")]
+    [short, ours] = [line for line in text.splitlines() if line.startswith("| **Proofline v0.3** ")]
+    assert short.strip("| ").split(" | ")[1:] == ["2/4", "0/2", "1/2", "N/A", "N/A", "N/A"]
     assert ours.strip("| ").split(" | ")[1:] == ["2/4", "0/2 (0% to 66%)", "1/2 (9% to 91%)", "1/2", "3/4", "0/4", "1.5 s / 1.5 s", "10,000"]
     assert "refused 2 false claims here, and for 1 of them" in text
     [prompt] = [line for line in text.splitlines() if line.startswith("| One careful prompt (4B model) |") and "95%" not in line and " s / " in line]
@@ -46,6 +47,7 @@ def test_a_lead_is_called_luck_until_the_cases_say_otherwise(publish, tmp_path):
     text = report.case_by_case("probe3")
     assert "| One careful prompt (4B model) | all | 2 | 1 | 100% |" in text and "| One careful prompt (4B model) | true | 1 | 0 | 100% |" in text
     assert "Grounding model alone" not in text                                # it has not been run here
+    assert report.leads().splitlines()[2:] == ["| One careful prompt (4B model) | 2 to 1, can be luck | N/A |"]
 
 
 def test_the_report_says_how_much_better_a_known_set_looks(publish):

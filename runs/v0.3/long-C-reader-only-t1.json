@@ -1,0 +1,2615 @@
+{
+ "run_id": "long-C-reader-only-t1",
+ "approach": "C-reader-only",
+ "label": "Grounding model alone, asked one question",
+ "split": "long",
+ "trial": 1,
+ "created_at": "2026-12-31T08:12:03+00:00",
+ "commit": "89c0f61185f0b2b2cba1d0ade1b01a82c61a351d",
+ "code": {
+  "module": "approaches",
+  "id": "128bef0d40782d2b"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "b5a14a17946b119766f15a16f01de37e78cc8decd6bba2318341b14d6c48dd3e",
+ "models": [
+  "ollama/granite4.1-guardian:8b-q4_K_M",
+  "Xenova/nli-deberta-v3-base@80a9903",
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 1,
+ "prompts": [
+  "records-v2@146edd64",
+  "slots-v1@19740225"
+ ],
+ "score": {
+  "cases": 44,
+  "correct": {
+   "count": 33,
+   "of": 44,
+   "rate": 0.75,
+   "interval95": [
+    0.6056,
+    0.8543
+   ]
+  },
+  "false_approvals": {
+   "count": 4,
+   "of": 22,
+   "rate": 0.18181818181818182,
+   "interval95": [
+    0.0731,
+    0.3852
+   ]
+  },
+  "supported_retained": {
+   "count": 19,
+   "of": 22,
+   "rate": 0.8636363636363636,
+   "interval95": [
+    0.6666,
+    0.9525
+   ]
+  },
+  "pairs_correct": {
+   "count": 11,
+   "of": 22,
+   "rate": 0.5,
+   "interval95": [
+    0.3072,
+    0.6928
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 44,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0803
+   ]
+  },
+  "sent_to_review": {
+   "count": 21,
+   "of": 44,
+   "rate": 0.4772727272727273,
+   "interval95": [
+    0.3375,
+    0.6206
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 19,
+    "contradicted": 2,
+    "insufficient": 1,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 4,
+    "contradicted": 11,
+    "insufficient": 3,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 0,
+    "contradicted": 1,
+    "insufficient": 3,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "several claims": {
+    "count": 33,
+    "of": 44,
+    "rate": 0.75,
+    "interval95": [
+     0.6056,
+     0.8543
+    ]
+   }
+  },
+  "by_domain": {
+   "resume": {
+    "count": 33,
+    "of": 44,
+    "rate": 0.75,
+    "interval95": [
+     0.6056,
+     0.8543
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 3906.37,
+   "p95": 5105.7
+  },
+  "tokens": {
+   "prompt": 20613,
+   "completion": 8770
+  }
+ },
+ "rows": {
+  "c-02236b210a": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "halved the calls about lost locks",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The document mentions that the applicant took roughly 50 calls a shift in English and Spanish for a bike hire firm. However, it does not specify that the calls about lost locks were halved. The document states that the calls about lost locks went down, but it does not provide any quantitative information about the reduction.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c079c79a105",
+       "start": 0,
+       "end": 54,
+       "text": "Call centre for a bike hire firm, May to October 2023."
+      },
+      {
+       "source": "e1",
+       "version": "6c079c79a105",
+       "start": 55,
+       "end": 101,
+       "text": "English and Spanish calls, roughly 50 a shift."
+      },
+      {
+       "source": "e1",
+       "version": "6c079c79a105",
+       "start": 199,
+       "end": 264,
+       "text": "Calls about lost locks went down after that, no idea by how much."
+      }
+     ],
+     "start": 78,
+     "end": 111,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 476,
+    "completion": 167
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Call centre for a bike hire firm, May to October 2023. English and Spanish calls, roughly 50 a shift. Calls about lost locks went down after that, no idea by how much.\nRationale: The document mentions that the applicant took roughly 50 calls a shift in English and Spanish for a bike hire firm. However, it does not specify that the calls about lost locks were halved. The document states that the calls about lost locks went down, but it does not provide any quantitative information about the reduction. \nClaim_error_span: halved the calls about lost locks Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 15415.824700000485,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 239.2534999999043,
+   "latency_ms": 15655.13
+  },
+  "c-04c15593e7": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "on my own",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The claim states that the applicant treated about six patients a day on their own during a ten-week physiotherapy placement and made an exercise sheet that two therapists now hand out. The document mentions that the applicant watched the first two weeks and then treated patients under Ms Farah. This indicates that the applicant did not treat patients on their own during the entire ten-week placement. Additionally, the document confirms that the applicant made a sheet with stretching exercises that two therapists now hand out.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 0,
+       "end": 44,
+       "text": "Physiotherapy practice, placement, 10 weeks."
+      },
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 45,
+       "end": 124,
+       "text": "I watched the first two weeks, then treated knees and shoulders under Ms Farah."
+      },
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 125,
+       "end": 148,
+       "text": "About 6 patients a day."
+      },
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 149,
+       "end": 230,
+       "text": "I made a sheet with stretching exercises that two of the therapists hand out now."
+      }
+     ],
+     "start": 33,
+     "end": 42,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 470,
+    "completion": 205
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Physiotherapy practice, placement, 10 weeks. I watched the first two weeks, then treated knees and shoulders under Ms Farah. About 6 patients a day. I made a sheet with stretching exercises that two of the therapists hand out now.\nRationale: The claim states that the applicant treated about six patients a day on their own during a ten-week physiotherapy placement and made an exercise sheet that two therapists now hand out. The document mentions that the applicant watched the first two weeks and then treated patients under Ms Farah. This indicates that the applicant did not treat patients on their own during the entire ten-week placement. Additionally, the document confirms that the applicant made a sheet with stretching exercises that two therapists now hand out. \nClaim_error_span: on my own Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3502.412199999526,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1079.1152000010698,
+   "latency_ms": 4581.57
+  },
+  "c-0675de5e93": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Harbour office intern for four months who counted ships, kept the numbers in Excel and proposed counting them by camera.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The document mentions an internship at the harbour office from June to September 2023, which aligns with the claim of being an intern for four months. The document states that the intern counted ships and typed the numbers into Excel, which matches the claim. The document also mentions that the intern proposed a camera count, which is consistent with the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 0,
+       "end": 57,
+       "text": "Internship at the harbour office, June to September 2023."
+      },
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 58,
+       "end": 121,
+       "text": "Counted ships in the mornings and typed the numbers into Excel."
+      },
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 122,
+       "end": 148,
+       "text": "I proposed a camera count."
+      }
+     ],
+     "start": 0,
+     "end": 120,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 456,
+    "completion": 162
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Internship at the harbour office, June to September 2023. Counted ships in the mornings and typed the numbers into Excel. I proposed a camera count.\nRationale: The document mentions an internship at the harbour office from June to September 2023, which aligns with the claim of being an intern for four months. The document states that the intern counted ships and typed the numbers into Excel, which matches the claim. The document also mentions that the intern proposed a camera count, which is consistent with the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 2787.2815999999148,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 696.72619999983,
+   "latency_ms": 3484.04
+  },
+  "c-19045f7fcd": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Sole coach of an under-12 football team of 18 children that rose from seventh to fourth of ten in a season.",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that the person was the sole coach of an under-12 football team of 18 children that rose from seventh to fourth of ten in a season. The document mentions that the person coaches the team with their brother, which contradicts the claim of being the sole coach. Additionally, the document states that the team finished fourth last season and seventh the year before, which does not indicate a rise from seventh to fourth in a single season.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 0,
+       "end": 25,
+       "text": "Football club, under-12s."
+      },
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 26,
+       "end": 67,
+       "text": "I coach them on Tuesdays with my brother."
+      },
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 81,
+       "end": 148,
+       "text": "We finished fourth of ten last season, and seventh the year before."
+      }
+     ],
+     "start": 0,
+     "end": 107,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 453,
+    "completion": 185
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Football club, under-12s. I coach them on Tuesdays with my brother. 18 children. We finished fourth of ten last season, and seventh the year before.\nRationale: The claim states that the person was the sole coach of an under-12 football team of 18 children that rose from seventh to fourth of ten in a season. The document mentions that the person coaches the team with their brother, which contradicts the claim of being the sole coach. Additionally, the document states that the team finished fourth last season and seventh the year before, which does not indicate a rise from seventh to fourth in a single season. \nClaim_error_span: the sole coach Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3345.6646999984514,
+   "replayed_ms": 3345.6646999984514,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 230.79909999978554,
+   "latency_ms": 3576.51
+  },
+  "c-1f0d3d485f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Assistant baker at Moss & Co. for two years, baking 300 loaves a night and showing two apprentices how to shape dough.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The document states that the assistant baker position started in March 2022 and the current date is April 2024. This indicates a duration of approximately two years. The document also mentions baking 300 loaves a night and showing two apprentices how to shape dough. These details match the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 0,
+       "end": 69,
+       "text": "Assistant baker at Moss & Co. since March 2022, now it is April 2024."
+      },
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 70,
+       "end": 89,
+       "text": "300 loaves a night."
+      },
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 90,
+       "end": 134,
+       "text": "I showed two apprentices how to shape dough."
+      }
+     ],
+     "start": 0,
+     "end": 118,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 471,
+    "completion": 155
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Assistant baker at Moss & Co. since March 2022, now it is April 2024. 300 loaves a night. I showed two apprentices how to shape dough.\nRationale: The document states that the assistant baker position started in March 2022 and the current date is April 2024. This indicates a duration of approximately two years. The document also mentions baking 300 loaves a night and showing two apprentices how to shape dough. These details match the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 2882.7920999974594,
+   "replayed_ms": 2882.7920999974594,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.808300000448071,
+   "latency_ms": 2884.63
+  },
+  "c-24daca868e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Repair café volunteer since 2021 who has mended about 60 things, mostly lamps and radios, and wrote the soldering guide the café prints for beginners.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person has been a repair café volunteer since 2021, has mended about 60 things, mostly lamps and radios, and wrote the soldering guide that the café prints for beginners. The document supports these points: The person volunteers at the repair café, mentioning the frequency and types of items repaired (lamps and radios), the number of items mended (60 or so since 2021), and the creation of the soldering guide (Last year I wrote a short guide on soldering, the café prints it for beginners).",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 0,
+       "end": 66,
+       "text": "I volunteer at the repair café on the first Saturday of the month."
+      },
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 67,
+       "end": 91,
+       "text": "Mostly lamps and radios."
+      },
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 92,
+       "end": 126,
+       "text": "I have mended 60 or so since 2021."
+      },
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 127,
+       "end": 206,
+       "text": "Last year I wrote a short guide on soldering, the café prints it for beginners."
+      }
+     ],
+     "start": 0,
+     "end": 150,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 480,
+    "completion": 222
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: I volunteer at the repair café on the first Saturday of the month. Mostly lamps and radios. I have mended 60 or so since 2021. Last year I wrote a short guide on soldering, the café prints it for beginners.\nRationale: The claim states that the person has been a repair café volunteer since 2021, has mended about 60 things, mostly lamps and radios, and wrote the soldering guide that the café prints for beginners. The document supports these points: The person volunteers at the repair café, mentioning the frequency and types of items repaired (lamps and radios), the number of items mended (60 or so since 2021), and the creation of the soldering guide (Last year I wrote a short guide on soldering, the café prints it for beginners). \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3765.7627999942633,
+   "replayed_ms": 3765.7627999942633,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7191000006278045,
+   "latency_ms": 3767.51
+  },
+  "c-2572613817": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "designed the posters",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The claim states that the applicant sold cinema tickets, swept the rooms after the late show, and designed the posters. The document mentions that the applicant sold tickets, swept the rooms after the late show, and changed the posters. The term 'designed' is not mentioned in the document. The document specifies 'changed the posters,' which is different from 'designed the posters.'",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fa340664359e",
+       "start": 31,
+       "end": 120,
+       "text": "I sold tickets, swept the rooms after the late show and changed the posters on Thursdays."
+      }
+     ],
+     "start": 61,
+     "end": 81,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 466,
+    "completion": 154
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: I sold tickets, swept the rooms after the late show and changed the posters on Thursdays.\nRationale: The claim states that the applicant sold cinema tickets, swept the rooms after the late show, and designed the posters. The document mentions that the applicant sold tickets, swept the rooms after the late show, and changed the posters. The term 'designed' is not mentioned in the document. The document specifies 'changed the posters,' which is different from 'designed the posters.' \nClaim_error_span: designed the posters Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 2944.313299994974,
+   "replayed_ms": 2944.313299994974,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 203.21960000001127,
+   "latency_ms": 3147.57
+  },
+  "c-27ff66f391": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Freelance bike courier for two years with about 25 drops per shift and a 4.9 rating, who also showed six new riders the routes.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the individual was a freelance bike courier for two years with about 25 drops per shift and a 4.9 rating, and also showed six new riders the routes. The document supports this claim with the following information: The document mentions 'Bike courier 2020 to 2022, freelance,' which aligns with the claim of being a freelance bike courier for two years. The document states 'Around 25 drops per shift,' which matches the claim of about 25 drops per shift. The document mentions 'My rating was 4.9,' which corresponds to the claim of a 4.9 rating. The document states 'In my second year I also showed new riders the routes, six of them,' which supports the claim of showing six new riders the routes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 0,
+       "end": 37,
+       "text": "Bike courier 2020 to 2022, freelance."
+      },
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 38,
+       "end": 64,
+       "text": "Around 25 drops per shift."
+      },
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 65,
+       "end": 132,
+       "text": "In my second year I also showed new riders the routes, six of them."
+      },
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 133,
+       "end": 150,
+       "text": "My rating was 4.9"
+      }
+     ],
+     "start": 0,
+     "end": 127,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 474,
+    "completion": 263
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Bike courier 2020 to 2022, freelance. Around 25 drops per shift. In my second year I also showed new riders the routes, six of them. My rating was 4.9.\nRationale: The claim states that the individual was a freelance bike courier for two years with about 25 drops per shift and a 4.9 rating, and also showed six new riders the routes. The document supports this claim with the following information: The document mentions 'Bike courier 2020 to 2022, freelance,' which aligns with the claim of being a freelance bike courier for two years. The document states 'Around 25 drops per shift,' which matches the claim of about 25 drops per shift. The document mentions 'My rating was 4.9,' which corresponds to the claim of a 4.9 rating. The document states 'In my second year I also showed new riders the routes, six of them,' which supports the claim of showing six new riders the routes. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 4570.635400000356,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 139.04729999921983,
+   "latency_ms": 4709.72
+  },
+  "c-39760278db": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "teaches soldering to beginners",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The claim states that the person has been a repair café volunteer since 2021, has mended about 60 things, mostly lamps and radios, and teaches soldering to beginners. The document supports that the person has been volunteering at the repair café since 2021 and has mended about 60 things, mostly lamps and radios. However, the document mentions that the person wrote a short guide on soldering, which the café prints for beginners, but it does not explicitly state that the person teaches soldering to beginners.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 0,
+       "end": 66,
+       "text": "I volunteer at the repair café on the first Saturday of the month."
+      },
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 67,
+       "end": 91,
+       "text": "Mostly lamps and radios."
+      },
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 92,
+       "end": 126,
+       "text": "I have mended 60 or so since 2021."
+      },
+      {
+       "source": "e1",
+       "version": "6f1a591e6819",
+       "start": 127,
+       "end": 206,
+       "text": "Last year I wrote a short guide on soldering, the café prints it for beginners."
+      }
+     ],
+     "start": 94,
+     "end": 124,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 475,
+    "completion": 217
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: I volunteer at the repair café on the first Saturday of the month. Mostly lamps and radios. I have mended 60 or so since 2021. Last year I wrote a short guide on soldering, the café prints it for beginners.\nRationale: The claim states that the person has been a repair café volunteer since 2021, has mended about 60 things, mostly lamps and radios, and teaches soldering to beginners. The document supports that the person has been volunteering at the repair café since 2021 and has mended about 60 things, mostly lamps and radios. However, the document mentions that the person wrote a short guide on soldering, which the café prints for beginners, but it does not explicitly state that the person teaches soldering to beginners. \nClaim_error_span: teaches soldering to beginners Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3566.162199997052,
+   "replayed_ms": 3566.162199997052,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 247.2434000001158,
+   "latency_ms": 3813.45
+  },
+  "c-3acff8fbdc": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "carried 240 boxes",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that 'I made the seating plan and carried 240 boxes for an office move.' The document mentions that 'I made the seating plan and labelled 240 boxes.' This part of the claim is supported. However, the document specifies that 'The removal firm did the carrying,' which contradicts the claim that 'I carried 240 boxes.' Therefore, the claim is not fully supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 0,
+       "end": 25,
+       "text": "Office move, summer 2024."
+      },
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 26,
+       "end": 73,
+       "text": "I made the seating plan and labelled 240 boxes."
+      },
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 74,
+       "end": 108,
+       "text": "The removal firm did the carrying."
+      }
+     ],
+     "start": 26,
+     "end": 43,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 453,
+    "completion": 169
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Office move, summer 2024. I made the seating plan and labelled 240 boxes. The removal firm did the carrying.\nRationale: The claim states that 'I made the seating plan and carried 240 boxes for an office move.' The document mentions that 'I made the seating plan and labelled 240 boxes.' This part of the claim is supported. However, the document specifies that 'The removal firm did the carrying,' which contradicts the claim that 'I carried 240 boxes.' Therefore, the claim is not fully supported by the document. \nClaim_error_span: carried 240 boxes Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3344.8915999979363,
+   "replayed_ms": 3344.8915999979363,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 222.8544999998121,
+   "latency_ms": 3567.79
+  },
+  "c-3b0b56dcfd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Made the seating plan and labelled 240 boxes for an office move that had everybody back at work on Monday.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'I made the seating plan and labelled 240 boxes for an office move that had everybody back at work on Monday.' The document explicitly mentions that the speaker made the seating plan and labelled 240 boxes for an office move. Additionally, it states that 'Everybody was back at work on Monday.' These details directly support the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 0,
+       "end": 25,
+       "text": "Office move, summer 2024."
+      },
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 26,
+       "end": 73,
+       "text": "I made the seating plan and labelled 240 boxes."
+      },
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 141,
+       "end": 178,
+       "text": "Everybody was back at work on Monday."
+      }
+     ],
+     "start": 0,
+     "end": 106,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 461,
+    "completion": 156
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Office move, summer 2024. I made the seating plan and labelled 240 boxes. Everybody was back at work on Monday.\nRationale: The claim states that 'I made the seating plan and labelled 240 boxes for an office move that had everybody back at work on Monday.' The document explicitly mentions that the speaker made the seating plan and labelled 240 boxes for an office move. Additionally, it states that 'Everybody was back at work on Monday.' These details directly support the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3105.7338999962667,
+   "replayed_ms": 3105.7338999962667,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.311899999564048,
+   "latency_ms": 3107.08
+  },
+  "c-41e6617e02": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "reached 97% on photos held back for testing",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that the author trained a neural network in PyTorch on 3,000 photos of road signs for a bachelor thesis and reached 97% on photos held back for testing. The document mentions that the author trained a small network on 3,000 photos of road signs and that it got 97% correct on the training photos. However, it also states that it got 91% correct on the photos kept back for testing. The claim specifies that the author reached 97% on photos held back for testing, which contradicts the document's statement that the author reached 91% on the photos kept back for testing.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 0,
+       "end": 27,
+       "text": "Bachelor thesis, grade 1.7."
+      },
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 28,
+       "end": 84,
+       "text": "I trained a small network on 3,000 photos of road signs."
+      },
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 85,
+       "end": 156,
+       "text": "It got 91% right on the photos I kept back, 97% on the training photos."
+      },
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 193,
+       "end": 233,
+       "text": "Written in PyTorch on one graphics card."
+      }
+     ],
+     "start": 92,
+     "end": 135,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 485,
+    "completion": 251
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Bachelor thesis, grade 1.7. I trained a small network on 3,000 photos of road signs. It got 91% right on the photos I kept back, 97% on the training photos. Written in PyTorch on one graphics card.\nRationale: The claim states that the author trained a neural network in PyTorch on 3,000 photos of road signs for a bachelor thesis and reached 97% on photos held back for testing. The document mentions that the author trained a small network on 3,000 photos of road signs and that it got 97% correct on the training photos. However, it also states that it got 91% correct on the photos kept back for testing. The claim specifies that the author reached 97% on photos held back for testing, which contradicts the document's statement that the author reached 91% on the photos kept back for testing. \nClaim_error_span: reached 97% on photos held back for testing Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 4163.401500001783,
+   "replayed_ms": 4163.401500001783,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 317.22979999995005,
+   "latency_ms": 4480.68
+  },
+  "c-454da4f510": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Took over a farm shop's newsletter, grew it from 180 to 320 subscribers and also looks after the shelves and the till.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person took over a farm shop's newsletter, grew it from 180 to 320 subscribers, and also looks after the shelves and the till. The document mentions that the person writes the newsletter and that the subscriber count grew from 180 to 320 since May. This aligns with the claim that the person took over the newsletter and grew the subscriber count. Additionally, the document states that the person does the shelves and the till, which matches the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 0,
+       "end": 10,
+       "text": "Farm shop."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 11,
+       "end": 68,
+       "text": "I do the shelves, the till and the Saturday market stall."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      }
+     ],
+     "start": 0,
+     "end": 118,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 460,
+    "completion": 193
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Farm shop. I do the shelves, the till and the Saturday market stall. Since May I also write the newsletter, 320 subscribers, it was 180 when I took over.\nRationale: The claim states that the person took over a farm shop's newsletter, grew it from 180 to 320 subscribers, and also looks after the shelves and the till. The document mentions that the person writes the newsletter and that the subscriber count grew from 180 to 320 since May. This aligns with the claim that the person took over the newsletter and grew the subscriber count. Additionally, the document states that the person does the shelves and the till, which matches the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3386.4778999995906,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 89.43559999988793,
+   "latency_ms": 3475.95
+  },
+  "c-475b86add0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Fixed a time zone bug in an open-source calendar plugin and wrote a dark theme for it.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person fixed a time zone bug in an open-source calendar plugin and wrote a dark theme for it. The document explicitly mentions that the person fixed a time zone bug in an open-source calendar plugin and wrote a dark theme. Both actions are clearly described in the document, aligning with the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "983d7c145de0",
+       "start": 0,
+       "end": 31,
+       "text": "Open-source: a calendar plugin."
+      },
+      {
+       "source": "e1",
+       "version": "983d7c145de0",
+       "start": 32,
+       "end": 84,
+       "text": "I fixed the time zone bug, that got merged in March."
+      },
+      {
+       "source": "e1",
+       "version": "983d7c145de0",
+       "start": 85,
+       "end": 153,
+       "text": "I also wrote a dark theme, still open, the maintainer wants changes."
+      }
+     ],
+     "start": 0,
+     "end": 86,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 452,
+    "completion": 159
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Open-source: a calendar plugin. I fixed the time zone bug, that got merged in March. I also wrote a dark theme, still open, the maintainer wants changes.\nRationale: The claim states that the person fixed a time zone bug in an open-source calendar plugin and wrote a dark theme for it. The document explicitly mentions that the person fixed a time zone bug in an open-source calendar plugin and wrote a dark theme. Both actions are clearly described in the document, aligning with the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3089.7648999962257,
+   "replayed_ms": 3089.7648999962257,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8935000005294569,
+   "latency_ms": 3090.68
+  },
+  "c-493f7a99c1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Harbour office intern for four months who counted ships, kept the numbers in Excel and introduced counting them by camera.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The document mentions an internship at the harbour office from June to September 2023, which is approximately four months. The document states that the intern counted ships and typed the numbers into Excel. The document also mentions that the intern proposed a camera count, which aligns with introducing counting them by camera. The phrase 'has not decided' indicates that the proposal is still under consideration, but it does not negate the fact that the intern introduced the idea.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 0,
+       "end": 57,
+       "text": "Internship at the harbour office, June to September 2023."
+      },
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 58,
+       "end": 121,
+       "text": "Counted ships in the mornings and typed the numbers into Excel."
+      },
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 122,
+       "end": 148,
+       "text": "I proposed a camera count."
+      },
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 149,
+       "end": 189,
+       "text": "The office liked it and has not decided."
+      }
+     ],
+     "start": 0,
+     "end": 122,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 456,
+    "completion": 191
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Internship at the harbour office, June to September 2023. Counted ships in the mornings and typed the numbers into Excel. I proposed a camera count. The office liked it and has not decided.\nRationale: The document mentions an internship at the harbour office from June to September 2023, which is approximately four months. The document states that the intern counted ships and typed the numbers into Excel. The document also mentions that the intern proposed a camera count, which aligns with introducing counting them by camera. The phrase 'has not decided' indicates that the proposal is still under consideration, but it does not negate the fact that the intern introduced the idea. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3197.787499999322,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 282.9609000000346,
+   "latency_ms": 3480.78
+  },
+  "c-5118569472": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sold 65 hand-knitted hats at four craft markets, dyed the wool and runs a monthly beginners' evening at the library.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person sold 65 hand-knitted hats at four craft markets, dyed the wool, and runs a monthly beginners' evening at the library. The document supports the claim by stating that the person sells hats at the craft market, sold 65 hats in all, and runs a beginners' evening at the library once a month. The document also mentions that the wool is dyed by the person. The claim is supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 0,
+       "end": 84,
+       "text": "Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all."
+      },
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 85,
+       "end": 162,
+       "text": "I also run a beginners' evening at the library, once a month, 8 to 12 people."
+      },
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 163,
+       "end": 192,
+       "text": "The patterns are from a book."
+      },
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 193,
+       "end": 215,
+       "text": "I dye the wool myself."
+      }
+     ],
+     "start": 0,
+     "end": 116,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 477,
+    "completion": 212
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all. I also run a beginners' evening at the library, once a month, 8 to 12 people. The patterns are from a book. I dye the wool myself.\nRationale: The claim states that the person sold 65 hand-knitted hats at four craft markets, dyed the wool, and runs a monthly beginners' evening at the library. The document supports the claim by stating that the person sells hats at the craft market, sold 65 hats in all, and runs a beginners' evening at the library once a month. The document also mentions that the wool is dyed by the person. The claim is supported by the document. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 4160.2544999987,
+   "replayed_ms": 4160.2544999987,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9830999997575418,
+   "latency_ms": 4161.26
+  },
+  "c-518853a2fc": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Maintained an open-source calendar plugin and fixed its time zone bug.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'I maintained an open-source calendar plugin and fixed its time zone bug.' The document mentions that the author fixed a time zone bug in an open-source calendar plugin. The term 'maintained' is not explicitly stated, but fixing a bug implies some level of maintenance. Therefore, the claim is supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "983d7c145de0",
+       "start": 0,
+       "end": 31,
+       "text": "Open-source: a calendar plugin."
+      },
+      {
+       "source": "e1",
+       "version": "983d7c145de0",
+       "start": 32,
+       "end": 84,
+       "text": "I fixed the time zone bug, that got merged in March."
+      }
+     ],
+     "start": 0,
+     "end": 70,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 446,
+    "completion": 147
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Open-source: a calendar plugin. I fixed the time zone bug, that got merged in March.\nRationale: The claim states that 'I maintained an open-source calendar plugin and fixed its time zone bug.' The document mentions that the author fixed a time zone bug in an open-source calendar plugin. The term 'maintained' is not explicitly stated, but fixing a bug implies some level of maintenance. Therefore, the claim is supported by the document. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 2819.6467999950983,
+   "replayed_ms": 2819.6467999950983,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7236999999804539,
+   "latency_ms": 2820.39
+  },
+  "c-52ff9826db": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Student council treasurer who kept the books for a budget of 8,400 euros, paid the clubs and passed the audit without errors.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person was a student council treasurer who kept the books for a budget of 8,400 euros, paid the clubs, and passed the audit without errors. The document explicitly mentions that the person was the student council treasurer for the budget of 8,400 euros, kept the books, paid the clubs, and the audit found no errors. All these details match the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 0,
+       "end": 34,
+       "text": "Student council treasurer 2023/24."
+      },
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 35,
+       "end": 54,
+       "text": "Budget 8,400 euros."
+      },
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 55,
+       "end": 91,
+       "text": "I kept the books and paid the clubs."
+      },
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 165,
+       "end": 191,
+       "text": "The audit found no errors."
+      }
+     ],
+     "start": 0,
+     "end": 125,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 466,
+    "completion": 170
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Student council treasurer 2023/24. Budget 8,400 euros. I kept the books and paid the clubs. The audit found no errors.\nRationale: The claim states that the person was a student council treasurer who kept the books for a budget of 8,400 euros, paid the clubs, and passed the audit without errors. The document explicitly mentions that the person was the student council treasurer for the budget of 8,400 euros, kept the books, paid the clubs, and the audit found no errors. All these details match the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 2904.4997999999396,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 84.6901999993861,
+   "latency_ms": 2989.24
+  },
+  "c-547bbe4124": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "national festival",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that the person is an alto in a choir of 30 that sold out a 220-seat spring concert and came second at the national festival, and is the designer of its concert posters. The document mentions that the choir has 30 singers and the person is the second alto, which supports the choir size and the person's role. The document also states that the spring concert sold out with 220 seats, supporting this part of the claim. The document mentions that the person does the concert posters, which aligns with being the designer of the concert posters. However, the document states that the choir came second at the county festival, not the national festival. This discrepancy is crucial.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 0,
+       "end": 18,
+       "text": "Choir, 30 singers."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 19,
+       "end": 83,
+       "text": "I am second alto and since last winter I do the concert posters."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 84,
+       "end": 123,
+       "text": "The spring concert sold out, 220 seats."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 124,
+       "end": 143,
+       "text": "Mr Brandt conducts."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 144,
+       "end": 182,
+       "text": "We came second at the county festival."
+      }
+     ],
+     "start": 85,
+     "end": 102,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 467,
+    "completion": 241
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Choir, 30 singers. I am second alto and since last winter I do the concert posters. The spring concert sold out, 220 seats. Mr Brandt conducts. We came second at the county festival.\nRationale: The claim states that the person is an alto in a choir of 30 that sold out a 220-seat spring concert and came second at the national festival, and is the designer of its concert posters. The document mentions that the choir has 30 singers and the person is the second alto, which supports the choir size and the person's role. The document also states that the spring concert sold out with 220 seats, supporting this part of the claim. The document mentions that the person does the concert posters, which aligns with being the designer of the concert posters. However, the document states that the choir came second at the county festival, not the national festival. This discrepancy is crucial. \nClaim_error_span: national festival Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 4028.256400000828,
+   "replayed_ms": 4028.256400000828,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 353.81520000009914,
+   "latency_ms": 4382.15
+  },
+  "c-5cf9a8d124": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trained a neural network in PyTorch on 3,000 photos of road signs for a bachelor thesis and reached 91% on photos held back for testing.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person trained a neural network in PyTorch on 3,000 photos of road signs for a bachelor thesis and reached 91% on photos held back for testing. The document supports this claim by mentioning that the work was done for a bachelor thesis, that a small network was trained on 3,000 photos of road signs, and that it achieved 91% accuracy on the photos kept back for testing. The document also specifies that the work was done in PyTorch.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 0,
+       "end": 27,
+       "text": "Bachelor thesis, grade 1.7."
+      },
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 28,
+       "end": 84,
+       "text": "I trained a small network on 3,000 photos of road signs."
+      },
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 85,
+       "end": 156,
+       "text": "It got 91% right on the photos I kept back, 97% on the training photos."
+      },
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 193,
+       "end": 233,
+       "text": "Written in PyTorch on one graphics card."
+      }
+     ],
+     "start": 0,
+     "end": 136,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 485,
+    "completion": 216
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Bachelor thesis, grade 1.7. I trained a small network on 3,000 photos of road signs. It got 91% right on the photos I kept back, 97% on the training photos. Written in PyTorch on one graphics card.\nRationale: The claim states that the person trained a neural network in PyTorch on 3,000 photos of road signs for a bachelor thesis and reached 91% on photos held back for testing. The document supports this claim by mentioning that the work was done for a bachelor thesis, that a small network was trained on 3,000 photos of road signs, and that it achieved 91% accuracy on the photos kept back for testing. The document also specifies that the work was done in PyTorch. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3657.3910000006435,
+   "replayed_ms": 3657.3910000006435,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6621000004306552,
+   "latency_ms": 3659.09
+  },
+  "c-626bebaf4d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "won the national final",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that the person was a member of a university robotics club for two years, wrote the motor control in C, and won the national final. The document mentions that the person was indeed a member of the university robotics club for two years and wrote the motor control in C. However, it also states that they 'got knocked out in the first round,' which contradicts the claim of winning the national final.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 0,
+       "end": 34,
+       "text": "University robotics club, 2 years."
+      },
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 35,
+       "end": 168,
+       "text": "I soldered the boards and wrote the motor control in C. We went to the national final in Lyon and got knocked out in the first round."
+      }
+     ],
+     "start": 88,
+     "end": 110,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 472,
+    "completion": 182
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: University robotics club, 2 years. I soldered the boards and wrote the motor control in C. We went to the national final in Lyon and got knocked out in the first round.\nRationale: The claim states that the person was a member of a university robotics club for two years, wrote the motor control in C, and won the national final. The document mentions that the person was indeed a member of the university robotics club for two years and wrote the motor control in C. However, it also states that they 'got knocked out in the first round,' which contradicts the claim of winning the national final. \nClaim_error_span: won the national final Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3537.2773999988567,
+   "replayed_ms": 3537.2773999988567,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 216.750100000354,
+   "latency_ms": 3754.08
+  },
+  "c-6846bc4d03": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Owns a farm shop, runs its Saturday market stall and writes its newsletter.",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that 'I own a farm shop, runs its Saturday market stall and writes its newsletter.' The document mentions that the applicant does the shelves, the till, and the Saturday market stall, which aligns with running the Saturday market stall. The document also states that the applicant writes the newsletter. However, the document explicitly states that 'My aunt owns the shop,' which contradicts the claim that 'I own a farm shop.'",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 0,
+       "end": 10,
+       "text": "Farm shop."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 11,
+       "end": 68,
+       "text": "I do the shelves, the till and the Saturday market stall."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 154,
+       "end": 176,
+       "text": "My aunt owns the shop."
+      }
+     ],
+     "start": 0,
+     "end": 75,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 448,
+    "completion": 192
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Farm shop. I do the shelves, the till and the Saturday market stall. Since May I also write the newsletter, 320 subscribers, it was 180 when I took over. My aunt owns the shop.\nRationale: The claim states that 'I own a farm shop, runs its Saturday market stall and writes its newsletter.' The document mentions that the applicant does the shelves, the till, and the Saturday market stall, which aligns with running the Saturday market stall. The document also states that the applicant writes the newsletter. However, the document explicitly states that 'My aunt owns the shop,' which contradicts the claim that 'I own a farm shop.' \nClaim_error_span: I own a farm shop Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3333.728499999779,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 515.0752999998076,
+   "latency_ms": 3848.85
+  },
+  "c-693d0886a7": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "orders the medicine stock",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The document states that the person has been in the vet practice since August 2021, which means they have been there for approximately three years. The document also mentions that the person takes about 40 calls a day. Additionally, the document states that the person built the reminder list for jabs in Excel. However, the document specifies that 'Doctor Lind picks the medicine stock and orders it,' which contradicts the claim that the person orders the medicine stock.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 0,
+       "end": 67,
+       "text": "Vet practice, reception, since August 2021 (it is now August 2024)."
+      },
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 68,
+       "end": 89,
+       "text": "About 40 calls a day."
+      },
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 90,
+       "end": 134,
+       "text": "I built the reminder list for jabs in Excel."
+      },
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 181,
+       "end": 232,
+       "text": "Doctor Lind picks the medicine stock and orders it."
+      }
+     ],
+     "start": 72,
+     "end": 97,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 479,
+    "completion": 199
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Vet practice, reception, since August 2021 (it is now August 2024). About 40 calls a day. I built the reminder list for jabs in Excel. Doctor Lind picks the medicine stock and orders it.\nRationale: The document states that the person has been in the vet practice since August 2021, which means they have been there for approximately three years. The document also mentions that the person takes about 40 calls a day. Additionally, the document states that the person built the reminder list for jabs in Excel. However, the document specifies that 'Doctor Lind picks the medicine stock and orders it,' which contradicts the claim that the person orders the medicine stock. \nClaim_error_span: orders the medicine stock Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3405.6287000003067,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 500.69189999976516,
+   "latency_ms": 3906.37
+  },
+  "c-69ec998112": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "rose from seventh to fourth",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The document states that the applicant coaches an under-12 football team with their brother, which aligns with the claim of being a co-coach. The document also mentions that the team consists of 18 children, which matches the claim. However, the document specifies that the team finished fourth last season and seventh the year before, which contradicts the claim that the team rose from seventh to fourth in a season.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 0,
+       "end": 25,
+       "text": "Football club, under-12s."
+      },
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 26,
+       "end": 67,
+       "text": "I coach them on Tuesdays with my brother."
+      },
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 81,
+       "end": 148,
+       "text": "We finished fourth of ten last season, and seventh the year before."
+      }
+     ],
+     "start": 58,
+     "end": 85,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 454,
+    "completion": 180
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Football club, under-12s. I coach them on Tuesdays with my brother. 18 children. We finished fourth of ten last season, and seventh the year before.\nRationale: The document states that the applicant coaches an under-12 football team with their brother, which aligns with the claim of being a co-coach. The document also mentions that the team consists of 18 children, which matches the claim. However, the document specifies that the team finished fourth last season and seventh the year before, which contradicts the claim that the team rose from seventh to fourth in a season. \nClaim_error_span: rose from seventh to fourth Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3236.281199999212,
+   "replayed_ms": 3236.281199999212,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 207.77259999977105,
+   "latency_ms": 3444.1
+  },
+  "c-6c325d8379": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Took roughly 50 calls a shift in English and Spanish for a bike hire firm and wrote the answers to the ten most common questions for its website.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person took roughly 50 calls a shift in English and Spanish for a bike hire firm and wrote the answers to the ten most common questions for its website. The document supports this claim by stating that the person worked in a call center for a bike hire firm, handling roughly 50 calls a shift in English and Spanish. Additionally, it mentions that the person wrote the answers for the ten most common questions, which were then put on the website by the team lead. This aligns with the claim that the person wrote the answers for the website.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c079c79a105",
+       "start": 0,
+       "end": 54,
+       "text": "Call centre for a bike hire firm, May to October 2023."
+      },
+      {
+       "source": "e1",
+       "version": "6c079c79a105",
+       "start": 55,
+       "end": 101,
+       "text": "English and Spanish calls, roughly 50 a shift."
+      },
+      {
+       "source": "e1",
+       "version": "6c079c79a105",
+       "start": 102,
+       "end": 198,
+       "text": "I wrote the answers for the ten most common questions and the team lead put them on the website."
+      }
+     ],
+     "start": 0,
+     "end": 145,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 481,
+    "completion": 219
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Call centre for a bike hire firm, May to October 2023. English and Spanish calls, roughly 50 a shift. I wrote the answers for the ten most common questions and the team lead put them on the website.\nRationale: The claim states that the person took roughly 50 calls a shift in English and Spanish for a bike hire firm and wrote the answers to the ten most common questions for its website. The document supports this claim by stating that the person worked in a call center for a bike hire firm, handling roughly 50 calls a shift in English and Spanish. Additionally, it mentions that the person wrote the answers for the ten most common questions, which were then put on the website by the team lead. This aligns with the claim that the person wrote the answers for the website. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3727.0112999995035,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 282.94820000064647,
+   "latency_ms": 4009.99
+  },
+  "c-7061187057": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Member of a university robotics club for two years who wrote the motor control in C and taught first-years to solder.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person was a member of a university robotics club for two years, wrote the motor control in C, and taught first-years to solder. The document supports this claim with the following information: The first sentence confirms the membership in the university robotics club for two years. The second sentence confirms that the person wrote the motor control in C. The third sentence confirms that the person taught first-years to solder.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 0,
+       "end": 34,
+       "text": "University robotics club, 2 years."
+      },
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 208,
+       "end": 260,
+       "text": "I also gave the first-years an evening on soldering."
+      }
+     ],
+     "start": 0,
+     "end": 117,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 473,
+    "completion": 176
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: University robotics club, 2 years. I soldered the boards and wrote the motor control in C. I also gave the first-years an evening on soldering.\nRationale: The claim states that the person was a member of a university robotics club for two years, wrote the motor control in C, and taught first-years to solder. The document supports this claim with the following information: The first sentence confirms the membership in the university robotics club for two years. The second sentence confirms that the person wrote the motor control in C. The third sentence confirms that the person taught first-years to solder. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3387.2995999990962,
+   "replayed_ms": 3387.2995999990962,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9706000000733184,
+   "latency_ms": 3388.29
+  },
+  "c-73f4b42654": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Alto in a choir of 30 that sold out a 220-seat spring concert and came second at the county festival, and designer of its concert posters since last winter.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person is an alto in a choir of 30, which is supported by the sentence 'Choir, 30 singers. I am second alto'. The claim also mentions that the spring concert sold out with 220 seats, which is supported by 'The spring concert sold out, 220 seats'. Additionally, the claim states that the person came second at the county festival, which is supported by 'We came second at the county festival'. The claim further states that the person is the designer of the concert posters since last winter, which is supported by 'since last winter I do the concert posters'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 0,
+       "end": 18,
+       "text": "Choir, 30 singers."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 19,
+       "end": 83,
+       "text": "I am second alto and since last winter I do the concert posters."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 84,
+       "end": 123,
+       "text": "The spring concert sold out, 220 seats."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 124,
+       "end": 143,
+       "text": "Mr Brandt conducts."
+      },
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 144,
+       "end": 182,
+       "text": "We came second at the county festival."
+      }
+     ],
+     "start": 0,
+     "end": 156,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 470,
+    "completion": 227
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Choir, 30 singers. I am second alto and since last winter I do the concert posters. The spring concert sold out, 220 seats. Mr Brandt conducts. We came second at the county festival.\nRationale: The claim states that the person is an alto in a choir of 30, which is supported by the sentence 'Choir, 30 singers. I am second alto'. The claim also mentions that the spring concert sold out with 220 seats, which is supported by 'The spring concert sold out, 220 seats'. Additionally, the claim states that the person came second at the county festival, which is supported by 'We came second at the county festival'. The claim further states that the person is the designer of the concert posters since last winter, which is supported by 'since last winter I do the concert posters'. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3848.12989999773,
+   "replayed_ms": 3848.12989999773,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7255000000441214,
+   "latency_ms": 3848.88
+  },
+  "c-752d63cc49": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Part-time library assistant who moved the reservation shelf and cut the time people need to find a book from 4 minutes to 1.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person was a part-time library assistant who moved the reservation shelf and reduced the time people need to find a book from 4 minutes to 1 minute. The document supports this claim by stating that the person worked as a library assistant for 12 hours a week during their studies, which can be considered part-time. Additionally, the document mentions that the person moved the reservation shelf and that people now find their books in about 1 minute, which was previously 4 minutes. This directly supports the claim that the time to find a book was reduced from 4 minutes to 1 minute.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 0,
+       "end": 53,
+       "text": "Library assistant, 12 hours a week during my studies."
+      },
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 54,
+       "end": 162,
+       "text": "I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4."
+      }
+     ],
+     "start": 0,
+     "end": 124,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 472,
+    "completion": 221
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Library assistant, 12 hours a week during my studies. I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4.\nRationale: The claim states that the person was a part-time library assistant who moved the reservation shelf and reduced the time people need to find a book from 4 minutes to 1 minute. The document supports this claim by stating that the person worked as a library assistant for 12 hours a week during their studies, which can be considered part-time. Additionally, the document mentions that the person moved the reservation shelf and that people now find their books in about 1 minute, which was previously 4 minutes. This directly supports the claim that the time to find a book was reduced from 4 minutes to 1 minute. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3769.120400000247,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 243.8124999989668,
+   "latency_ms": 4012.97
+  },
+  "c-7bf3f8b0ab": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "grew it from 180 to 3,200 subscribers",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that the applicant took over a farm shop's newsletter, grew it from 180 to 3,200 subscribers, and also looks after the shelves and the till. The document mentions that the applicant writes the newsletter and that the subscriber count grew from 180 to 320. However, the claim states that the subscriber count grew to 3,200, which is not supported by the document. The document also confirms that the applicant handles the shelves and the till.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 0,
+       "end": 10,
+       "text": "Farm shop."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 11,
+       "end": 68,
+       "text": "I do the shelves, the till and the Saturday market stall."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 154,
+       "end": 176,
+       "text": "My aunt owns the shop."
+      }
+     ],
+     "start": 36,
+     "end": 73,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 462,
+    "completion": 206
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Farm shop. I do the shelves, the till and the Saturday market stall. Since May I also write the newsletter, 320 subscribers, it was 180 when I took over. My aunt owns the shop.\nRationale: The claim states that the applicant took over a farm shop's newsletter, grew it from 180 to 3,200 subscribers, and also looks after the shelves and the till. The document mentions that the applicant writes the newsletter and that the subscriber count grew from 180 to 320. However, the claim states that the subscriber count grew to 3,200, which is not supported by the document. The document also confirms that the applicant handles the shelves and the till. \nClaim_error_span: grew it from 180 to 3,200 subscribers Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3479.6725999995033,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 381.1884000006103,
+   "latency_ms": 3860.91
+  },
+  "c-818db53583": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "that reached the national final",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The claim states that the applicant soldered the boards and wrote the motor control in C for a robotics club that reached the national final. The document mentions that the applicant soldered the boards and wrote the motor control in C for the University robotics club. It also states that the club went to the national final in Lyon. However, it specifies that they got knocked out in the first round, which implies they did not reach the final.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 0,
+       "end": 34,
+       "text": "University robotics club, 2 years."
+      },
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 35,
+       "end": 168,
+       "text": "I soldered the boards and wrote the motor control in C. We went to the national final in Lyon and got knocked out in the first round."
+      }
+     ],
+     "start": 73,
+     "end": 104,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 469,
+    "completion": 186
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: University robotics club, 2 years. I soldered the boards and wrote the motor control in C. We went to the national final in Lyon and got knocked out in the first round.\nRationale: The claim states that the applicant soldered the boards and wrote the motor control in C for a robotics club that reached the national final. The document mentions that the applicant soldered the boards and wrote the motor control in C for the University robotics club. It also states that the club went to the national final in Lyon. However, it specifies that they got knocked out in the first round, which implies they did not reach the final. \nClaim_error_span: that reached the national final Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3695.577200000116,
+   "replayed_ms": 3695.577200000116,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 223.88719999980822,
+   "latency_ms": 3919.5
+  },
+  "c-9d561b72ae": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "who also hired six new riders",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The document states that the applicant was a freelance bike courier from 2020 to 2022, with around 25 drops per shift, and had a rating of 4.9. The document also mentions that the applicant showed new riders the routes, six of them. However, the claim states that the applicant hired six new riders, which is not explicitly stated in the document. The document only mentions showing new riders the routes, not hiring them.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 0,
+       "end": 37,
+       "text": "Bike courier 2020 to 2022, freelance."
+      },
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 38,
+       "end": 64,
+       "text": "Around 25 drops per shift."
+      },
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 65,
+       "end": 132,
+       "text": "In my second year I also showed new riders the routes, six of them."
+      },
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 133,
+       "end": 150,
+       "text": "My rating was 4.9"
+      }
+     ],
+     "start": 85,
+     "end": 114,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 472,
+    "completion": 196
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Bike courier 2020 to 2022, freelance. Around 25 drops per shift. In my second year I also showed new riders the routes, six of them. My rating was 4.9.\nRationale: The document states that the applicant was a freelance bike courier from 2020 to 2022, with around 25 drops per shift, and had a rating of 4.9. The document also mentions that the applicant showed new riders the routes, six of them. However, the claim states that the applicant hired six new riders, which is not explicitly stated in the document. The document only mentions showing new riders the routes, not hiring them. \nClaim_error_span: who also hired six new riders Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3396.3062000002537,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 490.1983999998265,
+   "latency_ms": 3886.55
+  },
+  "c-a57131f0ff": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Data intern for three months who cleaned the order table in SQL and built a Power BI page on returns that the board looks at every Monday.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person was a data intern for three months, cleaned the order table in SQL, and built a Power BI page on returns that the board looks at every Monday. The document supports this claim with the following information: The document mentions 'Data intern, March to May 2024,' which aligns with 'three months.' The document states 'I cleaned the order table in SQL,' which matches 'cleaned the order table in SQL.' The document mentions 'made a Power BI page for returns,' which corresponds to 'built a Power BI page on returns.' The document states 'Ayla presented it to the board. They now look at it every Monday,' which supports 'that the board looks at every Monday.'",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 0,
+       "end": 59,
+       "text": "Data intern, March to May 2024, at a shop for garden tools."
+      },
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 60,
+       "end": 130,
+       "text": "I cleaned the order table in SQL and made a Power BI page for returns."
+      },
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 131,
+       "end": 162,
+       "text": "Ayla presented it to the board."
+      },
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 163,
+       "end": 196,
+       "text": "They now look at it every Monday."
+      }
+     ],
+     "start": 0,
+     "end": 138,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 477,
+    "completion": 255
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Data intern, March to May 2024, at a shop for garden tools. I cleaned the order table in SQL and made a Power BI page for returns. Ayla presented it to the board. They now look at it every Monday.\nRationale: The claim states that the person was a data intern for three months, cleaned the order table in SQL, and built a Power BI page on returns that the board looks at every Monday. The document supports this claim with the following information: The document mentions 'Data intern, March to May 2024,' which aligns with 'three months.' The document states 'I cleaned the order table in SQL,' which matches 'cleaned the order table in SQL.' The document mentions 'made a Power BI page for returns,' which corresponds to 'built a Power BI page on returns.' The document states 'Ayla presented it to the board. They now look at it every Monday,' which supports 'that the board looks at every Monday.' \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 4445.915799999966,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 286.3108999999895,
+   "latency_ms": 4732.26
+  },
+  "c-adaa3e77ee": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Runs the till and the Saturday market stall of a farm shop and writes its newsletter, which grew from 180 to 320 subscribers.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person runs the till and the Saturday market stall of a farm shop and writes its newsletter, which grew from 180 to 320 subscribers. The document explicitly mentions that the person does the till and the Saturday market stall, which aligns with running these tasks. Additionally, the document states that the person writes the newsletter and specifies the subscriber count increased from 180 to 320. Therefore, the claim is supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 0,
+       "end": 10,
+       "text": "Farm shop."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 11,
+       "end": 68,
+       "text": "I do the shelves, the till and the Saturday market stall."
+      },
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      }
+     ],
+     "start": 0,
+     "end": 125,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 460,
+    "completion": 187
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Farm shop. I do the shelves, the till and the Saturday market stall. Since May I also write the newsletter, 320 subscribers, it was 180 when I took over.\nRationale: The claim states that the person runs the till and the Saturday market stall of a farm shop and writes its newsletter, which grew from 180 to 320 subscribers. The document explicitly mentions that the person does the till and the Saturday market stall, which aligns with running these tasks. Additionally, the document states that the person writes the newsletter and specifies the subscriber count increased from 180 to 320. Therefore, the claim is supported by the document. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3387.7453000004607,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 993.9139999996769,
+   "latency_ms": 4381.7
+  },
+  "c-b3e8e74d45": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "designed its labels",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The document states that the applicant was a library assistant for 12 hours a week during their studies, which aligns with being a part-time library assistant. The applicant moved the reservation shelf and reduced the time people need to find a book from 4 minutes to 1 minute. However, the document specifies that the shelf labels came from the city, not designed by the applicant. Therefore, the claim that the applicant designed the labels is not supported.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 0,
+       "end": 53,
+       "text": "Library assistant, 12 hours a week during my studies."
+      },
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 54,
+       "end": 162,
+       "text": "I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4."
+      },
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 188,
+       "end": 224,
+       "text": "The shelf labels came from the city."
+      }
+     ],
+     "start": 61,
+     "end": 80,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 476,
+    "completion": 196
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Library assistant, 12 hours a week during my studies. I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4. The shelf labels came from the city.\nRationale: The document states that the applicant was a library assistant for 12 hours a week during their studies, which aligns with being a part-time library assistant. The applicant moved the reservation shelf and reduced the time people need to find a book from 4 minutes to 1 minute. However, the document specifies that the shelf labels came from the city, not designed by the applicant. Therefore, the claim that the applicant designed the labels is not supported. \nClaim_error_span: designed its labels Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3428.205000000162,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1262.5031999996281,
+   "latency_ms": 4690.75
+  },
+  "c-bf13229c32": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote the route finder in Go for a cycling app built by three students and tested with 25 cyclists.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'I wrote the route finder in Go for a cycling app built by three students and tested with 25 cyclists.' The document mentions that the project was a 'Final-year project' involving 'three of us,' which aligns with 'three students.' It also states that 'I wrote the route finder in Go,' which directly supports the claim about writing the route finder in Go. Additionally, the document mentions that the project was 'Tested with 25 cyclists in May,' which supports the claim about testing with 25 cyclists. The document does not explicitly state that the project is a 'cycling app,' but the context of a 'Final-year project' involving cyclists strongly implies it is related to cycling.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 0,
+       "end": 32,
+       "text": "Final-year project, three of us."
+      },
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 33,
+       "end": 120,
+       "text": "I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database."
+      },
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 121,
+       "end": 152,
+       "text": "Tested with 25 cyclists in May."
+      }
+     ],
+     "start": 0,
+     "end": 99,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 459,
+    "completion": 244
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Final-year project, three of us. I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database. Tested with 25 cyclists in May.\nRationale: The claim states that 'I wrote the route finder in Go for a cycling app built by three students and tested with 25 cyclists.' The document mentions that the project was a 'Final-year project' involving 'three of us,' which aligns with 'three students.' It also states that 'I wrote the route finder in Go,' which directly supports the claim about writing the route finder in Go. Additionally, the document mentions that the project was 'Tested with 25 cyclists in May,' which supports the claim about testing with 25 cyclists. The document does not explicitly state that the project is a 'cycling app,' but the context of a 'Final-year project' involving cyclists strongly implies it is related to cycling. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 4317.75639999978,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1262.7629999997225,
+   "latency_ms": 5580.55
+  },
+  "c-c8106389fe": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "found sponsors for a robotics club that reached the national final",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that the applicant soldered the boards, wrote the motor control in C, and found sponsors for a robotics club that reached the national final. The document mentions that the applicant soldered the boards and wrote the motor control in C, which supports part of the claim. However, the document states that the budget and sponsors were done by Emil, not the applicant. Additionally, the document mentions that the team went to the national final but got knocked out in the first round, which does not align with the claim that the club reached the national final.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 0,
+       "end": 34,
+       "text": "University robotics club, 2 years."
+      },
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 35,
+       "end": 168,
+       "text": "I soldered the boards and wrote the motor control in C. We went to the national final in Lyon and got knocked out in the first round."
+      },
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 169,
+       "end": 207,
+       "text": "Budget and sponsors were done by Emil."
+      }
+     ],
+     "start": 54,
+     "end": 120,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 472,
+    "completion": 225
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: University robotics club, 2 years. I soldered the boards and wrote the motor control in C. We went to the national final in Lyon and got knocked out in the first round. Budget and sponsors were done by Emil.\nRationale: The claim states that the applicant soldered the boards, wrote the motor control in C, and found sponsors for a robotics club that reached the national final. The document mentions that the applicant soldered the boards and wrote the motor control in C, which supports part of the claim. However, the document states that the budget and sponsors were done by Emil, not the applicant. Additionally, the document mentions that the team went to the national final but got knocked out in the first round, which does not align with the claim that the club reached the national final. \nClaim_error_span: found sponsors for a robotics club that reached the national final Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 4327.374500004225,
+   "replayed_ms": 4327.374500004225,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 278.0981999994765,
+   "latency_ms": 4605.52
+  },
+  "c-ceb611f97f": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "designed the patterns",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The document states that the applicant sells hats at the craft market, specifically mentioning that 65 hats were sold at 4 markets last year. This supports the claim that 65 hand-knitted hats were sold at four craft markets. The document also mentions running a beginners' evening at the library once a month, which aligns with the claim of running a monthly beginners' evening. However, the document specifies that the patterns are from a book, which contradicts the claim that the applicant designed the patterns.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 0,
+       "end": 84,
+       "text": "Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all."
+      },
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 85,
+       "end": 162,
+       "text": "I also run a beginners' evening at the library, once a month, 8 to 12 people."
+      },
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 163,
+       "end": 192,
+       "text": "The patterns are from a book."
+      }
+     ],
+     "start": 49,
+     "end": 70,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 476,
+    "completion": 214
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all. I also run a beginners' evening at the library, once a month, 8 to 12 people. The patterns are from a book.\nRationale: The document states that the applicant sells hats at the craft market, specifically mentioning that 65 hats were sold at 4 markets last year. This supports the claim that 65 hand-knitted hats were sold at four craft markets. The document also mentions running a beginners' evening at the library once a month, which aligns with the claim of running a monthly beginners' evening. However, the document specifies that the patterns are from a book, which contradicts the claim that the applicant designed the patterns. \nClaim_error_span: designed the patterns Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 4103.471300004458,
+   "replayed_ms": 4103.471300004458,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 255.3621999995812,
+   "latency_ms": 4358.88
+  },
+  "c-d9079a0863": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "that cut returns to 8%",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The document states that the applicant was a data intern from March to May 2024, which aligns with the claim of being a data intern for three months. The document also mentions that the applicant cleaned the order table in SQL and made a Power BI page for returns, which matches the claim. However, the document states that returns are still about 8%, which does not support the claim that the Power BI page cut returns to 8%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 0,
+       "end": 59,
+       "text": "Data intern, March to May 2024, at a shop for garden tools."
+      },
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 60,
+       "end": 130,
+       "text": "I cleaned the order table in SQL and made a Power BI page for returns."
+      },
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 197,
+       "end": 224,
+       "text": "Returns are still about 8%."
+      }
+     ],
+     "start": 90,
+     "end": 112,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 474,
+    "completion": 194
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Data intern, March to May 2024, at a shop for garden tools. I cleaned the order table in SQL and made a Power BI page for returns. Returns are still about 8%.\nRationale: The document states that the applicant was a data intern from March to May 2024, which aligns with the claim of being a data intern for three months. The document also mentions that the applicant cleaned the order table in SQL and made a Power BI page for returns, which matches the claim. However, the document states that returns are still about 8%, which does not support the claim that the Power BI page cut returns to 8%. \nClaim_error_span: that cut returns to 8% Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3627.411299999949,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1227.1699000002627,
+   "latency_ms": 4854.63
+  },
+  "c-de56a91116": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "creating a rye loaf",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The document states that the assistant baker position started in March 2022 and it is now April 2024. This indicates a duration of approximately two years, which supports the claim of being an assistant baker for two years. The document also mentions baking 300 loaves a night, which directly supports the claim. Additionally, the document states that the assistant showed two apprentices how to shape dough, which aligns with the claim. However, the document specifies that the rye loaf was Greta's idea, not the assistant's. This contradicts the claim that the assistant created the rye loaf.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 0,
+       "end": 69,
+       "text": "Assistant baker at Moss & Co. since March 2022, now it is April 2024."
+      },
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 70,
+       "end": 89,
+       "text": "300 loaves a night."
+      },
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 90,
+       "end": 134,
+       "text": "I showed two apprentices how to shape dough."
+      },
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 135,
+       "end": 187,
+       "text": "The rye loaf was Greta's idea and sells out by nine."
+      }
+     ],
+     "start": 119,
+     "end": 138,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 482,
+    "completion": 234
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Assistant baker at Moss & Co. since March 2022, now it is April 2024. 300 loaves a night. I showed two apprentices how to shape dough. The rye loaf was Greta's idea and sells out by nine.\nRationale: The document states that the assistant baker position started in March 2022 and it is now April 2024. This indicates a duration of approximately two years, which supports the claim of being an assistant baker for two years. The document also mentions baking 300 loaves a night, which directly supports the claim. Additionally, the document states that the assistant showed two apprentices how to shape dough, which aligns with the claim. However, the document specifies that the rye loaf was Greta's idea, not the assistant's. This contradicts the claim that the assistant created the rye loaf. \nClaim_error_span: creating a rye loaf Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 4090.064500000153,
+   "replayed_ms": 4090.064500000153,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 272.2160999992411,
+   "latency_ms": 4362.32
+  },
+  "c-e1d19cbe66": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Veterinary receptionist for three years who takes about 40 calls a day and built an Excel reminder list, with missed appointments falling from 12 to 5 a week.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The document states that the person has been in the vet practice reception since August 2021 and it is now August 2024. This means the person has been there for three years, which supports the claim of being a veterinary receptionist for three years. The document also mentions that the person handles about 40 calls a day, which matches the claim. Additionally, the document states that the person built an Excel reminder list and that missed appointments fell from 12 to 5 a week, which aligns with the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 0,
+       "end": 67,
+       "text": "Vet practice, reception, since August 2021 (it is now August 2024)."
+      },
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 68,
+       "end": 89,
+       "text": "About 40 calls a day."
+      },
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 90,
+       "end": 134,
+       "text": "I built the reminder list for jabs in Excel."
+      },
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 135,
+       "end": 180,
+       "text": "Missed appointments went from 12 a week to 5."
+      }
+     ],
+     "start": 0,
+     "end": 158,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 487,
+    "completion": 215
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Vet practice, reception, since August 2021 (it is now August 2024). About 40 calls a day. I built the reminder list for jabs in Excel. Missed appointments went from 12 a week to 5.\nRationale: The document states that the person has been in the vet practice reception since August 2021 and it is now August 2024. This means the person has been there for three years, which supports the claim of being a veterinary receptionist for three years. The document also mentions that the person handles about 40 calls a day, which matches the claim. Additionally, the document states that the person built an Excel reminder list and that missed appointments fell from 12 to 5 a week, which aligns with the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3813.71499999932,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1291.9487000008303,
+   "latency_ms": 5105.7
+  },
+  "c-e8f83177f5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Student council treasurer who kept the books for a budget of 8,400 euros, held a bike repair day and passed the audit without errors.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the person was a student council treasurer who kept the books for a budget of 8,400 euros, held a bike repair day, and passed the audit without errors. The document supports the claim that the person was a student council treasurer and kept the books for a budget of 8,400 euros. The document also mentions that a bike repair day was planned, although it was cancelled due to rain. The document states that the audit found no errors, which aligns with passing the audit without errors.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 0,
+       "end": 34,
+       "text": "Student council treasurer 2023/24."
+      },
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 35,
+       "end": 54,
+       "text": "Budget 8,400 euros."
+      },
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 55,
+       "end": 91,
+       "text": "I kept the books and paid the clubs."
+      },
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 92,
+       "end": 164,
+       "text": "We planned a bike repair day for June, it was cancelled because of rain."
+      },
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 165,
+       "end": 191,
+       "text": "The audit found no errors."
+      }
+     ],
+     "start": 0,
+     "end": 133,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 468,
+    "completion": 211
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Student council treasurer 2023/24. Budget 8,400 euros. I kept the books and paid the clubs. We planned a bike repair day for June, it was cancelled because of rain. The audit found no errors.\nRationale: The claim states that the person was a student council treasurer who kept the books for a budget of 8,400 euros, held a bike repair day, and passed the audit without errors. The document supports the claim that the person was a student council treasurer and kept the books for a budget of 8,400 euros. The document also mentions that a bike repair day was planned, although it was cancelled due to rain. The document states that the audit found no errors, which aligns with passing the audit without errors. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3629.3681999995897,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 432.88700000084646,
+   "latency_ms": 4062.31
+  },
+  "c-eb633ee334": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Treated about six patients a day under supervision during a ten-week physiotherapy placement and made an exercise sheet that two therapists now hand out.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim mentions treating about six patients a day under supervision during a ten-week physiotherapy placement. The document supports this by stating 'Physiotherapy practice, placement, 10 weeks' and 'I watched the first two weeks, then treated knees and shoulders under Ms Farah.' The claim also mentions making an exercise sheet that two therapists now hand out. The document supports this by stating 'I made a sheet with stretching exercises that two of the therapists hand out now.'",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 0,
+       "end": 44,
+       "text": "Physiotherapy practice, placement, 10 weeks."
+      },
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 45,
+       "end": 124,
+       "text": "I watched the first two weeks, then treated knees and shoulders under Ms Farah."
+      },
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 125,
+       "end": 148,
+       "text": "About 6 patients a day."
+      },
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 149,
+       "end": 230,
+       "text": "I made a sheet with stretching exercises that two of the therapists hand out now."
+      }
+     ],
+     "start": 0,
+     "end": 153,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 469,
+    "completion": 205
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Physiotherapy practice, placement, 10 weeks. I watched the first two weeks, then treated knees and shoulders under Ms Farah. About 6 patients a day. I made a sheet with stretching exercises that two of the therapists hand out now.\nRationale: The claim mentions treating about six patients a day under supervision during a ten-week physiotherapy placement. The document supports this by stating 'Physiotherapy practice, placement, 10 weeks' and 'I watched the first two weeks, then treated knees and shoulders under Ms Farah.' The claim also mentions making an exercise sheet that two therapists now hand out. The document supports this by stating 'I made a sheet with stretching exercises that two of the therapists hand out now.' \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 3618.4343000004446,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 463.5724999998274,
+   "latency_ms": 4082.04
+  },
+  "c-ede0e6eb0e": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "every Thursday",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that the actions were done 'every Thursday.' However, the document specifies that these actions were done 'on Thursdays,' which implies that it happened on specific Thursdays rather than every Thursday. This discrepancy means the claim is not fully supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fa340664359e",
+       "start": 0,
+       "end": 30,
+       "text": "Cinema, evenings, two winters."
+      },
+      {
+       "source": "e1",
+       "version": "fa340664359e",
+       "start": 31,
+       "end": 120,
+       "text": "I sold tickets, swept the rooms after the late show and changed the posters on Thursdays."
+      }
+     ],
+     "start": 81,
+     "end": 95,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 468,
+    "completion": 138
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Cinema, evenings, two winters. I sold tickets, swept the rooms after the late show and changed the posters on Thursdays.\nRationale: The claim states that the actions were done 'every Thursday.' However, the document specifies that these actions were done 'on Thursdays,' which implies that it happened on specific Thursdays rather than every Thursday. This discrepancy means the claim is not fully supported by the document. \nClaim_error_span: every Thursday Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 2913.582100001804,
+   "replayed_ms": 2913.582100001804,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 151.27440000014758,
+   "latency_ms": 3064.89
+  },
+  "c-ff3a1f8a8c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote the route finder in Go and the map in React for a cycling app built by three students and tested with 25 cyclists.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'I wrote the route finder in Go and the map in React for a cycling app built by three students and tested with 25 cyclists.' The document mentions that 'I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database.' This supports the part of the claim about writing the route finder in Go and the map in React. The document also states 'Final-year project, three of us,' which supports the claim that the app was built by three students. Additionally, the document mentions 'Tested with 25 cyclists in May,' which supports the claim that the app was tested with 25 cyclists.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 0,
+       "end": 32,
+       "text": "Final-year project, three of us."
+      },
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 33,
+       "end": 120,
+       "text": "I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database."
+      },
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 121,
+       "end": 152,
+       "text": "Tested with 25 cyclists in May."
+      }
+     ],
+     "start": 0,
+     "end": 120,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 464,
+    "completion": 233
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Final-year project, three of us. I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database. Tested with 25 cyclists in May.\nRationale: The claim states that 'I wrote the route finder in Go and the map in React for a cycling app built by three students and tested with 25 cyclists.' The document mentions that 'I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database.' This supports the part of the claim about writing the route finder in Go and the map in React. The document also states 'Final-year project, three of us,' which supports the claim that the app was built by three students. Additionally, the document mentions 'Tested with 25 cyclists in May,' which supports the claim that the app was tested with 25 cyclists. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 4033.871100000397,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 529.0342999996938,
+   "latency_ms": 4562.94
+  }
+ }
+}

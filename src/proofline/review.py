@@ -22,7 +22,7 @@ from .runner import ROOT, load_answers, paths, read_jsonl
 from .stats import rate
 
 FOLDER = ROOT / "review"
-LABELLED_BY_ONE = ("development", "validation", "test", "probe", "probe2", "probe3", "stress", "brief", "long")
+LABELLED_BY_ONE = ("development", "validation", "test", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long")
 PER_SPLIT = 10
 CITED_IN = ("probe3", "test")
 COLUMNS = {

@@ -6,12 +6,13 @@ import { allCases, allRuns, CURRENT, currentRow, newest, run, SPLITS, VERSIONS }
 import type { Run } from "@/lib/types";
 import { phenomenon } from "@/lib/words";
 
-/** Chosen because each one fooled at least one of the systems compared here. The third still fools the current one. */
+/** The first is the example from the task. Each of the others got a wrong verdict from at least one version, and the fourth still does. */
 const FRONT_PAGE = [
+  "c-c57deb543b", // 14 months and an internship told as two years
+  "c-4161a1bbea", // two facts joined into one: learned Rust, rewrote a parser
   "c-30f7cb7ad7", // Omar wrote the backend
+  "c-f43cc914a2", // 48 seconds told as under half a minute
   "c-17050fa13c", // fell by 25%, or to 25%
-  "c-615fc30e8e", // a job advert asks for three years
-  "c-116cb25a6a", // an estimate told as a result
   "c-48d346864c", // co-wrote, and says so
 ];
 
@@ -58,7 +59,7 @@ export default function Home() {
       <section className="panel" aria-label="Guess before the machine does"><GuessFirst items={guesses} /></section>
       <section className="stack">
         <h2>How well does it work?</h2>
-        <p className="prose">Much better than version 0.1, and not well enough to work alone. Most of the gain comes from the grounding model: on claims by other people, it does as well without the checks. Version 0.2 misses its targets, which were both halves right in 85% of the pairs, 90% of true claims kept, and no false approval.</p>
+        <p className="prose">Not well enough to work alone. It approved none of the 41 false claims in the newest pairs, and it refused 5 of the 39 true ones. Version 0.3 fixed the examples it was built with, but on new lines it is no better than version 0.2. On new résumé lines the grounding model alone does as well as the whole system. For plant tools the checks around it decide the result.</p>
         <Results boards={boards} />
         <p className="note">Everything runs on one desktop graphics card with open models, so 100 checks cost nothing in fees. <Link href="/compare/">Compare any two runs case by case</Link>, or read <Link href="/failures/">what went wrong and why</Link>.</p>
       </section>

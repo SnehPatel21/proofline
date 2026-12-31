@@ -1,0 +1,2469 @@
+{
+ "run_id": "long-C-rules-only-t1",
+ "approach": "C-rules-only",
+ "label": "Typed checks alone, where no objection counts as approval",
+ "split": "long",
+ "trial": 1,
+ "created_at": "2026-12-31T08:08:15+00:00",
+ "commit": "89c0f61185f0b2b2cba1d0ade1b01a82c61a351d",
+ "code": {
+  "module": "approaches",
+  "id": "128bef0d40782d2b"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "b5a14a17946b119766f15a16f01de37e78cc8decd6bba2318341b14d6c48dd3e",
+ "models": [],
+ "seed": null,
+ "prompts": [],
+ "score": {
+  "cases": 44,
+  "correct": {
+   "count": 28,
+   "of": 44,
+   "rate": 0.6363636363636364,
+   "interval95": [
+    0.4887,
+    0.7622
+   ]
+  },
+  "false_approvals": {
+   "count": 10,
+   "of": 22,
+   "rate": 0.45454545454545453,
+   "interval95": [
+    0.2692,
+    0.6534
+   ]
+  },
+  "supported_retained": {
+   "count": 20,
+   "of": 22,
+   "rate": 0.9090909090909091,
+   "interval95": [
+    0.7218,
+    0.9747
+   ]
+  },
+  "pairs_correct": {
+   "count": 7,
+   "of": 22,
+   "rate": 0.3181818181818182,
+   "interval95": [
+    0.1636,
+    0.5268
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 44,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0803
+   ]
+  },
+  "sent_to_review": {
+   "count": 14,
+   "of": 44,
+   "rate": 0.3181818181818182,
+   "interval95": [
+    0.2,
+    0.4656
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 20,
+    "contradicted": 1,
+    "insufficient": 1,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 7,
+    "contradicted": 7,
+    "insufficient": 4,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 3,
+    "contradicted": 0,
+    "insufficient": 1,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "several claims": {
+    "count": 28,
+    "of": 44,
+    "rate": 0.6363636363636364,
+    "interval95": [
+     0.4887,
+     0.7622
+    ]
+   }
+  },
+  "by_domain": {
+   "resume": {
+    "count": 28,
+    "of": 44,
+    "rate": 0.6363636363636364,
+    "interval95": [
+     0.4887,
+     0.7622
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 4.63,
+   "p95": 6.51
+  },
+  "tokens": {
+   "prompt": 0,
+   "completion": 0
+  }
+ },
+ "rows": {
+  "c-02236b210a": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "halved",
+     "verdict": "insufficient",
+     "reason_code": "CHANGE_NOT_ESTABLISHED",
+     "explanation": "The cited source gives no before and after to calculate this change from.",
+     "quotes": [],
+     "start": 78,
+     "end": 84,
+     "decided_by": "rules/changes",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was the value before the change, measured the same way?",
+   "warnings": [],
+   "notes": [
+    "May to October 2023 is 6 months, counting both ends, or 5 from one to the other."
+   ],
+   "rules_ms": 13.893600000301376,
+   "latency_ms": 13.92
+  },
+  "c-04c15593e7": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "six patients",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 6.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 125,
+       "end": 148,
+       "text": "About 6 patients a day."
+      }
+     ],
+     "start": 14,
+     "end": 26,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "ten-week",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 10 weeks.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 0,
+       "end": 44,
+       "text": "Physiotherapy practice, placement, 10 weeks."
+      }
+     ],
+     "start": 52,
+     "end": 60,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Treated about six patients a day on my own during a ten-week physiotherapy placement",
+     "verdict": "insufficient",
+     "reason_code": "OWNERSHIP_NOT_ESTABLISHED",
+     "explanation": "The record does not say who did which part.",
+     "quotes": [],
+     "start": 0,
+     "end": 84,
+     "decided_by": "rules/ownership",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was your own role in this work, and who else was involved?",
+   "warnings": [],
+   "notes": [
+    "From 6 to two is a decrease of 4, which is 66.67% (by two thirds). Two is 33.33% of 6, a third of it.",
+    "10 weeks + two weeks is 12 weeks together, if nothing is counted twice.",
+    "6 is about six."
+   ],
+   "rules_ms": 7.317000000512053,
+   "latency_ms": 7.35
+  },
+  "c-0675de5e93": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "four months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "June to September 2023 is 4 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 34,
+       "end": 56,
+       "text": "June to September 2023"
+      }
+     ],
+     "start": 26,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Harbour office intern for four months who counted ships, kept the numbers in Excel and proposed counting them by camera.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 120,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "June to September 2023 is 4 months, counting both ends, or 3 from one to the other."
+   ],
+   "rules_ms": 5.220400000325753,
+   "latency_ms": 5.25
+  },
+  "c-19045f7fcd": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "fourth",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states fourth.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 81,
+       "end": 148,
+       "text": "We finished fourth of ten last season, and seventh the year before."
+      }
+     ],
+     "start": 81,
+     "end": 87,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Sole coach of an under-12 football team of 18 children that rose from seventh to fourth of ten in a season",
+     "verdict": "insufficient",
+     "reason_code": "OWNERSHIP_NOT_ESTABLISHED",
+     "explanation": "The record does not say who did which part.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 81,
+       "end": 148,
+       "text": "We finished fourth of ten last season, and seventh the year before."
+      }
+     ],
+     "start": 0,
+     "end": 106,
+     "decided_by": "rules/ownership",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was your own role in this work, and who else was involved?",
+   "warnings": [],
+   "notes": [
+    "Seventh before and fourth after that is a rise from seventh to fourth, by 3 places."
+   ],
+   "rules_ms": 3.6058000005141366,
+   "latency_ms": 3.63
+  },
+  "c-1f0d3d485f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "since March 2022, now it is April 2024 is 26 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 30,
+       "end": 68,
+       "text": "since March 2022, now it is April 2024"
+      }
+     ],
+     "start": 34,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "300 loaves",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 300.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 70,
+       "end": 89,
+       "text": "300 loaves a night."
+      }
+     ],
+     "start": 52,
+     "end": 62,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "two apprentices",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 90,
+       "end": 134,
+       "text": "I showed two apprentices how to shape dough."
+      }
+     ],
+     "start": 83,
+     "end": 98,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Assistant baker at Moss & Co. for two years, baking 300 loaves a night and showing two apprentices how to shape dough.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 118,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "March 2022 to April 2024 is 26 months, counting both ends, or 25 from one to the other. That is 2 full years and 1 to 2 months."
+   ],
+   "rules_ms": 4.433399999470566,
+   "latency_ms": 4.46
+  },
+  "c-24daca868e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Repair café volunteer since 2021 who has mended about 60 things, mostly lamps and radios, and wrote the soldering guide the café prints for beginners.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 150,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.232499999488937,
+   "latency_ms": 4.25
+  },
+  "c-2572613817": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sold cinema tickets, swept the rooms after the late show and designed the posters.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.4848000004785717,
+   "latency_ms": 3.5
+  },
+  "c-27ff66f391": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "2020 to 2022 is 36 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 13,
+       "end": 25,
+       "text": "2020 to 2022"
+      }
+     ],
+     "start": 27,
+     "end": 36,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "25 drops",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 25.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 38,
+       "end": 64,
+       "text": "Around 25 drops per shift."
+      }
+     ],
+     "start": 48,
+     "end": 56,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Freelance bike courier for two years with about 25 drops per shift and a 4.9 rating, who also showed six new riders the routes.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 127,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "six of 25 is 24%.",
+    "2020 to 2022 is 2 years, give or take one, because no months are given.",
+    "25 is about 25.",
+    "six is not about 25."
+   ],
+   "rules_ms": 4.651199999898381,
+   "latency_ms": 4.68
+  },
+  "c-39760278db": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Repair café volunteer since 2021 who has mended about 60 things, mostly lamps and radios, and teaches soldering to beginners.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 125,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.9397999998982414,
+   "latency_ms": 3.96
+  },
+  "c-3acff8fbdc": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "240 boxes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 240.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 26,
+       "end": 73,
+       "text": "I made the seating plan and labelled 240 boxes."
+      }
+     ],
+     "start": 34,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Made the seating plan and carried 240 boxes for an office move.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.235799999856681,
+   "latency_ms": 3.26
+  },
+  "c-3b0b56dcfd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "240 boxes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 240.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "52e58d72f6cc",
+       "start": 26,
+       "end": 73,
+       "text": "I made the seating plan and labelled 240 boxes."
+      }
+     ],
+     "start": 35,
+     "end": 44,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Made the seating plan and labelled 240 boxes for an office move that had everybody back at work on Monday.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 106,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.9746000002196524,
+   "latency_ms": 3.99
+  },
+  "c-41e6617e02": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "3,000 photos",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 3,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 28,
+       "end": 84,
+       "text": "I trained a small network on 3,000 photos of road signs."
+      }
+     ],
+     "start": 39,
+     "end": 51,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "97%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 97%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 85,
+       "end": 156,
+       "text": "It got 91% right on the photos I kept back, 97% on the training photos."
+      }
+     ],
+     "start": 100,
+     "end": 103,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "reached 97% on photos held back for testing.",
+     "verdict": "contradicted",
+     "reason_code": "BELONGS_TO_ANOTHER_ITEM",
+     "explanation": "97% describes something else here. The record gives 91% for this.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 85,
+       "end": 127,
+       "text": "It got 91% right on the photos I kept back"
+      }
+     ],
+     "start": 92,
+     "end": 136,
+     "decided_by": "rules/labels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 6.194000000505184,
+   "latency_ms": 6.22
+  },
+  "c-454da4f510": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "180",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 180.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      }
+     ],
+     "start": 49,
+     "end": 52,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "320 subscribers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 320.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      }
+     ],
+     "start": 56,
+     "end": 71,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Took over a farm shop's newsletter, grew it from 180 to 320 subscribers and also looks after the shelves and the till.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 118,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 180 to 320 is an increase of 140, which is 77.78%. 320 is 177.8% of 180. 320 is 1.778 times 180."
+   ],
+   "rules_ms": 5.2431999993132195,
+   "latency_ms": 5.27
+  },
+  "c-475b86add0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Fixed a time zone bug in an open-source calendar plugin and wrote a dark theme for it.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 86,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.5429000006624847,
+   "latency_ms": 2.56
+  },
+  "c-493f7a99c1": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "four months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "June to September 2023 is 4 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 34,
+       "end": 56,
+       "text": "June to September 2023"
+      }
+     ],
+     "start": 26,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "introduced counting them by camera.",
+     "verdict": "contradicted",
+     "reason_code": "ONLY_PROPOSED",
+     "explanation": "The record gives this as a proposal, and it was not taken up so far.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "98184e2f771d",
+       "start": 122,
+       "end": 148,
+       "text": "I proposed a camera count."
+      }
+     ],
+     "start": 87,
+     "end": 122,
+     "decided_by": "rules/proposed",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "June to September 2023 is 4 months, counting both ends, or 3 from one to the other."
+   ],
+   "rules_ms": 3.301599999758764,
+   "latency_ms": 3.32
+  },
+  "c-5118569472": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "65 hand-knitted hats",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 65.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 0,
+       "end": 84,
+       "text": "Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all."
+      }
+     ],
+     "start": 5,
+     "end": 25,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "four craft markets",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 4.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 0,
+       "end": 84,
+       "text": "Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all."
+      }
+     ],
+     "start": 29,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Sold 65 hand-knitted hats at four craft markets, dyed the wool and runs a monthly beginners' evening at the library.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 116,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.606899999998859,
+   "latency_ms": 4.63
+  },
+  "c-518853a2fc": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Maintained an open-source calendar plugin",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record speaks of a maintainer who is somebody else.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "983d7c145de0",
+       "start": 85,
+       "end": 153,
+       "text": "I also wrote a dark theme, still open, the maintainer wants changes."
+      }
+     ],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules/ownership",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.560200000516488,
+   "latency_ms": 2.58
+  },
+  "c-52ff9826db": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "8,400 euros",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 8,400 euros.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 35,
+       "end": 54,
+       "text": "Budget 8,400 euros."
+      }
+     ],
+     "start": 61,
+     "end": 72,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Student council treasurer who kept the books for a budget of 8,400 euros, paid the clubs and passed the audit without errors.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 125,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2023/24 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 2.915299999585841,
+   "latency_ms": 2.93
+  },
+  "c-547bbe4124": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "second",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states second.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 144,
+       "end": 182,
+       "text": "We came second at the county festival."
+      }
+     ],
+     "start": 71,
+     "end": 77,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Alto in a choir of 30 that sold out a 220-seat spring concert and came second at the national festival, and designer of its concert posters.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 140,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.7391999994724756,
+   "latency_ms": 3.76
+  },
+  "c-5cf9a8d124": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "3,000 photos",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 3,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 28,
+       "end": 84,
+       "text": "I trained a small network on 3,000 photos of road signs."
+      }
+     ],
+     "start": 39,
+     "end": 51,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "91%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 91%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b89cab265c0d",
+       "start": 85,
+       "end": 156,
+       "text": "It got 91% right on the photos I kept back, 97% on the training photos."
+      }
+     ],
+     "start": 100,
+     "end": 103,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Trained a neural network in PyTorch on 3,000 photos of road signs for a bachelor thesis and reached 91% on photos held back for testing.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 136,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 5.38570000026084,
+   "latency_ms": 5.41
+  },
+  "c-626bebaf4d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 2 years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 0,
+       "end": 34,
+       "text": "University robotics club, 2 years."
+      }
+     ],
+     "start": 41,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "won the national final",
+     "verdict": "insufficient",
+     "reason_code": "AWARD_NOT_ESTABLISHED",
+     "explanation": "The record does not show that this was won.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 35,
+       "end": 168,
+       "text": "I soldered the boards and wrote the motor control in C. We went to the national final in Lyon and got knocked out in the first round."
+      }
+     ],
+     "start": 88,
+     "end": 110,
+     "decided_by": "rules/stage",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Did this win an award? If so, which one?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.918200000247452,
+   "latency_ms": 4.94
+  },
+  "c-6846bc4d03": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Owns a farm shop, runs its Saturday market stall and writes its newsletter.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 75,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 180 to 320 is an increase of 140, which is 77.78%. 320 is 177.8% of 180. 320 is 1.778 times 180."
+   ],
+   "rules_ms": 3.6946999998690444,
+   "latency_ms": 3.72
+  },
+  "c-693d0886a7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "three years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "since August 2021 (it is now August 2024 is 37 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 25,
+       "end": 65,
+       "text": "since August 2021 (it is now August 2024"
+      }
+     ],
+     "start": 28,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "40 calls",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 68,
+       "end": 89,
+       "text": "About 40 calls a day."
+      }
+     ],
+     "start": 56,
+     "end": 64,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Veterinary receptionist for three years who takes about 40 calls a day, orders the medicine stock and built an Excel reminder list.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 131,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 12 to 5 is a decrease of 7, which is 58.33%. 5 is 41.67% of 12.",
+    "August 2021 to August 2024 is 37 months, counting both ends, or 36 from one to the other. That is 3 full years and at most 1 month.",
+    "40 is about 40."
+   ],
+   "rules_ms": 5.186899999898742,
+   "latency_ms": 5.21
+  },
+  "c-69ec998112": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "fourth",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states fourth.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ecfc1f0eb0a2",
+       "start": 81,
+       "end": 148,
+       "text": "We finished fourth of ten last season, and seventh the year before."
+      }
+     ],
+     "start": 79,
+     "end": 85,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Co-coach of an under-12 football team of 18 children that rose from seventh to fourth of ten in a season.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 105,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "Seventh before and fourth after that is a rise from seventh to fourth, by 3 places."
+   ],
+   "rules_ms": 3.906500000084634,
+   "latency_ms": 3.93
+  },
+  "c-6c325d8379": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Took roughly 50 calls a shift in English and Spanish for a bike hire firm and wrote the answers to the ten most common questions for its website.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 145,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "May to October 2023 is 6 months, counting both ends, or 5 from one to the other."
+   ],
+   "rules_ms": 5.020800000238523,
+   "latency_ms": 5.04
+  },
+  "c-7061187057": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 2 years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 0,
+       "end": 34,
+       "text": "University robotics club, 2 years."
+      }
+     ],
+     "start": 41,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Member of a university robotics club for two years who wrote the motor control in C and taught first-years to solder.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 117,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.896100000019942,
+   "latency_ms": 3.92
+  },
+  "c-73f4b42654": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "second",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states second.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2b99227bcf3f",
+       "start": 144,
+       "end": 182,
+       "text": "We came second at the county festival."
+      }
+     ],
+     "start": 71,
+     "end": 77,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Alto in a choir of 30 that sold out a 220-seat spring concert and came second at the county festival, and designer of its concert posters since last winter.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 156,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.652900000110094,
+   "latency_ms": 4.68
+  },
+  "c-752d63cc49": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "4 minutes",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives about 1 minute, not 4 minutes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 54,
+       "end": 162,
+       "text": "I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4."
+      }
+     ],
+     "start": 109,
+     "end": 118,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "1",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 1 minute.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 54,
+       "end": 162,
+       "text": "I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4."
+      }
+     ],
+     "start": 122,
+     "end": 123,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "12 hours is the same amount as 720 minutes or 0.5 days.",
+    "1 minute is the same amount as 60 seconds."
+   ],
+   "rules_ms": 4.989499999282998,
+   "latency_ms": 5.01
+  },
+  "c-7bf3f8b0ab": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "3,200 subscribers",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The value after the change is 320, not 3,200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 108,
+       "end": 135,
+       "text": "320 subscribers, it was 180"
+      }
+     ],
+     "start": 56,
+     "end": 73,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "180",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 180.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      }
+     ],
+     "start": 49,
+     "end": 52,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 180 to 320 is an increase of 140, which is 77.78%. 320 is 177.8% of 180. 320 is 1.778 times 180."
+   ],
+   "rules_ms": 5.011399999602872,
+   "latency_ms": 5.03
+  },
+  "c-818db53583": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Soldered the boards and wrote the motor control in C for a robotics club that reached the national final.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 105,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.330900000037218,
+   "latency_ms": 3.35
+  },
+  "c-9d561b72ae": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "2020 to 2022 is 36 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 13,
+       "end": 25,
+       "text": "2020 to 2022"
+      }
+     ],
+     "start": 27,
+     "end": 36,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "25 drops",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 25.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c8e52c1a5fa0",
+       "start": 38,
+       "end": 64,
+       "text": "Around 25 drops per shift."
+      }
+     ],
+     "start": 48,
+     "end": 56,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Freelance bike courier for two years with about 25 drops per shift and a 4.9 rating, who also hired six new riders.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 115,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "six of 25 is 24%.",
+    "2020 to 2022 is 2 years, give or take one, because no months are given.",
+    "25 is about 25.",
+    "six is not about 25."
+   ],
+   "rules_ms": 4.4589999997697305,
+   "latency_ms": 4.48
+  },
+  "c-a57131f0ff": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "three months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "March to May 2024 is 3 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 13,
+       "end": 30,
+       "text": "March to May 2024"
+      }
+     ],
+     "start": 16,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Data intern for three months who cleaned the order table in SQL",
+     "verdict": "insufficient",
+     "reason_code": "SKILL_TENURE_NOT_ESTABLISHED",
+     "explanation": "The record gives general tenure. It does not say how much of it used SQL.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 60,
+       "end": 130,
+       "text": "I cleaned the order table in SQL and made a Power BI page for returns."
+      }
+     ],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "How many months of that work used this skill?",
+   "warnings": [],
+   "notes": [
+    "March to May 2024 is 3 months, counting both ends, or 2 from one to the other."
+   ],
+   "rules_ms": 5.298600000060105,
+   "latency_ms": 5.32
+  },
+  "c-adaa3e77ee": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "180",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 180.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      }
+     ],
+     "start": 102,
+     "end": 105,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "320 subscribers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 320.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce8d3b3594e1",
+       "start": 69,
+       "end": 153,
+       "text": "Since May I also write the newsletter, 320 subscribers, it was 180 when I took over."
+      }
+     ],
+     "start": 109,
+     "end": 124,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Runs the till and the Saturday market stall of a farm shop and writes its newsletter, which grew from 180 to 320 subscribers.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 125,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 180 to 320 is an increase of 140, which is 77.78%. 320 is 177.8% of 180. 320 is 1.778 times 180."
+   ],
+   "rules_ms": 4.64170000032027,
+   "latency_ms": 4.66
+  },
+  "c-b3e8e74d45": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "4 minutes",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives about 1 minute, not 4 minutes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 54,
+       "end": 162,
+       "text": "I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4."
+      }
+     ],
+     "start": 130,
+     "end": 139,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "1",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 1 minute.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "afe8f80fb3cb",
+       "start": 54,
+       "end": 162,
+       "text": "I moved the reservation shelf next to the door, and people now find their books in about 1 minute, it was 4."
+      }
+     ],
+     "start": 143,
+     "end": 144,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "12 hours is the same amount as 720 minutes or 0.5 days.",
+    "1 minute is the same amount as 60 seconds."
+   ],
+   "rules_ms": 5.445799999506562,
+   "latency_ms": 5.47
+  },
+  "c-bf13229c32": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "25 cyclists",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 25.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 121,
+       "end": 152,
+       "text": "Tested with 25 cyclists in May."
+      }
+     ],
+     "start": 87,
+     "end": 98,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Wrote the route finder in Go for a cycling app built by three students and tested with 25 cyclists.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 99,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "Three of us means the applicant and 2 others."
+   ],
+   "rules_ms": 4.585599999700207,
+   "latency_ms": 4.6
+  },
+  "c-c8106389fe": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "found sponsors for a robotics club that reached the national final.",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record seems to credit \"found sponsors for a robotics club that reached the national final\" to somebody else.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd0f2864ce53",
+       "start": 169,
+       "end": 207,
+       "text": "Budget and sponsors were done by Emil."
+      }
+     ],
+     "start": 54,
+     "end": 121,
+     "decided_by": "rules/actor",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.3905000000231666,
+   "latency_ms": 3.41
+  },
+  "c-ceb611f97f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "65 hand-knitted hats",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 65.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 0,
+       "end": 84,
+       "text": "Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all."
+      }
+     ],
+     "start": 5,
+     "end": 25,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "four craft markets",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 4.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "391b5fcc6684",
+       "start": 0,
+       "end": 84,
+       "text": "Knitting: I sell hats at the craft market, 4 markets last year, sold 65 hats in all."
+      }
+     ],
+     "start": 29,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Sold 65 hand-knitted hats at four craft markets, designed the patterns and runs a monthly beginners' evening at the library.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 124,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.608600000210572,
+   "latency_ms": 4.63
+  },
+  "c-d9079a0863": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "three months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "March to May 2024 is 3 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 13,
+       "end": 30,
+       "text": "March to May 2024"
+      }
+     ],
+     "start": 16,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "8%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 8%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 197,
+       "end": 224,
+       "text": "Returns are still about 8%."
+      }
+     ],
+     "start": 110,
+     "end": 112,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Data intern for three months who cleaned the order table in SQL",
+     "verdict": "insufficient",
+     "reason_code": "SKILL_TENURE_NOT_ESTABLISHED",
+     "explanation": "The record gives general tenure. It does not say how much of it used SQL.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5b84c02b6fb1",
+       "start": 60,
+       "end": 130,
+       "text": "I cleaned the order table in SQL and made a Power BI page for returns."
+      }
+     ],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules/setting",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "How many months of that work used this skill?",
+   "warnings": [],
+   "notes": [
+    "March to May 2024 is 3 months, counting both ends, or 2 from one to the other."
+   ],
+   "rules_ms": 4.722300000139512,
+   "latency_ms": 4.75
+  },
+  "c-de56a91116": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "since March 2022, now it is April 2024 is 26 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 30,
+       "end": 68,
+       "text": "since March 2022, now it is April 2024"
+      }
+     ],
+     "start": 34,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "300 loaves",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 300.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 70,
+       "end": 89,
+       "text": "300 loaves a night."
+      }
+     ],
+     "start": 52,
+     "end": 62,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "two apprentices",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3257ea15c0c0",
+       "start": 90,
+       "end": 134,
+       "text": "I showed two apprentices how to shape dough."
+      }
+     ],
+     "start": 80,
+     "end": 95,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Assistant baker at Moss & Co. for two years, baking 300 loaves a night, showing two apprentices how to shape dough and creating a rye loaf that sells out by nine.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 162,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "March 2022 to April 2024 is 26 months, counting both ends, or 25 from one to the other. That is 2 full years and 1 to 2 months."
+   ],
+   "rules_ms": 4.868199999691569,
+   "latency_ms": 4.9
+  },
+  "c-e1d19cbe66": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "three years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "since August 2021 (it is now August 2024 is 37 months, counting both ends.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 25,
+       "end": 65,
+       "text": "since August 2021 (it is now August 2024"
+      }
+     ],
+     "start": 28,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "40 calls",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 40.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 68,
+       "end": 89,
+       "text": "About 40 calls a day."
+      }
+     ],
+     "start": 56,
+     "end": 64,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "12",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 12.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 135,
+       "end": 180,
+       "text": "Missed appointments went from 12 a week to 5."
+      }
+     ],
+     "start": 143,
+     "end": 145,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "5",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 5.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "45df5c58c823",
+       "start": 135,
+       "end": 180,
+       "text": "Missed appointments went from 12 a week to 5."
+      }
+     ],
+     "start": 149,
+     "end": 150,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Veterinary receptionist for three years who takes about 40 calls a day and built an Excel reminder list, with missed appointments falling from 12 to 5 a week.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 158,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 12 to 5 is a decrease of 7, which is 58.33%. 5 is 41.67% of 12.",
+    "August 2021 to August 2024 is 37 months, counting both ends, or 36 from one to the other. That is 3 full years and at most 1 month.",
+    "40 is about 40."
+   ],
+   "rules_ms": 5.613500000436034,
+   "latency_ms": 5.66
+  },
+  "c-e8f83177f5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "8,400 euros",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 8,400 euros.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c5be4c5d0a4b",
+       "start": 35,
+       "end": 54,
+       "text": "Budget 8,400 euros."
+      }
+     ],
+     "start": 61,
+     "end": 72,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Student council treasurer who kept the books for a budget of 8,400 euros, held a bike repair day and passed the audit without errors.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 133,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2023/24 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 3.035700000509678,
+   "latency_ms": 3.06
+  },
+  "c-eb633ee334": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "six patients",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 6.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 125,
+       "end": 148,
+       "text": "About 6 patients a day."
+      }
+     ],
+     "start": 14,
+     "end": 26,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "ten-week",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 10 weeks.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5cb27166983f",
+       "start": 0,
+       "end": 44,
+       "text": "Physiotherapy practice, placement, 10 weeks."
+      }
+     ],
+     "start": 60,
+     "end": 68,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Treated about six patients a day under supervision during a ten-week physiotherapy placement and made an exercise sheet that two therapists now hand out.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 153,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 6 to two is a decrease of 4, which is 66.67% (by two thirds). Two is 33.33% of 6, a third of it.",
+    "10 weeks + two weeks is 12 weeks together, if nothing is counted twice.",
+    "6 is about six."
+   ],
+   "rules_ms": 6.482400000095367,
+   "latency_ms": 6.51
+  },
+  "c-ede0e6eb0e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sold cinema tickets, swept the rooms after the late show and changed the posters every Thursday.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 96,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "“on Thursdays” means every Thursday, once a week."
+   ],
+   "rules_ms": 3.6222999997335137,
+   "latency_ms": 3.64
+  },
+  "c-ff3a1f8a8c": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "25 cyclists",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 25.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 121,
+       "end": 152,
+       "text": "Tested with 25 cyclists in May."
+      }
+     ],
+     "start": 108,
+     "end": 119,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "the map in React for a cycling app built by three students",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record seems to credit \"the map in React for a cycling app built by three students\" to somebody else.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9c22541ce8db",
+       "start": 33,
+       "end": 120,
+       "text": "I wrote the route finder in Go, Hana wrote the map in React and Piotr did the database."
+      }
+     ],
+     "start": 33,
+     "end": 91,
+     "decided_by": "rules/actor",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "Three of us means the applicant and 2 others."
+   ],
+   "rules_ms": 5.136400000083086,
+   "latency_ms": 5.16
+  }
+ }
+}

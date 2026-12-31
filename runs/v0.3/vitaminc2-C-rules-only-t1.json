@@ -1,0 +1,7112 @@
+{
+ "run_id": "vitaminc2-C-rules-only-t1",
+ "approach": "C-rules-only",
+ "label": "Typed checks alone, where no objection counts as approval",
+ "split": "vitaminc2",
+ "trial": 1,
+ "created_at": "2026-12-31T07:54:17+00:00",
+ "commit": "89c0f61185f0b2b2cba1d0ade1b01a82c61a351d",
+ "code": {
+  "module": "approaches",
+  "id": "128bef0d40782d2b"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "e353ec40dbe549a8260d38fe681f3d3d9465f8cfb915a2256cebb832064837cb",
+ "models": [],
+ "seed": null,
+ "prompts": [],
+ "score": {
+  "cases": 200,
+  "correct": {
+   "count": 118,
+   "of": 200,
+   "rate": 0.59,
+   "interval95": [
+    0.5208,
+    0.6558
+   ]
+  },
+  "false_approvals": {
+   "count": 67,
+   "of": 100,
+   "rate": 0.67,
+   "interval95": [
+    0.5731,
+    0.7544
+   ]
+  },
+  "supported_retained": {
+   "count": 93,
+   "of": 100,
+   "rate": 0.93,
+   "interval95": [
+    0.8625,
+    0.9657
+   ]
+  },
+  "pairs_correct": {
+   "count": 21,
+   "of": 100,
+   "rate": 0.21,
+   "interval95": [
+    0.1417,
+    0.2998
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 200,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0188
+   ]
+  },
+  "sent_to_review": {
+   "count": 40,
+   "of": 200,
+   "rate": 0.2,
+   "interval95": [
+    0.1505,
+    0.2609
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 93,
+    "contradicted": 5,
+    "insufficient": 2,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 36,
+    "contradicted": 20,
+    "insufficient": 7,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 31,
+    "contradicted": 1,
+    "insufficient": 5,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "the edit changed a figure": {
+    "count": 67,
+    "of": 102,
+    "rate": 0.6568627450980392,
+    "interval95": [
+     0.5605,
+     0.7418
+    ]
+   },
+   "the edit changed words": {
+    "count": 51,
+    "of": 98,
+    "rate": 0.5204081632653061,
+    "interval95": [
+     0.4226,
+     0.6167
+    ]
+   }
+  },
+  "by_domain": {
+   "general": {
+    "count": 118,
+    "of": 200,
+    "rate": 0.59,
+    "interval95": [
+     0.5208,
+     0.6558
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 1.82,
+   "p95": 4.13
+  },
+  "tokens": {
+   "prompt": 0,
+   "completion": 0
+  }
+ },
+ "rows": {
+  "v-0164b023ea": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "300 confirmed cases",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 300.",
+     "quotes": [],
+     "start": 20,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 7.058099999994738,
+   "latency_ms": 7.08
+  },
+  "v-02b881dad9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Espanyol lost to FC Barcelona at Estadi Cornellà-El Prat during the 2014-15 season.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "15 + 2 is 17 FC Barcelona season together, if nothing is counted twice.",
+    "2014–15 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 5.540899999687099,
+   "latency_ms": 5.56
+  },
+  "v-076c08fc27": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "A playable demo of the EA Sports UFC was released with Jon Jones and Alexander Gustafsson on the cover.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 103,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.454600000215578,
+   "latency_ms": 1.47
+  },
+  "v-07dc80df70": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Joshua Bee Alafia is Yaya DaCosta's ex-husband.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.991500000054657,
+   "latency_ms": 1.01
+  },
+  "v-07eab5b811": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "34 positive cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 34 for this, not more than 34.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "222b66cdc82c",
+       "start": 71,
+       "end": 235,
+       "text": "As of, the Ministry of Health and Family Welfare of Assam has confirmed a total of 34 positive cases of Covid-19 including 19 recoveries and one death in the state."
+      }
+     ],
+     "start": 86,
+     "end": 103,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "34 is not more than 34."
+   ],
+   "rules_ms": 4.300099999454687,
+   "latency_ms": 4.32
+  },
+  "v-0923058084": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kenny Chesney's songs have made it to the top 10 of Country Airplay charts.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 75,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.6767999997900915,
+   "latency_ms": 2.69
+  },
+  "v-094bb6ec67": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Argentinian football club, River Plate, is sponsored by Adidas.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0513999995964696,
+   "latency_ms": 1.07
+  },
+  "v-099d25b309": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "20 games",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 45 for this, not less than 20. less than 20 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2881e60caea4",
+       "start": 49,
+       "end": 141,
+       "text": "During his time at Real Madrid, Owen scored 16 goals from 45 games, 26 of which were starts."
+      }
+     ],
+     "start": 31,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "17 goals",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 16 for this, not more than 17. more than 17 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2881e60caea4",
+       "start": 49,
+       "end": 141,
+       "text": "During his time at Real Madrid, Owen scored 16 goals from 45 games, 26 of which were starts."
+      }
+     ],
+     "start": 59,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "26 of 45 is 57.8%, about 58%.",
+    "45 is not less than 20.",
+    "26 is not less than 20.",
+    "16 is not more than 17."
+   ],
+   "rules_ms": 3.5779999998339918,
+   "latency_ms": 3.6
+  },
+  "v-09a20aef98": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Barkevious Mingo plays for the American football club Seattle Seahawks.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4651999999841792,
+   "latency_ms": 1.48
+  },
+  "v-0b19c35930": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "8,500 confirmed cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 8,368 for this, not more than 8,500.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d744b47108d1",
+       "start": 84,
+       "end": 177,
+       "text": "Washington had 8,368 confirmed cases as of April 4, 2020 and a total of 339 confirmed deaths."
+      }
+     ],
+     "start": 46,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "350 confirmed deaths",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 339 for this, not more than 350. more than 350 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d744b47108d1",
+       "start": 84,
+       "end": 177,
+       "text": "Washington had 8,368 confirmed cases as of April 4, 2020 and a total of 339 confirmed deaths."
+      }
+     ],
+     "start": 82,
+     "end": 102,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "8,368 is not more than 8,500.",
+    "339 is not more than 350."
+   ],
+   "rules_ms": 3.994300000158546,
+   "latency_ms": 4.02
+  },
+  "v-0b601bc1b1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Martin Hope plays guitar in the group Razorlight.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8456000007063267,
+   "latency_ms": 1.86
+  },
+  "v-0d190a0713": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "£27 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states £24 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6e9c073e9ff5",
+       "start": 54,
+       "end": 209,
+       "text": "The biggest transfer fee Sunderland have ever received for one of their players is £24 million for Darren Bent who moved to Aston Villa on 18 January 2011."
+      }
+     ],
+     "start": 88,
+     "end": 99,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The biggest transfer fee Sunderland has ever received for one of their players is under £27 million.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 100,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "£24 million is less than £27 million."
+   ],
+   "rules_ms": 2.176300000428455,
+   "latency_ms": 2.2
+  },
+  "v-0ef09504de": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Arsenal players came in contact with Marinakis on 27 February.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3008999994781334,
+   "latency_ms": 1.31
+  },
+  "v-111f33fba2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The reviews of the film Ghost were mixed.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.5365000001329463,
+   "latency_ms": 2.55
+  },
+  "v-116026cb4f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Mr. Bobinsky is the circus performer in Coraline.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.211900000271271,
+   "latency_ms": 1.23
+  },
+  "v-145cb1940b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kirk Hammett is influenced by Robert Fripp.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 43,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5014000000519445,
+   "latency_ms": 1.52
+  },
+  "v-174dea9fdb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The album \" To Pimp a Butterfly \" by Kendrick Lamar was highly acclaimed.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.18600000061997,
+   "latency_ms": 2.2
+  },
+  "v-1818ff83ec": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "15 million copies",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 20 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "35ac5714ef56",
+       "start": 65,
+       "end": 121,
+       "text": "Worldwide sales of the album stand at 20 million copies."
+      }
+     ],
+     "start": 64,
+     "end": 81,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Global sales of Confessions on a Dance Floor stand at more than 15 million copies.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "20 million is more than 15 million."
+   ],
+   "rules_ms": 1.5639000002920511,
+   "latency_ms": 1.58
+  },
+  "v-1a6776b35f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Night Before's reviews went from flattering to diverse.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2638999996852363,
+   "latency_ms": 1.28
+  },
+  "v-1bee706b93": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "20 million albums",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "8.1 million + 18 million = 26,100,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f556f0a3ef64",
+       "start": 56,
+       "end": 392,
+       "text": "As of December 2008, she has sold 8.1 million albums in the United States and an estimated 18 million albums worldwide.: //www.billboard.com/bbcom/thisday/ask-billboard-titanic-mid-90s-singers-tori-1003921966.story # /web/20100111174224/: //www.billboard.com/articles/columns/chart-beat/267202/ask-billboard-how-popular-is-country-music"
+      }
+     ],
+     "start": 23,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Aaliyah sold more than 20 million albums worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "8.1 million + 18 million is 26,100,000 albums together, if nothing is counted twice.",
+    "8.1 million is not more than 20 million.",
+    "18 million is not more than 20 million."
+   ],
+   "rules_ms": 5.302999999912572,
+   "latency_ms": 5.32
+  },
+  "v-1caa9a75da": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "21 matches",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 21.",
+     "quotes": [],
+     "start": 30,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8436000000292552,
+   "latency_ms": 1.86
+  },
+  "v-1ceb19907c": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "$508 million",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than $508 million.",
+     "quotes": [],
+     "start": 61,
+     "end": 73,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.023600000029546,
+   "latency_ms": 2.04
+  },
+  "v-1cf76c926a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Some economies barter sheep or cattle.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8961000003182562,
+   "latency_ms": 0.91
+  },
+  "v-1d23652b13": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Epileptic seizures can be treated by benzodiazepine.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3247000006231247,
+   "latency_ms": 1.34
+  },
+  "v-1f26fccdac": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "91%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 92%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c93d3578b670",
+       "start": 58,
+       "end": 176,
+       "text": "The third season has a 92% approval rating on Rotten Tomatoes, based on 36 reviews, with an average rating of 7.62/10."
+      }
+     ],
+     "start": 44,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "35 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 36.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c93d3578b670",
+       "start": 58,
+       "end": 176,
+       "text": "The third season has a 92% approval rating on Rotten Tomatoes, based on 36 reviews, with an average rating of 7.62/10."
+      }
+     ],
+     "start": 103,
+     "end": 113,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The third season of Daredevil holds an over 91% approval rating on Rotten Tomatoes, based on more than 35 reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 114,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "92% is more than 91%.",
+    "36 is more than 35."
+   ],
+   "rules_ms": 2.3997999996936414,
+   "latency_ms": 2.43
+  },
+  "v-1f713c88f6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Lee Kang-in signed with Valencia until 2022 and in December 2017 has was promoted to Valencia CF Mestalla.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 106,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.130099999703816,
+   "latency_ms": 2.14
+  },
+  "v-1ffb902134": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Max spent her childhood in Idaho.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9853000003422494,
+   "latency_ms": 2.0
+  },
+  "v-204190c3ae": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jules de Jongh voices Captain Marvel in the video game Lego Marvel Super Heroes 2.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.15890000051877,
+   "latency_ms": 1.17
+  },
+  "v-217830dc51": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "219 numbered events",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 220.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "325d64375e76",
+       "start": 49,
+       "end": 134,
+       "text": "Its first event was held in 2009, with 220 \" numbered \" events held as of April 2019."
+      }
+     ],
+     "start": 32,
+     "end": 51,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Bellator MMA has held more than 219 numbered events by April 2019.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "220 is more than 219."
+   ],
+   "rules_ms": 1.7977999996219296,
+   "latency_ms": 1.82
+  },
+  "v-21c4f065d6": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "3,000 cases",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 3,000.",
+     "quotes": [],
+     "start": 26,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "142 deaths",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 2855.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5a714fc1992e",
+       "start": 0,
+       "end": 183,
+       "text": "This passage is from the article “2020 coronavirus pandemic in Morocco”. the confirmed cases reached 2855, and the number of recoveries reached 327, with a total number of 141 deaths."
+      }
+     ],
+     "start": 105,
+     "end": 115,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "2855 + 327 + 141 is 3,323 together, if nothing is counted twice.",
+    "141 is not more than 142."
+   ],
+   "rules_ms": 3.086300000177289,
+   "latency_ms": 3.11
+  },
+  "v-24384229b9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Some economies barter sheep or cattle.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8914000000004307,
+   "latency_ms": 0.9
+  },
+  "v-2743ffc381": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "138,000 people",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 18,738 for this, not more than 138,000. more than 138,000 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "343134d609fb",
+       "start": 84,
+       "end": 255,
+       "text": "As of 23 April, there have been 138,078 confirmed cases in the UK and 18,738 people with confirmed infections have died, a rate of about 250 deaths per million population."
+      }
+     ],
+     "start": 23,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "18,738 is not more than 138,000."
+   ],
+   "rules_ms": 3.4505000003264286,
+   "latency_ms": 3.47
+  },
+  "v-2b0628aad5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jonathan Aibel and Glenn Berger were selected to write The SpongeBob Movie before January 2015.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 95,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.360700000077486,
+   "latency_ms": 1.37
+  },
+  "v-2c720a8818": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "$508 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $508 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9f18dc41d23e",
+       "start": 79,
+       "end": 262,
+       "text": "It has grossed over $508 million worldwide, becoming the third highest-grossing film of 2019, as well as Universal's highest-grossing animated film not to be produced by Illumination."
+      }
+     ],
+     "start": 61,
+     "end": 73,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "How to Train Your Dragon: The Hidden World grossed more than $508 million worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 84,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.394599999206548,
+   "latency_ms": 2.41
+  },
+  "v-2cf3ef65a0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Hillary Tyrrell was born in 1986.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9728999993967591,
+   "latency_ms": 0.99
+  },
+  "v-2e1848c0ca": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Phreaks could make free calls around the world.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1300999995000893,
+   "latency_ms": 1.14
+  },
+  "v-2f7a58fa06": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Garçon threw the ball angrily at a sign after catching it in the end zone.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4021999995748047,
+   "latency_ms": 1.42
+  },
+  "v-2fea487d6a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Benjamin Walker has an older brother.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3787999996566214,
+   "latency_ms": 1.39
+  },
+  "v-342f8a25a6": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "60%",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 60%.",
+     "quotes": [],
+     "start": 66,
+     "end": 69,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "150 reviews",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 150.",
+     "quotes": [],
+     "start": 93,
+     "end": 104,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "6",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 6.",
+     "quotes": [],
+     "start": 142,
+     "end": 143,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "10",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives 10.",
+     "quotes": [],
+     "start": 151,
+     "end": 153,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9422000004851725,
+   "latency_ms": 1.96
+  },
+  "v-34e2dd4389": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "34 positive cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 35.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "acbebf0b955b",
+       "start": 71,
+       "end": 235,
+       "text": "As of, the Ministry of Health and Family Welfare of Assam has confirmed a total of 35 positive cases of Covid-19 including 19 recoveries and one death in the state."
+      }
+     ],
+     "start": 86,
+     "end": 103,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The Ministry of Health and Family Welfare of Assam has confirmed a total of more than 34 positive cases of Covid-19.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 116,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "35 is more than 34."
+   ],
+   "rules_ms": 3.0653000003439956,
+   "latency_ms": 3.08
+  },
+  "v-38e0ddc788": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Calcio Padova plays in Italy's Serie B.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 5.210799999986193,
+   "latency_ms": 5.23
+  },
+  "v-396acde7a1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sigmund Freud was a psychologist that studied the Conversion disorder.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.420499999265303,
+   "latency_ms": 3.43
+  },
+  "v-3ab816a334": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "210 corona cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 34 for this, not 210. 210 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d059269d5c60",
+       "start": 70,
+       "end": 199,
+       "text": "As of 1 April, the total number of cases registered in the Sultanate is 210, of which 34 cases have recovered so far and 1 death."
+      }
+     ],
+     "start": 27,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.972300000692485,
+   "latency_ms": 2.99
+  },
+  "v-3cfcf9ae3b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Entry will be denied to all foreigners, except diplomats and legal residents of El Salvador.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 92,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019–20 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.850600000580016,
+   "latency_ms": 1.86
+  },
+  "v-3fc12e190c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kirk Hammett is influenced by Robert Fripp.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 43,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5051999998831889,
+   "latency_ms": 1.52
+  },
+  "v-3fcb99431f": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "60%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 59%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b6db40dd8164",
+       "start": 46,
+       "end": 168,
+       "text": "On Rotten Tomatoes, the film has an approval rating of 59% based on 153 reviews, with a weighted average rating of 5.9/10."
+      }
+     ],
+     "start": 66,
+     "end": 69,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "150 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 153.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b6db40dd8164",
+       "start": 46,
+       "end": 168,
+       "text": "On Rotten Tomatoes, the film has an approval rating of 59% based on 153 reviews, with a weighted average rating of 5.9/10."
+      }
+     ],
+     "start": 93,
+     "end": 104,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "6",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 6.",
+     "quotes": [],
+     "start": 142,
+     "end": 143,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "10",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 153 for this, not 10.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b6db40dd8164",
+       "start": 46,
+       "end": 168,
+       "text": "On Rotten Tomatoes, the film has an approval rating of 59% based on 153 reviews, with a weighted average rating of 5.9/10."
+      }
+     ],
+     "start": 151,
+     "end": 153,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "59% is less than 60%.",
+    "153 is more than 150."
+   ],
+   "rules_ms": 3.2615000000078,
+   "latency_ms": 3.29
+  },
+  "v-43e3387853": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "17,000 confirmed cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 15,600.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c78219428ac",
+       "start": 0,
+       "end": 174,
+       "text": "This passage is from the article “2020 coronavirus pandemic in New York (state)”. there have been 15,600 confirmed cases in New York state, and of those, 76 people have died."
+      }
+     ],
+     "start": 29,
+     "end": 51,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "New York state has less than 17,000 confirmed cases of coronavirus.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "15,600 is less than 17,000."
+   ],
+   "rules_ms": 2.0961000000170316,
+   "latency_ms": 2.12
+  },
+  "v-4505096b37": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Amanda refused to leave the other person alone.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7365000003337627,
+   "latency_ms": 1.75
+  },
+  "v-453a2ac948": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "89 confirmed coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 85.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "603cbade1a4b",
+       "start": 84,
+       "end": 239,
+       "text": "As of 4 March after performing 16,659 tests, there are 85 confirmed cases in mainland UK, as well as 1 case in the British overseas territory of Gibraltar."
+      }
+     ],
+     "start": 20,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "There are less than 89 confirmed coronavirus cases in mainland UK.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "85 + 1 is 86 confirmed cases together, if nothing is counted twice.",
+    "85 is less than 89.",
+    "1 is less than 89."
+   ],
+   "rules_ms": 4.4476000002759974,
+   "latency_ms": 4.47
+  },
+  "v-46e7eb3b62": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "19.75 crore",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14.75 crore.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7041366121e7",
+       "start": 0,
+       "end": 94,
+       "text": "This passage is from the article “Simran (film)”. , the film has earned 14.75 crore worldwide."
+      }
+     ],
+     "start": 38,
+     "end": 49,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The movie Simran has earned less than 19.75 crore worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "14.75 crore is less than 19.75 crore."
+   ],
+   "rules_ms": 1.2429999997038976,
+   "latency_ms": 1.26
+  },
+  "v-46ff4f0d86": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "40%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 45 percent.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "4264231af831",
+       "start": 82,
+       "end": 206,
+       "text": "Nearly 45 percent of known national cases are in the state, with one quarter of total known US cases being in New York City."
+      }
+     ],
+     "start": 10,
+     "end": 13,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "More than 40% of known US coronavirus cases are in the state of New York.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "45 percent is more than 40%."
+   ],
+   "rules_ms": 2.193700000134413,
+   "latency_ms": 2.21
+  },
+  "v-4894cfacfd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The forthcoming tour of the band Bananarama is called The Original Line-Up Tour.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 80,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.005799999802548,
+   "latency_ms": 1.02
+  },
+  "v-4986c71db8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Night Before's reviews went from flattering to diverse.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0566999999355176,
+   "latency_ms": 1.07
+  },
+  "v-49b5bbb04a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "$1,840,000",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6d576927214e",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $1,620,937 in other territories, for a worldwide total of $1,879,954."
+      }
+     ],
+     "start": 47,
+     "end": 57,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The House That Jack Built has earned less than $1,840,000 in total worldwide sales.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$259,017 is less than $1,840,000.",
+    "$1,620,937 is less than $1,840,000.",
+    "$1,879,954 is not less than $1,840,000."
+   ],
+   "rules_ms": 2.839799999492243,
+   "latency_ms": 2.86
+  },
+  "v-4ac758c4cf": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "28,000 coronavirus cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 29,056 for this, not less than 28,000. less than 28,000 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "736d8922c958",
+       "start": 73,
+       "end": 138,
+       "text": "Germany has reported 29,056 cases, 119 deaths and 453 recoveries."
+      }
+     ],
+     "start": 22,
+     "end": 46,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "117",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 29,056 for this, not less than 117.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "736d8922c958",
+       "start": 73,
+       "end": 138,
+       "text": "Germany has reported 29,056 cases, 119 deaths and 453 recoveries."
+      }
+     ],
+     "start": 67,
+     "end": 70,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "440",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 29,056 for this, not less than 440. less than 440 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "736d8922c958",
+       "start": 73,
+       "end": 138,
+       "text": "Germany has reported 29,056 cases, 119 deaths and 453 recoveries."
+      }
+     ],
+     "start": 95,
+     "end": 98,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "29,056 is not less than 28,000.",
+    "29,056 is not less than 117.",
+    "29,056 is not less than 440."
+   ],
+   "rules_ms": 3.216400000383146,
+   "latency_ms": 3.24
+  },
+  "v-4b439c04d5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "75%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 49.7%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "08e92741a1c3",
+       "start": 44,
+       "end": 208,
+       "text": "Firefox is still the most popular desktop browser in Cuba (even most popular overall at 49.7%) and Eritrea with 72.26% and 83.28% of the market share, respectively."
+      }
+     ],
+     "start": 22,
+     "end": 25,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "87%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 49.7%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "08e92741a1c3",
+       "start": 44,
+       "end": 208,
+       "text": "Firefox is still the most popular desktop browser in Cuba (even most popular overall at 49.7%) and Eritrea with 72.26% and 83.28% of the market share, respectively."
+      }
+     ],
+     "start": 62,
+     "end": 65,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Firefox has less than 75% of the Cuban market share and under 87% of the ‎Eritrean market share.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 96,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "49.7% is less than 75%.",
+    "72.26% is less than 75%.",
+    "83.28% is not less than 75%.",
+    "49.7% is less than 87%.",
+    "72.26% is less than 87%.",
+    "83.28% is less than 87%."
+   ],
+   "rules_ms": 3.038899999410205,
+   "latency_ms": 3.06
+  },
+  "v-4b7e7cfa2e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "142 deaths",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 3046.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8e7d661d569f",
+       "start": 0,
+       "end": 183,
+       "text": "This passage is from the article “2020 coronavirus pandemic in Morocco”. the confirmed cases reached 3046, and the number of recoveries reached 350, with a total number of 143 deaths."
+      }
+     ],
+     "start": 105,
+     "end": 115,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "There have been more than 3,000 cases of coronavirus in Morocco, more than 340 recoveries, and more than 142 deaths.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 116,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "3046 + 350 + 143 is 3,539 together, if nothing is counted twice.",
+    "143 is more than 142."
+   ],
+   "rules_ms": 2.9990000002726447,
+   "latency_ms": 3.02
+  },
+  "v-4d26439165": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "13,400 confirmed coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 13,319.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0fb87cf1bfa4",
+       "start": 84,
+       "end": 179,
+       "text": "Washington had 13,319 confirmed cases and a total of 738 confirmed deaths as of April 25, 2020."
+      }
+     ],
+     "start": 38,
+     "end": 72,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "745 deaths",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 738.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0fb87cf1bfa4",
+       "start": 84,
+       "end": 179,
+       "text": "Washington had 13,319 confirmed cases and a total of 738 confirmed deaths as of April 25, 2020."
+      }
+     ],
+     "start": 117,
+     "end": 127,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The state of Washington had less than 13,400 confirmed coronavirus cases as of before April 26, 2020, with less than 745 deaths.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 128,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "13,319 is less than 13,400.",
+    "738 is less than 745."
+   ],
+   "rules_ms": 2.582099999926868,
+   "latency_ms": 2.61
+  },
+  "v-4f3c216cc9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Oxcart was the code name for the American A-12 spy plane project.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2448999996195198,
+   "latency_ms": 1.26
+  },
+  "v-520a6d5151": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kenny Chesney's songs have made it to the top 10 of Country Airplay charts.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 75,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.657099999851198,
+   "latency_ms": 2.67
+  },
+  "v-522fa0bd32": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "8,500 confirmed cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 8,687.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce3abb84435b",
+       "start": 84,
+       "end": 177,
+       "text": "Washington had 8,687 confirmed cases as of April 4, 2020 and a total of 378 confirmed deaths."
+      }
+     ],
+     "start": 46,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "350 confirmed deaths",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 378.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ce3abb84435b",
+       "start": 84,
+       "end": 177,
+       "text": "Washington had 8,687 confirmed cases as of April 4, 2020 and a total of 378 confirmed deaths."
+      }
+     ],
+     "start": 82,
+     "end": 102,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "As of April 4, 2020, Washington had more than 8,500 confirmed cases and more than 350 confirmed deaths.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 103,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "8,687 is more than 8,500.",
+    "378 is more than 350."
+   ],
+   "rules_ms": 2.67479999911302,
+   "latency_ms": 2.7
+  },
+  "v-53551fa519": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The North Side Gang eventually ends up controlling the bootlegging and other illicit activities in the northern part of Chicago.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 128,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4799000000493834,
+   "latency_ms": 1.49
+  },
+  "v-53b19521c9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Floyd Mayweather Jr. retired with an undefeated record of 50–0.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "five + four is 9 weight classes together, if nothing is counted twice.",
+    "1996 to 2017 is 21 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 5.404599999565107,
+   "latency_ms": 5.42
+  },
+  "v-54b970d547": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Apocalyptica draws inspiration from the death metal genre.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6762999994170968,
+   "latency_ms": 1.69
+  },
+  "v-5596b18d39": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In X-Men, both Mystique and Magneto sits at a chessboard.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0862999997698353,
+   "latency_ms": 1.1
+  },
+  "v-5901bcfc1b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Development centers and innovation labs by ZTE and Huawei can be found in Sardinia.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7174999993585516,
+   "latency_ms": 1.73
+  },
+  "v-592382afff": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In Foot Locker's early history, the F.W. Woolworth Company purchased the Kinney Shoe Corporation after 1800.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 108,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4131999996607192,
+   "latency_ms": 1.43
+  },
+  "v-5b009da01d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The forthcoming tour of the band Bananarama is called The Original Line-Up Tour.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 80,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.145399999586516,
+   "latency_ms": 1.16
+  },
+  "v-5d92f08e2a": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "90%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 90%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8bae60c3722f",
+       "start": 70,
+       "end": 205,
+       "text": "On review aggregator Rotten Tomatoes, the film holds an approval rating of 90% based on 310 reviews, with an average rating of 7.46/10."
+      }
+     ],
+     "start": 40,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "308 views",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 308.",
+     "quotes": [],
+     "start": 63,
+     "end": 72,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.3056999998516403,
+   "latency_ms": 2.32
+  },
+  "v-5dfc224c09": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Paolo Giovanni Nutini is Irish.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0518999997657374,
+   "latency_ms": 1.07
+  },
+  "v-5e75461f57": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Espanyol lost to FC Barcelona at Estadi Cornellà-El Prat during the 2014-15 season.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "15 + 2 is 17 FC Barcelona season together, if nothing is counted twice.",
+    "2014–15 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 3.68609999986802,
+   "latency_ms": 3.7
+  },
+  "v-5f0cf2c0d8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Barkevious Mingo plays for the American football club Seattle Seahawks.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.441000000340864,
+   "latency_ms": 1.45
+  },
+  "v-5fa32a8c48": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jermall Charlo lost less than 21 matches.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8178000000261818,
+   "latency_ms": 1.84
+  },
+  "v-62304d98e7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Development centers and innovation labs by ZTE and Huawei can be found in Sardinia.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.5439000000915257,
+   "latency_ms": 2.56
+  },
+  "v-6232aa0f5f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "8 years",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Nine years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "c7d34828857f",
+       "start": 49,
+       "end": 93,
+       "text": "Nine years later, Mason wakes from his coma."
+      }
+     ],
+     "start": 41,
+     "end": 48,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Mason gets out of a coma after more than 8 years in the film Hard to Kill.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "Nine years is more than 8 years."
+   ],
+   "rules_ms": 1.4311999993878999,
+   "latency_ms": 1.45
+  },
+  "v-62a7d4e665": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "210 corona cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 210.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5999bb291fe1",
+       "start": 70,
+       "end": 188,
+       "text": "As of 28 March, the total number of cases registered in the Sultanate is 210, of which 34 cases have recovered so far."
+      }
+     ],
+     "start": 27,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "By April 1, 2020, Oman had 210 corona cases.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.3792000001776614,
+   "latency_ms": 2.4
+  },
+  "v-63a12bb661": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Artists signed to Mad Love were initially signed to Friends Keep Secrets.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.36819999988802,
+   "latency_ms": 1.38
+  },
+  "v-63dae76657": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Adrian Wojnarowski confirmed Shelden Williams ' deal with the New Jersey Nets.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3300999999046326,
+   "latency_ms": 1.34
+  },
+  "v-64deef3102": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kshmr is a musician from India.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3523000006898656,
+   "latency_ms": 1.36
+  },
+  "v-663c6cc041": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "USB connects gadgets such as keyboards, digital still and video cameras, printers, disk drives, portable media players, pointing devices and network adapters to personal computers.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 180,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.557900000079826,
+   "latency_ms": 1.57
+  },
+  "v-6708956285": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "8 years",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives seven years, not more than 8 years.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "dbecedd599cb",
+       "start": 49,
+       "end": 94,
+       "text": "Seven years later, Mason wakes from his coma."
+      }
+     ],
+     "start": 41,
+     "end": 48,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "Seven years is not more than 8 years."
+   ],
+   "rules_ms": 1.4147000001685228,
+   "latency_ms": 1.43
+  },
+  "v-69dfd28dbb": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "19.75 crore",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 24.93 crore for this, not less than 19.75 crore.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6b6a10df3c80",
+       "start": 0,
+       "end": 94,
+       "text": "This passage is from the article “Simran (film)”. , the film has earned 24.93 crore worldwide."
+      }
+     ],
+     "start": 38,
+     "end": 49,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "24.93 crore is not less than 19.75 crore."
+   ],
+   "rules_ms": 1.467199999751756,
+   "latency_ms": 1.48
+  },
+  "v-6d3f956225": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The album \" To Pimp a Butterfly \" by Kendrick Lamar was highly acclaimed.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.0215000004100148,
+   "latency_ms": 2.03
+  },
+  "v-6d7e2ddef1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kshmr is a musician from India.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3337999998839223,
+   "latency_ms": 1.35
+  },
+  "v-6f961ff460": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "D-Secure (DRC Techno) is a commercial screening device used for diamond identification.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 87,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1898000002474873,
+   "latency_ms": 1.2
+  },
+  "v-7100e456b9": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "0",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives 0.",
+     "quotes": [],
+     "start": 61,
+     "end": 62,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "five + four is 9 weight classes together, if nothing is counted twice.",
+    "1996 to 2017 is 21 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 4.320299999562849,
+   "latency_ms": 4.33
+  },
+  "v-718cfc6cd4": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "1,490 confirmed coronavirus cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 1,469 for this, not more than 1,490.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "983452ff62d9",
+       "start": 76,
+       "end": 164,
+       "text": "As of 18 April 2020, there have been 1,469 confirmed cases, 194 recoveries and 4 deaths."
+      }
+     ],
+     "start": 41,
+     "end": 74,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "four deaths",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 4 for this, not more than four. more than four counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "983452ff62d9",
+       "start": 76,
+       "end": 164,
+       "text": "As of 18 April 2020, there have been 1,469 confirmed cases, 194 recoveries and 4 deaths."
+      }
+     ],
+     "start": 89,
+     "end": 100,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "1,469 is not more than 1,490.",
+    "4 is not more than four."
+   ],
+   "rules_ms": 3.4734999999272986,
+   "latency_ms": 3.49
+  },
+  "v-73bafdcfb9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Mr. A-Z is Jason Mraz's second album.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4822000002823188,
+   "latency_ms": 1.5
+  },
+  "v-757ad70bbf": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Paul Daley is a Bellator's Welterweight competitor.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2254000002940302,
+   "latency_ms": 1.24
+  },
+  "v-765fe67783": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "13.9 million copies",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 13.85 million for this, not more than 13.9 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7a6ecd96c763",
+       "start": 0,
+       "end": 140,
+       "text": "This passage is from the article “Pokémon X and Y”. the games have sold 13.85 million copies, becoming the best-selling games on the system."
+      }
+     ],
+     "start": 10,
+     "end": 29,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "13.85 million is not more than 13.9 million."
+   ],
+   "rules_ms": 1.675700000305369,
+   "latency_ms": 1.69
+  },
+  "v-7a83eebca2": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "78%",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 78%.",
+     "quotes": [],
+     "start": 47,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "71 of 100 is 71%.",
+    "4 of 100 is 4%.",
+    "4 of 71 is 5.63%, about 6%."
+   ],
+   "rules_ms": 2.6133999999728985,
+   "latency_ms": 2.63
+  },
+  "v-7b157cc765": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In X-Men, both Mystique and Magneto sits at a chessboard.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 57,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0228999999526422,
+   "latency_ms": 1.04
+  },
+  "v-7b4e7e6fcb": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Max spent her childhood in Idaho.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9811000001936918,
+   "latency_ms": 1.99
+  },
+  "v-7bb779b83f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Brentwood is in Essex County, East of England",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1807999999291496,
+   "latency_ms": 1.19
+  },
+  "v-7bee56c475": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "$400 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $43.8 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d964da123341",
+       "start": 0,
+       "end": 184,
+       "text": "This passage is from the article “Warcraft (film)”. , Warcraft has grossed $43.8 million in North America and $368 million in other territories for a worldwide total of $411.8 million."
+      }
+     ],
+     "start": 27,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Warcraft grossed less than $400 million globally.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$43.8 million is less than $400 million.",
+    "$368 million is less than $400 million.",
+    "$411.8 million is not less than $400 million."
+   ],
+   "rules_ms": 2.124700000422308,
+   "latency_ms": 2.14
+  },
+  "v-7e6b4f8431": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "91%",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 91%, not more than 91%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "788b65cb3eb4",
+       "start": 58,
+       "end": 176,
+       "text": "The third season has a 91% approval rating on Rotten Tomatoes, based on 34 reviews, with an average rating of 7.62/10."
+      }
+     ],
+     "start": 44,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "35 reviews",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 34 for this, not more than 35.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "788b65cb3eb4",
+       "start": 58,
+       "end": 176,
+       "text": "The third season has a 91% approval rating on Rotten Tomatoes, based on 34 reviews, with an average rating of 7.62/10."
+      }
+     ],
+     "start": 103,
+     "end": 113,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "91% is not more than 91%.",
+    "34 is not more than 35."
+   ],
+   "rules_ms": 3.5901999999623513,
+   "latency_ms": 3.61
+  },
+  "v-7edee0b5ef": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "$1,840,000",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $259,017.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cabbeeb0b437",
+       "start": 74,
+       "end": 216,
+       "text": "The House That Jack Built has grossed $259,017 in the United States, and $1,556,604 in other territories, for a worldwide total of $1,815,621."
+      }
+     ],
+     "start": 47,
+     "end": 57,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "The House That Jack Built has earned less than $1,840,000 in total worldwide sales.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$259,017 is less than $1,840,000.",
+    "$1,556,604 is less than $1,840,000.",
+    "$1,815,621 is less than $1,840,000."
+   ],
+   "rules_ms": 2.765900000667898,
+   "latency_ms": 2.78
+  },
+  "v-7f76916c02": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Apocalyptica draws inspiration from the death metal genre.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 58,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6281999996863306,
+   "latency_ms": 1.64
+  },
+  "v-820ba428e6": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "100 reviews",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 197 for this, not less than 100.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9502ccc72d69",
+       "start": 56,
+       "end": 172,
+       "text": "Rotten Tomatoes gives the film a score of 94% Certified Fresh based on 197 reviews, with an average score of 8.6/10."
+      }
+     ],
+     "start": 64,
+     "end": 75,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "197 is not less than 100."
+   ],
+   "rules_ms": 2.212399999734771,
+   "latency_ms": 2.23
+  },
+  "v-83eb7d615f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Epileptic seizures can be treated by benzodiazepine.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 52,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.299799999287643,
+   "latency_ms": 1.31
+  },
+  "v-83fa611f4d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "380,000 inhabitants",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 384,774.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "546599283018",
+       "start": 61,
+       "end": 175,
+       "text": "It is the largest London borough by population with 384,774 inhabitants and covers an area of, the fourth highest."
+      }
+     ],
+     "start": 55,
+     "end": 74,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "London Borough of Barnet has a population of more than 380,000 inhabitants.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 75,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "384,774 is more than 380,000."
+   ],
+   "rules_ms": 1.8231999993076897,
+   "latency_ms": 1.84
+  },
+  "v-853f437952": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "In Foot Locker's early history, the F.W. Woolworth Company purchased the Kinney Shoe Corporation after 1800.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 108,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4830999998594052,
+   "latency_ms": 1.5
+  },
+  "v-854e628728": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jules de Jongh voices Captain Marvel in the video game Lego Marvel Super Heroes 2.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 82,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1627000003500143,
+   "latency_ms": 1.17
+  },
+  "v-87e1667f2e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The pharmaceutical company Biogen held a conference in Boston in late February 2020, which led to the spread of coronavirus in North Carolina.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 142,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.814100000046892,
+   "latency_ms": 1.83
+  },
+  "v-8c6106be2f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Entry will be denied to all foreigners, except diplomats and legal residents of El Salvador.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 92,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019–20 is 1 year, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.7146000000138883,
+   "latency_ms": 1.73
+  },
+  "v-8cd9c3171f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Nun received mixed reviews from critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4184000001478125,
+   "latency_ms": 1.43
+  },
+  "v-8d15a680bd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Lee Kang-in signed with Valencia until 2022 and in December 2017 has was promoted to Valencia CF Mestalla.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 106,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.559600000291539,
+   "latency_ms": 1.57
+  },
+  "v-8d1f8e61d2": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "40%",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives just under 35 percent, not more than 40%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "218511f1fe4c",
+       "start": 82,
+       "end": 206,
+       "text": "Nearly 35 percent of known national cases are in the state, with one quarter of total known US cases being in New York City."
+      }
+     ],
+     "start": 10,
+     "end": 13,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "35 percent is not more than 40%."
+   ],
+   "rules_ms": 2.676699999938137,
+   "latency_ms": 2.69
+  },
+  "v-8ee928af0e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Adrian Wojnarowski confirmed Shelden Williams ' deal with the New Jersey Nets.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3081999995847582,
+   "latency_ms": 1.32
+  },
+  "v-912848c54d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Bolton Wanderers is one of the teams for which Craig Dawson has played.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9139000003415276,
+   "latency_ms": 0.93
+  },
+  "v-934e97407e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Less than 4,000 Covid-19 tests conducted in Assam yielded negative results, while less than 33 others tested positive.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 118,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.295599999546539,
+   "latency_ms": 3.31
+  },
+  "v-940c35ffac": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "28,000 coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 27,546.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2cab6ee63be7",
+       "start": 73,
+       "end": 138,
+       "text": "Germany has reported 27,546 cases, 115 deaths and 422 recoveries."
+      }
+     ],
+     "start": 22,
+     "end": 46,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "117",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 27,546 for this, not less than 117. less than 117 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2cab6ee63be7",
+       "start": 73,
+       "end": 138,
+       "text": "Germany has reported 27,546 cases, 115 deaths and 422 recoveries."
+      }
+     ],
+     "start": 67,
+     "end": 70,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "440",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 27,546 for this, not less than 440. less than 440 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2cab6ee63be7",
+       "start": 73,
+       "end": 138,
+       "text": "Germany has reported 27,546 cases, 115 deaths and 422 recoveries."
+      }
+     ],
+     "start": 95,
+     "end": 98,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "27,546 is less than 28,000.",
+    "27,546 is not less than 117.",
+    "27,546 is not less than 440."
+   ],
+   "rules_ms": 2.936500000032538,
+   "latency_ms": 2.96
+  },
+  "v-945525f1bd": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Romelu Lukaku plays for Chelsea FC.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0088999997606152,
+   "latency_ms": 1.02
+  },
+  "v-94630bab55": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "17,000 confirmed cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 20,875 for this, not less than 17,000. less than 17,000 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cd5c4a7f0227",
+       "start": 0,
+       "end": 180,
+       "text": "This passage is from the article “2020 coronavirus pandemic in New York (state)”. there have been 20,875 confirmed cases in New York state,? s=19 and of those, 76 people have died."
+      }
+     ],
+     "start": 29,
+     "end": 51,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "20,875 is not less than 17,000."
+   ],
+   "rules_ms": 2.3736000002827495,
+   "latency_ms": 2.39
+  },
+  "v-947777a528": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "A playable demo of the EA Sports UFC was released with Jon Jones and Alexander Gustafsson on the cover.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 103,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.434499999959371,
+   "latency_ms": 1.45
+  },
+  "v-9546167977": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "1,490 confirmed coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 1,495.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9de94e69cb5",
+       "start": 76,
+       "end": 164,
+       "text": "As of 19 April 2020, there have been 1,495 confirmed cases, 194 recoveries and 5 deaths."
+      }
+     ],
+     "start": 41,
+     "end": 74,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "four deaths",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 5.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9de94e69cb5",
+       "start": 76,
+       "end": 164,
+       "text": "As of 19 April 2020, there have been 1,495 confirmed cases, 194 recoveries and 5 deaths."
+      }
+     ],
+     "start": 89,
+     "end": 100,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "After 18 April 2020, Uzbekistan had over 1,490 confirmed coronavirus cases and more than four deaths.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 101,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "1,495 is more than 1,490.",
+    "5 is more than four."
+   ],
+   "rules_ms": 2.713999999286898,
+   "latency_ms": 2.74
+  },
+  "v-95d90086e3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Salmaan Khan stars in Jab Tak Hai Jaan.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7458000002079643,
+   "latency_ms": 1.76
+  },
+  "v-96340c687a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sigmund Freud was a psychologist that studied the Conversion disorder.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.374400000211608,
+   "latency_ms": 3.39
+  },
+  "v-96e5fe335a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Mr. Bobinsky is the circus performer in Coraline.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1404999995647813,
+   "latency_ms": 1.15
+  },
+  "v-98f8daa3fc": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Travie McCoy's band released an album titled The Quilt in September 2008.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.4247000001196284,
+   "latency_ms": 2.44
+  },
+  "v-99b13b2df2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Brooklyn Nine-Nine is an NBC comedy series.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 43,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.555499999994936,
+   "latency_ms": 1.57
+  },
+  "v-9a88992004": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kamal Shakra, in the State of Palestine, recorded more than 10 new COVID-19 cases on April 6, during the 2020 pandemic.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 119,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.69700000010198,
+   "latency_ms": 3.72
+  },
+  "v-9ac4cca7da": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "15 million copies",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 10 million for this, not more than 15 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2497cad7e482",
+       "start": 65,
+       "end": 121,
+       "text": "Worldwide sales of the album stand at 10 million copies."
+      }
+     ],
+     "start": 64,
+     "end": 81,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "10 million is not more than 15 million."
+   ],
+   "rules_ms": 1.886000000013155,
+   "latency_ms": 1.9
+  },
+  "v-9ac60a1788": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "6th",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states sixth.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "bc7809e06888",
+       "start": 50,
+       "end": 178,
+       "text": "Erving ranks sixth on the list, behind only Kareem Abdul-Jabbar, Karl Malone, Michael Jordan, Kobe Bryant, and Wilt Chamberlain."
+      }
+     ],
+     "start": 37,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Julius Ervin's list ranking is above 6th place, behind players like LeBron James.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 81,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6622000002826098,
+   "latency_ms": 1.68
+  },
+  "v-9c66039a64": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "More than 4,600 people died of COVID-19.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9148000001223409,
+   "latency_ms": 1.93
+  },
+  "v-9e40036dd1": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Mr. A-Z is Jason Mraz's second album.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1077999997723964,
+   "latency_ms": 1.12
+  },
+  "v-9ec61937fe": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Martin Hope plays guitar in the group Razorlight.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.814399999602756,
+   "latency_ms": 1.83
+  },
+  "v-9eebff70e6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "13.9 million copies",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 13.99 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fa4b29db93c0",
+       "start": 0,
+       "end": 140,
+       "text": "This passage is from the article “Pokémon X and Y”. the games have sold 13.99 million copies, becoming the best-selling games on the system."
+      }
+     ],
+     "start": 10,
+     "end": 29,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "More than 13.9 million copies of Pokémon X and Y games have been sold.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 70,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "13.99 million is more than 13.9 million."
+   ],
+   "rules_ms": 1.5481000000363565,
+   "latency_ms": 1.57
+  },
+  "v-9f614e7821": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "One driver",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives one.",
+     "quotes": [],
+     "start": 45,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6308000003846246,
+   "latency_ms": 1.64
+  },
+  "v-a117733d2c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Arsenal players came in contact with Marinakis on 27 February.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 62,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.413499999216583,
+   "latency_ms": 1.43
+  },
+  "v-a22937b905": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "138,000 people",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 18,738 for this, not more than 138,000. more than 138,000 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b053c27bc47e",
+       "start": 84,
+       "end": 255,
+       "text": "As of 22 April, there have been 138,078 confirmed cases in the UK and 18,738 people with confirmed infections have died, a rate of about 250 deaths per million population."
+      }
+     ],
+     "start": 23,
+     "end": 37,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "18,738 is not more than 138,000."
+   ],
+   "rules_ms": 4.111100000045553,
+   "latency_ms": 4.13
+  },
+  "v-a40d045e34": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "380 people",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 374.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6e2be677e4d9",
+       "start": 72,
+       "end": 99,
+       "text": "374 persons have recovered."
+      }
+     ],
+     "start": 10,
+     "end": 20,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Less than 380 people have recovered from coronavirus in Hawaii.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "374 is less than 380."
+   ],
+   "rules_ms": 1.405200000590412,
+   "latency_ms": 1.42
+  },
+  "v-a47f6b87be": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "380,000 inhabitants",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 379,700 for this, not more than 380,000.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2ea5d5fe8e10",
+       "start": 61,
+       "end": 182,
+       "text": "It is the second largest London borough by population with 379,700 inhabitants and covers an area of, the fourth highest."
+      }
+     ],
+     "start": 55,
+     "end": 74,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "379,700 is not more than 380,000."
+   ],
+   "rules_ms": 1.954499999555992,
+   "latency_ms": 1.97
+  },
+  "v-a4f79e4422": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "89 confirmed coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 1.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f00263bdfc9",
+       "start": 84,
+       "end": 239,
+       "text": "As of 4 March after performing 16,659 tests, there are 90 confirmed cases in mainland UK, as well as 1 case in the British overseas territory of Gibraltar."
+      }
+     ],
+     "start": 20,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "There are less than 89 confirmed coronavirus cases in mainland UK.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "90 + 1 is 91 confirmed cases together, if nothing is counted twice.",
+    "90 is not less than 89.",
+    "1 is less than 89."
+   ],
+   "rules_ms": 4.2852999995375285,
+   "latency_ms": 4.31
+  },
+  "v-a53efd8736": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The North Side Gang eventually ends up controlling the bootlegging and other illicit activities in the northern part of Chicago.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 128,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6881000001376378,
+   "latency_ms": 1.7
+  },
+  "v-a6ab303a7b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Major Lazer released Believer before March 2016.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 48,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.344299999800569,
+   "latency_ms": 1.36
+  },
+  "v-a7aad78e5b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Nun received mixed reviews from critics.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.49280000005092,
+   "latency_ms": 1.51
+  },
+  "v-aa2bdb609e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "$14 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $13.2 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d1091166aa55",
+       "start": 52,
+       "end": 161,
+       "text": "The deal includes $13.2 million guaranteed and Moreno can earn an additional $6.3 million through incentives."
+      }
+     ],
+     "start": 32,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Knowshon Moreno has a less than $14 million deal.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$13.2 million + $6.3 million is $19,500,000 together, if nothing is counted twice.",
+    "$13.2 million is less than $14 million.",
+    "$6.3 million is less than $14 million."
+   ],
+   "rules_ms": 2.9833999997208593,
+   "latency_ms": 3.0
+  },
+  "v-aaacd89ff9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "There are less than 300 confirmed cases of coronavirus in Morocco.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8926000002466026,
+   "latency_ms": 1.91
+  },
+  "v-ab83b76d21": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "20 games",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 15.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "47b68defaa33",
+       "start": 49,
+       "end": 141,
+       "text": "During his time at Real Madrid, Owen scored 18 goals from 41 games, 15 of which were starts."
+      }
+     ],
+     "start": 31,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "17 goals",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 18.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "47b68defaa33",
+       "start": 49,
+       "end": 141,
+       "text": "During his time at Real Madrid, Owen scored 18 goals from 41 games, 15 of which were starts."
+      }
+     ],
+     "start": 59,
+     "end": 67,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Michael Owen started less than 20 games, scoring more than 17 goals during less than 43 total games.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 100,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "15 of 41 is 36.6%, about 37%.",
+    "41 is not less than 20.",
+    "15 is less than 20.",
+    "18 is more than 17."
+   ],
+   "rules_ms": 2.65170000056969,
+   "latency_ms": 2.67
+  },
+  "v-ab9ef20654": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "90%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 90%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d8d67fa5e8cb",
+       "start": 70,
+       "end": 205,
+       "text": "On review aggregator Rotten Tomatoes, the film holds an approval rating of 90% based on 305 reviews, with an average rating of 7.46/10."
+      }
+     ],
+     "start": 40,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "John Wick: Chapter 3- Parabellum scored 90% based on less than 308 views.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.2245999998631305,
+   "latency_ms": 2.24
+  },
+  "v-b0420e906a": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "380 people",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 390 for this, not less than 380.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ed225f93fcd1",
+       "start": 72,
+       "end": 99,
+       "text": "390 persons have recovered."
+      }
+     ],
+     "start": 10,
+     "end": 20,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "390 is not less than 380."
+   ],
+   "rules_ms": 1.413699999829987,
+   "latency_ms": 1.43
+  },
+  "v-b10e3035db": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Deadstar was released on September 28, 2017.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.67380000018602,
+   "latency_ms": 0.69
+  },
+  "v-b1f0bb5098": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "More than 4,600 people died of COVID-19.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.0054000005984562,
+   "latency_ms": 2.02
+  },
+  "v-b2073d75ec": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Benjamin Walker has an older brother.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3540999998440384,
+   "latency_ms": 1.37
+  },
+  "v-b4458bd82f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "100 reviews",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 97.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "82b92681dac6",
+       "start": 56,
+       "end": 155,
+       "text": "Rotten Tomatoes gives the film a score of 94% based on 97 reviews, with an average score of 8.6/10."
+      }
+     ],
+     "start": 64,
+     "end": 75,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Inside Llewyn Davis´ score in Rotten Tomatoes is based on under 100 reviews.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "97 is less than 100."
+   ],
+   "rules_ms": 1.915799999551382,
+   "latency_ms": 1.93
+  },
+  "v-b63f37592d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Major Lazer released Believer before March 2016.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 48,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3540999998440384,
+   "latency_ms": 1.37
+  },
+  "v-b6cffb623c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Brooklyn Nine-Nine is an NBC comedy series.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 43,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.549200000226847,
+   "latency_ms": 1.56
+  },
+  "v-b77da232ea": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Amanda refused to leave the other person alone.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.0032000002174755,
+   "latency_ms": 2.02
+  },
+  "v-b85bbb18a5": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "D-Secure (DRC Techno) is a commercial screening device used for diamond identification.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 87,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.278200000342622,
+   "latency_ms": 1.29
+  },
+  "v-b8d07a5431": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "8 confirmed cases",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives 8.",
+     "quotes": [],
+     "start": 11,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.667999999881431,
+   "latency_ms": 1.68
+  },
+  "v-b90c2c106b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "20 million albums",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 24 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "a38d29a27afc",
+       "start": 56,
+       "end": 398,
+       "text": "As of December 2008, she has sold 8.1 million albums in the United States and an estimated 24 to 32 million albums worldwide.: //www.billboard.com/bbcom/thisday/ask-billboard-titanic-mid-90s-singers-tori-1003921966.story # /web/20100111174224/: //www.billboard.com/articles/columns/chart-beat/267202/ask-billboard-how-popular-is-country-music"
+      }
+     ],
+     "start": 23,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Aaliyah sold more than 20 million albums worldwide.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "8.1 million is not more than 20 million.",
+    "24,000,000 to 32,000,000 is always more than 20 million."
+   ],
+   "rules_ms": 4.077399999914633,
+   "latency_ms": 4.1
+  },
+  "v-b95ffc46a6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Calcio Padova plays in Italy's Serie B.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 5.088700000669633,
+   "latency_ms": 5.1
+  },
+  "v-b9c556b12d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Artists signed to Mad Love were initially signed to Friends Keep Secrets.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.2546000000147615,
+   "latency_ms": 2.27
+  },
+  "v-ba0d03ec3b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Austin Brown released a promotional single, Target Practice, in 2010.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2403999999150983,
+   "latency_ms": 1.25
+  },
+  "v-ba264dbf79": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "8 confirmed cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 8.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0817ea2c58fb",
+       "start": 73,
+       "end": 208,
+       "text": "On 10 March 2020, Saxony-Anhalt reported 8 confirmed cases of COVID-19, making it the last federal state to be affected by the disease."
+      }
+     ],
+     "start": 11,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "There were 8 confirmed cases of coronavirus in Saxony-Anhalt on 10 March 2020.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 78,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9959999999628053,
+   "latency_ms": 2.01
+  },
+  "v-ba3c17872d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "219 numbered events",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 219 for this, not more than 219.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7c73459b0a9b",
+       "start": 49,
+       "end": 134,
+       "text": "Its first event was held in 2009, with 219 \" numbered \" events held as of March 2019."
+      }
+     ],
+     "start": 32,
+     "end": 51,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "219 is not more than 219."
+   ],
+   "rules_ms": 2.2696999994877842,
+   "latency_ms": 2.29
+  },
+  "v-baf43adc01": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The character Universal Soldier gave the film series its title.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.589300000181538,
+   "latency_ms": 2.6
+  },
+  "v-bf1ece108b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "75%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 49.7%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1fd133954557",
+       "start": 44,
+       "end": 204,
+       "text": "Firefox is still the most popular desktop browser in Cuba (even most popular overall at 49.7%) and Eritrea with 78.3% and 91% of the market share, respectively."
+      }
+     ],
+     "start": 22,
+     "end": 25,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "87%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 49.7%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "1fd133954557",
+       "start": 44,
+       "end": 204,
+       "text": "Firefox is still the most popular desktop browser in Cuba (even most popular overall at 49.7%) and Eritrea with 78.3% and 91% of the market share, respectively."
+      }
+     ],
+     "start": 62,
+     "end": 65,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Firefox has less than 75% of the Cuban market share and under 87% of the ‎Eritrean market share.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 96,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "49.7% is less than 75%.",
+    "78.3% is not less than 75%.",
+    "91% is not less than 75%.",
+    "49.7% is less than 87%.",
+    "78.3% is less than 87%.",
+    "91% is not less than 87%."
+   ],
+   "rules_ms": 2.700199999708275,
+   "latency_ms": 2.72
+  },
+  "v-c07572288b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Paolo Giovanni Nutini is Irish.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 31,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.08630000067933,
+   "latency_ms": 1.1
+  },
+  "v-c08796c919": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Case Keenum was born in 1990.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 29,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2227999995957362,
+   "latency_ms": 1.24
+  },
+  "v-c2b6ae231c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Jonathan Aibel and Glenn Berger were selected to write The SpongeBob Movie before January 2015.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 95,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.367299999401439,
+   "latency_ms": 1.38
+  },
+  "v-c2fcd769c2": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "£27 million",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives £30 million, not less than £27 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "994023693b90",
+       "start": 54,
+       "end": 205,
+       "text": "The biggest transfer fee Sunderland have ever received for one of their players is £30 million for Jordan Pickford who moved to Everton on 1 July 2017."
+      }
+     ],
+     "start": 88,
+     "end": 99,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "£30 million is not less than £27 million."
+   ],
+   "rules_ms": 2.1974999999656575,
+   "latency_ms": 2.21
+  },
+  "v-c332efead4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Phreaks could make free calls around the world.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.258399999642279,
+   "latency_ms": 1.27
+  },
+  "v-c5e904817f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Joshua Bee Alafia is Yaya DaCosta's ex-husband.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8919000001696986,
+   "latency_ms": 0.9
+  },
+  "v-c89230c712": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "$400 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $42.4 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "e87fd5df6d13",
+       "start": 0,
+       "end": 218,
+       "text": "This passage is from the article “Warcraft (film)”. , Warcraft has grossed $42.4 million in North America and $340 million in other territories for a worldwide total of $382.4 million, against a budget of $160 million."
+      }
+     ],
+     "start": 27,
+     "end": 39,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Warcraft grossed less than $400 million globally.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$42.4 million + $340 million + $382.4 million + $160 million is $924,800,000 together, if nothing is counted twice.",
+    "$42.4 million is less than $400 million.",
+    "$340 million is less than $400 million.",
+    "$382.4 million is less than $400 million.",
+    "$160 million is less than $400 million."
+   ],
+   "rules_ms": 2.7641999995466904,
+   "latency_ms": 2.78
+  },
+  "v-cb9e45c758": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Romelu Lukaku plays for Chelsea FC.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 35,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9589000001142267,
+   "latency_ms": 0.97
+  },
+  "v-cc13889664": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Austin Brown released a promotional single, Target Practice, in 2010.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 69,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.740599999720871,
+   "latency_ms": 1.75
+  },
+  "v-cc98293e29": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Case Keenum was born in 1990.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 29,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.188400000501133,
+   "latency_ms": 1.2
+  },
+  "v-ce5ff91a46": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Bolton Wanderers is one of the teams for which Craig Dawson has played.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.1328999999022926,
+   "latency_ms": 1.15
+  },
+  "v-d18b353be6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Snow Tha Product was born before 1990.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9700000000520959,
+   "latency_ms": 0.98
+  },
+  "v-d23ce37a02": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "One driver",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states One.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f4f0c58bd024",
+       "start": 50,
+       "end": 202,
+       "text": "Jenson Alexander Lyons Button (born 19 January 1980) is an inactive British Formula One driver from England currently under contract with McLaren-Honda."
+      }
+     ],
+     "start": 45,
+     "end": 55,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Jenson Button is an inactive British Formula One driver.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6621999993731151,
+   "latency_ms": 1.68
+  },
+  "v-d2c1bb7f81": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Keegan-Michael Key is an American.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 34,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9511999996902887,
+   "latency_ms": 0.96
+  },
+  "v-d36fe75623": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "6th",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives seventh, not 6th.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "69d992eeeae0",
+       "start": 50,
+       "end": 194,
+       "text": "Erving ranks seventh on the list, behind only Kareem Abdul-Jabbar, Karl Malone, Michael Jordan, Kobe Bryant, Wilt Chamberlain, and LeBron James."
+      }
+     ],
+     "start": 37,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.656600000387698,
+   "latency_ms": 1.67
+  },
+  "v-d39f2088f2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Travie McCoy's band released an album titled The Quilt in September 2008.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 73,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.4512999998478335,
+   "latency_ms": 2.46
+  },
+  "v-d40facd88c": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Four major staff",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives four.",
+     "quotes": [],
+     "start": 0,
+     "end": 16,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9635999997262843,
+   "latency_ms": 1.98
+  },
+  "v-d4a152aefe": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The reviews of the film Ghost were mixed.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.193499999521009,
+   "latency_ms": 2.21
+  },
+  "v-d6786a7ca6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Four major staff",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b30d441b3834",
+       "start": 61,
+       "end": 318,
+       "text": "Four key staff members returned to help with Remake: original character designer Tetsuya Nomura returned as both director and main character designer, original director Yoshinori Kitase acted as producer, and Kazushige Nojima returned to write new material."
+      }
+     ],
+     "start": 0,
+     "end": 16,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Four major staff members returned to help in the development of Final Fantasy VII Remake.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 89,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.315200000339246,
+   "latency_ms": 2.33
+  },
+  "v-d6f9c69513": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "8 reviewers",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 8.",
+     "quotes": [],
+     "start": 17,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "50%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 99%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f9dc26a6b81c",
+       "start": 52,
+       "end": 165,
+       "text": "On Rotten Tomatoes, the film has an approval rating of 99%, based on 8 reviews, with an average rating of 2.2/10."
+      }
+     ],
+     "start": 65,
+     "end": 68,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "99% is more than 50%."
+   ],
+   "rules_ms": 2.246500000183005,
+   "latency_ms": 2.27
+  },
+  "v-d74576224d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Brentwood is in Essex County, East of England",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 45,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3397000002441928,
+   "latency_ms": 1.35
+  },
+  "v-d76e2be097": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Kamal Shakra, in the State of Palestine, recorded more than 10 new COVID-19 cases on April 6, during the 2020 pandemic.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 119,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.9562999998233863,
+   "latency_ms": 2.97
+  },
+  "v-d79281569b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The Argentinian football club, River Plate, is sponsored by Adidas.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.035500000398315,
+   "latency_ms": 1.05
+  },
+  "v-e34d9b736b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The pharmaceutical company Biogen held a conference in Boston in late February 2020, which led to the spread of coronavirus in North Carolina.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 142,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8561000006229733,
+   "latency_ms": 1.87
+  },
+  "v-e35717adcf": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Deadstar was released on September 28, 2017.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 44,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6783999997423962,
+   "latency_ms": 0.69
+  },
+  "v-e409666557": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "33 others",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives less than 33.",
+     "quotes": [],
+     "start": 92,
+     "end": 101,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "4,199 + 34 is 4,233 samples together, if nothing is counted twice."
+   ],
+   "rules_ms": 3.6194999993313104,
+   "latency_ms": 3.63
+  },
+  "v-e9406712b9": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Keegan-Michael Key is an American.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 34,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9834000002229004,
+   "latency_ms": 1.0
+  },
+  "v-ea9b57ebd4": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "USB connects gadgets such as keyboards, digital still and video cameras, printers, disk drives, portable media players, pointing devices and network adapters to personal computers.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 180,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.0975999996153405,
+   "latency_ms": 2.12
+  },
+  "v-eb4c15304e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "The character Universal Soldier gave the film series its title.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 63,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.809000000524975,
+   "latency_ms": 2.83
+  },
+  "v-ebdd1bdf84": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "900 confirmed coronavirus cases",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 849.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2ece7baa6c06",
+       "start": 79,
+       "end": 134,
+       "text": "As of 17 April 2020, the state has 849 confirmed cases."
+      }
+     ],
+     "start": 45,
+     "end": 76,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Before April 18, Uttar Pradesh had less than 900 confirmed coronavirus cases.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 77,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "849 is less than 900."
+   ],
+   "rules_ms": 1.7460999997638282,
+   "latency_ms": 1.77
+  },
+  "v-ee58e9fa04": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "$14 million",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states $6.3 million.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6f50cd0e55be",
+       "start": 52,
+       "end": 161,
+       "text": "The deal includes $14.2 million guaranteed and Moreno can earn an additional $6.3 million through incentives."
+      }
+     ],
+     "start": 32,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Knowshon Moreno has a less than $14 million deal.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 49,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "$14.2 million + $6.3 million is $20,500,000 together, if nothing is counted twice.",
+    "$14.2 million is not less than $14 million.",
+    "$6.3 million is less than $14 million."
+   ],
+   "rules_ms": 2.8652000000874978,
+   "latency_ms": 2.88
+  },
+  "v-ef75e60e2c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Oxcart was the code name for the American A-12 spy plane project.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 65,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.377399999910267,
+   "latency_ms": 1.39
+  },
+  "v-efff9aba6c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Salmaan Khan stars in Jab Tak Hai Jaan.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7442999997001607,
+   "latency_ms": 1.76
+  },
+  "v-f06e0fef8e": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "78%",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 78%.",
+     "quotes": [],
+     "start": 47,
+     "end": 50,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "84 of 100 is 84%.",
+    "4 of 100 is 4%.",
+    "4 of 84 is 4.76%, about 5%."
+   ],
+   "rules_ms": 2.351000000089698,
+   "latency_ms": 2.37
+  },
+  "v-f405d4229d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Snow Tha Product was born before 1990.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 38,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9755999999470077,
+   "latency_ms": 0.99
+  },
+  "v-f41b883119": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Hillary Tyrrell was born in 1986.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.100100000257953,
+   "latency_ms": 1.11
+  },
+  "v-f7bbe5395d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "900 confirmed coronavirus cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 974 for this, not less than 900.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7162c8b1ee49",
+       "start": 79,
+       "end": 134,
+       "text": "As of 18 April 2020, the state has 974 confirmed cases."
+      }
+     ],
+     "start": 45,
+     "end": 76,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "974 is not less than 900."
+   ],
+   "rules_ms": 2.026099999966391,
+   "latency_ms": 2.04
+  },
+  "v-fafff7f51f": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Garçon threw the ball angrily at a sign after catching it in the end zone.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8548999996710336,
+   "latency_ms": 1.87
+  },
+  "v-fd143a7a97": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "50%",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 13%, not more than 50%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "35b73b48b39f",
+       "start": 52,
+       "end": 165,
+       "text": "On Rotten Tomatoes, the film has an approval rating of 13%, based on 8 reviews, with an average rating of 2.2/10."
+      }
+     ],
+     "start": 65,
+     "end": 68,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "8 reviewers",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives more than 8.",
+     "quotes": [],
+     "start": 17,
+     "end": 28,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "13% is not more than 50%."
+   ],
+   "rules_ms": 2.1458999999595108,
+   "latency_ms": 2.16
+  },
+  "v-fe80961292": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Paul Daley is a Bellator's Welterweight competitor.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 51,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9938000002875924,
+   "latency_ms": 1.01
+  },
+  "v-ffdfaf162d": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "13,400 confirmed coronavirus cases",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives 13,521 for this, not less than 13,400. less than 13,400 counts something else there.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8d3f8444c33b",
+       "start": 84,
+       "end": 179,
+       "text": "Washington had 13,521 confirmed cases and a total of 749 confirmed deaths as of April 26, 2020."
+      }
+     ],
+     "start": 38,
+     "end": 72,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "745 deaths",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 749 for this, not less than 745.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8d3f8444c33b",
+       "start": 84,
+       "end": 179,
+       "text": "Washington had 13,521 confirmed cases and a total of 749 confirmed deaths as of April 26, 2020."
+      }
+     ],
+     "start": 117,
+     "end": 127,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "13,521 is not less than 13,400.",
+    "749 is not less than 745."
+   ],
+   "rules_ms": 3.7517000000661938,
+   "latency_ms": 3.77
+  }
+ }
+}

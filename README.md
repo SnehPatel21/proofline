@@ -10,40 +10,49 @@ does: rewriting a résumé line, filling in a web form, and calling the tools of
 
 ## The hardest mistake
 
-Version 0.1 got 43 of 48 verdicts right on its locked test. On 80 new cases, written after it was frozen, it got 46 to 48
-right, and **one careful prompt to a small model beat it** with 54 to 61.
+Version 0.1 got 43 of 48 verdicts right on its locked test. On 80 new cases, written after it was frozen, it got 46 to
+48 right, and **one careful prompt to a small model beat it** with 54 to 61.
 
 The rules had been fitted to the way their author writes. Where no rule objected, matching words passed for proof, so
 "Built a dashboard in React and its backend in Go" was approved from "I built the dashboard in React. Omar wrote its
 backend in Go."
 
-In version 0.2 nothing approves by matching words. Checks can object, a model trained to compare a text with its
-documents has to read the whole claim, and it has to copy the sentence that proves it. After it was frozen, it met two
-sets that no version had seen. Other people wrote and labelled the second:
+Since version 0.2 nothing approves by matching words. Checks can object, a model trained to compare a text with its
+documents has to read the whole claim, and it has to copy the sentence that proves it. Version 0.3 also takes long lines
+apart and reads from the sentence who did something. Version 0.2 had approved "Baked the cake." from "The landlady baked
+the cake.", because its list of jobs had no landlady.
+
+Every version is frozen before its test exists. These are two sets that no version had seen. Other people wrote and
+labelled the second:
 
 <!-- results: written by `proofline report` -->
-|  | Fresh pairs, second set: right verdict | false approved | true kept | Claims by other people: right verdict | false approved | true kept |
+|  | Fresh pairs, third set: right verdict | false approved | true kept | Claims by other people, second sample: right verdict | false approved | true kept |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proofline v0.2** | 66/80 | 2/41 | 34/39 | 160/200 | 8/100 | 84/100 |
-| Grounding model alone (8B) | 62/80 | 5/41 | 30/39 | 163/200 | 7/100 | 85/100 |
-| Proofline v0.1 | 48/80 | 12/41 | 27/39 | N/A | N/A | N/A |
-| One careful prompt (4B model) | 62/80 | 1/41 | 27/39 | 147/200 | 10/100 | 71/100 |
+| **Proofline v0.3** | 70/80 | 0/41 | 34/39 | 165/200 | 12/100 | 88/100 |
+| Grounding model alone (8B) | 66/80 | 1/41 | 32/39 | 158/200 | 12/100 | 86/100 |
+| Proofline v0.2 | 70/80 | 0/41 | 35/39 | 165/200 | 12/100 | 88/100 |
+| Proofline v0.1 | 45/80 | 12/41 | 25/39 | N/A | N/A | N/A |
+| One careful prompt (4B model) | 55/80 | 5/41 | 27/39 | 147/200 | 11/100 | 70/100 |
 | Citation exists | 39/80 | 41/41 | 39/39 | 100/200 | 100/100 | 100/100 |
 <!-- /results -->
 
-N/A: version 0.1 knew only résumé lines and plant tools.
+- **It approved none of the 41 false claims in the fresh pairs**, in three runs. With so few claims, the true rate can
+  still be as high as 9%.
+- **It clearly beats the single prompt** on the pairs, with 70 to 71 right against 49 to 55. The prompt approved 5 false
+  claims in every run.
+- **Version 0.3 is no better than version 0.2 on new lines.** It fixed the examples it was built with, and the gain did
+  not carry over. The two are level on both sets above. A further set held only the kinds of line that v0.3 was changed
+  for, and there v0.2 got 51 of 60 right and v0.3 got 50.
+- **Nearly all of the work is done by the grounding model.** On 116 new résumé lines the model alone does as well as the
+  whole system. A rule written down before the test says that the checks for résumé lines then have to go, and
+  [decision 15](DECISIONS.md) says how. On the claims by other people the whole system got 165 right and the model alone
+  158, which can still be chance. For plant tools the checks decide the result.
+- **It misses its targets for the pairs**: both halves right in 85% of them (it got 78%) and 90% of true claims kept
+  (87%).
 
-- **Version 0.2 approved 2 false claims where version 0.1 approved 12**, on the same cases.
-- **It keeps more true claims than the single prompt.** On the larger set that is more than luck. Its lead in right
-  verdicts may still be luck.
-- **Most of the gain comes from the grounding model, and little from the checks around it.** On claims by other people
-  the model does as well alone. On the pairs there were 2 false approvals with the checks and extra questions and 5
-  without, and 80 cases are too few to be sure of that.
-- **It misses its own targets**: both halves right in 85% of the pairs, 90% of true claims kept, and no false approval.
-
-The [benchmark report](docs/REPORT.md) has the intervals, the repeats, the timings and what each part contributes. The
-mistakes, and the ones that are still open, are in the [failure log](evals/failures.json). The reasons are in
-[DECISIONS.md](DECISIONS.md).
+The [benchmark report](docs/REPORT.md) starts with one page. Behind it are the intervals, the repeats, the timings and
+what each part contributes. The mistakes, and the ones that are still open, are in the
+[failure log](evals/failures.json). The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ## How a claim is decided
 
@@ -55,11 +64,13 @@ flowchart TD
     D -- "it follows" --> E["Is the sentence it copied really in a source?"]
     E -- "yes" --> F["Does the line say more than the record?"]
     F -- "no" --> G["If a check had a doubt, does the record settle it?"]
-    G -- "yes, or nobody had one" --> S["Supported"]
+    G -- "yes, or nobody had one" --> H["Is every claim in the line true by itself?"]
+    H -- "yes" --> S["Supported"]
     D -- "it does not follow" --> N["Contradicted, or not enough evidence"]
     E -- "no" --> N
     F -- "yes" --> N
     G -- "no" --> N
+    H -- "no" --> N
 ```
 
 A verdict never goes further than its evidence. The checks can't approve, the model can't approve what a sum rules out,
@@ -94,8 +105,8 @@ Or with Docker, where the models stay in Ollama on your computer: the two comman
 **Repeat the measurements.** `--fresh` ignores stored answers, and `--max-calls` is a spending limit.
 
 ```sh
-proofline run --split probe2 --approach A,B,C --trials 3 --fresh --out runs/mine
-proofline diff runs/v0.2/probe2-C-t1.json runs/mine/probe2-C-t1.json
+proofline run --split probe3 --approach A,B,C --trials 3 --fresh --out runs/mine
+proofline diff runs/v0.3/probe3-C-t1.json runs/mine/probe3-C-t1.json
 proofline report && proofline gate
 ```
 
@@ -115,8 +126,9 @@ proofline report && proofline gate
 - **It cannot find out whether the notes are true.** It compares a claim with the evidence it is given.
 - **The labels have one author.** An AI assistant drafted the cases and labelled them, and no second person has checked
   them. Blind sheets for that are in [review](review). Only the VitaminC claims were labelled by other people.
-- **It still approves false claims**, 2 of 41 and 8 of 100 in the table above. Read the sentence it points to before you
-  rely on a claim.
+- **It still approves false claims**, 12 of the 100 by other people in the table above. Read the sentence it points to
+  before you rely on a claim.
+- **It reads English only.**
 - **A refusal is more reliable than its kind.** Whether a record contradicts a claim or is only silent is often a matter
   of opinion, and the model behind that choice is small.
 - The résumés, forms and plant data are invented. Nothing here has met a real applicant or a real plant.
@@ -130,5 +142,5 @@ came with the assignment. VitaminC's claims are the work of its authors.
 ## Licences of what it builds on
 
 VitaminC (Schuster, Fisch and Barzilay, NAACL 2021) and the samples in this repository: CC BY-SA 3.0, see
-[benchmark](benchmark). Granite Guardian, Qwen and the DeBERTa inference model: Apache 2.0, and none of their weights are in
-this repository. IBM Plex: SIL Open Font License.
+[benchmark](benchmark). Granite Guardian, Qwen and the DeBERTa inference model: Apache 2.0, and none of their weights
+are in this repository. IBM Plex: SIL Open Font License.

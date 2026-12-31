@@ -120,10 +120,23 @@ def duel(split: str, against: tuple[str, str], only: str | None = None, version:
     return head_to_head(*([r["rows"][a["id"]]["verdict"] == a["verdict"] and not r["rows"][a["id"]].get("error") for a in cases] for r in (ours, other)))
 
 
+RIVALS = ((CURRENT, "C-reader-only", READER), (BEFORE, "C", f"Proofline {BEFORE}"), (CURRENT, "B", PROMPT))
+
+
+def leads() -> str:
+    """The short answer for the first page: against each rival, is the difference more than luck?"""
+    rows = []
+    for version, approach, name in RIVALS:
+        found = [duel(split, (version, approach)) for split in FRESH]
+        if any(found):
+            rows.append([name, *("N/A" if not d else f"{d['only_first']} to {d['only_second']}, " + ("level" if d["only_first"] == d["only_second"] else "more than luck" if d["chance"] < 0.05 else "can be luck") for d in found)])
+    return table([f"{CURRENT} against", *(SETS[s] for s in FRESH)], rows, 3) if rows else ""
+
+
 def case_by_case(split: str) -> str:
     """Is a lead more than luck? All systems saw the same cases, so two of them can be compared where only one was right."""
     rows = []
-    for version, approach, name in ((CURRENT, "C-reader-only", READER), (BEFORE, "C", f"Proofline {BEFORE}"), (CURRENT, "B", PROMPT)):
+    for version, approach, name in RIVALS:
         for which, only in (("all", None), ("true", SUPPORTED)):
             if found := duel(split, (version, approach), only):
                 rows.append([name, which, str(found["only_first"]), str(found["only_second"]), "< 1%" if found["chance"] < 0.01 else f"{found['chance']:.0%}"])
@@ -255,11 +268,20 @@ def rewriting() -> str:
     if not data or data["lines"] < 12:
         return "Not run."
     a, b, before = data["summary"]["direct"], data["summary"]["proofline"], data["originals"]
+    dropped = b["passed_first_check"]["of"] - b["passed_first_check"]["count"]
+    others = (f"{cell(b['repaired'])} of those it sent back passed after one repair." if b["repaired"]["of"]
+              else f"The other {dropped} were dropped, because their lines had enough good ones." if dropped else "")
     return (f"{data['lines']} lines, each with the notes behind it. {before['overstated_stopped']['of']} of them say more than their notes, and Proofline stopped {cell(before['overstated_stopped'])}. The others are true and weak, and it recognised {cell(before['true_recognised'])}. "
             "Then each line was rewritten in two ways.\n\n"
             f"One direct prompt asks for a stronger and more impressive line, as people do, and does not mention the truth. Proofline found no backing for {cell(a['shown_without_backing'])} of what it wrote. "
-            f"Proofline's own prompt asks for details from the notes only. {cell(b['passed_first_check'])} of its drafts passed at once, and {cell(b['repaired'])} of those it sent back passed after one repair. Drafts that fail are not shown, and {cell(b['left_with_a_question'])} lines were left with a question to the applicant instead of a new version.\n\n"
+            f"Proofline's own prompt asks for details from the notes only. {cell(b['passed_first_check'])} of its drafts passed at once. {others} Drafts that fail are not shown, and {cell(b['left_with_a_question'])} lines were left with a question to the applicant instead of a new version.\n\n"
             "Proofline is the judge here, so this cannot show that Proofline is right. Whether the new lines are better is for people to say, and nobody has yet.")
+
+
+def plant_in_short() -> str:
+    data = load("runs/keel.json")
+    return (f"On {data['cases']} questions to a plant logbook the model alone got {cell(data['v2']['model']['ready'])} calls right in every part, and with Proofline it got {cell(data['v2']['bound']['ready'])}. "
+            "The checks and these questions share an author.") if data else ""
 
 
 def compose() -> str:
@@ -268,6 +290,17 @@ def compose() -> str:
     parts = [
         "# Benchmark report", "<!-- Written by `proofline report` from the run files. Do not edit it by hand. -->",
         f"Proofline {CURRENT} at commit `{current['commit'][:7]}`, with {', '.join(f'`{m}`' for m in current['models'])}, on one desktop graphics card with 8 GB. Open models, so no fees: 100 checks cost electricity and time." if current else "",
+        "## The report on one page",
+        *(["Proofline compares a claim or a tool call with the sources it cites. It says *supported*, *contradicted* or *not enough evidence*. "
+           f"Both sets in this table are fresh: they were made after {CURRENT} was frozen. Other people wrote and labelled the second.",
+           headline(), "All systems saw the same claims. The next table counts those that only one of two systems got right, and says whether chance alone could explain the difference.", leads()] if met else []),
+        plant_in_short(),
+        "**Targets**", targets(),
+        "**What nobody has measured yet**", "\n".join([
+            "- Agreement between two people on the labels. One author wrote the résumé and plant cases with the help of an AI assistant and labelled them alone. `proofline review sheets` writes blind sheets for a second person.",
+            "- Whether a quote really proves its claim, and whether a rewritten line is more useful. Both need people. The sheets are ready.",
+            "- Real résumés, real forms and real plant data. None were used."]),
+        "Everything below is detail.",
         "## Fresh data",
         "*Not approved* means refuted or left to a person. *No usable answer* means an unreadable reply or a timeout, and it counts as wrong. Intervals come from the first run only, because a repeat is not a new case.\n\n"
         "The smaller table under each set goes case by case and counts where only one of two systems was right. *Chance* says how often a coin would divide those cases at least this unevenly. Below 5%, a lead is more than luck."
@@ -280,17 +313,12 @@ def compose() -> str:
     for split in studied:
         parts += [f"**{SETS[split]}**", results(split, PARTS)]
     parts += [f"## Does {CURRENT} do what it was changed for?", changes()] if changes() else []
-    parts += ["## Targets", targets()]
     parts += ["## Why there are three versions",
               "v0.1 did well on its locked test and then lost to a prompt on pairs that were written after it was frozen. In v0.2 nothing passes because its words match. It did better on the next fresh pairs, and then it failed on examples "
               "from the task itself: it did not know that OpenAI is an AI service, and it approved lines that join two facts which the record keeps apart. v0.3 looks at such links." + no_lead(),
               story(), "Repeats of the older versions, and of the prompt on the older sets:", stability((BEFORE, FIRST), (*FRESH, "probe2", "probe", "test"))] if any(run(v, s, "C") for v, s in NEW_TO) else []
     parts += ["## Older sets", "The system was built on these, so read them as a regression test and not as a score." + tuned_and_fresh(), older(),
-              "## Plant tools", keel(), "## Forms", forms(), "## Rewriting", rewriting(),
-              "## What nobody has measured yet", "\n".join([
-                  "- Agreement between two people on the labels. One author wrote the résumé and plant cases with the help of an AI assistant and labelled them alone. `proofline review sheets` writes blind sheets for a second person.",
-                  "- Whether a quote really proves its claim, and whether a rewritten line is more useful. Both need people. The sheets are ready.",
-                  "- Real résumés, real forms and real plant data. None were used."])]
+              "## Plant tools", keel(), "## Forms", forms(), "## Rewriting", rewriting()]
     return "\n\n".join(p for p in parts if p) + "\n"
 
 

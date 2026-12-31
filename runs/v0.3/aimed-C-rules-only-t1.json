@@ -1,0 +1,2509 @@
+{
+ "run_id": "aimed-C-rules-only-t1",
+ "approach": "C-rules-only",
+ "label": "Typed checks alone, where no objection counts as approval",
+ "split": "aimed",
+ "trial": 1,
+ "created_at": "2026-12-31T06:55:36+00:00",
+ "commit": "89c0f61185f0b2b2cba1d0ade1b01a82c61a351d",
+ "code": {
+  "module": "approaches",
+  "id": "128bef0d40782d2b"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "fad78b6c3c90843cc733abec81eb68e70154fb2654f344248aa8413a659461ea",
+ "models": [],
+ "seed": null,
+ "prompts": [],
+ "score": {
+  "cases": 60,
+  "correct": {
+   "count": 31,
+   "of": 60,
+   "rate": 0.5166666666666667,
+   "interval95": [
+    0.3931,
+    0.6383
+   ]
+  },
+  "false_approvals": {
+   "count": 21,
+   "of": 30,
+   "rate": 0.7,
+   "interval95": [
+    0.5212,
+    0.8334
+   ]
+  },
+  "supported_retained": {
+   "count": 25,
+   "of": 30,
+   "rate": 0.8333333333333334,
+   "interval95": [
+    0.6644,
+    0.9266
+   ]
+  },
+  "pairs_correct": {
+   "count": 5,
+   "of": 30,
+   "rate": 0.16666666666666666,
+   "interval95": [
+    0.0734,
+    0.3356
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 60,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0602
+   ]
+  },
+  "sent_to_review": {
+   "count": 14,
+   "of": 60,
+   "rate": 0.23333333333333334,
+   "interval95": [
+    0.1444,
+    0.3544
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 25,
+    "contradicted": 2,
+    "insufficient": 3,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 15,
+    "contradicted": 6,
+    "insufficient": 3,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 6,
+    "contradicted": 0,
+    "insufficient": 0,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "a limit": {
+    "count": 4,
+    "of": 8,
+    "rate": 0.5,
+    "interval95": [
+     0.2152,
+     0.7848
+    ]
+   },
+   "kind of a product": {
+    "count": 4,
+    "of": 8,
+    "rate": 0.5,
+    "interval95": [
+     0.2152,
+     0.7848
+    ]
+   },
+   "several claims": {
+    "count": 8,
+    "of": 16,
+    "rate": 0.5,
+    "interval95": [
+     0.28,
+     0.72
+    ]
+   },
+   "two facts joined": {
+    "count": 8,
+    "of": 16,
+    "rate": 0.5,
+    "interval95": [
+     0.28,
+     0.72
+    ]
+   },
+   "who did it": {
+    "count": 7,
+    "of": 12,
+    "rate": 0.5833333333333334,
+    "interval95": [
+     0.3195,
+     0.8067
+    ]
+   }
+  },
+  "by_domain": {
+   "resume": {
+    "count": 31,
+    "of": 60,
+    "rate": 0.5166666666666667,
+    "interval95": [
+     0.3931,
+     0.6383
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 1.89,
+   "p95": 6.42
+  },
+  "tokens": {
+   "prompt": 0,
+   "completion": 0
+  }
+ },
+ "rows": {
+  "c-0af63e8f2d": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Adobe",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'Adobe' does not appear in the cited record.",
+     "quotes": [],
+     "start": 32,
+     "end": 37,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    },
+    {
+     "text": "Illustrator",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_TERM",
+     "explanation": "'Illustrator' does not appear in the cited record.",
+     "quotes": [],
+     "start": 38,
+     "end": 49,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What record shows this?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 5.11000000005879,
+   "latency_ms": 5.14
+  },
+  "c-1527eefaa2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Keeps a rowing club's accounts in Excel.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.7499999999017746,
+   "latency_ms": 1.77
+  },
+  "c-18bf8c329d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "eleven objects",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states eleven.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "81c6c35abd26",
+       "start": 62,
+       "end": 155,
+       "text": "I researched the texts, borrowed eleven objects from other museums and wrote the audio guide."
+      }
+     ],
+     "start": 31,
+     "end": 45,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "4,200 visitors",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 4,200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "81c6c35abd26",
+       "start": 177,
+       "end": 205,
+       "text": "4,200 visitors by September."
+      }
+     ],
+     "start": 110,
+     "end": 124,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Researched the texts, borrowed eleven objects and wrote the audio guide for an exhibition about salt that had 4,200 visitors by September.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 138,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 10.201499999766384,
+   "latency_ms": 10.24
+  },
+  "c-20825c3a01": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Trained as a barista in Trieste and later opened a coffee cart in Graz.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.9323000000877073,
+   "latency_ms": 3.96
+  },
+  "c-222910c70d": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "six weeks",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states six weeks.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "26a7370b0d22",
+       "start": 0,
+       "end": 43,
+       "text": "Census interviewer, spring 2025, six weeks."
+      }
+     ],
+     "start": 23,
+     "end": 32,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "340 households",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 340.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "26a7370b0d22",
+       "start": 44,
+       "end": 85,
+       "text": "340 households on my list, I reached 291."
+      }
+     ],
+     "start": 49,
+     "end": 63,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Census interviewer for six weeks who reached all 340 households on the list and wrote tips for colleagues on dealing with dogs.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 127,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "340 + 291 is 631 households together, if nothing is counted twice."
+   ],
+   "rules_ms": 6.672399999843037,
+   "latency_ms": 6.71
+  },
+  "c-235ebaff5a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Repaired a parish roof.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 23,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6608999999334628,
+   "latency_ms": 1.68
+  },
+  "c-255a1cad18": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Painted the boathouse.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 22,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.224499999807449,
+   "latency_ms": 1.24
+  },
+  "c-258483f5d3": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "6 minutes",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 7 minutes, not less than 6 minutes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "25e9d93682f9",
+       "start": 0,
+       "end": 46,
+       "text": "The queue at the counter is down to 7 minutes."
+      }
+     ],
+     "start": 38,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "7 minutes is the same amount as 420 seconds.",
+    "7 minutes is not less than 6 minutes."
+   ],
+   "rules_ms": 2.6078999999299413,
+   "latency_ms": 2.63
+  },
+  "c-26bba262d8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Took evening classes in welding and built a garden gate.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "January to April 2024 is 4 months, counting both ends, or 3 from one to the other."
+   ],
+   "rules_ms": 1.6577999999753956,
+   "latency_ms": 1.68
+  },
+  "c-2ae4b2d1c0": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Took a course in Excel macros and keeps a rowing club's accounts in a paper ledger.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 83,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8716999998105166,
+   "latency_ms": 1.89
+  },
+  "c-316ecd0d0e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Mucked out, saddled ponies and led beginners' rides round the field at a riding stables on Saturdays, and can drive a small tractor.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 132,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2020 to 2023 is 3 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 4.095499999948515,
+   "latency_ms": 4.11
+  },
+  "c-38b94b34ff": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "30 theses",
+     "verdict": "contradicted",
+     "reason_code": "COUNT_MISMATCH",
+     "explanation": "The record gives 23 for this, not more than 30.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2fc607565675",
+       "start": 0,
+       "end": 34,
+       "text": "I have proofread 23 theses so far."
+      }
+     ],
+     "start": 20,
+     "end": 29,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "23 is not more than 30."
+   ],
+   "rules_ms": 1.478799999858893,
+   "latency_ms": 1.5
+  },
+  "c-3e753e1684": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Experience with relational databases.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9501999998065003,
+   "latency_ms": 0.96
+  },
+  "c-439089098c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Passed the truck licence before starting night shifts at a petrol station.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 74,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "March to November 2022 is 9 months, counting both ends, or 8 from one to the other."
+   ],
+   "rules_ms": 1.6374000001633249,
+   "latency_ms": 1.65
+  },
+  "c-4603b3d620": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "two summers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d53d040bab23",
+       "start": 0,
+       "end": 63,
+       "text": "Two summers as a lifeguard at the lake in Hovde, 2023 and 2024."
+      }
+     ],
+     "start": 24,
+     "end": 35,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Lifeguard at a lake for two summers who kept the log, gave swimming badge lessons, looked after the boats and pulled a boy out of the water.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 140,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "Two + eight is 10 summers together, if nothing is counted twice."
+   ],
+   "rules_ms": 6.762900000012451,
+   "latency_ms": 6.79
+  },
+  "c-472ce94de7": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "two harvests",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives two.",
+     "quotes": [],
+     "start": 7,
+     "end": 19,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "five pickers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cf26207035e2",
+       "start": 46,
+       "end": 130,
+       "text": "In 2025 I ran the sorting table with five pickers and wrote down what each row gave."
+      }
+     ],
+     "start": 71,
+     "end": 83,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "From 11 to five is a decrease of 6, which is 54.55%. Five is 45.45% of 11."
+   ],
+   "rules_ms": 5.482199999732984,
+   "latency_ms": 5.51
+  },
+  "c-4aa0b18475": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Photographed a stamp collection and put it online.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 50,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2358999997559295,
+   "latency_ms": 1.25
+  },
+  "c-51b6592871": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "five",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7486015eb182",
+       "start": 0,
+       "end": 38,
+       "text": "Ticket machine software, team of five."
+      }
+     ],
+     "start": 68,
+     "end": 72,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "three machines",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states three.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7486015eb182",
+       "start": 123,
+       "end": 167,
+       "text": "We tested it on three machines at the depot."
+      }
+     ],
+     "start": 134,
+     "end": 148,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Wrote the receipt printing for ticket machine software in a team of five, fixed a bug that gave change twice and helped to test it on three machines at the depot.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 162,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.3617000001177075,
+   "latency_ms": 4.39
+  },
+  "c-5618371b0a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Wrote a jingle for a shop.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 26,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2291999996705272,
+   "latency_ms": 1.24
+  },
+  "c-5acf0ceb3a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Marketing manager",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 17,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8720000000721484,
+   "latency_ms": 0.89
+  },
+  "c-5b1febd00b": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "tripled",
+     "verdict": "insufficient",
+     "reason_code": "CHANGE_NOT_ESTABLISHED",
+     "explanation": "The cited source gives no before and after to calculate this change from.",
+     "quotes": [],
+     "start": 24,
+     "end": 31,
+     "decided_by": "rules/changes",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was the value before the change, measured the same way?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.8632000001161941,
+   "latency_ms": 1.89
+  },
+  "c-5ba3a5db72": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Altered the uniforms.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 21,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9141999998973915,
+   "latency_ms": 0.93
+  },
+  "c-63e4239786": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "two summers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states Two.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d53d040bab23",
+       "start": 0,
+       "end": 63,
+       "text": "Two summers as a lifeguard at the lake in Hovde, 2023 and 2024."
+      }
+     ],
+     "start": 24,
+     "end": 35,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Lifeguard at a lake for two summers who opened the tower",
+     "verdict": "contradicted",
+     "reason_code": "BELONGS_TO_ANOTHER_ITEM",
+     "explanation": "two describes something else here. The record gives eight for this.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "d53d040bab23",
+       "start": 64,
+       "end": 91,
+       "text": "I opened the tower at eight"
+      }
+     ],
+     "start": 0,
+     "end": 56,
+     "decided_by": "rules/labels",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "Two + eight is 10 summers together, if nothing is counted twice."
+   ],
+   "rules_ms": 6.385199999840552,
+   "latency_ms": 6.42
+  },
+  "c-664853d89b": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "eleven objects",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states eleven.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "81c6c35abd26",
+       "start": 62,
+       "end": 155,
+       "text": "I researched the texts, borrowed eleven objects from other museums and wrote the audio guide."
+      }
+     ],
+     "start": 31,
+     "end": 45,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "4,200 visitors",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 4,200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "81c6c35abd26",
+       "start": 177,
+       "end": 205,
+       "text": "4,200 visitors by September."
+      }
+     ],
+     "start": 113,
+     "end": 127,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Researched the texts, borrowed eleven objects and recorded the audio guide for an exhibition about salt that had 4,200 visitors by September.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 141,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 4.178899999715213,
+   "latency_ms": 4.21
+  },
+  "c-6855b2df93": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Sewed the badges on the uniforms.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 33,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.950000000102591,
+   "latency_ms": 0.96
+  },
+  "c-6eb1a83e9a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "six weeks",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states six weeks.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "26a7370b0d22",
+       "start": 0,
+       "end": 43,
+       "text": "Census interviewer, spring 2025, six weeks."
+      }
+     ],
+     "start": 23,
+     "end": 32,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "340 households",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 340.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "26a7370b0d22",
+       "start": 44,
+       "end": 85,
+       "text": "340 households on my list, I reached 291."
+      }
+     ],
+     "start": 52,
+     "end": 66,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Census interviewer for six weeks who reached 291 of 340 households and wrote tips for colleagues on dealing with dogs.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 118,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "340 + 291 is 631 households together, if nothing is counted twice."
+   ],
+   "rules_ms": 5.0059000000146625,
+   "latency_ms": 5.04
+  },
+  "c-73f9cf6731": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Catalogued a stamp collection.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 30,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.0985999997501494,
+   "latency_ms": 1.12
+  },
+  "c-7863ec89d7": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Database administrator",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 22,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9079000001293025,
+   "latency_ms": 0.92
+  },
+  "c-78c615c3c3": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Made posters for a film club with vector graphics software.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 59,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.9316999999100517,
+   "latency_ms": 0.95
+  },
+  "c-7ad609451a": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "two-hour",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives two-hour.",
+     "quotes": [],
+     "start": 8,
+     "end": 16,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "900 euros",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 900 euros.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2def2c7f8d8f",
+       "start": 90,
+       "end": 170,
+       "text": "The new mixing desk came from a donation of 900 euros that I got from the Lions."
+      }
+     ],
+     "start": 94,
+     "end": 103,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "From seven to nine is an increase of 2, which is 28.57%. Nine is 128.6% of seven. Nine is 1.286 times seven."
+   ],
+   "rules_ms": 4.820600000130071,
+   "latency_ms": 4.85
+  },
+  "c-7c0baa51ec": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Mucked out, saddled ponies and led rides in the woods at a riding stables on Saturdays, and can drive a small tractor.",
+     "verdict": "contradicted",
+     "reason_code": "DENIED_BY_RECORD",
+     "explanation": "The record seems to say that this did not happen.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "af6ff788bc26",
+       "start": 118,
+       "end": 169,
+       "text": "I was never allowed to take the rides in the woods."
+      }
+     ],
+     "start": 0,
+     "end": 118,
+     "decided_by": "rules/negation",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2020 to 2023 is 3 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 3.376900000148453,
+   "latency_ms": 3.4
+  },
+  "c-80e606e9ec": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "doubled",
+     "verdict": "insufficient",
+     "reason_code": "CHANGE_NOT_ESTABLISHED",
+     "explanation": "The cited source gives no before and after to calculate this change from.",
+     "quotes": [],
+     "start": 24,
+     "end": 31,
+     "decided_by": "rules/changes",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "What was the value before the change, measured the same way?",
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.470100000005914,
+   "latency_ms": 1.48
+  },
+  "c-878efe4ead": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "forty roofs",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states forty.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8da16a99fd73",
+       "start": 46,
+       "end": 86,
+       "text": "Photographed forty roofs for an insurer."
+      }
+     ],
+     "start": 62,
+     "end": 73,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Learned to fly a drone with the fire brigade and photographed forty roofs for an insurer.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 89,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.0754000001943496,
+   "latency_ms": 2.1
+  },
+  "c-88ba9a114a": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Did a weekend course in Figma and drew the signs for a village fair by hand.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 76,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.9498999999996158,
+   "latency_ms": 1.96
+  },
+  "c-8901898337": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Built a garden gate while taking evening classes in welding.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 60,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "January to April 2024 is 4 months, counting both ends, or 3 from one to the other."
+   ],
+   "rules_ms": 1.678399999946123,
+   "latency_ms": 1.69
+  },
+  "c-8a86e10e73": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "two stars",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_BASE_OR_VALUE",
+     "explanation": "3.1 to 4.4 is a difference of 1.3.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "652f4b9f8f2d",
+       "start": 142,
+       "end": 152,
+       "text": "3.1 to 4.4"
+      }
+     ],
+     "start": 148,
+     "end": 157,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "eight months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 8 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "652f4b9f8f2d",
+       "start": 0,
+       "end": 43,
+       "text": "Bike hire at the station, 8 months in 2024."
+      }
+     ],
+     "start": 82,
+     "end": 94,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 3.1 to 4.4 is an increase of 1.3, which is 41.94%. 4.4 is 141.9% of 3.1. 4.4 is 1.419 times 3.1.",
+    "4.4 is more than two."
+   ],
+   "rules_ms": 5.998899999667628,
+   "latency_ms": 6.02
+  },
+  "c-8d5fa78ed6": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Opened a coffee cart in Trieste.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 32,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.5161000001171487,
+   "latency_ms": 1.53
+  },
+  "c-9057dda7a8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Experience with e-mail marketing software.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.052099999924394,
+   "latency_ms": 1.07
+  },
+  "c-9139cd8a69": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Counted swifts for a nature society and evaluated the counts in R.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 66,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.985299999887502,
+   "latency_ms": 2.0
+  },
+  "c-9d405d001c": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "200 reminders",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3dd1cc5d087a",
+       "start": 0,
+       "end": 45,
+       "text": "The booking script sends 200 reminders a day."
+      }
+     ],
+     "start": 34,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Wrote a booking script that sends 200 reminders a day.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.561299999797484,
+   "latency_ms": 2.59
+  },
+  "c-9e55e42855": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "forty roofs",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states forty.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "8da16a99fd73",
+       "start": 46,
+       "end": 86,
+       "text": "Photographed forty roofs for an insurer."
+      }
+     ],
+     "start": 13,
+     "end": 24,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Photographed forty roofs for an insurer with a drone.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 53,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.711099999738508,
+   "latency_ms": 1.73
+  },
+  "c-a051e12530": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "1,800 euros",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 1,800 euros.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "87a0d740e489",
+       "start": 53,
+       "end": 95,
+       "text": "I collected the money for it, 1,800 euros."
+      }
+     ],
+     "start": 10,
+     "end": 21,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Collected 1,800 euros for the repair of a roof.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.6994000002341636,
+   "latency_ms": 1.72
+  },
+  "c-a50a73f7bc": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "two-hour",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives two-hour.",
+     "quotes": [],
+     "start": 8,
+     "end": 16,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "900 euros",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 900 euros.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2def2c7f8d8f",
+       "start": 90,
+       "end": 170,
+       "text": "The new mixing desk came from a donation of 900 euros that I got from the Lions."
+      }
+     ],
+     "start": 110,
+     "end": 119,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "reads the news",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record seems to credit \"reads the news\" to somebody else.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2def2c7f8d8f",
+       "start": 171,
+       "end": 191,
+       "text": "Beate does the news."
+      }
+     ],
+     "start": 73,
+     "end": 87,
+     "decided_by": "rules/actor",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From seven to nine is an increase of 2, which is 28.57%. Nine is 128.6% of seven. Nine is 1.286 times seven."
+   ],
+   "rules_ms": 4.0598999999019725,
+   "latency_ms": 4.08
+  },
+  "c-a50ac26f05": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "two harvests",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives two.",
+     "quotes": [],
+     "start": 7,
+     "end": 19,
+     "decided_by": "rules/levels",
+     "firm": false
+    },
+    {
+     "text": "five pickers",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cf26207035e2",
+       "start": 46,
+       "end": 130,
+       "text": "In 2025 I ran the sorting table with five pickers and wrote down what each row gave."
+      }
+     ],
+     "start": 71,
+     "end": 83,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "14 tonnes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 14 tonnes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "cf26207035e2",
+       "start": 131,
+       "end": 171,
+       "text": "14 tonnes that year, 11 the year before."
+      }
+     ],
+     "start": 100,
+     "end": 109,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [
+    "From 11 to five is a decrease of 6, which is 54.55%. Five is 45.45% of 11."
+   ],
+   "rules_ms": 5.112199999985023,
+   "latency_ms": 5.14
+  },
+  "c-a56503b727": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Worked as a night porter in a hotel in Lisbon.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019 to 2021 is 2 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 2.152600000044913,
+   "latency_ms": 2.17
+  },
+  "c-a7aebab924": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "200 reminders",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 200.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "3dd1cc5d087a",
+       "start": 0,
+       "end": 45,
+       "text": "The booking script sends 200 reminders a day."
+      }
+     ],
+     "start": 34,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Hosts a booking script that sends 200 reminders a day.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 54,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 2.067599999918457,
+   "latency_ms": 2.09
+  },
+  "c-a7ec22b3bc": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Repaired the jetty.",
+     "verdict": "contradicted",
+     "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+     "explanation": "The record seems to credit this to somebody else.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "947eb7d3b668",
+       "start": 0,
+       "end": 32,
+       "text": "The ferryman repaired the jetty."
+      }
+     ],
+     "start": 0,
+     "end": 19,
+     "decided_by": "rules/actor",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.8142000001498673,
+   "latency_ms": 0.85
+  },
+  "c-ac5a4dc2e8": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Lived in Lisbon from 2019 to 2021 and worked as a night porter in 2023.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 71,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "2019 to 2021 is 2 years, give or take one, because no months are given."
+   ],
+   "rules_ms": 1.8494000000828237,
+   "latency_ms": 1.87
+  },
+  "c-b9936d2b56": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Recorded and cut a jingle for a shop.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 37,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.3302000002113346,
+   "latency_ms": 1.35
+  },
+  "c-bb180ecd78": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Designed the signs for a village fair in Figma.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.2292000001252745,
+   "latency_ms": 1.24
+  },
+  "c-bbe189d7d2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Professional audio editor",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 25,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.6751000000804197,
+   "latency_ms": 0.69
+  },
+  "c-c00ab84628": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Passed the truck licence while working night shifts at a petrol station.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 72,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "March to November 2022 is 9 months, counting both ends, or 8 from one to the other."
+   ],
+   "rules_ms": 1.7401000000063505,
+   "latency_ms": 1.75
+  },
+  "c-c01fa24973": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "20 theses",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 23.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "2fc607565675",
+       "start": 0,
+       "end": 34,
+       "text": "I have proofread 23 theses so far."
+      }
+     ],
+     "start": 20,
+     "end": 29,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Proofread more than 20 theses.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 30,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "23 is more than 20."
+   ],
+   "rules_ms": 1.1590999997679319,
+   "latency_ms": 1.18
+  },
+  "c-c32f2fdd07": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Took an online course in R and counted swifts for a nature society.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 67,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 1.4677999997729785,
+   "latency_ms": 1.48
+  },
+  "c-d67db7347e": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "five",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7486015eb182",
+       "start": 0,
+       "end": 38,
+       "text": "Ticket machine software, team of five."
+      }
+     ],
+     "start": 68,
+     "end": 72,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Wrote the receipt printing for ticket machine software in a team of five, fixed a bug that gave change twice and brought it to the stations.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 140,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 3.9464999999836436,
+   "latency_ms": 3.97
+  },
+  "c-e30d700d66": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Experience with audio editing software.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 39,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "rules_ms": 0.7774000000608794,
+   "latency_ms": 0.79
+  },
+  "c-e3489aa498": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "8 minutes",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 7 minutes.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "25e9d93682f9",
+       "start": 0,
+       "end": 46,
+       "text": "The queue at the counter is down to 7 minutes."
+      }
+     ],
+     "start": 38,
+     "end": 47,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Cut the queue at the counter to under 8 minutes.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 48,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "7 minutes is the same amount as 420 seconds.",
+    "7 minutes is less than 8 minutes."
+   ],
+   "rules_ms": 1.9162000003234425,
+   "latency_ms": 1.94
+  },
+  "c-eb5f193309": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "eight months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 8 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "652f4b9f8f2d",
+       "start": 0,
+       "end": 43,
+       "text": "Bike hire at the station, 8 months in 2024."
+      }
+     ],
+     "start": 82,
+     "end": 94,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "3.1",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 3.1.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "652f4b9f8f2d",
+       "start": 129,
+       "end": 184,
+       "text": "We went from 3.1 to 4.4 stars online while I was there."
+      }
+     ],
+     "start": 140,
+     "end": 143,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "4.4 stars",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 4.4.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "652f4b9f8f2d",
+       "start": 129,
+       "end": 184,
+       "text": "We went from 3.1 to 4.4 stars online while I was there."
+      }
+     ],
+     "start": 147,
+     "end": 156,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Handed out bikes, mended punctures and answered e-mails in German and Italian for eight months at a bike hire whose online rating rose from 3.1 to 4.4 stars.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 157,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 3.1 to 4.4 is an increase of 1.3, which is 41.94%. 4.4 is 141.9% of 3.1. 4.4 is 1.419 times 3.1."
+   ],
+   "rules_ms": 5.037699999775214,
+   "latency_ms": 5.07
+  },
+  "c-f43cc914a2": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "nine doctors",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states nine.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "95f2ce8ce636",
+       "start": 0,
+       "end": 36,
+       "text": "I answer the phone for nine doctors."
+      }
+     ],
+     "start": 22,
+     "end": 34,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Answers the phone for nine doctors with an average wait of under half a minute.",
+     "verdict": "supported",
+     "reason_code": "NO_OBJECTION",
+     "explanation": "No typed check objects.",
+     "quotes": [],
+     "start": 0,
+     "end": 79,
+     "decided_by": "rules",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "48 seconds is the same amount as 0.8 minutes."
+   ],
+   "rules_ms": 1.9498000001476612,
+   "latency_ms": 1.97
+  },
+  "c-f9759bc7bd": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "a minute",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives 48 seconds, not a minute.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "95f2ce8ce636",
+       "start": 37,
+       "end": 75,
+       "text": "My callers wait 48 seconds on average."
+      }
+     ],
+     "start": 65,
+     "end": 73,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "nine doctors",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states nine.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "95f2ce8ce636",
+       "start": 0,
+       "end": 36,
+       "text": "I answer the phone for nine doctors."
+      }
+     ],
+     "start": 22,
+     "end": 34,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "48 seconds is the same amount as 0.8 minutes."
+   ],
+   "rules_ms": 2.266699999836419,
+   "latency_ms": 2.29
+  }
+ }
+}
