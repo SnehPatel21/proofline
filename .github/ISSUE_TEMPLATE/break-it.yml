@@ -1,0 +1,27 @@
+name: Try to break it
+description: One claim that Proofline should get wrong
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write a claim, the text it has to follow from, and the verdict you would give. The maintainer then runs the complete system on it and the answer appears below your issue.
+        **Synthetic examples only.** Issues are public, so nothing here may come from a real person's application or from a real plant.
+  - type: input
+    id: claim
+    attributes: { label: Claim, placeholder: "I led the migration of three services to Kubernetes." }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: Evidence, placeholder: "I moved three services to Kubernetes. Priya led the project." }
+    validations: { required: true }
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Expected
+      description: "supported: the evidence says so. contradicted: both cannot be true. insufficient: the evidence leaves it open."
+      options: [supported, contradicted, insufficient]
+    validations: { required: true }
+  - type: dropdown
+    id: about
+    attributes: { label: "What is it about?", options: [A résumé, Something else] }
+    validations: { required: true }

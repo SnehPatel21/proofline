@@ -1,0 +1,49 @@
+# The complete system on one unfamiliar claim, without a server and without a bill. It answers an issue once somebody who
+# may label issues in this repository has given it the label "run it". Nothing that a stranger does starts it.
+name: Try it
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      claim: { description: "The claim", required: true }
+      evidence: { description: "What it has to follow from. Synthetic examples only", required: true }
+      expected: { description: "Your verdict: supported, contradicted or insufficient", required: false }
+      about: { description: "résumé or anything else", required: false, default: "résumé" }
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: try-it        # one at a time
+env:
+  PYTHONUTF8: "1"
+  OLLAMA_VERSION: "0.40.26"
+  OLLAMA_MODELS: ${{ github.workspace }}/.models
+  PROOFLINE_CACHE: ${{ github.workspace }}/.models/proofline
+
+jobs:
+  answer:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run it'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install -e ".[models]"
+      - uses: actions/cache@v6
+        with: { path: .models, key: "models-1" }
+      - name: Start the model server
+        run: |
+          mkdir -p /tmp/ollama
+          curl -fsSL "https://github.com/ollama/ollama/releases/download/v$OLLAMA_VERSION/ollama-linux-amd64.tar.zst" | tar --zstd -x -C /tmp/ollama --exclude='*cuda*' --exclude='*vulkan*'
+          nohup /tmp/ollama/bin/ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 30); do curl -fs http://127.0.0.1:11434/api/version && break; sleep 1; done
+          /tmp/ollama/bin/ollama pull granite4.1-guardian:8b-q4_K_M
+      - run: python tools/try_it.py "$GITHUB_EVENT_PATH" answer.md
+      - run: cat answer.md >> "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name == 'issues'
+        run: gh issue comment "$ISSUE" --body-file answer.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}

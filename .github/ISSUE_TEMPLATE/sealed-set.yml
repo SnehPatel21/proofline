@@ -1,0 +1,17 @@
+name: Send a hidden set
+description: Claims that you wrote and that nobody here has seen, run once and published in full
+body:
+  - type: markdown
+    attributes:
+      value: |
+        1. Write your claims as described in `src/proofline/sealed.py`, one JSON object a line, and keep the file to yourself. Synthetic examples only.
+        2. Run `proofline seal claims.jsonl --name my-set --author "How you want to be named"` and paste the line it prints here.
+        3. When its fingerprint is committed, attach the file below. It is then run once, and everything is published, however it turns out.
+  - type: textarea
+    id: seal
+    attributes: { label: The line that `proofline seal` printed, render: json }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: How were the claims written and labelled?, description: "By hand, with an AI, by how many people? Had you read Proofline's code or its cases before?" }
+    validations: { required: true }
