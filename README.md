@@ -57,21 +57,20 @@ what each part contributes. The mistakes, and the ones that are still open, are 
 ## How a claim is decided
 
 ```mermaid
-flowchart TD
-    A["Claim and sources.<br/>Orders to the AI, job ads and corrected figures are set aside"] --> C["Typed checks: numbers, dates, units, wording"]
-    C -- "a sum or a date rules it out" --> R["Contradicted"]
-    C -- "no objection, or only a doubt" --> D["A grounding model reads the whole claim"]
-    D -- "it follows" --> E["Is the sentence it copied really in a source?"]
-    E -- "yes" --> F["Does the line say more than the record?"]
-    F -- "no" --> G["If a check had a doubt, does the record settle it?"]
-    G -- "yes, or nobody had one" --> H["Is every claim in the line true by itself?"]
-    H -- "yes" --> S["Supported"]
-    D -- "it does not follow" --> N["Contradicted, or not enough evidence"]
-    E -- "no" --> N
-    F -- "yes" --> N
-    G -- "no" --> N
-    H -- "no" --> N
+flowchart LR
+    C["Typed checks"] -- "no objection,<br/>or only a doubt" --> D["Grounding<br/>model"]
+    D -- "it follows" --> F["Four<br/>questions"]
+    F -- "all is well" --> S["Supported"]
+    C -- "a sum or a date<br/>rules it out" --> N["Contradicted, or<br/>not enough evidence"]
+    D -- "it does not" --> N
+    F -- "one fails" --> N
 ```
+
+1. **Typed checks** compare numbers, dates, units and wording. Orders to the AI, job ads and corrected figures have been
+   set aside before that.
+2. **A grounding model** reads the whole claim and copies the sentence that proves it.
+3. **Four questions** can still stop the claim. Is the copied sentence really in a source? Does the line say more than
+   the record? If a check had a doubt, does the record settle it? Is every claim in the line true by itself?
 
 A verdict never goes further than its evidence. The checks can't approve, the model can't approve what a sum rules out,
 and a claim nobody can settle becomes a question to the person.
