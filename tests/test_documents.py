@@ -2,7 +2,7 @@
 import json
 
 from proofline.model import SUPPORTED
-from proofline.report import FRESH, duel, run, trials
+from proofline.report import duel, run, trials
 from proofline.runner import ROOT, load_answers, paths, read_jsonl
 
 NEW_TO_V2 = ("probe2", "vitaminc")
@@ -70,11 +70,11 @@ def test_the_rule_about_the_checks_was_answered_with_the_right_figures():
     assert right == alone and f"Over the {lines} new résumé lines the whole system and the grounding model alone each got {right} right." in decisions
     assert f"{approved} of {false} false lines was approved and {kept} of {lines - false} true ones were kept, without them {slipped} and {kept_alone}." in decisions
     assert f"On {lines} new résumé lines the model alone does as well as the whole system" in readme
-    theirs, without = (run("v0.3", FRESH[1], a)["score"] for a in ("C", "C-reader-only"))
+    theirs, without = (run("v0.3", "vitaminc2", a)["score"] for a in ("C", "C-reader-only"))
     assert f"the whole system got {theirs['correct']['count']} right and the model alone {without['correct']['count']}, which can still be chance" in readme
     assert f"There {theirs['correct']['count']} of {theirs['cases']} were right with the checks and {without['correct']['count']} without, and {theirs['false_approvals']['count']} false claims were approved either way." in decisions
     assert theirs["false_approvals"]["count"] == without["false_approvals"]["count"]
-    assert round(1 / duel(FRESH[1], ("v0.3", "C-reader-only"))["chance"]) == 7 and "one time in seven" in decisions
+    assert round(1 / duel("vitaminc2", ("v0.3", "C-reader-only"), version="v0.3")["chance"]) == 7 and "one time in seven" in decisions
     plant = json.loads((ROOT / "runs/keel.json").read_text("utf-8"))["v2"]
     assert f"{plant['bound']['ready']['count']} of {plant['bound']['ready']['of']} calls right with them and {plant['model']['ready']['count']} without" in decisions
 
@@ -88,8 +88,8 @@ def test_what_is_said_about_the_third_version():
     assert round(first["false_approvals"]["interval95"][1] * 100) == 9 and "as high as 9%" in readme
     assert f"(it got {first['pairs_correct']['rate']:.0%}) and 90% of true claims kept ({first['supported_retained']['rate']:.0%})" in readme
     assert f"it refused {first['supported_retained']['of'] - first['supported_retained']['count']} of the {first['supported_retained']['of']} true ones" in page
-    assert duel("probe3", ("v0.3", "B"))["chance"] < 0.05 and f"{across_repeats('v0.3', 'probe3', 'C')} right against {across_repeats('v0.3', 'probe3', 'B')}" in readme
+    assert duel("probe3", ("v0.3", "B"), version="v0.3")["chance"] < 0.05 and f"{across_repeats('v0.3', 'probe3', 'C')} right against {across_repeats('v0.3', 'probe3', 'B')}" in readme
     assert count("v0.3", "probe3", "C", "correct") <= count("v0.2", "probe3", "C", "correct")                      # no better on new lines
     assert f"there v0.2 got {count('v0.2', 'aimed', 'C', 'correct')} of 60 right and v0.3 got {count('v0.3', 'aimed', 'C', 'correct')}" in readme
-    others = run("v0.3", FRESH[1], "C")["score"]["false_approvals"]
+    others = run("v0.3", "vitaminc2", "C")["score"]["false_approvals"]
     assert f"{others['count']} of the {others['of']} by other people in the table above" in readme

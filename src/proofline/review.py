@@ -25,9 +25,9 @@ from .runner import ROOT, load_answers, paths, read_jsonl
 from .stats import rate
 
 FOLDER = ROOT / "review"
-LABELLED_BY_ONE = ("development", "validation", "test", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long")
+LABELLED_BY_ONE = ("development", "validation", "test", "probe", "probe2", "probe3", "probe4", "aimed", "stress", "brief", "long")
 PER_SPLIT = 10
-CITED_IN = ("probe3", "test")
+CITED_IN = ("probe4", "test")
 SCORES = ("1", "2", "3", "4", "5")
 COLUMNS = {
     "labels": ["id", "claim", "cited", "record", "verdict (supported / contradicted / insufficient)", "note"],

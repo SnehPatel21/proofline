@@ -157,6 +157,21 @@ def test_a_plan_written_after_the_results_proves_nothing(release):
     assert release.blockers() == [f"{NOW}/probe-{run}.json was made before the manifest promised it." for run in ("C-t1", "C-t2", "A-t1")]
 
 
+def test_texts_that_belong_to_others_are_held_to_their_fingerprint(release, monkeypatch):
+    """The cases of such a set are on the computer that measured it and nowhere else. Its answers and the fingerprint are public."""
+    monkeypatch.setattr(gate, "KEPT_ELSEWHERE", ("probe",))
+    cases = runner.paths("probe", release.root)[0]
+    put(release / "benchmark/external.json", {cases.name: fingerprint(cases)})
+    cases.unlink()
+    assert release.blockers() == []
+    change(release / f"{NOW}/probe-C-t1.json", lambda r: r["rows"].pop("c-2"))
+    assert release.blockers() == [f"{NOW}/probe-C-t1.json leaves out 1 of 4 cases."]
+    put(release / "benchmark/external.json", {cases.name: "another"})
+    assert "The cases of probe are not the ones in the manifest." in release.blockers()
+    put(release / "benchmark/external.json", {})
+    assert "The cases of probe are missing." in release.blockers()
+
+
 def test_other_results_have_to_be_complete_and_measured_on_what_was_announced(release):
     change(release / "runs/extra.json", lambda r: r.update(done=False))
     assert release.blockers() == ["runs/extra.json is only half done."]

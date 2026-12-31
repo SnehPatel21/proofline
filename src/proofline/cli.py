@@ -1,4 +1,4 @@
-"""proofline check | run | diff | keel | rewrite | break | boundaries | planted | report | manifest | gate | review | serve"""
+"""proofline check | run | diff | keel | rewrite | break | boundaries | planted | report | manifest | gate | review | seal | unseal | serve"""
 from __future__ import annotations
 
 import argparse
@@ -11,6 +11,7 @@ from .approaches import APPROACHES, uses_model
 from .engine import verify
 from .grounding import GroundingJudge
 from .llm import CHAT_MODEL, GROUNDING_MODEL, Models
+from .model import LABELS
 from .runner import SPLITS
 from .stats import compare
 
@@ -204,6 +205,37 @@ def cmd_review(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_seal(args: argparse.Namespace) -> int:
+    from .sealed import Refused, fingerprint, read
+    text = Path(args.file).read_text("utf-8")
+    try:
+        claims = read(text)
+    except Refused as problem:
+        print(problem, file=sys.stderr)
+        return 2
+    print(f"The file is complete. {len(claims)} claims: " + ", ".join(f"{sum(c['verdict'] == label for c in claims)} {label}" for label in LABELS))
+    print("Keep it to yourself and send only this line:")
+    print(json.dumps({"name": args.name, "author": args.author, "claims": len(claims), "sha256": fingerprint(text)} | ({"private": True} if args.private else {}), ensure_ascii=False))
+    return 0
+
+
+def cmd_unseal(args: argparse.Namespace) -> int:
+    from .report import CURRENT
+    from .runner import ROOT
+    from .sealed import Refused, unseal
+    try:
+        result = unseal(args.name, Path(args.file).read_text("utf-8"), load_models(args), CURRENT)
+    except Refused as problem:
+        print(problem, file=sys.stderr)
+        return 2
+    write_json(str(ROOT / f"runs/sealed/{args.name}.json"), result)
+    for system, entry in result["systems"].items():
+        print(f"\n{APPROACHES[system]}")
+        for key in ("correct", "false_approvals", "supported_retained", "invalid_responses"):
+            print(f"  {key.replace('_', ' '):20} {show_rate(entry['score'][key])}")
+    return finish(result["systems"]["C"]["score"]["invalid_responses"]["count"])
+
+
 def write_json(target: str | None, result: dict[str, Any]) -> None:
     if target:
         Path(target).parent.mkdir(parents=True, exist_ok=True)
@@ -294,6 +326,19 @@ def main(argv: list[str] | None = None) -> int:
     p = commands.add_parser("review", help="blind sheets for the questions only people can answer")
     p.add_argument("what", choices=("sheets", "score"))
     p.set_defaults(run=cmd_review)
+
+    p = commands.add_parser("seal", help="for whoever writes a hidden set: is the file complete, and what is its fingerprint?")
+    p.add_argument("file")
+    p.add_argument("--name", default="my-set", help="a short name for the set")
+    p.add_argument("--author", default="", help="how you want to be named in public")
+    p.add_argument("--private", action="store_true", help="the claims come from real people's papers, so publish counts and no sentence")
+    p.set_defaults(run=cmd_seal)
+
+    p = commands.add_parser("unseal", help="run a hidden set, once, after its fingerprint was committed")
+    p.add_argument("name")
+    p.add_argument("file")
+    model_flags(p)
+    p.set_defaults(run=cmd_unseal)
 
     p = commands.add_parser("serve", help="start the HTTP interface")
     p.add_argument("--host", default="127.0.0.1")

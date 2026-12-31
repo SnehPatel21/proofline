@@ -7,7 +7,7 @@ A gate that compares only what it finds can be passed by leaving things out. So 
 `releases/<version>.json`, names every set with a fingerprint of its cases and one of its answers, every run on it and how
 often it is repeated, the code, the scorer, the models and the prompts, and the runs of the last version to compare with.
 All of it has to be there, complete, and made after the manifest was committed. What is missing blocks a release, and so
-does a result that nobody announced.
+does a result that nobody announced. A sealed set from somebody else that was opened has to be published too, however it went.
 
 One more thing blocks: a false claim that the last release stopped and this one approves. One is enough, however many
 other cases got better, because an approval is the only verdict that nobody looks at again. This rule reads only the sets
@@ -22,17 +22,17 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import boundaries, break_eval, keel_eval, planted, rewrite_eval
+from . import boundaries, break_eval, keel_eval, planted, rewrite_eval, sealed
 from .approaches import models_used, prompts_used
 from .forms import evaluate as forms_eval
 from .forms import outside
 from .llm import Models
 from .model import LABELS, SUPPORTED
 from .report import BEFORE, CURRENT, FRESH
-from .runner import ROOT, SYSTEM, code_id, fingerprint, git, load_answers, paths, read_jsonl
+from .runner import KEPT_ELSEWHERE, ROOT, SYSTEM, code_id, fingerprint, git, load_answers, paths, read_jsonl
 from .stats import score
 
-TUNED_ON = ("starter", "development", "validation", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long", "vitaminc-dev", "vitaminc", "vitaminc2")
+TUNED_ON = ("starter", "development", "validation", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long", "vitaminc-dev", "vitaminc", "vitaminc2", "ragtruth-dev")
 PARTS = ("C-in-full", "C-reader-only", "C-brief-reader", "C-rules-only", "C-one-question", "C-no-objections", "C-no-notes", "C-whole-line")
 # What a release has to show at the very least. (runs of this version, runs of the last one), each with its number of repeats.
 Wanted = dict[str, tuple[dict[str, int], dict[str, int]]]
@@ -56,7 +56,7 @@ def _sweep_gaps(result: dict[str, Any]) -> list[str]:
 OTHERS = [
     Other("runs/keel.json", "keel_eval", ("evals/keel/*.json",), keel_eval.gaps), Other("runs/rewrite.json", "rewrite_eval", ("evals/rewrite/*.json",), rewrite_eval.gaps),
     Other("runs/forms.json", "forms/evaluate", ("sandbox/expected.json", "sandbox/profiles/*", "sandbox/forms/*", "starter/form.html"), forms_eval.gaps),
-    Other("runs/outside-2.json", "forms/outside", ("sandbox/outside-2.json", "sandbox/profiles/*"), outside.gaps),
+    *(Other(f"runs/{name}.json", "forms/outside", (f"sandbox/{key}.json", "sandbox/profiles/*"), outside.gaps) for name, key in (("outside-2", "outside-2"), ("outside-1-again", "outside-1"))),
     Other("runs/boundaries.json", "boundaries", (), boundaries.gaps), Other("runs/planted.json", "planted", ("evals/keel/*.json",), planted.gaps),
     Other("runs/sweep.json", "engine", (), _sweep_gaps), Other(f"runs/{CURRENT}/break.json", "break_eval", ("evals/break/*.json",), break_eval.gaps),
 ]
@@ -96,7 +96,7 @@ def blockers(wanted: Wanted = WANTED, others: list[Other] = OTHERS, root: Path =
     if not path.exists():
         return [f"{path.relative_to(root).as_posix()} is missing, so nothing says what this release has to show."]
     plan = json.loads(path.read_text("utf-8"))
-    return [*_promises(plan, wanted, others), *_inputs(plan, wanted, others, root), *_runs(plan, root), *_other_results(plan, others, root), *_unannounced(plan, others, root), *_slipped(plan, root)]
+    return [*_promises(plan, wanted, others), *_inputs(plan, wanted, others, root), *_runs(plan, root), *_other_results(plan, others, root), *_unannounced(plan, others, root), *_slipped(plan, root), *sealed.gaps(root)]
 
 
 def _promises(plan: dict[str, Any], wanted: Wanted, others: list[Other]) -> Iterator[str]:
@@ -126,21 +126,29 @@ def _inputs(plan: dict[str, Any], wanted: Wanted, others: list[Other], root: Pat
             if entry[f"{what}_sha256"] is None:
                 yield f"The set {split} was never written."
                 break
-            if not file.exists():
+            sha = fingerprint(file) if file.exists() else _on_record(split, file, root)
+            if sha is None:
                 yield f"The {what} of {split} are missing."
-            elif fingerprint(file) != entry[f"{what}_sha256"]:
+            elif sha != entry[f"{what}_sha256"]:
                 yield f"The {what} of {split} are not the ones in the manifest."
     for other in others:
         for name in sorted(plan["others"].get(other.path, {}).items() ^ _files(other.inputs, root).items()):
             yield f"{name[0]}, which {other.path} is measured on, is not as in the manifest."
 
 
+def _on_record(split: str, file: Path, root: Path) -> str | None:
+    """Texts that belong to others are not in the repository. Their fingerprint is, and whoever has the texts can compare it."""
+    known = root / "benchmark/external.json"
+    return json.loads(known.read_text("utf-8")).get(file.name) if split in KEPT_ELSEWHERE and known.exists() else None
+
+
 def _runs(plan: dict[str, Any], root: Path) -> Iterator[str]:
     for split, entry in plan["sets"].items():
         cases, answers = paths(split, root)
-        if not cases.exists() or not answers.exists():
+        if not answers.exists() or not cases.exists() and split not in KEPT_ELSEWHERE:
             continue                                # reported with the inputs
-        ids, labels = {c["id"] for c in read_jsonl(cases)}, load_answers(split, root)
+        labels = load_answers(split, root)
+        ids = {c["id"] for c in (read_jsonl(cases) if cases.exists() else labels)}
         for version, key in ((CURRENT, "runs"), (BEFORE, "runs_before")):
             for approach, times in entry[key].items():
                 for trial in range(1, times + 1):

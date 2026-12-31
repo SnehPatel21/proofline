@@ -10,6 +10,7 @@ import hashlib
 import json
 import subprocess
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -19,9 +20,10 @@ from .llm import Models
 from .stats import score
 
 ROOT = Path(__file__).resolve().parents[2]
-SPLITS = ("starter", "development", "validation", "test", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long", "vitaminc-dev", "vitaminc", "vitaminc2")
-# Everything a result depends on. The log of openings is left out, because opening the test adds a line to it.
-SYSTEM = ("src", "starter", "benchmark", "evals", "sandbox", "releases", "pyproject.toml", ":(exclude)benchmark/test-openings.jsonl")
+SPLITS = ("starter", "development", "validation", "test", "probe", "probe2", "probe3", "aimed", "stress", "brief", "long", "vitaminc-dev", "vitaminc", "vitaminc2", "ragtruth-dev", "probe4", "vitaminc3", "ragtruth")
+KEPT_ELSEWHERE = ("ragtruth", "ragtruth-dev")       # the texts in their cases belong to others, so neither the cases nor any words of them are published
+# Everything a result depends on. The logs of openings are left out, because opening a set adds a line to them.
+SYSTEM = ("src", "starter", "benchmark", "evals", "sandbox", "releases", "pyproject.toml", ":(exclude)benchmark/*-openings.jsonl")
 
 
 class LockedSplit(RuntimeError):
@@ -36,6 +38,8 @@ def paths(split: str, root: Path | None = None) -> tuple[Path, Path]:
     root = root or ROOT
     if split == "starter":
         return root / "starter/cases.jsonl", root / "starter/answers.jsonl"
+    if split in KEPT_ELSEWHERE:
+        return root / f".cache/ragtruth/cases.{split}.jsonl", root / f"benchmark/answers.{split}.jsonl"
     return root / f"benchmark/cases.{split}.jsonl", root / f"benchmark/answers.{split}.jsonl"
 
 
@@ -97,6 +101,22 @@ def open_test_split(names: list[str]) -> None:
         log.write(json.dumps({"opened_at": now["created_at"], "commit": now["commit"], "approaches": names}) + "\n")
 
 
+def without_words(row: dict[str, Any]) -> dict[str, Any]:
+    """What a run may say about a text that must not be published: the verdict, where, by whom and how long, and no word of it."""
+    kept = {k: row[k] for k in ("verdict", "action", "usage", "model_ms", "replayed_ms", "rules_ms", "latency_ms") if k in row}
+    kept["claims"] = [{**{k: c[k] for k in ("verdict", "reason_code", "decided_by", "firm", "start", "end") if k in c}, "quotes": [{k: q[k] for k in ("source", "start", "end")} for q in c["quotes"]]} for c in row["claims"]]
+    if row.get("error"):
+        kept["error"] = row["error"].split(":")[0]      # what follows may be a reply of the model, and that repeats the text
+    return kept | ({"trace": [{k: step[k] for k in ("stage", "outcome", "ms", "full", "brief")} for step in row["trace"]]} if "trace" in row else {})
+
+
+def timed(decide: Callable[[dict[str, Any]], dict[str, Any]], case: dict[str, Any]) -> dict[str, Any]:
+    """The row with the time that the person would have waited. A replayed answer reports the time the model took when it was first asked."""
+    started = time.perf_counter()
+    row = decide(case)
+    return row | {"latency_ms": round((time.perf_counter() - started) * 1000 + row["replayed_ms"], 2)}
+
+
 def run(name: str, split: str, models: Models | None = None, trial: int = 1, progress: bool = True) -> dict[str, Any]:
     case_file, answer_file = paths(split)
     cases = read_jsonl(case_file)
@@ -105,12 +125,8 @@ def run(name: str, split: str, models: Models | None = None, trial: int = 1, pro
     decide = make(name, models, seed=trial)
     rows: dict[str, dict[str, Any]] = {}
     for index, case in enumerate(cases, 1):
-        started = time.perf_counter()
-        row = decide({k: v for k, v in case.items() if k != "id"})
-        elapsed = (time.perf_counter() - started) * 1000
-        # A replayed answer reports the time the model took when it was first asked.
-        row["latency_ms"] = round(elapsed + row["replayed_ms"], 2)
-        rows[case["id"]] = row
+        row = timed(decide, {k: v for k, v in case.items() if k != "id"})
+        rows[case["id"]] = without_words(row) if split in KEPT_ELSEWHERE else row
         if progress and index % 24 == 0:
             print(f"  {name} trial {trial}: {index}/{len(cases)}", flush=True)
     return {

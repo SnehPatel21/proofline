@@ -1,10 +1,11 @@
 """Draw a sample of claims that other people wrote and labelled.
 
-    python benchmark/external.py path/to/vitaminc.zip vitaminc2       the sample that measures v0.3
+    python benchmark/external.py path/to/vitaminc.zip vitaminc3       the sample that measures v0.4
+    python benchmark/external.py path/to/vitaminc.zip vitaminc2       the one that measured v0.3
     python benchmark/external.py path/to/vitaminc.zip vitaminc        the one that measured v0.2
     python benchmark/external.py path/to/vitaminc.zip vitaminc-dev    a sample to develop with
     python benchmark/external.py path/to/vitaminc.zip sweep           the number checks alone on all 63,054 development rows, into runs/sweep.json
-    python benchmark/external.py --check                          fail if a sample file does not match its recorded hash
+    python benchmark/external.py --check                              fail if a sample file does not match its recorded hash
 
 The author of a benchmark knows its answers, and so do the author's rules. VitaminC has neither problem: its claims were
 written and labelled by other people, about edits that a third group of people made to Wikipedia. Each claim comes with two
@@ -33,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"SUPPORTS": "supported", "REFUTES": "contradicted", "NOT ENOUGH INFO": "insufficient"}
-SAMPLES = {"vitaminc": ("test", 0, 100), "vitaminc2": ("test", 100, 200), "vitaminc-dev": ("dev", 0, 60)}       # VitaminC's own file, and which edits of it
+SAMPLES = {"vitaminc": ("test", 0, 100), "vitaminc2": ("test", 100, 200), "vitaminc3": ("test", 200, 300), "vitaminc-dev": ("dev", 0, 60)}       # VitaminC's own file, and which edits of it
 TOKENS = {"-LRB-": "(", "-RRB-": ")", "-LSB-": "[", "-RSB-": "]", "-LCB-": "{", "-RCB-": "}", "-COLON-": ":", "``": '"', "''": '"'}
 
 
@@ -112,22 +113,38 @@ def sweep(archive: Path) -> dict:
     return {**made, "source": "VitaminC, dev.jsonl", "rows": dict(sorted(rows.items())), "refuted": dict(sorted(refuted.items())), "supported_claims_refuted": sorted(wrongly)}
 
 
+def record(files: dict[Path, str]) -> None:
+    """Writes the files and remembers their fingerprints."""
+    for path, body in files.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body, "utf-8", newline="\n")
+    known = recorded() | {path.name: hashlib.sha256(body.encode()).hexdigest() for path, body in files.items()}
+    (ROOT / "external.json").write_text(json.dumps(dict(sorted(known.items())), indent=2) + "\n", "utf-8", newline="\n")
+
+
+def recorded() -> dict[str, str]:
+    file = ROOT / "external.json"
+    return json.loads(file.read_text("utf-8")) if file.exists() else {}
+
+
+def check() -> int:
+    from proofline.runner import KEPT_ELSEWHERE, fingerprint, paths
+    known, elsewhere = recorded(), {paths(name)[0].name: paths(name)[0] for name in KEPT_ELSEWHERE}
+    away = sorted(name for name, path in elsewhere.items() if name in known and not path.exists())
+    wrong = [name for name, sha in known.items() if name not in away and (not (path := elsewhere.get(name, ROOT / name)).exists() or fingerprint(path) != sha)]
+    print(f"changed: {wrong}" if wrong else "external samples match their recorded hashes" + (f"; not on this computer: {', '.join(away)}" if away else ""))
+    return 1 if wrong else 0
+
+
 def main() -> int:
-    record = ROOT / "external.json"
-    known = json.loads(record.read_text("utf-8")) if record.exists() else {}
     if "--check" in sys.argv:
-        wrong = [name for name, sha in known.items() if not (ROOT / name).exists() or hashlib.sha256((ROOT / name).read_text("utf-8").encode()).hexdigest() != sha]
-        print(f"changed: {wrong}" if wrong else "external samples match their recorded hashes")
-        return 1 if wrong else 0
+        return check()
     if sys.argv[2:] == ["sweep"]:
         result = sweep(Path(sys.argv[1]))
         (ROOT.parent / "runs/sweep.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
         print({k: f"{result['refuted'].get(k, 0)} of {n} refuted" for k, n in result["rows"].items()})
         return 0
-    for name, body in draw(Path(sys.argv[1]), sys.argv[2]).items():
-        (ROOT / name).write_text(body, "utf-8", newline="\n")
-        known[name] = hashlib.sha256(body.encode()).hexdigest()
-    record.write_text(json.dumps(dict(sorted(known.items())), indent=2) + "\n", "utf-8", newline="\n")
+    record({ROOT / name: body for name, body in draw(Path(sys.argv[1]), sys.argv[2]).items()})
     return 0
 
 

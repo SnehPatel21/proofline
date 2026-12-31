@@ -36,7 +36,7 @@ T = TypeVar("T")
 
 
 def load() -> list[dict[str, Any]]:
-    return [line for path in sorted((ROOT / "evals/rewrite").glob("*.json")) for line in json.loads(path.read_text("utf-8"))["lines"]]
+    return [{**line, "set": path.stem} for path in sorted((ROOT / "evals/rewrite").glob("*.json")) for line in json.loads(path.read_text("utf-8"))["lines"]]
 
 
 def timed(writer: Rewriter, work: Callable[[], T]) -> tuple[T, float]:

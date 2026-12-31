@@ -86,3 +86,51 @@ def test_no_check_refutes_a_true_line_from_another_trade():
 def test_answers_are_read_only_after_predictions():
     text = Path(ROOT / "src/proofline/engine.py").read_text("utf-8") + Path(ROOT / "src/proofline/approaches.py").read_text("utf-8")
     assert "answers" not in text
+
+
+# --- sentences that language models wrote and people marked ---------------------------------------------------------------
+
+@pytest.fixture
+def ragtruth(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "benchmark"))
+    import ragtruth
+    return ragtruth
+
+
+def test_the_marks_of_the_annotators_become_labels(ragtruth):
+    conflict, baseless = {"label_type": "Evident Conflict"}, {"label_type": "Subtle Baseless Info"}
+    assert [ragtruth.label(marks) for marks in ([], [conflict], [baseless], [baseless, conflict])] == ["supported", "contradicted", "insufficient", "contradicted"]
+    assert ragtruth.label([baseless | {"implicit_true": True}]) is None and ragtruth.label([baseless, conflict | {"due_to_null": True}]) is None
+
+
+@pytest.mark.parametrize(("sentence", "fit"), [
+    ("The restaurant opens at nine on weekdays and offers a terrace.", True), ("It opens at nine on weekdays and offers a terrace.", False), ("Overall, they serve a wide range of dishes there.", False),
+    ("The passage says that the restaurant opens at nine.", False), ("It opens at nine.", False), ("The restaurant opens at nine on weekdays and", False),
+])
+def test_a_drawn_sentence_stands_for_itself(ragtruth, sentence, fit):
+    assert ragtruth.stands_alone(sentence) == fit
+
+
+def test_data_becomes_lines_that_a_person_can_read(ragtruth):
+    assert ragtruth.lines({"name": "Mika", "hours": None, "attributes": {"WiFi": False}, "review": [{"stars": 5.0}]}) == ["name: Mika", "hours: not stated", "attributes, WiFi: no", "review 1, stars: 5.0"]
+
+
+def test_the_name_of_a_drawn_case_does_not_give_its_label_away():
+    """At first a case was named by the hash that had chosen it. The first of many hashes is a small one, so every clean sentence began with 000."""
+    for split in runner.KEPT_ELSEWHERE:
+        if paths(split)[1].exists():
+            answers = load_answers(split)
+            by_name = [a["verdict"] == SUPPORTED for a in sorted(answers, key=lambda a: a["id"])]
+            half = len(by_name) // 2
+            assert len(answers) in (48, 144) and abs(sum(by_name[:half]) - sum(by_name[half:])) < half / 2
+
+
+def test_a_published_run_holds_no_word_of_a_text_that_belongs_to_others():
+    from fakes import agrees, models, reader
+    from proofline.approaches import make
+    secret = {"domain": "general", "evidence": {"e1": "Zanzibar ferries leave at noon.\nThe quay is closed on Sundays."}, "proposal": "Zanzibar ferries leave at noon on Mondays.", "citations": ["e1"]}
+    for answer in (agrees, lambda *_: "Zanzibar without a score", lambda *_: "Relevant_sentences: Zanzibar\nRationale: Zanzibar ferries.\nClaim_error_span: noon on Mondays\nSince there is\n<score> yes </score>"):
+        row = runner.timed(make("C", models(grounding=reader(answer) if answer is agrees else answer), 1), secret)
+        bare = runner.without_words(row)
+        assert "Zanzibar" in json.dumps(row) and not re.search("Zanzibar|noon|quay|Monday", json.dumps(bare), re.I)
+        assert (bare["verdict"], bare["latency_ms"], len(bare["claims"]), bool(bare.get("error"))) == (row["verdict"], row["latency_ms"], len(row["claims"]), bool(row.get("error")))
