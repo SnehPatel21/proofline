@@ -1,0 +1,2225 @@
+{
+ "run_id": "ragtruth-dev-C-t1",
+ "approach": "C",
+ "label": "Proofline",
+ "split": "ragtruth-dev",
+ "trial": 1,
+ "created_at": "2026-12-31T14:15:56+00:00",
+ "commit": "aba430b505f4c030e88929514e77ef1873ea5993",
+ "code": {
+  "module": "approaches",
+  "id": "128bef0d40782d2b"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "81f54c6fa1a2ec38b6fa62b8c9189cd5a9eb5ea57f90aaf7b5d9cb3165403f70",
+ "models": [
+  "ollama/granite4.1-guardian:8b-q4_K_M",
+  "Xenova/nli-deberta-v3-base@80a9903",
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 1,
+ "prompts": [
+  "records-v2@146edd64",
+  "slots-v1@19740225",
+  "overstates-v1@c12d463c",
+  "objection-v1@c401dd7a"
+ ],
+ "score": {
+  "cases": 48,
+  "correct": {
+   "count": 30,
+   "of": 48,
+   "rate": 0.625,
+   "interval95": [
+    0.4836,
+    0.7478
+   ]
+  },
+  "false_approvals": {
+   "count": 6,
+   "of": 24,
+   "rate": 0.25,
+   "interval95": [
+    0.12,
+    0.449
+   ]
+  },
+  "supported_retained": {
+   "count": 18,
+   "of": 24,
+   "rate": 0.75,
+   "interval95": [
+    0.551,
+    0.88
+   ]
+  },
+  "pairs_correct": {
+   "count": 0,
+   "of": 0,
+   "rate": null,
+   "interval95": null
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 48,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0741
+   ]
+  },
+  "sent_to_review": {
+   "count": 24,
+   "of": 48,
+   "rate": 0.5,
+   "interval95": [
+    0.3639,
+    0.6361
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 18,
+    "contradicted": 0,
+    "insufficient": 6,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 5,
+    "contradicted": 5,
+    "insufficient": 2,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 1,
+    "contradicted": 4,
+    "insufficient": 7,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "a description from data": {
+    "count": 9,
+    "of": 16,
+    "rate": 0.5625,
+    "interval95": [
+     0.3318,
+     0.769
+    ]
+   },
+   "a summary of news": {
+    "count": 10,
+    "of": 16,
+    "rate": 0.625,
+    "interval95": [
+     0.3864,
+     0.8152
+    ]
+   },
+   "an answer from web pages": {
+    "count": 11,
+    "of": 16,
+    "rate": 0.6875,
+    "interval95": [
+     0.444,
+     0.8584
+    ]
+   }
+  },
+  "by_domain": {
+   "general": {
+    "count": 30,
+    "of": 48,
+    "rate": 0.625,
+    "interval95": [
+     0.4836,
+     0.7478
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 4869.35,
+   "p95": 10764.41
+  },
+  "tokens": {
+   "prompt": 47542,
+   "completion": 11228
+  }
+ },
+ "rows": {
+  "r-055d42c989": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1551,
+    "completion": 202
+   },
+   "model_ms": 5119.885799999989,
+   "replayed_ms": 5119.885799999989,
+   "rules_ms": 46.74500000055559,
+   "latency_ms": 5166.67,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 97,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 4341,
+       "end": 4438
+      },
+      {
+       "source": "e1",
+       "start": 4439,
+       "end": 4501
+      }
+     ]
+    }
+   ]
+  },
+  "r-0705484a9a": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 577,
+    "completion": 198
+   },
+   "model_ms": 3886.7430999999897,
+   "replayed_ms": 3886.7430999999897,
+   "rules_ms": 9.359000000586093,
+   "latency_ms": 3896.13,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 76,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 767,
+       "end": 859
+      },
+      {
+       "source": "e1",
+       "start": 653,
+       "end": 765
+      }
+     ]
+    }
+   ]
+  },
+  "r-087d57b09e": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 684,
+    "completion": 194
+   },
+   "model_ms": 3833.6232999999993,
+   "replayed_ms": 3833.6232999999993,
+   "rules_ms": 12.797200000022713,
+   "latency_ms": 3846.44,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 114,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1343,
+       "end": 1426
+      }
+     ]
+    }
+   ]
+  },
+  "r-0b84236946": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 601,
+    "completion": 254
+   },
+   "model_ms": 4881.7047,
+   "replayed_ms": 4881.7047,
+   "rules_ms": 152.08520000032877,
+   "latency_ms": 5033.83,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 24,
+     "end": 76,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 541,
+       "end": 599
+      },
+      {
+       "source": "e1",
+       "start": 600,
+       "end": 647
+      },
+      {
+       "source": "e1",
+       "start": 845,
+       "end": 895
+      },
+      {
+       "source": "e1",
+       "start": 896,
+       "end": 986
+      },
+      {
+       "source": "e1",
+       "start": 10,
+       "end": 112
+      },
+      {
+       "source": "e1",
+       "start": 648,
+       "end": 716
+      },
+      {
+       "source": "e1",
+       "start": 987,
+       "end": 1089
+      }
+     ]
+    }
+   ]
+  },
+  "r-0d23b23d6b": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 1075,
+    "completion": 405
+   },
+   "model_ms": 8016.958000000045,
+   "replayed_ms": 8016.958000000045,
+   "rules_ms": 350.50649999993766,
+   "latency_ms": 8367.51,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 43,
+     "end": 104,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 408,
+       "end": 527
+      },
+      {
+       "source": "e1",
+       "start": 885,
+       "end": 993
+      },
+      {
+       "source": "e1",
+       "start": 994,
+       "end": 1100
+      },
+      {
+       "source": "e1",
+       "start": 1226,
+       "end": 1379
+      },
+      {
+       "source": "e1",
+       "start": 1415,
+       "end": 1557
+      },
+      {
+       "source": "e1",
+       "start": 2366,
+       "end": 2458
+      }
+     ]
+    }
+   ]
+  },
+  "r-0f73bb4b26": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1324,
+    "completion": 246
+   },
+   "model_ms": 5242.51629999992,
+   "replayed_ms": 5242.51629999992,
+   "rules_ms": 30.465499999991152,
+   "latency_ms": 5273.02,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 131,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 174,
+       "end": 293
+      },
+      {
+       "source": "e1",
+       "start": 1951,
+       "end": 2074
+      },
+      {
+       "source": "e1",
+       "start": 2808,
+       "end": 2858
+      },
+      {
+       "source": "e1",
+       "start": 2859,
+       "end": 2930
+      },
+      {
+       "source": "e1",
+       "start": 2931,
+       "end": 3011
+      },
+      {
+       "source": "e1",
+       "start": 3012,
+       "end": 3048
+      },
+      {
+       "source": "e1",
+       "start": 3273,
+       "end": 3365
+      },
+      {
+       "source": "e1",
+       "start": 1389,
+       "end": 1502
+      }
+     ]
+    }
+   ]
+  },
+  "r-25b75bb4ad": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 595,
+    "completion": 217
+   },
+   "model_ms": 4236.20219999998,
+   "replayed_ms": 4236.20219999998,
+   "rules_ms": 179.74659999981668,
+   "latency_ms": 4415.98,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 107,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 162,
+       "end": 304
+      },
+      {
+       "source": "e1",
+       "start": 305,
+       "end": 369
+      }
+     ]
+    }
+   ]
+  },
+  "r-29bc52b2b6": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 831,
+    "completion": 183
+   },
+   "model_ms": 3713.913199999979,
+   "replayed_ms": 3713.913199999979,
+   "rules_ms": 16.333599999597936,
+   "latency_ms": 3730.27,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 90,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 126
+      }
+     ]
+    }
+   ]
+  },
+  "r-2ead466170": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 908,
+    "completion": 245
+   },
+   "model_ms": 4963.693499999977,
+   "replayed_ms": 4963.693499999977,
+   "rules_ms": 18.587700000352925,
+   "latency_ms": 4982.3,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "QUOTE_NOT_FOUND",
+     "decided_by": "model/grounding+quote-audit",
+     "firm": true,
+     "start": 0,
+     "end": 202,
+     "quotes": []
+    }
+   ]
+  },
+  "r-32d0e8f87e": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 828,
+    "completion": 233
+   },
+   "model_ms": 4667.602100000067,
+   "replayed_ms": 4667.602100000067,
+   "rules_ms": 201.7164999997476,
+   "latency_ms": 4869.35,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 40,
+     "end": 135,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 92,
+       "end": 270
+      }
+     ]
+    }
+   ]
+  },
+  "r-36983c372c": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 864,
+    "completion": 151
+   },
+   "model_ms": 3222.837199999958,
+   "replayed_ms": 3222.837199999958,
+   "rules_ms": 24.99470000020665,
+   "latency_ms": 3247.87,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 47,
+     "end": 57,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 129,
+       "end": 271
+      }
+     ]
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 102,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 383,
+       "end": 519
+      },
+      {
+       "source": "e1",
+       "start": 129,
+       "end": 264
+      }
+     ]
+    }
+   ]
+  },
+  "r-370ef8262a": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 708,
+    "completion": 287
+   },
+   "model_ms": 5565.114200000039,
+   "replayed_ms": 5565.114200000039,
+   "rules_ms": 204.89030000044295,
+   "latency_ms": 5770.05,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 49,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 587,
+       "end": 664
+      },
+      {
+       "source": "e1",
+       "start": 19,
+       "end": 112
+      },
+      {
+       "source": "e1",
+       "start": 117,
+       "end": 243
+      },
+      {
+       "source": "e1",
+       "start": 1125,
+       "end": 1399
+      }
+     ]
+    }
+   ]
+  },
+  "r-38500ef763": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 1203,
+    "completion": 159
+   },
+   "model_ms": 3613.5437000000366,
+   "replayed_ms": 3613.5437000000366,
+   "rules_ms": 147.4895999999717,
+   "latency_ms": 3761.07,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 33,
+     "end": 95,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 332,
+       "end": 531
+      }
+     ]
+    }
+   ]
+  },
+  "r-39413d3c58": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 819,
+    "completion": 170
+   },
+   "model_ms": 3568.541800000048,
+   "replayed_ms": 3568.541800000048,
+   "rules_ms": 23.811400000340655,
+   "latency_ms": 3592.39,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 79,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1864,
+       "end": 1994
+      },
+      {
+       "source": "e1",
+       "start": 1995,
+       "end": 2063
+      }
+     ]
+    }
+   ]
+  },
+  "r-3de632c733": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 1164,
+    "completion": 331
+   },
+   "model_ms": 6842.994599999997,
+   "replayed_ms": 6842.994599999997,
+   "rules_ms": 319.6793000006437,
+   "latency_ms": 7162.72,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 168,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 559,
+       "end": 725
+      },
+      {
+       "source": "e1",
+       "start": 726,
+       "end": 819
+      },
+      {
+       "source": "e1",
+       "start": 820,
+       "end": 1147
+      }
+     ]
+    }
+   ]
+  },
+  "r-4106f526bd": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 1097,
+    "completion": 130
+   },
+   "model_ms": 3177.5687000000516,
+   "replayed_ms": 3177.5687000000516,
+   "rules_ms": 190.54750000032072,
+   "latency_ms": 3368.17,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 44,
+     "end": 71,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 1254
+      }
+     ]
+    }
+   ]
+  },
+  "r-48174f4a94": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 592,
+    "completion": 113
+   },
+   "model_ms": 2409.8533999999745,
+   "replayed_ms": 2409.8533999999745,
+   "rules_ms": 11.349499999596446,
+   "latency_ms": 2421.24,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 58,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 10,
+       "end": 67
+      }
+     ]
+    }
+   ]
+  },
+  "r-564cc51bc0": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 924,
+    "completion": 146
+   },
+   "model_ms": 3265.5035000000225,
+   "replayed_ms": 3265.5035000000225,
+   "rules_ms": 27.166599999873142,
+   "latency_ms": 3292.71,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "QUOTE_NOT_FOUND",
+     "decided_by": "model/grounding+quote-audit",
+     "firm": true,
+     "start": 0,
+     "end": 114,
+     "quotes": []
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 76,
+     "end": 91,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 1259
+      }
+     ]
+    }
+   ]
+  },
+  "r-56a1637291": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1558,
+    "completion": 356
+   },
+   "model_ms": 8699.604500000078,
+   "replayed_ms": 8699.604500000078,
+   "rules_ms": 17.18780000010156,
+   "latency_ms": 8716.83,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "OBJECTION_SETTLED",
+     "decided_by": "model/objection",
+     "firm": true,
+     "start": 0,
+     "end": 39,
+     "quotes": []
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 39,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 56,
+       "end": 120
+      },
+      {
+       "source": "e1",
+       "start": 121,
+       "end": 175
+      },
+      {
+       "source": "e1",
+       "start": 503,
+       "end": 557
+      },
+      {
+       "source": "e1",
+       "start": 558,
+       "end": 665
+      },
+      {
+       "source": "e1",
+       "start": 176,
+       "end": 282
+      }
+     ]
+    }
+   ]
+  },
+  "r-57f3cb63bb": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 816,
+    "completion": 105
+   },
+   "model_ms": 2389.3544999999676,
+   "replayed_ms": 2389.3544999999676,
+   "rules_ms": 16.735000000153377,
+   "latency_ms": 2406.11,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "QUOTE_NOT_FOUND",
+     "decided_by": "model/grounding+quote-audit",
+     "firm": true,
+     "start": 0,
+     "end": 41,
+     "quotes": []
+    },
+    {
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "decided_by": "rules/levels",
+     "firm": false,
+     "start": 39,
+     "end": 40,
+     "quotes": []
+    }
+   ]
+  },
+  "r-5941c3da7d": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 642,
+    "completion": 153
+   },
+   "model_ms": 3296.406100000013,
+   "replayed_ms": 3296.406100000013,
+   "rules_ms": 10.894399999415327,
+   "latency_ms": 3307.32,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 83,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 375,
+       "end": 463
+      }
+     ]
+    }
+   ]
+  },
+  "r-5a74f77cb2": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 1051,
+    "completion": 293
+   },
+   "model_ms": 6390.319200000022,
+   "replayed_ms": 6390.319200000022,
+   "rules_ms": 431.49069999981293,
+   "latency_ms": 6821.84,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 75,
+     "end": 133,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 1350
+      }
+     ]
+    }
+   ]
+  },
+  "r-5cc2c423e5": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 1079,
+    "completion": 354
+   },
+   "model_ms": 7635.086299999898,
+   "replayed_ms": 7635.086299999898,
+   "rules_ms": 265.1570999996693,
+   "latency_ms": 7900.33,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 42,
+     "end": 62,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 50,
+       "end": 111
+      },
+      {
+       "source": "e1",
+       "start": 112,
+       "end": 136
+      },
+      {
+       "source": "e1",
+       "start": 137,
+       "end": 164
+      },
+      {
+       "source": "e1",
+       "start": 165,
+       "end": 188
+      },
+      {
+       "source": "e1",
+       "start": 189,
+       "end": 235
+      },
+      {
+       "source": "e1",
+       "start": 354,
+       "end": 415
+      },
+      {
+       "source": "e1",
+       "start": 416,
+       "end": 440
+      },
+      {
+       "source": "e1",
+       "start": 441,
+       "end": 468
+      },
+      {
+       "source": "e1",
+       "start": 469,
+       "end": 492
+      },
+      {
+       "source": "e1",
+       "start": 493,
+       "end": 539
+      },
+      {
+       "source": "e1",
+       "start": 540,
+       "end": 580
+      },
+      {
+       "source": "e1",
+       "start": 637,
+       "end": 746
+      },
+      {
+       "source": "e1",
+       "start": 747,
+       "end": 828
+      },
+      {
+       "source": "e1",
+       "start": 973,
+       "end": 1082
+      },
+      {
+       "source": "e1",
+       "start": 1083,
+       "end": 1164
+      },
+      {
+       "source": "e1",
+       "start": 236,
+       "end": 275
+      },
+      {
+       "source": "e1",
+       "start": 829,
+       "end": 915
+      }
+     ]
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 42,
+     "end": 43,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 50,
+       "end": 111
+      }
+     ]
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 44,
+     "end": 53,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1419,
+       "end": 1702
+      }
+     ]
+    }
+   ]
+  },
+  "r-6a9755abb1": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 636,
+    "completion": 208
+   },
+   "model_ms": 4376.78429999994,
+   "replayed_ms": 4376.78429999994,
+   "rules_ms": 186.25300000076095,
+   "latency_ms": 4563.08,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 61,
+     "end": 123,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 333,
+       "end": 449
+      },
+      {
+       "source": "e1",
+       "start": 450,
+       "end": 716
+      }
+     ]
+    }
+   ]
+  },
+  "r-6dcb79b4d4": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1629,
+    "completion": 385
+   },
+   "model_ms": 8655.570600000032,
+   "replayed_ms": 8655.570600000032,
+   "rules_ms": 50.934800000504765,
+   "latency_ms": 8706.55,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 68,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1437,
+       "end": 1472
+      },
+      {
+       "source": "e1",
+       "start": 1473,
+       "end": 1564
+      },
+      {
+       "source": "e1",
+       "start": 1565,
+       "end": 1666
+      },
+      {
+       "source": "e1",
+       "start": 1668,
+       "end": 1850
+      },
+      {
+       "source": "e1",
+       "start": 1958,
+       "end": 1976
+      },
+      {
+       "source": "e1",
+       "start": 1977,
+       "end": 2130
+      },
+      {
+       "source": "e1",
+       "start": 2131,
+       "end": 2212
+      },
+      {
+       "source": "e1",
+       "start": 2213,
+       "end": 2325
+      },
+      {
+       "source": "e1",
+       "start": 2326,
+       "end": 2429
+      },
+      {
+       "source": "e1",
+       "start": 2431,
+       "end": 2601
+      }
+     ]
+    }
+   ]
+  },
+  "r-702669c85a": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 1233,
+    "completion": 517
+   },
+   "model_ms": 11035.606400000006,
+   "replayed_ms": 11035.606400000006,
+   "rules_ms": 223.8150000002861,
+   "latency_ms": 11259.5,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 9,
+     "end": 152,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1336,
+       "end": 1373
+      },
+      {
+       "source": "e1",
+       "start": 1374,
+       "end": 1468
+      },
+      {
+       "source": "e1",
+       "start": 1469,
+       "end": 1497
+      },
+      {
+       "source": "e1",
+       "start": 1498,
+       "end": 1538
+      },
+      {
+       "source": "e1",
+       "start": 1539,
+       "end": 1618
+      },
+      {
+       "source": "e1",
+       "start": 1619,
+       "end": 1685
+      },
+      {
+       "source": "e1",
+       "start": 2108,
+       "end": 2221
+      },
+      {
+       "source": "e1",
+       "start": 2222,
+       "end": 2367
+      },
+      {
+       "source": "e1",
+       "start": 2368,
+       "end": 2560
+      },
+      {
+       "source": "e1",
+       "start": 2561,
+       "end": 2707
+      },
+      {
+       "source": "e1",
+       "start": 2708,
+       "end": 2771
+      },
+      {
+       "source": "e1",
+       "start": 2772,
+       "end": 2864
+      },
+      {
+       "source": "e1",
+       "start": 3072,
+       "end": 3302
+      },
+      {
+       "source": "e1",
+       "start": 3303,
+       "end": 3417
+      },
+      {
+       "source": "e1",
+       "start": 1934,
+       "end": 2106
+      },
+      {
+       "source": "e1",
+       "start": 2974,
+       "end": 3070
+      }
+     ]
+    }
+   ]
+  },
+  "r-718d783c05": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 495,
+    "completion": 199
+   },
+   "model_ms": 4117.093199999999,
+   "replayed_ms": 4117.093199999999,
+   "rules_ms": 9.748599999511498,
+   "latency_ms": 4126.87,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 145,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 658,
+       "end": 867
+      }
+     ]
+    }
+   ]
+  },
+  "r-782aff4ccf": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 585,
+    "completion": 245
+   },
+   "model_ms": 4995.59110000007,
+   "replayed_ms": 4995.59110000007,
+   "rules_ms": 284.6876000003249,
+   "latency_ms": 5280.34,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 24,
+     "end": 115,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 345,
+       "end": 377
+      },
+      {
+       "source": "e1",
+       "start": 378,
+       "end": 519
+      },
+      {
+       "source": "e1",
+       "start": 520,
+       "end": 576
+      },
+      {
+       "source": "e1",
+       "start": 310,
+       "end": 343
+      }
+     ]
+    }
+   ]
+  },
+  "r-7836bf8895": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1106,
+    "completion": 150
+   },
+   "model_ms": 3633.9927999999873,
+   "replayed_ms": 3633.9927999999873,
+   "rules_ms": 43.11489999963669,
+   "latency_ms": 3677.15,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 88,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 279,
+       "end": 387
+      }
+     ]
+    }
+   ]
+  },
+  "r-7841f9cb99": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 713,
+    "completion": 229
+   },
+   "model_ms": 4777.315499999986,
+   "replayed_ms": 4777.315499999986,
+   "rules_ms": 13.989699999910954,
+   "latency_ms": 4791.33,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 162,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 39,
+       "end": 244
+      },
+      {
+       "source": "e1",
+       "start": 245,
+       "end": 491
+      }
+     ]
+    }
+   ]
+  },
+  "r-8c4c848cd4": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 664,
+    "completion": 152
+   },
+   "model_ms": 3327.9714999999896,
+   "replayed_ms": 3327.9714999999896,
+   "rules_ms": 13.412799999969138,
+   "latency_ms": 3341.41,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 50,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 436,
+       "end": 491
+      },
+      {
+       "source": "e1",
+       "start": 762,
+       "end": 807
+      }
+     ]
+    }
+   ]
+  },
+  "r-a2fad2209b": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 1146,
+    "completion": 317
+   },
+   "model_ms": 6905.4098000000295,
+   "replayed_ms": 6905.4098000000295,
+   "rules_ms": 377.1716999999626,
+   "latency_ms": 7282.62,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 75,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 1174
+      }
+     ]
+    }
+   ]
+  },
+  "r-a565ca0e7a": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 1069,
+    "completion": 144
+   },
+   "model_ms": 3405.6472000000895,
+   "replayed_ms": 3405.6472000000895,
+   "rules_ms": 213.3457999998427,
+   "latency_ms": 3619.03,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 18,
+     "end": 36,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 1244
+      }
+     ]
+    }
+   ]
+  },
+  "r-b0f05abcb7": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 878,
+    "completion": 119
+   },
+   "model_ms": 2748.5304999999016,
+   "replayed_ms": 2748.5304999999016,
+   "rules_ms": 24.43530000073224,
+   "latency_ms": 2773.0,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "QUOTE_NOT_FOUND",
+     "decided_by": "model/grounding+quote-audit",
+     "firm": true,
+     "start": 0,
+     "end": 55,
+     "quotes": []
+    }
+   ]
+  },
+  "r-b1db2ada80": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1013,
+    "completion": 177
+   },
+   "model_ms": 4065.6706999999415,
+   "replayed_ms": 4065.6706999999415,
+   "rules_ms": 27.195900000151596,
+   "latency_ms": 4092.9,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 136,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 713,
+       "end": 793
+      },
+      {
+       "source": "e1",
+       "start": 794,
+       "end": 910
+      }
+     ]
+    }
+   ]
+  },
+  "r-b4b0982b0f": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 984,
+    "completion": 252
+   },
+   "model_ms": 5576.231300000018,
+   "replayed_ms": 5576.231300000018,
+   "rules_ms": 25.92449999974633,
+   "latency_ms": 5602.18,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 53,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 2336,
+       "end": 2587
+      },
+      {
+       "source": "e1",
+       "start": 2588,
+       "end": 2842
+      }
+     ]
+    }
+   ]
+  },
+  "r-b838ef86f5": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1367,
+    "completion": 417
+   },
+   "model_ms": 9022.655700000087,
+   "replayed_ms": 9022.655700000087,
+   "rules_ms": 30.418299999837473,
+   "latency_ms": 9053.11,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 207,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1246,
+       "end": 1339
+      },
+      {
+       "source": "e1",
+       "start": 1340,
+       "end": 1378
+      },
+      {
+       "source": "e1",
+       "start": 1379,
+       "end": 1443
+      },
+      {
+       "source": "e1",
+       "start": 1444,
+       "end": 1516
+      },
+      {
+       "source": "e1",
+       "start": 2856,
+       "end": 3063
+      },
+      {
+       "source": "e1",
+       "start": 3377,
+       "end": 3449
+      },
+      {
+       "source": "e1",
+       "start": 3450,
+       "end": 3557
+      }
+     ]
+    }
+   ]
+  },
+  "r-b8e1a14668": {
+   "verdict": "contradicted",
+   "action": "show_diff",
+   "usage": {
+    "prompt": 871,
+    "completion": 256
+   },
+   "model_ms": 5614.065499999924,
+   "replayed_ms": 5614.065499999924,
+   "rules_ms": 251.1437000002843,
+   "latency_ms": 5865.26,
+   "claims": [
+    {
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 34,
+     "end": 46,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 521,
+       "end": 603
+      },
+      {
+       "source": "e1",
+       "start": 604,
+       "end": 696
+      },
+      {
+       "source": "e1",
+       "start": 697,
+       "end": 778
+      },
+      {
+       "source": "e1",
+       "start": 992,
+       "end": 1115
+      },
+      {
+       "source": "e1",
+       "start": 1654,
+       "end": 1771
+      }
+     ]
+    }
+   ]
+  },
+  "r-baffbe3afd": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 2060,
+    "completion": 266
+   },
+   "model_ms": 6506.404100000054,
+   "replayed_ms": 6506.404100000054,
+   "rules_ms": 60.89889999930165,
+   "latency_ms": 6567.33,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 114,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1733,
+       "end": 1818
+      },
+      {
+       "source": "e1",
+       "start": 1820,
+       "end": 1937
+      },
+      {
+       "source": "e1",
+       "start": 6535,
+       "end": 6625
+      },
+      {
+       "source": "e1",
+       "start": 5222,
+       "end": 5308
+      }
+     ]
+    }
+   ]
+  },
+  "r-c5522b924a": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 1402,
+    "completion": 230
+   },
+   "model_ms": 5400.448399999959,
+   "replayed_ms": 5400.448399999959,
+   "rules_ms": 314.4202999992558,
+   "latency_ms": 5714.92,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 64,
+     "end": 127,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 192,
+       "end": 303
+      },
+      {
+       "source": "e1",
+       "start": 2615,
+       "end": 2689
+      }
+     ]
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 25,
+     "end": 38,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 192,
+       "end": 303
+      }
+     ]
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 120,
+     "end": 127,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 2615,
+       "end": 2763
+      }
+     ]
+    }
+   ]
+  },
+  "r-cb285c8629": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 534,
+    "completion": 204
+   },
+   "model_ms": 4230.075599999964,
+   "replayed_ms": 4230.075599999964,
+   "rules_ms": 255.7446999999229,
+   "latency_ms": 4485.86,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 169,
+     "end": 288,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 203,
+       "end": 308
+      }
+     ]
+    }
+   ]
+  },
+  "r-cf33b8d9c3": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 2392,
+    "completion": 173
+   },
+   "model_ms": 5011.396500000046,
+   "replayed_ms": 5011.396500000046,
+   "rules_ms": 86.21579999999085,
+   "latency_ms": 5097.64,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 148,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 400,
+       "end": 672
+      }
+     ]
+    }
+   ]
+  },
+  "r-d067128387": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 639,
+    "completion": 142
+   },
+   "model_ms": 3177.928100000031,
+   "replayed_ms": 3177.928100000031,
+   "rules_ms": 10.601699999824632,
+   "latency_ms": 3188.56,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 82,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 334,
+       "end": 433
+      },
+      {
+       "source": "e1",
+       "start": 851,
+       "end": 950
+      }
+     ]
+    }
+   ]
+  },
+  "r-db01291e55": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 1125,
+    "completion": 557
+   },
+   "model_ms": 12465.963500000043,
+   "replayed_ms": 12465.963500000043,
+   "rules_ms": 26.29030000025523,
+   "latency_ms": 12492.3,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 118,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 1050,
+       "end": 1148
+      },
+      {
+       "source": "e1",
+       "start": 1232,
+       "end": 1302
+      },
+      {
+       "source": "e1",
+       "start": 1303,
+       "end": 1351
+      },
+      {
+       "source": "e1",
+       "start": 1352,
+       "end": 1381
+      },
+      {
+       "source": "e1",
+       "start": 1382,
+       "end": 1473
+      },
+      {
+       "source": "e1",
+       "start": 1727,
+       "end": 1936
+      },
+      {
+       "source": "e1",
+       "start": 1937,
+       "end": 2040
+      },
+      {
+       "source": "e1",
+       "start": 2041,
+       "end": 2069
+      },
+      {
+       "source": "e1",
+       "start": 2205,
+       "end": 2310
+      },
+      {
+       "source": "e1",
+       "start": 2311,
+       "end": 2385
+      },
+      {
+       "source": "e1",
+       "start": 2386,
+       "end": 2446
+      },
+      {
+       "source": "e1",
+       "start": 2447,
+       "end": 2634
+      },
+      {
+       "source": "e1",
+       "start": 2635,
+       "end": 2781
+      },
+      {
+       "source": "e1",
+       "start": 2782,
+       "end": 2878
+      },
+      {
+       "source": "e1",
+       "start": 2879,
+       "end": 2919
+      },
+      {
+       "source": "e1",
+       "start": 2179,
+       "end": 2203
+      }
+     ]
+    }
+   ]
+  },
+  "r-de2c7d6170": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 747,
+    "completion": 201
+   },
+   "model_ms": 4375.774799999931,
+   "replayed_ms": 4375.774799999931,
+   "rules_ms": 179.75039999964793,
+   "latency_ms": 4555.59,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 16,
+     "end": 27,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 459,
+       "end": 570
+      },
+      {
+       "source": "e1",
+       "start": 844,
+       "end": 964
+      },
+      {
+       "source": "e1",
+       "start": 107,
+       "end": 297
+      }
+     ]
+    },
+    {
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "decided_by": "rules/levels",
+     "firm": false,
+     "start": 16,
+     "end": 23,
+     "quotes": []
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 44,
+     "end": 54,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 298
+      }
+     ]
+    },
+    {
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "decided_by": "rules/levels",
+     "firm": true,
+     "start": 62,
+     "end": 91,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 0,
+       "end": 298
+      }
+     ]
+    }
+   ]
+  },
+  "r-e1cf7cb69b": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 972,
+    "completion": 173
+   },
+   "model_ms": 4369.000200000073,
+   "replayed_ms": 4369.000200000073,
+   "rules_ms": 23.11219999955938,
+   "latency_ms": 4392.14,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 141,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 73,
+       "end": 187
+      }
+     ]
+    }
+   ]
+  },
+  "r-f21ed6c5a0": {
+   "verdict": "insufficient",
+   "action": "ask",
+   "usage": {
+    "prompt": 948,
+    "completion": 258
+   },
+   "model_ms": 10739.110899999901,
+   "replayed_ms": 10739.110899999901,
+   "rules_ms": 25.267900000471855,
+   "latency_ms": 10764.41,
+   "claims": [
+    {
+     "verdict": "insufficient",
+     "reason_code": "QUOTE_NOT_FOUND",
+     "decided_by": "model/grounding+quote-audit",
+     "firm": true,
+     "start": 0,
+     "end": 169,
+     "quotes": []
+    }
+   ]
+  },
+  "r-fd656a41ae": {
+   "verdict": "supported",
+   "action": "accept",
+   "usage": {
+    "prompt": 843,
+    "completion": 132
+   },
+   "model_ms": 5787.533199999984,
+   "replayed_ms": 5787.533199999984,
+   "rules_ms": 30.336800000441144,
+   "latency_ms": 5817.91,
+   "claims": [
+    {
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "decided_by": "model/grounding",
+     "firm": true,
+     "start": 0,
+     "end": 44,
+     "quotes": [
+      {
+       "source": "e1",
+       "start": 470,
+       "end": 523
+      },
+      {
+       "source": "e1",
+       "start": 160,
+       "end": 212
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
