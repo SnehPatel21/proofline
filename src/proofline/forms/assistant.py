@@ -8,12 +8,12 @@ from __future__ import annotations
 import json
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from importlib.resources import files
 from typing import TYPE_CHECKING, Any
 
 from .profile import Profile
-from .questions import ASK, FILL, LEAVE, PROTECTED, Answer, Field, understand
+from .questions import ASK, FILL, LEAVE, PROTECTED, Answer, Field, dialling, understand
 
 if TYPE_CHECKING:
     from playwright.sync_api import Page
@@ -89,10 +89,10 @@ class Assistant:
             # A field that appears after an answer is a follow-up to that question.
             context = known.context if known else (self.last_answered if self.fields else "")
             seen[row["key"]] = Field(**{**row, "options": tuple(row["options"])}, context=context)
-        labels = tuple(item.label for item in {**self.fields, **seen}.values())
+        labels = tuple("Country code" if dialling(item.options) else item.label for item in {**self.fields, **seen}.values())
         for key, item in seen.items():
             if key not in self.answers:
-                self.answers[key] = answer = understand(item, self.profile, labels)
+                self.answers[key] = answer = self.fitting(item, understand(item, self.profile, labels))
                 if answer.action == PROTECTED:
                     self.first_seen[key] = item.value
                 if self.fields:
@@ -101,6 +101,17 @@ class Assistant:
                 self.first_seen[key] = item.value       # a page may change its own suggestion while the form is being filled in
         self.fields = {**self.fields, **seen}
         return seen
+
+    def fitting(self, item: Field, answer: Answer) -> Answer:
+        """The answer in a writing that the page takes. If it takes none, the field stays as it is and the person is asked."""
+        if answer.action != FILL or item.options:
+            return answer
+        fit = self.call("fits", item.key, [answer.value, *answer.ways])
+        if not fit["found"] or fit["way"] == answer.value:
+            return answer
+        if fit["way"]:
+            return replace(answer, value=fit["way"], why=f"{answer.why} Written the way the page takes it.")
+        return Answer(ASK, why=f"The record says {answer.value}, and the page does not take that: {fit['says'] or 'wrong format'}", question=f"What belongs here: {item.title}", quotes=answer.quotes)
 
     # --- acting ---------------------------------------------------------------------------------------------
 

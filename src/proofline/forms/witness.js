@@ -10,7 +10,9 @@ window.__witness = window.__witness || (() => {
     return named.length ? named.map(without).join(" ") : el.getAttribute("aria-label") ? words(el.getAttribute("aria-label")) : [...(el.labels || [])].map(without).join(" ");
   };
   const group = el => words(el.closest("fieldset")?.querySelector("legend")?.textContent);
-  const held = el => el.tagName === "SELECT" ? (el.value ? words(el.options[el.selectedIndex].text) : "") : el.type === "checkbox" ? (el.checked ? "checked" : "") : el.value;
+  // A first option that only asks to choose is no answer.
+  const chosen = el => el.value && !(el.selectedIndex === 0 && /^\W*((please )?(select|choose|pick)\b|$)/i.test(words(el.options[0].text))) ? words(el.options[el.selectedIndex].text) : "";
+  const held = el => el.tagName === "SELECT" ? chosen(el) : el.type === "checkbox" ? (el.checked ? "checked" : "") : el.value;
   // What the page put there before anybody touched it: the same control, built once more from its own markup.
   const preset = el => held(new DOMParser().parseFromString(el.outerHTML, "text/html").querySelector("input,select,textarea"));
 

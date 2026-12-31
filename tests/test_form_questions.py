@@ -6,7 +6,7 @@ import pytest
 
 from proofline.forms.evaluate import without_folder
 from proofline.forms.profile import Profile
-from proofline.forms.questions import ASK, FILL, LEAVE, PROTECTED, Field, understand
+from proofline.forms.questions import ASK, FILL, LEAVE, PROTECTED, Field, dialling, understand
 from proofline.runner import ROOT
 
 ASHA = Profile.load(ROOT / "sandbox/profiles/asha.json")
@@ -67,7 +67,7 @@ def test_unknown_yes_no_questions_go_to_the_person(label):
     ("Name", "Asha Demo"), ("Your full name *", "Asha Demo"), ("Please enter your name:", "Asha Demo"), ("What is your name?", "Asha Demo"), ("Legal name (required)", "Asha Demo"), ("First and last name", "Asha Demo"),
     ("Customer name", "Asha Demo"), ("First name", "Asha"), ("Given name(s)", "Asha"), ("Forename", "Asha"), ("Last name", "Demo"), ("Surname", "Demo"), ("Family name", "Demo"),
     ("Email", "asha@example.org"), ("Your e-mail address:", "asha@example.org"), ("Confirm email", "asha@example.org"), ("Re-enter your email address", "asha@example.org"),
-    ("Phone", "020 7946 0123"), ("Mobile phone number", "020 7946 0123"), ("Contact number", "020 7946 0123"), ("Telephone", "020 7946 0123"),
+    ("Phone", "020 7946 0123"), ("Phone or mobile number", "020 7946 0123"), ("Contact number", "020 7946 0123"), ("Contact No.", "020 7946 0123"), ("Phone #", "020 7946 0123"), ("City name", "Exampleton"), ("Mail ID", "asha@example.org"), ("Enter your Email ID", "asha@example.org"), ("Telephone", "020 7946 0123"),
     ("Address line 1", "12 Example Street"), ("Street address", "12 Example Street"), ("House number and street name", "12 Example Street"),
     ("Town or city", "Exampleton"), ("City", "Exampleton"), ("Postal code", "AB12 3CD"), ("ZIP / Postal code", "AB12 3CD"), ("Country", "United Kingdom"),
 ])
@@ -80,6 +80,7 @@ def test_the_applicants_own_details_come_from_the_record(label, value):
 @pytest.mark.parametrize("label", [
     "Name on card", "Cardholder name", "User name", "Middle name", "Nickname", "Company name", "Name of your school", "Name of referee", "Manager's e-mail", "Name as it appears on your passport", "Recipient email",
     "Emergency contact phone", "Address line 2", "County", "State", "Card number", "CVV", "Expiry date", "Sort code", "IBAN", "Previous address", "Work e-mail", "Number", "1", "Line", "Date of birth", "Gender",
+    "Mobile number", "Cell phone", "Area code", "State / Province", "5 digit zip code", "Cover address", "Contact", "No", "Father's name", "Mother name", "Permanent address", "Alternate email", "Email or phone",
 ])
 def test_what_is_somebody_elses_or_not_on_record_is_left_to_the_person(label):
     answer = understand(Field("k", label, "text"), ASHA)
@@ -90,6 +91,61 @@ def test_the_section_can_say_whose_name_it_is():
     for section in ("Emergency contact", "Referee 1", "Your employer", "Payment details"):
         assert understand(Field("k", "Name", "text", section=section), ASHA).value == ""
     assert understand(Field("k", "Name", "text", section="About you"), ASHA).value == "Asha Demo"
+
+
+@pytest.mark.parametrize("where", ["group", "heading"])
+def test_a_group_or_a_heading_can_only_object(where):
+    for words in ("Emergency contact", "REFERENCES", "Education", "Previous job", "Payment details" if where == "group" else "Your employer", "Father's details", "Company registration", "Vendor sign-up", "Emergency contact form", "Employment"):
+        assert understand(Field("k", "Name", "text", **{where: words}), ASHA).value == "", words
+    # The title of a form says what it is for and not whose name it wants.
+    for words in ("Personal information", "Employment application", "University admission form", "Course registration", "Event sign up", "Get in touch"):
+        assert understand(Field("k", "Name", "text", **{where: words}), ASHA).value == "Asha Demo", words
+    assert understand(Field("k", "What to call you", "text", **{where: "First name"}), ASHA).action == ASK
+
+
+def test_the_name_of_the_page_says_whose_form_it_is():
+    for words, value in (("Company registration form", ""), ("Refer a friend: sign up", ""), ("Two employers", "Asha Demo"), ("Jobs at the Example Company", "Asha Demo"), ("University admission form", "Asha Demo")):
+        assert understand(Field("k", "Name", "text", page=words), ASHA).value == value, words
+
+
+def test_a_name_in_parts_under_one_word():
+    values = [understand(Field("k", part, "text", group="Name *"), ASHA).value for part in ("First", "Middle", "Last")]
+    assert values == ["Asha", "", "Demo"]
+    assert understand(Field("k", "First", "text", group="Choices"), ASHA).value == ""
+
+
+def test_a_list_of_country_codes_is_known_by_its_looks():
+    assert dialling(("+1", "+44", "+91")) and dialling(("India (+91)", "United Kingdom (+44)", "Other")) and not dialling(("India", "United Kingdom")) and not dialling(())
+
+
+@pytest.mark.parametrize(("more", "words"), [
+    ({"code": "middleName"}, "middle name"), ({"code": "last_name"}, "family name"), ({"purpose": "family-name"}, "family name"), ({"purpose": "section-a billing additional-name"}, "middle name"), ({"hint": "Enter last name"}, "family name"),
+    ({"hint": "Enter your name at the university"}, "more than the label asks"),
+])
+def test_a_second_source_can_object_to_the_label(more, words):
+    answer = understand(Field("k", "First name", "text", **more), ASHA)
+    assert answer.action == ASK and (words in answer.why or answer.why.startswith("The question")), answer
+
+
+@pytest.mark.parametrize("more", [{"code": "first_name"}, {"code": "name"}, {"code": "field_7"}, {"code": "regNo"}, {"purpose": "given-name"}, {"purpose": "off"}, {"purpose": "name"}, {"hint": "Enter First Name.."}, {"hint": "Laura"}])
+def test_what_agrees_or_says_nothing_does_not_object(more):
+    assert understand(Field("k", "First name", "text", **more), ASHA).value == "Asha"
+
+
+def test_the_kind_of_field_names_a_field_without_words():
+    assert understand(Field("k", "", "email"), ASHA).value == "asha@example.org"
+    assert understand(Field("k", "Contact", "tel"), ASHA).value == understand(Field("k", "", "tel"), ASHA).value == "020 7946 0123"
+    assert understand(Field("k", "", "tel", heading="References"), ASHA).action == ASK
+    nameless = understand(Field("k", "", "text", place="the field after “Weight”"), ASHA)
+    assert nameless.action == ASK and "the field after “Weight”" in nameless.question
+
+
+def test_a_phone_number_is_only_ever_written_in_other_ways():
+    answer = understand(Field("k", "Phone", "number"), ASHA)
+    assert answer.value == "020 7946 0123" and {"02079460123", "0207-9460123", "020-7946-0123"} <= set(answer.ways)
+    assert all("".join(c for c in way if c.isdigit()) == "02079460123" for way in answer.ways)
+    parts = understand(Field("k", "Phone number", "text"), ASHA, others=("Area code", "Phone number"))
+    assert parts.action == ASK and "020 7946 0123" in parts.question
 
 
 def test_an_address_in_one_box_is_the_whole_address():

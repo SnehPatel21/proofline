@@ -28,10 +28,19 @@ class Field:
     required: bool = False
     invalid: str = ""       # what the page itself says against the value in it
     context: str = ""       # the question whose answer revealed this field
+    group: str = ""         # words over several fields, such as "Date of birth" over day, month and year
+    heading: str = ""       # the last heading before it
+    page: str = ""          # the name of the whole page, if that is the last heading before it
+    hint: str = ""          # grey words inside the field, unless they only show an example
+    purpose: str = ""       # what the page declares for a browser that fills in forms
+    code: str = ""          # the name that the page sends the value under
+    place: str = ""         # where it is, if it has no name
 
     @property
     def title(self) -> str:
-        return f"{self.section} / {self.label}" if self.section and self.type != "radio" else self.label
+        label = self.label or self.place
+        over = self.section or self.group
+        return f"{over} / {label}" if over and over != label and self.type != "radio" else label
 
 
 @dataclass(frozen=True)
@@ -41,6 +50,7 @@ class Answer:
     why: str = ""
     question: str = ""
     quotes: tuple[Quote, ...] = field(default=())
+    ways: tuple[str, ...] = ()       # other ways to write the same value, for a page that does not take the first
 
 
 CONSENT = re.compile(r"\b(?:certif\w+|declar\w+|consent\w*|agree\w*|accept\w*|acknowledg\w+|I (?:hereby )?authori[sz]e|confirm\w*(?!\s+(?:your\s+)?e-?mail\b)|attest\w*|swear)\b", re.I)
@@ -52,17 +62,25 @@ SCOPES = [("internship", re.compile(r"\bintern\w*", re.I)), ("part-time", re.com
           ("full-time", re.compile(r"\bfull[- ]time\b|\bprofessional\w*\b", re.I)), ("freelance", re.compile(r"\bfreelanc\w*", re.I)),
           ("volunteer", re.compile(r"\bvolunt\w*", re.I))]
 # Labels are matched as a whole. "Name" asks for the applicant's, and "Name on card", "User name" or "Name of your school" do not.
-ASIDE = re.compile(r"\([^)]*\)|\b(?:required|optional)\b|^\W*(?:please )?(?:enter|type|provide|give|what is|what's)\b|[*:?.!]", re.I)
+ASIDE = re.compile(r"\([^)]*\)|\b(?:required|optional)\b|^\W*(?:please )?(?:enter|type|provide|give|what is|what's)\b|[*:?.!#]", re.I)
 YOURS = r"(?:(?:your|my|customer(?:'s)?|applicant['’]?s?|candidate['’]?s?|contact|personal|current|home) )*"
 OWN = {name: re.compile(rf"{YOURS}(?:{pattern})", re.I) for name, pattern in {
     "name": r"(?:(?:full|legal|complete) )*names?|first (?:name )?and last names?|given (?:name )?and family names?",
     "given_name": r"(?:first|given)[- ]?names?|forenames?", "family_name": r"(?:last|family)[- ]?names?|surname",
-    "email": r"(?:(?:confirm|repeat|verify|re-?enter|re-?type) (?:your )?)?e-?mail(?: address| id)?(?: again)?", "phone": r"(?:(?:daytime|mobile|cell|tele) ?)*(?:phone|telephone)(?: number| no)?|mobile(?: number| no)?|cell(?: number)?|tel|number|phone or mobile number",
-    "street": r"(?:(?:street|postal|mailing|residential|permanent) )?address(?: line)?(?: ?1)?|street(?: name)?(?: and (?:house )?number)?|(?:street )?line 1|house number and street(?: name)?",
-    "town": r"town|city|(?:town|city) ?(?:/|or|and) ?(?:town|city)|town/village", "postcode": r"post ?code|(?:postal|zip)(?: ?/ ?| or )?(?:postal|zip)?(?: ?code)?|post ?code ?/ ?zip(?: code)?",
-    "country": r"country(?: of residence| or region| ?/ ?region)?"}.items()}
-SOMEBODY_ELSE = re.compile(r"\b(?:emergency|next of kin|refer(?:ee|ences?)|employer|company|organi[sz]ation|business|school|university|college|manager|supervisor|recipient|recommend\w*|friend|guest|parent|guardian|spouse|partner|"
-                           r"child|dependant|dependent|beneficiary|landlord|doctor|sender|gift)s?\b", re.I)
+    "middle_name": r"middle[- ]?(?:names?|initials?)", "email": r"(?:(?:confirm|repeat|verify|re-?enter|re-?type) (?:your )?)?(?:e-?mail(?:[- ]?(?:address|id))?|mail (?:address|id))(?: again)?",
+    "phone": r"(?:(?:daytime|mobile|cell|tele) ?)*(?:phone|telephone)(?: number| no)?|mobile(?: number| no)?|cell(?: number)?|tel|number|no|phone or mobile number", "area_code": r"(?:area|std|dial(?:l?ing)?|country|phone) code",
+    "street": r"(?:(?:street|postal|mailing|residential) )?address(?: line)?(?: ?1)?|street(?: name)?(?: and (?:house )?number)?|(?:street )?line 1|house number and street(?: name)?",
+    "town": r"(?:town|city)(?: name)?|(?:town|city) ?(?:/|or|and) ?(?:town|city)|town/village", "postcode": r"post ?code|(?:postal|zip)(?: ?/ ?| or )?(?:postal|zip)?(?: ?code)?|post ?code ?/ ?zip(?: code)?",
+    "state": r"(?:state|province|county|region)(?: ?(?:/|or|and) ?(?:state|province|county|region))*", "country": r"country(?: of residence| or region| ?/ ?region)?"}.items()}
+# The words that a page declares for browsers mean the same everywhere.
+DECLARED = {"name": "name", "given-name": "given_name", "additional-name": "middle_name", "family-name": "family_name", "email": "email", "tel": "phone", "tel-area-code": "area_code", "street-address": "street", "address-line1": "street",
+            "address-level2": "town", "address-level1": "state", "postal-code": "postcode", "country-name": "country"}
+MOBILE = re.compile(r"(?:mobile|cell)(?: ?(?:phone|telephone))?(?: number| no)?", re.I)
+SOMEBODY_ELSE = re.compile(r"\b(?:emergency|next of kin|refer(?:ee|ences?)|employer|company|organi[sz]ation|business|vendor|supplier|manager|supervisor|recipient|recommend\w*|friend|guest|parent|guardian|father|mother|spouse|husband|wife|partner|"
+                           r"child|children|son|daughter|brother|sister|sibling|relative|nominee|witness|dependant|dependent|beneficiary|landlord|doctor|sender|gift)s?\b", re.I)
+# Under such words, a name or an address is that of something else, unless they are the title of the form: "Course registration" is filled in by a person.
+SOMETHING_ELSE = re.compile(r"\b(?:school|university|college|education|qualification|degree|certificat\w+|training|course|project|institut\w+|hospital|insurance|vehicle|pet|product|event|previous (?:job|position|role|work)|work history|employment)s?\b", re.I)
+TITLE = re.compile(r"\b(?:form|application|apply|registration|register|admission|enrol\w*|sign[- ]?up|survey)\b", re.I)
 MONEY = re.compile(r"\b(?:card|cvv|cvc|cv2|security code|expiry|expiration|iban|bic|swift code|sort code|routing number|account number|bank|payment|billing)\b", re.I)
 TENURE = re.compile(r"\b(?:experience|tenure|worked|work|employment|how long|how many (?:months|years)|months|years|length)\b", re.I)
 SKILL_WORDS = re.compile(
@@ -85,7 +103,7 @@ def understand(f: Field, profile: Profile, others: tuple[str, ...] = ()) -> Answ
     if f.type == "checkbox" or CONSENT.search(f.label):
         why = "Consent and declarations are only ever given by a person."
         return Answer(PROTECTED, why=why, question=f"Please decide this yourself: {f.label}")
-    if f.type in ("password", "file") or MONEY.search(f"{f.section} {f.label}"):
+    if f.type in ("password", "file") or MONEY.search(f"{f.section} {f.group} {f.label}"):
         return Answer(PROTECTED, why="Passwords, payment details and attachments are only ever given by a person.", question=f"Please do this yourself: {f.label}")
     if answer := _own(f, profile, others):
         return answer
@@ -100,22 +118,70 @@ def understand(f: Field, profile: Profile, others: tuple[str, ...] = ()) -> Answ
         return answer
     if f.type in ("number", "text", "") and TENURE.search(text):
         return _tenure(f, text, profile)
-    return Answer(LEAVE if OPTIONAL.search(text) else ASK, why="The question is not understood well enough to answer.",
-                  question=f"How should this be answered: {f.label}")
+    return Answer(LEAVE if OPTIONAL.search(text) else ASK, why="The question is not understood well enough to answer." if f.label else "Nothing on the page says which words belong to this field.",
+                  question=f"How should this be answered: {f.title}")
+
+
+def _plain(words: str) -> str:
+    return " ".join(ASIDE.sub(" ", words).split())
+
+
+def _kind(words: str) -> str | None:
+    """Which of the applicant's own details these words ask for, if they ask for one and for nothing else."""
+    return next((name for name, pattern in OWN.items() if words and pattern.fullmatch(words)), None)
+
+
+def _objection(f: Field, wanted: str) -> str:
+    """Three more places can say what a field is for. None of them can settle it, and each of them can object."""
+    code = " ".join(re.findall(r"[A-Z]?[a-z]+|[A-Z]+", f.code)).lower()
+    for said, where in ((_kind(code), "The page sends it as"), (DECLARED.get((f.purpose.split() or [""])[-1]), "The page declares it as"), (_kind(_plain(f.hint)), "Inside the field it says")):
+        parts = {"name": {"given_name", "middle_name", "family_name"}, "phone": {"area_code"}}
+        if said and said != wanted and said not in parts.get(wanted, ()) and wanted not in parts.get(said, ()):
+            return f"{where} {said.replace('_', ' ')}."
+    if f.hint and ASIDE.match(f.hint) and f.type != "textarea" and not _kind(_plain(f.hint)):
+        return f"Inside the field it says “{f.hint}”, which is more than the label asks."
+    return ""
+
+
+def _writings(phone: str) -> tuple[str, ...]:
+    """The same digits in the same order. Which of them a page takes is for the page to say."""
+    digits = re.sub(r"\D", "", phone)
+    return (digits, re.sub(r"\s+", "-", phone), *(f"{digits[:n]}{mark}{digits[n:]}" for mark in "- " for n in (3, 4, 5, 6)))
+
+
+def dialling(options: tuple[str, ...]) -> bool:
+    """A list of country codes beside a phone number, whatever the page calls it."""
+    return sum(bool(re.search(r"\+\d", o)) for o in options) * 2 > len(options)
 
 
 def _own(f: Field, profile: Profile, others: tuple[str, ...]) -> Answer | None:
     """The applicant's own name and contact details, where the field plainly asks for them and for nobody else's."""
-    if f.type in ("radio", "number", "date", "month") or SOMEBODY_ELSE.search(f"{f.section} {f.context} {f.label}"):
+    if f.type in ("radio", "date", "month") or SOMEBODY_ELSE.search(f"{f.section} {f.group} {f.heading} {f.context} {f.label} {f.hint}"):
         return None
-    label = " ".join(ASIDE.sub(" ", f.label).split())
-    wanted = next((name for name, pattern in OWN.items() if label and pattern.fullmatch(label)), None)
+    if SOMEBODY_ELSE.search(f.page) and TITLE.search(f.page):
+        return None         # "Company registration form"
+    if SOMETHING_ELSE.search(f"{f.section} {f.context} {f.label}") or any(SOMETHING_ELSE.search(over) and not TITLE.search(over) for over in (f.group, f.heading)):
+        return None
+    label = _plain(f.label)
+    if label.lower() in ("first", "middle", "last") and _kind(_plain(f.group)) == "name":
+        label += " name"
+    wanted = _kind(label) or ({"tel": "phone", "email": "email"}.get(f.type) if not label or f.type == "tel" and label.lower() == "contact" else None)
+    if f.type == "number" and wanted != "phone":
+        return None
+    if wanted in (None, "middle_name", "area_code", "state") or wanted != "name" and wanted not in profile.known or (label.lower() in ("number", "no") and f.type != "tel"):
+        return None
+    value, quote = (profile.name, profile.identity) if wanted == "name" else profile.known[wanted]
+    if objection := _objection(f, wanted):
+        return Answer(ASK, why=objection, question=f"What belongs here: {f.title}", quotes=(quote,))
     if wanted == "name":
         return None if f.options else Answer(FILL, profile.name, "Name on record.", quotes=(profile.identity,))
-    if wanted not in profile.known or (label.lower() == "number" and f.type != "tel"):
-        return None
-    value, quote = profile.known[wanted]
-    if wanted == "street" and "town" in profile.known and "1" not in label and not any(OWN["town"].fullmatch(" ".join(ASIDE.sub(" ", o).split())) for o in others):
+    if wanted == "phone":
+        if any(_kind(_plain(o)) == "area_code" for o in others):
+            return Answer(ASK, why=f"The page asks for the number in parts. The record says {value}.", question=f"How should {value} be divided?", quotes=(quote,))
+        if MOBILE.fullmatch(label) and "mobile" not in profile.sources[quote.source].lower():
+            return Answer(ASK, why=f"The record says {value} and does not say that this is a mobile.", question="Which mobile number should be used?", quotes=(quote,))
+        return Answer(FILL, value, "On the contact card.", quotes=(quote,), ways=_writings(value))
+    if wanted == "street" and "town" in profile.known and "1" not in label and not any(_kind(_plain(o)) == "town" for o in others):
         # Nothing else asks for the town, so the whole address belongs here.
         parts = [profile.known[k] for k in ("street", "town", "postcode", "country") if k in profile.known]
         return Answer(FILL, ("\n" if f.type == "textarea" else ", ").join(v for v, _ in parts), "Address on record.", quotes=tuple(q for _, q in parts))

@@ -63,10 +63,10 @@ def test_what_the_page_has_chosen_is_left_and_pointed_out(page):
 
 
 def test_a_value_the_page_does_not_accept_is_reported(page):
-    page.route("**/strict.html", lambda route: route.fulfill(content_type="text/html", body='''<form><label>Phone <input name="p" pattern="[0-9]{11}" title="Eleven digits without spaces"></label><button>Preview</button></form>
-        <output></output><script>document.forms[0].onsubmit = e => e.preventDefault()</script>'''))
+    page.route("**/strict.html", lambda route: route.fulfill(content_type="text/html", body='''<form><label>Phone <input name="p" title="No such number"></label><button>Preview</button></form>
+        <output></output><script>document.forms[0].onsubmit = e => e.preventDefault(); document.forms[0].p.oninput = e => e.target.setCustomValidity("no")</script>'''))
     report = complete(page, "http://practice.test/strict.html", ASHA)
-    assert any("does not accept" in p and "Eleven digits" in p for p in report.problems) or "Eleven digits" in report.stopped
+    assert any("does not accept" in p and "No such number" in p for p in report.problems)
 
 
 def test_the_witness_sees_what_a_script_did_without_being_told(page):

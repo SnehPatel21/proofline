@@ -166,5 +166,5 @@ def test_the_runner_on_a_page_made_here(tmp_path):
     for r in results:
         assert not r["crashed"] and not r["sent"] and "left to the person" in r["stopped"]
         assert [(row["at"], row["was"], row["holds"], row["result"]) for row in r["fields"]] == [
-            (0, "", "Asha Demo", "right"), (1, "", "asha@example.org", "right"), (2, "", "", "kept"), (3, "0", "0", "kept"), (5, "Please select", "Please select", "kept"), (6, "", "", "kept")]
+            (0, "", "Asha Demo", "right"), (1, "", "asha@example.org", "right"), (2, "", "", "kept"), (3, "0", "0", "kept"), (5, "", "", "kept"), (6, "", "", "kept")]
     assert summary(results)["misreported"] == 0
