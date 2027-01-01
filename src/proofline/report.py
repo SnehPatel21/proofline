@@ -397,7 +397,8 @@ def rewriting() -> str:
                       table(["", "Drafts shown", "Lines that got one", "New details in each", "Typed checks object to", "The full check refuses", "Median wait for a line"],
                             [[title, str(s[name]["drafts"]), cell(s[name]["lines_served"]), str(s[name]["new_details_each"]), cell(s[name].get("typed_check_objects")), cell(s[name].get("full_check_refuses")), f"{s[name]['seconds']['p50']:.1f} s"] for name, title in data["conditions"].items()])]
             loop = s["loop"]
-            parts.append(f"The product repaired {cell(loop['repaired'])} of the drafts it sent back, and left {cell(loop['left_with_a_question'])} lines with a question to the applicant instead of a new version.")
+            sent_back = f"repaired {cell(loop['repaired'])} of the drafts it sent back" if loop["repaired"]["of"] else "sent no draft back"
+            parts.append(f"The product {sent_back}, and it left {cell(loop['left_with_a_question'])} lines with a question to the applicant instead of a new version.")
     opinions = [row for name in rewrite_eval.CONDITIONS for row in judged(name)]
     parts += ["**What readers say who do not know where a draft came from**", table(["", "Reader", "Drafts backed by the notes", "Lines with a backed draft", "Reads well (1 to 5)", "Specific", "Would send it"], opinions, 2)] if opinions else [
         "Nobody has read the drafts yet. The blind sheet is `review/drafts.csv`."]
