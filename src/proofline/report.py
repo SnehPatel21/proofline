@@ -128,10 +128,15 @@ def saved(splits: tuple[str, ...] = FRESH) -> float | None:
     return 1 - now["latency_ms"]["p95"] / then["latency_ms"]["p95"] if now and then else None
 
 
+def small(name: str) -> str:
+    """The name of a set inside a sentence. "AI" keeps its capitals."""
+    return name[0].lower() + name[1:]
+
+
 def asked_again(split: str) -> str:
     """How many claims needed a second question. Only those can be checked faster than before."""
     rows = run(CURRENT, split, "C")["rows"].values()
-    return f"{sum(any(step['stage'] in FOLLOW_UPS for step in row.get('trace', [])) for row in rows)} of {len(rows)} ({SETS[split][0].lower()}{SETS[split][1:]})"
+    return f"{sum(any(step['stage'] in FOLLOW_UPS for step in row.get('trace', [])) for row in rows)} of {len(rows)} ({small(SETS[split])})"
 
 
 def worth_it() -> str:
@@ -225,7 +230,7 @@ def readers(what: str) -> dict[str, Any]:
 def each(key: str, fine: float, more: bool = True) -> list[str]:
     cells = [(SETS[s], r["score"][key]) for s in FRESH if (r := run(CURRENT, s, "C")) and r["score"][key]["of"]]
     met = [c["rate"] >= fine if more else c["rate"] <= fine for _, c in cells]
-    return ["; ".join(f"{cell(c)} ({name.lower()})" for name, c in cells) or "N/A", "yes" if met and all(met) else "partly" if any(met) else "**no**" if met else "N/A"]
+    return ["; ".join(f"{cell(c)} ({small(name)})" for name, c in cells) or "N/A", "yes" if met and all(met) else "partly" if any(met) else "**no**" if met else "N/A"]
 
 
 def yes(met: bool) -> str:
