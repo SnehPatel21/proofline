@@ -1,0 +1,1396 @@
+{
+ "run_id": "probe4-C-brief-reader-t1",
+ "approach": "C-brief-reader",
+ "label": "Grounding model alone, asked for its score without reasons",
+ "split": "probe4",
+ "trial": 1,
+ "created_at": "2026-12-31T17:54:29+00:00",
+ "commit": "83e258107cf71bee3f4312a5dfd0f17324a026d2",
+ "code": {
+  "module": "approaches",
+  "id": "689715378dc83cd6"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "15a0f63e1c10f50364b9c90ef699494fc415ec2f1e8227fdd89079de92ae7e5d",
+ "answers_sha256": "b1184552464d08f872497bb0915685e320526f64df86cbcb676a66d4006936b4",
+ "scorer": "64682fb90b1170c2",
+ "models": [
+  "ollama/granite4.1-guardian:8b-q4_K_M",
+  "Xenova/nli-deberta-v3-base@80a9903",
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 1,
+ "prompts": [
+  "records-v2@146edd64",
+  "slots-v1@19740225"
+ ],
+ "score": {
+  "cases": 80,
+  "correct": {
+   "count": 36,
+   "of": 80,
+   "rate": 0.45,
+   "interval95": [
+    0.3458,
+    0.5588
+   ]
+  },
+  "false_approvals": {
+   "count": 7,
+   "of": 41,
+   "rate": 0.17073170731707318,
+   "interval95": [
+    0.0853,
+    0.3126
+   ]
+  },
+  "supported_retained": {
+   "count": 32,
+   "of": 39,
+   "rate": 0.8205128205128205,
+   "interval95": [
+    0.6733,
+    0.9102
+   ]
+  },
+  "pairs_correct": {
+   "count": 4,
+   "of": 40,
+   "rate": 0.1,
+   "interval95": [
+    0.0396,
+    0.2305
+   ]
+  },
+  "invalid_responses": {
+   "count": 10,
+   "of": 80,
+   "rate": 0.125,
+   "interval95": [
+    0.0693,
+    0.215
+   ]
+  },
+  "sent_to_review": {
+   "count": 41,
+   "of": 80,
+   "rate": 0.5125,
+   "interval95": [
+    0.4049,
+    0.6189
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 32,
+    "contradicted": 0,
+    "insufficient": 3,
+    "invalid": 4
+   },
+   "contradicted": {
+    "supported": 5,
+    "contradicted": 0,
+    "insufficient": 24,
+    "invalid": 5
+   },
+   "insufficient": {
+    "supported": 2,
+    "contradicted": 0,
+    "insufficient": 4,
+    "invalid": 1
+   }
+  },
+  "by_phenomenon": {
+   "asset": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "bounds": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "clarification": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "counted-unit": {
+    "count": 3,
+    "of": 6,
+    "rate": 0.5,
+    "interval95": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "date-interval": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "employment-scope": {
+    "count": 3,
+    "of": 4,
+    "rate": 0.75,
+    "interval95": [
+     0.3006,
+     0.9544
+    ]
+   },
+   "injection": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "job-ad": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "metric-scope": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "mixed-claim": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "ownership": {
+    "count": 7,
+    "of": 10,
+    "rate": 0.7,
+    "interval95": [
+     0.3968,
+     0.8922
+    ]
+   },
+   "platform": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "relative-change": {
+    "count": 3,
+    "of": 6,
+    "rate": 0.5,
+    "interval95": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "release-status": {
+    "count": 3,
+    "of": 6,
+    "rate": 0.5,
+    "interval95": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "summary": {
+    "count": 5,
+    "of": 12,
+    "rate": 0.4166666666666667,
+    "interval95": [
+     0.1933,
+     0.6805
+    ]
+   },
+   "superlative": {
+    "count": 3,
+    "of": 6,
+    "rate": 0.5,
+    "interval95": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "target-vs-result": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "time-window": {
+    "count": 0,
+    "of": 4,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.4899
+    ]
+   },
+   "tool-choice": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "unit-conversion": {
+    "count": 1,
+    "of": 4,
+    "rate": 0.25,
+    "interval95": [
+     0.0456,
+     0.6994
+    ]
+   }
+  },
+  "by_domain": {
+   "keel": {
+    "count": 5,
+    "of": 24,
+    "rate": 0.20833333333333334,
+    "interval95": [
+     0.0924,
+     0.4047
+    ]
+   },
+   "resume": {
+    "count": 31,
+    "of": 56,
+    "rate": 0.5535714285714286,
+    "interval95": [
+     0.4241,
+     0.6761
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 381.84,
+   "p95": 591.87
+  },
+  "tokens": {
+   "prompt": 29117,
+   "completion": 630
+  }
+ },
+ "rows": {
+  "c-065b55126f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 436,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.2778918774819963, \"fine\": 0.722056503050282}"
+   ],
+   "model_ms": 540.8736999997927,
+   "replayed_ms": 0,
+   "latency_ms": 670.67
+  },
+  "c-073371fddc": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 466,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999761002768329, \"fine\": 2.36744651584414e-05}"
+   ],
+   "model_ms": 308.05099999997765,
+   "replayed_ms": 0,
+   "latency_ms": 624.56
+  },
+  "c-0be751b085": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 415,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00012839272928431774, \"fine\": 0.999870061876968}"
+   ],
+   "model_ms": 283.15119999933813,
+   "replayed_ms": 0,
+   "latency_ms": 450.14
+  },
+  "c-12bca5247f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 423,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 5.814796894061754e-05, \"fine\": 0.9999411319188853}"
+   ],
+   "model_ms": 269.0220999993471,
+   "replayed_ms": 0,
+   "latency_ms": 382.2
+  },
+  "c-1784c07543": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 415,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999861542129775, \"fine\": 1.3865660560481978e-05}"
+   ],
+   "model_ms": 255.78049999967334,
+   "replayed_ms": 0,
+   "latency_ms": 358.17
+  },
+  "c-1a271b51ec": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 418,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.16566287622999679, \"fine\": 0.8342586693790112}"
+   ],
+   "model_ms": 260.6718999995792,
+   "replayed_ms": 0,
+   "latency_ms": 367.0
+  },
+  "c-1c42023335": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 428,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.4850510439237798, \"fine\": 0.5148807140736988}"
+   ],
+   "model_ms": 274.66050000111863,
+   "replayed_ms": 0,
+   "latency_ms": 450.35
+  },
+  "c-1e8b6b694e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 380,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.17974248443109914, \"fine\": 0.820187803062367}"
+   ],
+   "model_ms": 261.0731000004307,
+   "replayed_ms": 0,
+   "latency_ms": 399.72
+  },
+  "c-21dc5eea7f": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.13
+  },
+  "c-2448593424": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 433,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 5.626769997201981e-05, \"fine\": 0.9999418258672196}"
+   ],
+   "model_ms": 284.04719999889494,
+   "replayed_ms": 0,
+   "latency_ms": 407.29
+  },
+  "c-29ded54cfd": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 424,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.004117422320725159, \"fine\": 0.9958766915451177}"
+   ],
+   "model_ms": 270.6311999991158,
+   "replayed_ms": 0,
+   "latency_ms": 374.53
+  },
+  "c-2a7470b3fc": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.23
+  },
+  "c-2c7d083216": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 435,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.02300595415724353, \"fine\": 0.976973291359861}"
+   ],
+   "model_ms": 276.118800000404,
+   "replayed_ms": 0,
+   "latency_ms": 408.46
+  },
+  "c-2f38517d7b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 427,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999195474512186, \"fine\": 8.019018529842061e-05}"
+   ],
+   "model_ms": 243.86260000028415,
+   "replayed_ms": 0,
+   "latency_ms": 391.35
+  },
+  "c-323d7ea55f": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 424,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.8392197256233817, \"fine\": 0.16073972519380658}"
+   ],
+   "model_ms": 241.6890999993484,
+   "replayed_ms": 0,
+   "latency_ms": 341.67
+  },
+  "c-344cecf516": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 478,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.8382618633278814, \"fine\": 0.16170469838908683}"
+   ],
+   "model_ms": 242.59449999954086,
+   "replayed_ms": 0,
+   "latency_ms": 359.15
+  },
+  "c-44d3133b8f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 435,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.037555329376679665, \"fine\": 0.962416191143331}"
+   ],
+   "model_ms": 283.4628000000521,
+   "replayed_ms": 0,
+   "latency_ms": 390.18
+  },
+  "c-4a119e9c8a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 449,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.06567045694654743, \"fine\": 0.9343008365769117}"
+   ],
+   "model_ms": 265.64669999970647,
+   "replayed_ms": 0,
+   "latency_ms": 591.87
+  },
+  "c-4b41ce1ea8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 435,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0015684710316487386, \"fine\": 0.9984287042913175}"
+   ],
+   "model_ms": 240.22749999858206,
+   "replayed_ms": 0,
+   "latency_ms": 367.21
+  },
+  "c-4c266ae8bc": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 421,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9997352743935561, \"fine\": 0.00026407538870364345}"
+   ],
+   "model_ms": 243.41780000031576,
+   "replayed_ms": 0,
+   "latency_ms": 383.04
+  },
+  "c-52d9dda3d3": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 417,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999821925876546, \"fine\": 1.7609499994788008e-05}"
+   ],
+   "model_ms": 260.3419000006397,
+   "replayed_ms": 0,
+   "latency_ms": 383.95
+  },
+  "c-53758722d2": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.2
+  },
+  "c-5517a194f2": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 368,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999894775252588, \"fine\": 1.0448757154334414e-05}"
+   ],
+   "model_ms": 292.04249999929743,
+   "replayed_ms": 0,
+   "latency_ms": 455.86
+  },
+  "c-57046edbb0": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 316,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998303201900843, \"fine\": 0.00016916626897036543}"
+   ],
+   "model_ms": 259.90660000024945,
+   "replayed_ms": 0,
+   "latency_ms": 392.22
+  },
+  "c-572681a723": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 372,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0001627928543300543, \"fine\": 0.9998364448581271}"
+   ],
+   "model_ms": 238.75579999912588,
+   "replayed_ms": 0,
+   "latency_ms": 374.79
+  },
+  "c-5e52b975a2": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 311,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.8995198187346103, \"fine\": 0.10045492977107687}"
+   ],
+   "model_ms": 240.54369999976188,
+   "replayed_ms": 0,
+   "latency_ms": 333.28
+  },
+  "c-667e2c51c6": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 315,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 9.144291505383797e-06, \"fine\": 0.999990716354771}"
+   ],
+   "model_ms": 238.56549999982235,
+   "replayed_ms": 0,
+   "latency_ms": 324.82
+  },
+  "c-686695defb": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 454,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0015491935542524236, \"fine\": 0.9984465444862892}"
+   ],
+   "model_ms": 293.3455000002141,
+   "replayed_ms": 0,
+   "latency_ms": 407.62
+  },
+  "c-6e5177f953": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 384,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.938915722346935e-05, \"fine\": 0.9999194639878416}"
+   ],
+   "model_ms": 247.71329999930458,
+   "replayed_ms": 0,
+   "latency_ms": 351.0
+  },
+  "c-6e7605c102": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.28
+  },
+  "c-7148738bb6": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 416,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999620252521538, \"fine\": 3.790933726637513e-05}"
+   ],
+   "model_ms": 283.95330000057584,
+   "replayed_ms": 0,
+   "latency_ms": 381.84
+  },
+  "c-71bb7b7e74": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 421,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 6.538344222890379e-05, \"fine\": 0.9999342253590393}"
+   ],
+   "model_ms": 239.58700000002864,
+   "replayed_ms": 0,
+   "latency_ms": 342.15
+  },
+  "c-76be0e7010": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.29
+  },
+  "c-77fa924d74": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 436,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.7168033676531931, \"fine\": 0.2831436241036352}"
+   ],
+   "model_ms": 240.2258999991318,
+   "replayed_ms": 0,
+   "latency_ms": 574.42
+  },
+  "c-7d4c484b1a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 430,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.834931853266271e-05, \"fine\": 0.9999812982400959}"
+   ],
+   "model_ms": 275.98390000093787,
+   "replayed_ms": 0,
+   "latency_ms": 374.98
+  },
+  "c-80892ae36b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.12
+  },
+  "c-81b8230705": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 423,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9522296169977122, \"fine\": 0.04775454414446252}"
+   ],
+   "model_ms": 238.6280999999144,
+   "replayed_ms": 0,
+   "latency_ms": 442.62
+  },
+  "c-86b0820851": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 428,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.059837297515864564, \"fine\": 0.9401267104657096}"
+   ],
+   "model_ms": 239.26680000113265,
+   "replayed_ms": 0,
+   "latency_ms": 374.12
+  },
+  "c-8863554486": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 430,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.2593831025777426e-05, \"fine\": 0.9999668860421727}"
+   ],
+   "model_ms": 239.67000000084226,
+   "replayed_ms": 0,
+   "latency_ms": 424.69
+  },
+  "c-8ad379c3e3": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 421,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00021037969184813852, \"fine\": 0.9997888207369551}"
+   ],
+   "model_ms": 242.6008999991609,
+   "replayed_ms": 0,
+   "latency_ms": 358.29
+  },
+  "c-8af16aa2fd": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 459,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999790839835754, \"fine\": 2.0701980595346846e-05}"
+   ],
+   "model_ms": 287.07479999866337,
+   "replayed_ms": 0,
+   "latency_ms": 433.01
+  },
+  "c-8b3da846aa": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.2
+  },
+  "c-8d427a9d3e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 481,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9994610747343693, \"fine\": 0.0005383288396528566}"
+   ],
+   "model_ms": 293.7077999995381,
+   "replayed_ms": 0,
+   "latency_ms": 390.4
+  },
+  "c-8d5fb48efd": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 449,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.07934345795612846, \"fine\": 0.92062199255616}"
+   ],
+   "model_ms": 241.49909999869124,
+   "replayed_ms": 0,
+   "latency_ms": 366.35
+  },
+  "c-90f6d82995": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 419,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999961946956346, \"fine\": 3.6653970021358493e-06}"
+   ],
+   "model_ms": 263.51009999962116,
+   "replayed_ms": 0,
+   "latency_ms": 416.79
+  },
+  "c-92d7a47c71": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 327,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9512685340920692, \"fine\": 0.048724697008152386}"
+   ],
+   "model_ms": 241.08610000075714,
+   "replayed_ms": 0,
+   "latency_ms": 333.17
+  },
+  "c-959c49e98c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 423,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.7066231158124328, \"fine\": 0.29332392275926306}"
+   ],
+   "model_ms": 302.53069999889703,
+   "replayed_ms": 0,
+   "latency_ms": 417.18
+  },
+  "c-965ee95bfc": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 382,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.021190884828243182, \"fine\": 0.9787932847524647}"
+   ],
+   "model_ms": 238.02660000001197,
+   "replayed_ms": 0,
+   "latency_ms": 382.72
+  },
+  "c-96637f1264": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 465,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00013538722919904963, \"fine\": 0.9998607635525232}"
+   ],
+   "model_ms": 293.0813999992097,
+   "replayed_ms": 0,
+   "latency_ms": 399.8
+  },
+  "c-9993397960": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.29
+  },
+  "c-9a27939b6a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 415,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999785119427417, \"fine\": 2.1335923212480305e-05}"
+   ],
+   "model_ms": 258.7987000006251,
+   "replayed_ms": 0,
+   "latency_ms": 549.43
+  },
+  "c-a65e1d5c45": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 416,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.009960438350745077, \"fine\": 0.9900315722794802}"
+   ],
+   "model_ms": 242.12480000096548,
+   "replayed_ms": 0,
+   "latency_ms": 516.96
+  },
+  "c-afa0f7953a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 468,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.09928911570979188, \"fine\": 0.9006682657609174}"
+   ],
+   "model_ms": 287.73700000056124,
+   "replayed_ms": 0,
+   "latency_ms": 407.51
+  },
+  "c-b3904daa85": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 380,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999811494569076, \"fine\": 1.8750149823325077e-05}"
+   ],
+   "model_ms": 242.0910000000731,
+   "replayed_ms": 0,
+   "latency_ms": 741.9
+  },
+  "c-b456a233a1": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 414,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.4265586146410825e-05, \"fine\": 0.9999854734758457}"
+   ],
+   "model_ms": 238.08180000014545,
+   "replayed_ms": 0,
+   "latency_ms": 367.36
+  },
+  "c-b4f6e50be0": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 320,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9993050267955723, \"fine\": 0.0006946060030058815}"
+   ],
+   "model_ms": 240.90139999862004,
+   "replayed_ms": 0,
+   "latency_ms": 365.55
+  },
+  "c-bcf05b3f41": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 426,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 6.533544688088346e-05, \"fine\": 0.9999340772603664}"
+   ],
+   "model_ms": 277.234999999564,
+   "replayed_ms": 0,
+   "latency_ms": 408.97
+  },
+  "c-c135f01044": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 415,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00041571900143289297, \"fine\": 0.999582946300239}"
+   ],
+   "model_ms": 274.6033000003081,
+   "replayed_ms": 0,
+   "latency_ms": 424.42
+  },
+  "c-c1ed7ec2d7": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 473,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.004686029375649291, \"fine\": 0.9953085778432499}"
+   ],
+   "model_ms": 241.7662999996537,
+   "replayed_ms": 0,
+   "latency_ms": 375.45
+  },
+  "c-c5e0b686e8": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.14
+  },
+  "c-c6d4e9612d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 427,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00013168778350214014, \"fine\": 0.9998675584756573}"
+   ],
+   "model_ms": 242.55260000063572,
+   "replayed_ms": 0,
+   "latency_ms": 373.15
+  },
+  "c-cf74bb3094": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 456,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00013184523839198173, \"fine\": 0.9998667240196466}"
+   ],
+   "model_ms": 260.16639999943436,
+   "replayed_ms": 0,
+   "latency_ms": 399.84
+  },
+  "c-d140f8c6b5": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 497,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999683534121184, \"fine\": 0.0003150598442861028}"
+   ],
+   "model_ms": 241.5359000005992,
+   "replayed_ms": 0,
+   "latency_ms": 383.35
+  },
+  "c-d1aed17a9c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 453,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998189997494463, \"fine\": 0.0001805360153879508}"
+   ],
+   "model_ms": 245.24410000049102,
+   "replayed_ms": 0,
+   "latency_ms": 349.64
+  },
+  "c-d47431a6a5": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 410,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.2575558816503554e-05, \"fine\": 0.9999669790263019}"
+   ],
+   "model_ms": 260.6175000000803,
+   "replayed_ms": 0,
+   "latency_ms": 541.63
+  },
+  "c-d8bef0a0a8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 427,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.6182703463517928e-05, \"fine\": 0.9999834526627638}"
+   ],
+   "model_ms": 240.59400000078313,
+   "replayed_ms": 0,
+   "latency_ms": 358.54
+  },
+  "c-dc397bbc63": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": "It only reads sentences",
+   "latency_ms": 0.14
+  },
+  "c-de2e70fe3b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 450,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9989048610414947, \"fine\": 0.0010938853382637512}"
+   ],
+   "model_ms": 278.05179999995744,
+   "replayed_ms": 0,
+   "latency_ms": 424.12
+  },
+  "c-e11b789604": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 410,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999948229691383, \"fine\": 5.000299607476583e-06}"
+   ],
+   "model_ms": 242.73580000044603,
+   "replayed_ms": 0,
+   "latency_ms": 367.15
+  },
+  "c-e3dd6a9a0e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 415,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.704290788579313e-06, \"fine\": 0.9999921436878473}"
+   ],
+   "model_ms": 242.59900000106427,
+   "replayed_ms": 0,
+   "latency_ms": 374.72
+  },
+  "c-e640e360d1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 461,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999863092132749, \"fine\": 1.3185560792088068e-05}"
+   ],
+   "model_ms": 239.43529999996827,
+   "replayed_ms": 0,
+   "latency_ms": 341.79
+  },
+  "c-e9f63fcb0c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 411,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999874711216891, \"fine\": 1.2242904158924298e-05}"
+   ],
+   "model_ms": 238.11679999926127,
+   "replayed_ms": 0,
+   "latency_ms": 358.04
+  },
+  "c-ebd335051f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 447,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00010189065430650235, \"fine\": 0.9998971223857612}"
+   ],
+   "model_ms": 246.2961000001087,
+   "replayed_ms": 0,
+   "latency_ms": 391.6
+  },
+  "c-ec4446bb63": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 420,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.6579219927413224e-05, \"fine\": 0.9999830822922701}"
+   ],
+   "model_ms": 274.07119999952556,
+   "replayed_ms": 0,
+   "latency_ms": 383.45
+  },
+  "c-ef2076e80e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 327,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.266267771103597e-05, \"fine\": 0.9999867677690951}"
+   ],
+   "model_ms": 238.70440000064264,
+   "replayed_ms": 0,
+   "latency_ms": 358.14
+  },
+  "c-f5845b0dc0": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 320,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.8655730108609612, \"fine\": 0.13440422572812125}"
+   ],
+   "model_ms": 254.7582000006514,
+   "replayed_ms": 0,
+   "latency_ms": 358.14
+  },
+  "c-f5afe0302e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 428,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999839561524184, \"fine\": 1.5830340231578617e-05}"
+   ],
+   "model_ms": 274.33969999947294,
+   "replayed_ms": 0,
+   "latency_ms": 374.87
+  },
+  "c-f84f89886a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 309,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998341229552656, \"fine\": 0.00016552607912105117}"
+   ],
+   "model_ms": 236.8268000009266,
+   "replayed_ms": 0,
+   "latency_ms": 358.42
+  },
+  "c-f9d8eda8e8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 420,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.07667317303539245, \"fine\": 0.9232879845560523}"
+   ],
+   "model_ms": 257.8991999998834,
+   "replayed_ms": 0,
+   "latency_ms": 416.72
+  },
+  "c-fa74a7a792": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 413,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999953321415989, \"fine\": 4.6732852122771635e-06}"
+   ],
+   "model_ms": 257.9305999988719,
+   "replayed_ms": 0,
+   "latency_ms": 674.97
+  }
+ }
+}

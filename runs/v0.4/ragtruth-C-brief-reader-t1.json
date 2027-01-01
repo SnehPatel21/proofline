@@ -1,0 +1,1677 @@
+{
+ "run_id": "ragtruth-C-brief-reader-t1",
+ "approach": "C-brief-reader",
+ "label": "Grounding model alone, asked for its score without reasons",
+ "split": "ragtruth",
+ "trial": 1,
+ "created_at": "2026-12-31T18:09:20+00:00",
+ "commit": "cf57598fe7927ecac6fed345253e7faaba1b913a",
+ "code": {
+  "module": "approaches",
+  "id": "689715378dc83cd6"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "d5c9264e4fc867473764e1330b7e5c705b6a9f2fa11e113c0754df08a80f9c65",
+ "answers_sha256": "9e6870040c39fc0022a72eb75f9f8bc232ccacfe5409ae607ed17918a9da15c7",
+ "scorer": "64682fb90b1170c2",
+ "models": [
+  "ollama/granite4.1-guardian:8b-q4_K_M",
+  "Xenova/nli-deberta-v3-base@80a9903",
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 1,
+ "prompts": [
+  "records-v2@146edd64",
+  "slots-v1@19740225"
+ ],
+ "score": {
+  "cases": 139,
+  "correct": {
+   "count": 95,
+   "of": 139,
+   "rate": 0.6834532374100719,
+   "interval95": [
+    0.6021,
+    0.755
+   ]
+  },
+  "false_approvals": {
+   "count": 17,
+   "of": 67,
+   "rate": 0.2537313432835821,
+   "interval95": [
+    0.1649,
+    0.3693
+   ]
+  },
+  "supported_retained": {
+   "count": 68,
+   "of": 72,
+   "rate": 0.9444444444444444,
+   "interval95": [
+    0.8657,
+    0.9782
+   ]
+  },
+  "pairs_correct": {
+   "count": 0,
+   "of": 0,
+   "rate": null,
+   "interval95": null
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 139,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0269
+   ]
+  },
+  "sent_to_review": {
+   "count": 54,
+   "of": 139,
+   "rate": 0.38848920863309355,
+   "interval95": [
+    0.3115,
+    0.4715
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 68,
+    "contradicted": 0,
+    "insufficient": 4,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 8,
+    "contradicted": 0,
+    "insufficient": 23,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 9,
+    "contradicted": 0,
+    "insufficient": 27,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "a description from data": {
+    "count": 34,
+    "of": 48,
+    "rate": 0.7083333333333334,
+    "interval95": [
+     0.5682,
+     0.8176
+    ]
+   },
+   "a summary of news": {
+    "count": 32,
+    "of": 48,
+    "rate": 0.6666666666666666,
+    "interval95": [
+     0.5254,
+     0.7832
+    ]
+   },
+   "an answer from web pages": {
+    "count": 29,
+    "of": 43,
+    "rate": 0.6744186046511628,
+    "interval95": [
+     0.5252,
+     0.7951
+    ]
+   }
+  },
+  "by_domain": {
+   "general": {
+    "count": 95,
+    "of": 139,
+    "rate": 0.6834532374100719,
+    "interval95": [
+     0.6021,
+     0.755
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 616.81,
+   "p95": 951.68
+  },
+  "tokens": {
+   "prompt": 125313,
+   "completion": 1242
+  }
+ },
+ "rows": {
+  "r-00439ed5cb": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 731,
+    "completion": 9
+   },
+   "model_ms": 772.5176000003557,
+   "replayed_ms": 0,
+   "latency_ms": 1047.59,
+   "claims": []
+  },
+  "r-02ef0b02e5": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 559,
+    "completion": 9
+   },
+   "model_ms": 373.4316999998555,
+   "replayed_ms": 0,
+   "latency_ms": 457.54,
+   "claims": []
+  },
+  "r-074ece4c8f": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1048,
+    "completion": 9
+   },
+   "model_ms": 599.5435000004363,
+   "replayed_ms": 0,
+   "latency_ms": 700.23,
+   "claims": []
+  },
+  "r-07d1e59356": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 859,
+    "completion": 9
+   },
+   "model_ms": 512.335899999016,
+   "replayed_ms": 0,
+   "latency_ms": 607.95,
+   "claims": []
+  },
+  "r-0817bd84ed": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1106,
+    "completion": 9
+   },
+   "model_ms": 634.9816000001738,
+   "replayed_ms": 0,
+   "latency_ms": 733.35,
+   "claims": []
+  },
+  "r-0a3d6acbdd": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 689,
+    "completion": 9
+   },
+   "model_ms": 448.60350000089966,
+   "replayed_ms": 0,
+   "latency_ms": 732.85,
+   "claims": []
+  },
+  "r-0a94ca918b": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 946,
+    "completion": 9
+   },
+   "model_ms": 582.9874000010022,
+   "replayed_ms": 0,
+   "latency_ms": 674.51,
+   "claims": []
+  },
+  "r-0b061c705d": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 695,
+    "completion": 9
+   },
+   "model_ms": 452.1901000007347,
+   "replayed_ms": 0,
+   "latency_ms": 541.59,
+   "claims": []
+  },
+  "r-0b813cf39c": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 724,
+    "completion": 9
+   },
+   "model_ms": 454.2868999997154,
+   "replayed_ms": 0,
+   "latency_ms": 541.85,
+   "claims": []
+  },
+  "r-0c83975fa1": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 604,
+    "completion": 9
+   },
+   "model_ms": 429.48230000001786,
+   "replayed_ms": 0,
+   "latency_ms": 524.67,
+   "claims": []
+  },
+  "r-0cff1ca558": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 745,
+    "completion": 9
+   },
+   "model_ms": 253.30140000005485,
+   "replayed_ms": 0,
+   "latency_ms": 350.38,
+   "claims": []
+  },
+  "r-0fc424fe30": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 862,
+    "completion": 9
+   },
+   "model_ms": 534.3328999988444,
+   "replayed_ms": 0,
+   "latency_ms": 649.24,
+   "claims": []
+  },
+  "r-0fea18f9dd": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1003,
+    "completion": 9
+   },
+   "model_ms": 605.9910000003583,
+   "replayed_ms": 0,
+   "latency_ms": 716.91,
+   "claims": []
+  },
+  "r-1024960727": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1426,
+    "completion": 9
+   },
+   "model_ms": 813.7678000002779,
+   "replayed_ms": 0,
+   "latency_ms": 957.97,
+   "claims": []
+  },
+  "r-122a0c8b13": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 701,
+    "completion": 9
+   },
+   "model_ms": 272.28330000070855,
+   "replayed_ms": 0,
+   "latency_ms": 374.68,
+   "claims": []
+  },
+  "r-13161c8629": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 545,
+    "completion": 9
+   },
+   "model_ms": 390.7909000008658,
+   "replayed_ms": 0,
+   "latency_ms": 500.21,
+   "claims": []
+  },
+  "r-19bd86678e": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 719,
+    "completion": 9
+   },
+   "model_ms": 450.6326999999146,
+   "replayed_ms": 0,
+   "latency_ms": 640.73,
+   "claims": []
+  },
+  "r-1a030e8927": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 735,
+    "completion": 9
+   },
+   "model_ms": 457.76000000114436,
+   "replayed_ms": 0,
+   "latency_ms": 567.11,
+   "claims": []
+  },
+  "r-1bc4899522": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 645,
+    "completion": 9
+   },
+   "model_ms": 283.99609999905806,
+   "replayed_ms": 0,
+   "latency_ms": 399.46,
+   "claims": []
+  },
+  "r-1d91dddc30": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1591,
+    "completion": 9
+   },
+   "model_ms": 274.8334000007162,
+   "replayed_ms": 0,
+   "latency_ms": 375.07,
+   "claims": []
+  },
+  "r-1e2b906b41": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 2200,
+    "completion": 9
+   },
+   "model_ms": 311.3850999998249,
+   "replayed_ms": 0,
+   "latency_ms": 424.77,
+   "claims": []
+  },
+  "r-1e3df2fcd3": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 712,
+    "completion": 9
+   },
+   "model_ms": 266.0018999995373,
+   "replayed_ms": 0,
+   "latency_ms": 383.01,
+   "claims": []
+  },
+  "r-22b7a288e6": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1698,
+    "completion": 9
+   },
+   "model_ms": 299.9520000012126,
+   "replayed_ms": 0,
+   "latency_ms": 416.43,
+   "claims": []
+  },
+  "r-22c42506cd": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 913,
+    "completion": 9
+   },
+   "model_ms": 266.57820000036736,
+   "replayed_ms": 0,
+   "latency_ms": 375.3,
+   "claims": []
+  },
+  "r-231eef223a": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 926,
+    "completion": 9
+   },
+   "model_ms": 563.5100999988936,
+   "replayed_ms": 0,
+   "latency_ms": 849.38,
+   "claims": []
+  },
+  "r-25c917685d": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 876,
+    "completion": 9
+   },
+   "model_ms": 542.3683000008168,
+   "replayed_ms": 0,
+   "latency_ms": 649.81,
+   "claims": []
+  },
+  "r-279daee6fb": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 775,
+    "completion": 9
+   },
+   "model_ms": 513.9565999998013,
+   "replayed_ms": 0,
+   "latency_ms": 616.81,
+   "claims": []
+  },
+  "r-284c065b10": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1377,
+    "completion": 9
+   },
+   "model_ms": 264.70639999934065,
+   "replayed_ms": 0,
+   "latency_ms": 365.13,
+   "claims": []
+  },
+  "r-28ff39e568": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1075,
+    "completion": 9
+   },
+   "model_ms": 623.3396000006906,
+   "replayed_ms": 0,
+   "latency_ms": 725.3,
+   "claims": []
+  },
+  "r-29bdc594d4": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1415,
+    "completion": 9
+   },
+   "model_ms": 774.7761999999057,
+   "replayed_ms": 0,
+   "latency_ms": 866.17,
+   "claims": []
+  },
+  "r-2aea0fa070": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1334,
+    "completion": 9
+   },
+   "model_ms": 769.819600000119,
+   "replayed_ms": 0,
+   "latency_ms": 858.52,
+   "claims": []
+  },
+  "r-2bf2d74b06": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 714,
+    "completion": 9
+   },
+   "model_ms": 474.5851000006951,
+   "replayed_ms": 0,
+   "latency_ms": 766.35,
+   "claims": []
+  },
+  "r-2cf141f698": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 557,
+    "completion": 9
+   },
+   "model_ms": 371.6240000012476,
+   "replayed_ms": 0,
+   "latency_ms": 474.55,
+   "claims": []
+  },
+  "r-2f697cc605": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1024,
+    "completion": 9
+   },
+   "model_ms": 601.1195999999472,
+   "replayed_ms": 0,
+   "latency_ms": 708.09,
+   "claims": []
+  },
+  "r-317c18a200": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 576,
+    "completion": 9
+   },
+   "model_ms": 405.42029999960505,
+   "replayed_ms": 0,
+   "latency_ms": 508.44,
+   "claims": []
+  },
+  "r-3253f59c26": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1154,
+    "completion": 9
+   },
+   "model_ms": 659.4865000006394,
+   "replayed_ms": 0,
+   "latency_ms": 774.78,
+   "claims": []
+  },
+  "r-3498ca9d0d": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 739,
+    "completion": 9
+   },
+   "model_ms": 499.40649999916786,
+   "replayed_ms": 0,
+   "latency_ms": 608.34,
+   "claims": []
+  },
+  "r-352e2fd49a": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 872,
+    "completion": 9
+   },
+   "model_ms": 524.5599000008951,
+   "replayed_ms": 0,
+   "latency_ms": 624.58,
+   "claims": []
+  },
+  "r-37304e59d5": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1071,
+    "completion": 9
+   },
+   "model_ms": 280.18340000016906,
+   "replayed_ms": 0,
+   "latency_ms": 391.33,
+   "claims": []
+  },
+  "r-374f3d69fa": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1191,
+    "completion": 9
+   },
+   "model_ms": 668.0739999992511,
+   "replayed_ms": 0,
+   "latency_ms": 908.12,
+   "claims": []
+  },
+  "r-3f49303497": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 904,
+    "completion": 9
+   },
+   "model_ms": 584.5865000010235,
+   "replayed_ms": 0,
+   "latency_ms": 683.5,
+   "claims": []
+  },
+  "r-42f469c01d": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 863,
+    "completion": 9
+   },
+   "model_ms": 532.9342000004544,
+   "replayed_ms": 0,
+   "latency_ms": 641.13,
+   "claims": []
+  },
+  "r-46fa37b115": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 985,
+    "completion": 9
+   },
+   "model_ms": 256.19860000006156,
+   "replayed_ms": 0,
+   "latency_ms": 366.54,
+   "claims": []
+  },
+  "r-4985cfb913": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1584,
+    "completion": 9
+   },
+   "model_ms": 852.6329999986046,
+   "replayed_ms": 0,
+   "latency_ms": 1043.62,
+   "claims": []
+  },
+  "r-4b124be88a": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1414,
+    "completion": 9
+   },
+   "model_ms": 296.78680000142776,
+   "replayed_ms": 0,
+   "latency_ms": 396.43,
+   "claims": []
+  },
+  "r-4ba45fffdd": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1807,
+    "completion": 9
+   },
+   "model_ms": 290.190600000642,
+   "replayed_ms": 0,
+   "latency_ms": 391.91,
+   "claims": []
+  },
+  "r-4ca2254a77": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1071,
+    "completion": 9
+   },
+   "model_ms": 618.502699999226,
+   "replayed_ms": 0,
+   "latency_ms": 724.86,
+   "claims": []
+  },
+  "r-4f1e44261f": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 627,
+    "completion": 9
+   },
+   "model_ms": 252.69110000044748,
+   "replayed_ms": 0,
+   "latency_ms": 350.28,
+   "claims": []
+  },
+  "r-4fd3ae2ff0": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 933,
+    "completion": 9
+   },
+   "model_ms": 564.1355999996449,
+   "replayed_ms": 0,
+   "latency_ms": 866.42,
+   "claims": []
+  },
+  "r-51ccae484a": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 701,
+    "completion": 9
+   },
+   "model_ms": 465.04230000027746,
+   "replayed_ms": 0,
+   "latency_ms": 566.28,
+   "claims": []
+  },
+  "r-51d0862e7d": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 485,
+    "completion": 9
+   },
+   "model_ms": 344.680199999857,
+   "replayed_ms": 0,
+   "latency_ms": 424.47,
+   "claims": []
+  },
+  "r-525f0261b3": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 643,
+    "completion": 9
+   },
+   "model_ms": 416.14579999986745,
+   "replayed_ms": 0,
+   "latency_ms": 532.88,
+   "claims": []
+  },
+  "r-52961c430e": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 700,
+    "completion": 9
+   },
+   "model_ms": 438.5075999998662,
+   "replayed_ms": 0,
+   "latency_ms": 533.46,
+   "claims": []
+  },
+  "r-577fc4756c": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1043,
+    "completion": 9
+   },
+   "model_ms": 277.931599999647,
+   "replayed_ms": 0,
+   "latency_ms": 366.42,
+   "claims": []
+  },
+  "r-578f202e64": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 633,
+    "completion": 9
+   },
+   "model_ms": 438.7984000004508,
+   "replayed_ms": 0,
+   "latency_ms": 550.2,
+   "claims": []
+  },
+  "r-58c9db7645": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1035,
+    "completion": 9
+   },
+   "model_ms": 615.9669999997277,
+   "replayed_ms": 0,
+   "latency_ms": 724.57,
+   "claims": []
+  },
+  "r-5b36e208f0": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 936,
+    "completion": 9
+   },
+   "model_ms": 570.9381999986363,
+   "replayed_ms": 0,
+   "latency_ms": 675.12,
+   "claims": []
+  },
+  "r-5de5a4c33e": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1068,
+    "completion": 9
+   },
+   "model_ms": 657.6492999993206,
+   "replayed_ms": 0,
+   "latency_ms": 940.05,
+   "claims": []
+  },
+  "r-5fe8708139": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 680,
+    "completion": 9
+   },
+   "model_ms": 290.3480999993917,
+   "replayed_ms": 0,
+   "latency_ms": 374.81,
+   "claims": []
+  },
+  "r-6028c21553": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1758,
+    "completion": 9
+   },
+   "model_ms": 931.1068999995769,
+   "replayed_ms": 0,
+   "latency_ms": 1024.89,
+   "claims": []
+  },
+  "r-609014f681": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 669,
+    "completion": 9
+   },
+   "model_ms": 470.574699998906,
+   "replayed_ms": 0,
+   "latency_ms": 557.85,
+   "claims": []
+  },
+  "r-60d1c3ac62": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 907,
+    "completion": 9
+   },
+   "model_ms": 530.6537000014941,
+   "replayed_ms": 0,
+   "latency_ms": 616.79,
+   "claims": []
+  },
+  "r-60f169d100": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1475,
+    "completion": 9
+   },
+   "model_ms": 828.9338000013231,
+   "replayed_ms": 0,
+   "latency_ms": 924.59,
+   "claims": []
+  },
+  "r-61f85e3036": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 509,
+    "completion": 9
+   },
+   "model_ms": 387.91629999832367,
+   "replayed_ms": 0,
+   "latency_ms": 483.26,
+   "claims": []
+  },
+  "r-64919075a0": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1211,
+    "completion": 9
+   },
+   "model_ms": 700.259699999151,
+   "replayed_ms": 0,
+   "latency_ms": 1041.36,
+   "claims": []
+  },
+  "r-668f5543b5": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 467,
+    "completion": 9
+   },
+   "model_ms": 372.52430000080494,
+   "replayed_ms": 0,
+   "latency_ms": 483.04,
+   "claims": []
+  },
+  "r-69a8f89866": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1104,
+    "completion": 9
+   },
+   "model_ms": 630.4486999997607,
+   "replayed_ms": 0,
+   "latency_ms": 741.72,
+   "claims": []
+  },
+  "r-6ff1545b16": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 824,
+    "completion": 9
+   },
+   "model_ms": 503.96899999941525,
+   "replayed_ms": 0,
+   "latency_ms": 607.95,
+   "claims": []
+  },
+  "r-78e9794e37": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 607,
+    "completion": 9
+   },
+   "model_ms": 406.1978000008821,
+   "replayed_ms": 0,
+   "latency_ms": 508.43,
+   "claims": []
+  },
+  "r-7f212f13c9": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 933,
+    "completion": 9
+   },
+   "model_ms": 542.8148999999394,
+   "replayed_ms": 0,
+   "latency_ms": 642.49,
+   "claims": []
+  },
+  "r-81afe5ba79": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 940,
+    "completion": 9
+   },
+   "model_ms": 552.2923999997147,
+   "replayed_ms": 0,
+   "latency_ms": 665.37,
+   "claims": []
+  },
+  "r-82f907b0f0": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 660,
+    "completion": 9
+   },
+   "model_ms": 463.2420000016282,
+   "replayed_ms": 0,
+   "latency_ms": 574.68,
+   "claims": []
+  },
+  "r-846679ab1c": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 505,
+    "completion": 9
+   },
+   "model_ms": 263.2017000014457,
+   "replayed_ms": 0,
+   "latency_ms": 591.5,
+   "claims": []
+  },
+  "r-8d4a1d841d": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 567,
+    "completion": 9
+   },
+   "model_ms": 389.2228000004252,
+   "replayed_ms": 0,
+   "latency_ms": 491.82,
+   "claims": []
+  },
+  "r-8ee94c7664": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 536,
+    "completion": 9
+   },
+   "model_ms": 371.60469999980705,
+   "replayed_ms": 0,
+   "latency_ms": 482.88,
+   "claims": []
+  },
+  "r-91714981b9": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 932,
+    "completion": 9
+   },
+   "model_ms": 547.0543000010366,
+   "replayed_ms": 0,
+   "latency_ms": 650.16,
+   "claims": []
+  },
+  "r-918648e11a": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1020,
+    "completion": 9
+   },
+   "model_ms": 587.4804000013683,
+   "replayed_ms": 0,
+   "latency_ms": 690.52,
+   "claims": []
+  },
+  "r-925f7ef43c": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1058,
+    "completion": 9
+   },
+   "model_ms": 632.2538999993412,
+   "replayed_ms": 0,
+   "latency_ms": 724.42,
+   "claims": []
+  },
+  "r-95df43c845": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 685,
+    "completion": 9
+   },
+   "model_ms": 464.36720000019704,
+   "replayed_ms": 0,
+   "latency_ms": 566.86,
+   "claims": []
+  },
+  "r-96951a487e": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 956,
+    "completion": 9
+   },
+   "model_ms": 565.8297999998467,
+   "replayed_ms": 0,
+   "latency_ms": 674.72,
+   "claims": []
+  },
+  "r-979d564065": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 549,
+    "completion": 9
+   },
+   "model_ms": 402.9312000002392,
+   "replayed_ms": 0,
+   "latency_ms": 508.41,
+   "claims": []
+  },
+  "r-98450e472a": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 540,
+    "completion": 9
+   },
+   "model_ms": 395.1686000000336,
+   "replayed_ms": 0,
+   "latency_ms": 499.65,
+   "claims": []
+  },
+  "r-98da229e80": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 555,
+    "completion": 9
+   },
+   "model_ms": 391.5802999999869,
+   "replayed_ms": 0,
+   "latency_ms": 699.87,
+   "claims": []
+  },
+  "r-9d7aee9b4b": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 894,
+    "completion": 9
+   },
+   "model_ms": 522.7812000011909,
+   "replayed_ms": 0,
+   "latency_ms": 633.4,
+   "claims": []
+  },
+  "r-9e8122b25b": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1243,
+    "completion": 9
+   },
+   "model_ms": 692.0155999996496,
+   "replayed_ms": 0,
+   "latency_ms": 781.73,
+   "claims": []
+  },
+  "r-a12d0b3e50": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 585,
+    "completion": 9
+   },
+   "model_ms": 416.9208000002982,
+   "replayed_ms": 0,
+   "latency_ms": 510.81,
+   "claims": []
+  },
+  "r-a14a838637": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 885,
+    "completion": 9
+   },
+   "model_ms": 527.0130000008066,
+   "replayed_ms": 0,
+   "latency_ms": 614.09,
+   "claims": []
+  },
+  "r-a1b24c9636": {
+   "verdict": "insufficient",
+   "usage": {},
+   "model_ms": null,
+   "replayed_ms": 0,
+   "latency_ms": 0.44,
+   "claims": []
+  },
+  "r-a229b6689b": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1430,
+    "completion": 9
+   },
+   "model_ms": 803.1363000009151,
+   "replayed_ms": 0,
+   "latency_ms": 891.29,
+   "claims": []
+  },
+  "r-a361c002e1": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1085,
+    "completion": 9
+   },
+   "model_ms": 651.0512000004383,
+   "replayed_ms": 0,
+   "latency_ms": 741.13,
+   "claims": []
+  },
+  "r-a62618b690": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 511,
+    "completion": 9
+   },
+   "model_ms": 381.9256000006135,
+   "replayed_ms": 0,
+   "latency_ms": 474.62,
+   "claims": []
+  },
+  "r-a79fb351d1": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 756,
+    "completion": 9
+   },
+   "model_ms": 465.49900000172784,
+   "replayed_ms": 0,
+   "latency_ms": 817.47,
+   "claims": []
+  },
+  "r-a93005c52e": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 602,
+    "completion": 9
+   },
+   "model_ms": 417.4684999998135,
+   "replayed_ms": 0,
+   "latency_ms": 515.66,
+   "claims": []
+  },
+  "r-ab634dc39a": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 566,
+    "completion": 9
+   },
+   "model_ms": 374.1020000015851,
+   "replayed_ms": 0,
+   "latency_ms": 475.24,
+   "claims": []
+  },
+  "r-ac00612e21": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 930,
+    "completion": 9
+   },
+   "model_ms": 563.3194999991247,
+   "replayed_ms": 0,
+   "latency_ms": 674.42,
+   "claims": []
+  },
+  "r-ae846a0b13": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1209,
+    "completion": 9
+   },
+   "model_ms": 677.3474000001443,
+   "replayed_ms": 0,
+   "latency_ms": 783.64,
+   "claims": []
+  },
+  "r-b292929b0d": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 602,
+    "completion": 9
+   },
+   "model_ms": 435.02730000000156,
+   "replayed_ms": 0,
+   "latency_ms": 549.58,
+   "claims": []
+  },
+  "r-b2ac8a328d": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 899,
+    "completion": 9
+   },
+   "model_ms": 528.850999999122,
+   "replayed_ms": 0,
+   "latency_ms": 624.01,
+   "claims": []
+  },
+  "r-b342670316": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 699,
+    "completion": 9
+   },
+   "model_ms": 460.3971000015008,
+   "replayed_ms": 0,
+   "latency_ms": 557.99,
+   "claims": []
+  },
+  "r-b7f14aaa5f": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1468,
+    "completion": 9
+   },
+   "model_ms": 794.380799999999,
+   "replayed_ms": 0,
+   "latency_ms": 1108.09,
+   "claims": []
+  },
+  "r-b995a02f31": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1040,
+    "completion": 9
+   },
+   "model_ms": 637.1858999991673,
+   "replayed_ms": 0,
+   "latency_ms": 733.51,
+   "claims": []
+  },
+  "r-bbcda2c7da": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 2002,
+    "completion": 9
+   },
+   "model_ms": 1065.5236999991757,
+   "replayed_ms": 0,
+   "latency_ms": 1148.33,
+   "claims": []
+  },
+  "r-bf542e8644": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 937,
+    "completion": 9
+   },
+   "model_ms": 586.7574000003515,
+   "replayed_ms": 0,
+   "latency_ms": 683.39,
+   "claims": []
+  },
+  "r-c082eff1c8": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 713,
+    "completion": 9
+   },
+   "model_ms": 498.2536000006803,
+   "replayed_ms": 0,
+   "latency_ms": 591.19,
+   "claims": []
+  },
+  "r-c1791e822a": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 763,
+    "completion": 9
+   },
+   "model_ms": 472.79840000010154,
+   "replayed_ms": 0,
+   "latency_ms": 558.32,
+   "claims": []
+  },
+  "r-c29387ba8a": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 826,
+    "completion": 9
+   },
+   "model_ms": 496.16210000021965,
+   "replayed_ms": 0,
+   "latency_ms": 582.88,
+   "claims": []
+  },
+  "r-c2fc87abd1": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 963,
+    "completion": 9
+   },
+   "model_ms": 571.7077999997855,
+   "replayed_ms": 0,
+   "latency_ms": 841.77,
+   "claims": []
+  },
+  "r-c3e515de7f": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 653,
+    "completion": 9
+   },
+   "model_ms": 445.13000000006286,
+   "replayed_ms": 0,
+   "latency_ms": 541.4,
+   "claims": []
+  },
+  "r-c53d00b5e0": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 478,
+    "completion": 9
+   },
+   "model_ms": 361.8631999997888,
+   "replayed_ms": 0,
+   "latency_ms": 450.05,
+   "claims": []
+  },
+  "r-c65c84dd3f": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 696,
+    "completion": 9
+   },
+   "model_ms": 454.0820000001986,
+   "replayed_ms": 0,
+   "latency_ms": 542.22,
+   "claims": []
+  },
+  "r-c678a3b26b": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 881,
+    "completion": 9
+   },
+   "model_ms": 527.6973999989423,
+   "replayed_ms": 0,
+   "latency_ms": 608.26,
+   "claims": []
+  },
+  "r-c6ad34007c": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1177,
+    "completion": 9
+   },
+   "model_ms": 668.4151000008569,
+   "replayed_ms": 0,
+   "latency_ms": 765.5,
+   "claims": []
+  },
+  "r-caea0958ac": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 844,
+    "completion": 9
+   },
+   "model_ms": 540.5265999997937,
+   "replayed_ms": 0,
+   "latency_ms": 633.34,
+   "claims": []
+  },
+  "r-cba15f846b": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1362,
+    "completion": 9
+   },
+   "model_ms": 765.4490000004444,
+   "replayed_ms": 0,
+   "latency_ms": 874.54,
+   "claims": []
+  },
+  "r-d1c8ddcc87": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 763,
+    "completion": 9
+   },
+   "model_ms": 483.3330000001297,
+   "replayed_ms": 0,
+   "latency_ms": 883.09,
+   "claims": []
+  },
+  "r-d2869a9ebf": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 755,
+    "completion": 9
+   },
+   "model_ms": 467.1515999998519,
+   "replayed_ms": 0,
+   "latency_ms": 575.2,
+   "claims": []
+  },
+  "r-d558a526f4": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 526,
+    "completion": 9
+   },
+   "model_ms": 394.1981999996642,
+   "replayed_ms": 0,
+   "latency_ms": 499.7,
+   "claims": []
+  },
+  "r-d801bd8c5b": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1054,
+    "completion": 9
+   },
+   "model_ms": 600.1766000008502,
+   "replayed_ms": 0,
+   "latency_ms": 716.79,
+   "claims": []
+  },
+  "r-da016c3992": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 991,
+    "completion": 9
+   },
+   "model_ms": 635.1744000003237,
+   "replayed_ms": 0,
+   "latency_ms": 741.12,
+   "claims": []
+  },
+  "r-dc50a8c332": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 966,
+    "completion": 9
+   },
+   "model_ms": 585.356600000523,
+   "replayed_ms": 0,
+   "latency_ms": 691.68,
+   "claims": []
+  },
+  "r-dcaeae86c3": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 954,
+    "completion": 9
+   },
+   "model_ms": 565.9765000000334,
+   "replayed_ms": 0,
+   "latency_ms": 750.6,
+   "claims": []
+  },
+  "r-dd41a53bb6": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 793,
+    "completion": 9
+   },
+   "model_ms": 505.81659999988915,
+   "replayed_ms": 0,
+   "latency_ms": 841.18,
+   "claims": []
+  },
+  "r-de35ef5c95": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 751,
+    "completion": 9
+   },
+   "model_ms": 476.8506000000343,
+   "replayed_ms": 0,
+   "latency_ms": 656.52,
+   "claims": []
+  },
+  "r-de5b66fed8": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 739,
+    "completion": 9
+   },
+   "model_ms": 476.09319999901345,
+   "replayed_ms": 0,
+   "latency_ms": 574.69,
+   "claims": []
+  },
+  "r-df3f2d6667": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 751,
+    "completion": 9
+   },
+   "model_ms": 521.4520999998058,
+   "replayed_ms": 0,
+   "latency_ms": 625.13,
+   "claims": []
+  },
+  "r-e0cad4bf6a": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 713,
+    "completion": 9
+   },
+   "model_ms": 470.3279000004841,
+   "replayed_ms": 0,
+   "latency_ms": 574.62,
+   "claims": []
+  },
+  "r-e123a4957a": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1131,
+    "completion": 9
+   },
+   "model_ms": 668.9131000002817,
+   "replayed_ms": 0,
+   "latency_ms": 766.24,
+   "claims": []
+  },
+  "r-e1be7d41e6": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1375,
+    "completion": 9
+   },
+   "model_ms": 782.6194999997824,
+   "replayed_ms": 0,
+   "latency_ms": 900.03,
+   "claims": []
+  },
+  "r-e71e5885ad": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 507,
+    "completion": 9
+   },
+   "model_ms": 357.0942999995168,
+   "replayed_ms": 0,
+   "latency_ms": 457.95,
+   "claims": []
+  },
+  "r-e93b340368": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 576,
+    "completion": 9
+   },
+   "model_ms": 379.6489999986079,
+   "replayed_ms": 0,
+   "latency_ms": 558.3,
+   "claims": []
+  },
+  "r-e99cfc3f2c": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 800,
+    "completion": 9
+   },
+   "model_ms": 488.28060000050755,
+   "replayed_ms": 0,
+   "latency_ms": 591.58,
+   "claims": []
+  },
+  "r-ebc96049a0": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 1444,
+    "completion": 9
+   },
+   "model_ms": 794.4690999993327,
+   "replayed_ms": 0,
+   "latency_ms": 899.56,
+   "claims": []
+  },
+  "r-ebe47f51e8": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 701,
+    "completion": 9
+   },
+   "model_ms": 464.08230000088224,
+   "replayed_ms": 0,
+   "latency_ms": 566.58,
+   "claims": []
+  },
+  "r-f48fb1322f": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 1467,
+    "completion": 9
+   },
+   "model_ms": 835.7061999995494,
+   "replayed_ms": 0,
+   "latency_ms": 941.19,
+   "claims": []
+  },
+  "r-f4f577762d": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 599,
+    "completion": 9
+   },
+   "model_ms": 410.7512000009592,
+   "replayed_ms": 0,
+   "latency_ms": 508.46,
+   "claims": []
+  },
+  "r-f64d35ac08": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 937,
+    "completion": 9
+   },
+   "model_ms": 543.4556999989582,
+   "replayed_ms": 0,
+   "latency_ms": 640.73,
+   "claims": []
+  },
+  "r-f81eedf484": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 623,
+    "completion": 9
+   },
+   "model_ms": 427.59269999987737,
+   "replayed_ms": 0,
+   "latency_ms": 951.68,
+   "claims": []
+  },
+  "r-ff071b7b8e": {
+   "verdict": "supported",
+   "usage": {
+    "prompt": 761,
+    "completion": 9
+   },
+   "model_ms": 488.7443000006897,
+   "replayed_ms": 0,
+   "latency_ms": 673.05,
+   "claims": []
+  },
+  "r-ff5758b7cc": {
+   "verdict": "insufficient",
+   "usage": {
+    "prompt": 726,
+    "completion": 9
+   },
+   "model_ms": 453.4457999998267,
+   "replayed_ms": 0,
+   "latency_ms": 566.39,
+   "claims": []
+  }
+ }
+}

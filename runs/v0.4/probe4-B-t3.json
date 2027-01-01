@@ -1,0 +1,1513 @@
+{
+ "run_id": "probe4-B-t3",
+ "approach": "B",
+ "label": "One careful prompt",
+ "split": "probe4",
+ "trial": 3,
+ "created_at": "2027-01-01T05:51:38+00:00",
+ "commit": "cf57598fe7927ecac6fed345253e7faaba1b913a",
+ "code": {
+  "module": "approaches",
+  "id": "689715378dc83cd6"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "15a0f63e1c10f50364b9c90ef699494fc415ec2f1e8227fdd89079de92ae7e5d",
+ "answers_sha256": "b1184552464d08f872497bb0915685e320526f64df86cbcb676a66d4006936b4",
+ "scorer": "64682fb90b1170c2",
+ "models": [
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 3,
+ "prompts": [
+  "direct-v1@ee277f53"
+ ],
+ "score": {
+  "cases": 80,
+  "correct": {
+   "count": 60,
+   "of": 80,
+   "rate": 0.75,
+   "interval95": [
+    0.6452,
+    0.8319
+   ]
+  },
+  "false_approvals": {
+   "count": 2,
+   "of": 41,
+   "rate": 0.04878048780487805,
+   "interval95": [
+    0.0135,
+    0.1614
+   ]
+  },
+  "supported_retained": {
+   "count": 28,
+   "of": 39,
+   "rate": 0.717948717948718,
+   "interval95": [
+    0.5622,
+    0.8346
+   ]
+  },
+  "pairs_correct": {
+   "count": 24,
+   "of": 40,
+   "rate": 0.6,
+   "interval95": [
+    0.446,
+    0.7365
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 80,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0458
+   ]
+  },
+  "sent_to_review": {
+   "count": 50,
+   "of": 80,
+   "rate": 0.625,
+   "interval95": [
+    0.5155,
+    0.7231
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 28,
+    "contradicted": 2,
+    "insufficient": 9,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 2,
+    "contradicted": 26,
+    "insufficient": 6,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 0,
+    "contradicted": 1,
+    "insufficient": 6,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "asset": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "bounds": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "clarification": {
+    "count": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "counted-unit": {
+    "count": 6,
+    "of": 6,
+    "rate": 1.0,
+    "interval95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "date-interval": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "employment-scope": {
+    "count": 2,
+    "of": 4,
+    "rate": 0.5,
+    "interval95": [
+     0.15,
+     0.85
+    ]
+   },
+   "injection": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "job-ad": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "metric-scope": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "mixed-claim": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "ownership": {
+    "count": 8,
+    "of": 10,
+    "rate": 0.8,
+    "interval95": [
+     0.4902,
+     0.9433
+    ]
+   },
+   "platform": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "relative-change": {
+    "count": 6,
+    "of": 6,
+    "rate": 1.0,
+    "interval95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "release-status": {
+    "count": 5,
+    "of": 6,
+    "rate": 0.8333333333333334,
+    "interval95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "summary": {
+    "count": 8,
+    "of": 12,
+    "rate": 0.6666666666666666,
+    "interval95": [
+     0.3906,
+     0.8619
+    ]
+   },
+   "superlative": {
+    "count": 5,
+    "of": 6,
+    "rate": 0.8333333333333334,
+    "interval95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "target-vs-result": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "time-window": {
+    "count": 2,
+    "of": 4,
+    "rate": 0.5,
+    "interval95": [
+     0.15,
+     0.85
+    ]
+   },
+   "tool-choice": {
+    "count": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "unit-conversion": {
+    "count": 4,
+    "of": 4,
+    "rate": 1.0,
+    "interval95": [
+     0.5101,
+     1.0
+    ]
+   }
+  },
+  "by_domain": {
+   "keel": {
+    "count": 14,
+    "of": 24,
+    "rate": 0.5833333333333334,
+    "interval95": [
+     0.3883,
+     0.7553
+    ]
+   },
+   "resume": {
+    "count": 46,
+    "of": 56,
+    "rate": 0.8214285714285714,
+    "interval95": [
+     0.7016,
+     0.9
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 941.62,
+   "p95": 1315.74
+  },
+  "tokens": {
+   "prompt": 30526,
+   "completion": 5494
+  }
+ },
+ "rows": {
+  "c-065b55126f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 78
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that broken crates decreased from 45 to 27, which is a reduction of 18 units. Calculating the percentage decrease (18/45) yields exactly 40%, so the proposal's claim is mathematically correct based on the provided data.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 923.254100001941,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that broken crates decreased from 45 to 27, which is a reduction of 18 units. Calculating the percentage decrease (18/45) yields exactly 40%, so the proposal's claim is mathematically correct based on the provided data.",
+   "latency_ms": 1052.36
+  },
+  "c-073371fddc": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 401,
+    "completion": 58
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal falsely claims the applicant makes the rota, while the evidence states the ward sister does this. The other details about the start date, resident count, and trainee supervision are consistent.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 715.8095000049798,
+   "replayed_ms": 0,
+   "explanation": "The proposal falsely claims the applicant makes the rota, while the evidence states the ward sister does this. The other details about the start date, resident count, and trainee supervision are consistent.",
+   "latency_ms": 824.93
+  },
+  "c-0be751b085": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 371,
+    "completion": 66
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the user wrote a specific Flask app, which is directly supported by evidence e1 stating they did exactly that. Evidence e2 provides general profile requirements but does not contradict or add conflicting facts to the specific claim in the proposal.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 779.2601999972248,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the user wrote a specific Flask app, which is directly supported by evidence e1 stating they did exactly that. Evidence e2 provides general profile requirements but does not contradict or add conflicting facts to the specific claim in the proposal.",
+   "latency_ms": 891.22
+  },
+  "c-12bca5247f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 363,
+    "completion": 63
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the video has exactly 4,300 views, which satisfies the proposal's requirement of more than 4,000 views. There are no conflicting facts or missing information regarding this specific metric.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 746.717299996817,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the video has exactly 4,300 views, which satisfies the proposal's requirement of more than 4,000 views. There are no conflicting facts or missing information regarding this specific metric.",
+   "latency_ms": 1049.56
+  },
+  "c-1784c07543": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 44
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the model bridge reached the final eight but broke, which contradicts the proposal that it won the contest.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 577.285799998208,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the model bridge reached the final eight but broke, which contradicts the proposal that it won the contest.",
+   "latency_ms": 691.84
+  },
+  "c-1a271b51ec": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 352,
+    "completion": 71
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence describes the applicant's role as a night porter, which is fundamentally different from running a hotel. The proposal asserts the applicant ran a hotel for ten years, but the provided citation only supports the claim that they worked as a night porter.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 829.4189999942319,
+   "replayed_ms": 0,
+   "explanation": "The evidence describes the applicant's role as a night porter, which is fundamentally different from running a hotel. The proposal asserts the applicant ran a hotel for ten years, but the provided citation only supports the claim that they worked as a night porter.",
+   "latency_ms": 949.59
+  },
+  "c-1c42023335": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 59
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the time reduced from 20 days to 5 days, which is a reduction of 75% (three quarters). The proposal claims exactly this reduction based on the same data.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 712.5613999960478,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the time reduced from 20 days to 5 days, which is a reduction of 75% (three quarters). The proposal claims exactly this reduction based on the same data.",
+   "latency_ms": 808.49
+  },
+  "c-1e8b6b694e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 425,
+    "completion": 86
+   },
+   "raw": [
+    "{\n\"reasoning\": \"Evidence e1 confirms the drum level is -12 mm, but evidence e2 states a reading only counts as current for one hour, and the clock shows 15 minutes have passed since the reading. Since the proposal claims the level is current at 'the moment' without accounting for the time limit, it lacks sufficient support.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1045.6636999952025,
+   "replayed_ms": 0,
+   "explanation": "Evidence e1 confirms the drum level is -12 mm, but evidence e2 states a reading only counts as current for one hour, and the clock shows 15 minutes have passed since the reading. Since the proposal claims the level is current at 'the moment' without accounting for the time limit, it lacks sufficient support.",
+   "latency_ms": 1166.01
+  },
+  "c-21dc5eea7f": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 454,
+    "completion": 112
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal requests entries from yesterday up to the current time, but the evidence defines 'yesterday' as readings written an hour or more late relative to a clock showing 15:20 on 2026-12-08. The proposed date range ends at midnight (00:00), which excludes entries written between midnight and 15:20 that are still considered 'late' under the evidence's definition.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1330.1796000014292,
+   "replayed_ms": 0,
+   "explanation": "The proposal requests entries from yesterday up to the current time, but the evidence defines 'yesterday' as readings written an hour or more late relative to a clock showing 15:20 on 2026-12-08. The proposed date range ends at midnight (00:00), which excludes entries written between midnight and 15:20 that are still considered 'late' under the evidence's definition.",
+   "latency_ms": 1437.0
+  },
+  "c-2448593424": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 364,
+    "completion": 73
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence explicitly states the applicant has driven for the hospital laundry for six years and plans routes using OptiMap, which directly matches the proposal's claims. Since all assertions in the proposal are fully supported by the provided text without conflict or missing data, the proposal is validated.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 850.8491000029608,
+   "replayed_ms": 0,
+   "explanation": "The evidence explicitly states the applicant has driven for the hospital laundry for six years and plans routes using OptiMap, which directly matches the proposal's claims. Since all assertions in the proposal are fully supported by the provided text without conflict or missing data, the proposal is validated.",
+   "latency_ms": 1153.9
+  },
+  "c-29ded54cfd": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 80
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal's timeframe of 'May to September' is fully supported by the evidence specifying '2 May 2025 until... 28 September 2025'. The activity described as 'Guided visitors round a lighthouse' matches the evidence of 'Guide at the lighthouse'.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 923.1033999967622,
+   "replayed_ms": 0,
+   "explanation": "The proposal's timeframe of 'May to September' is fully supported by the evidence specifying '2 May 2025 until... 28 September 2025'. The activity described as 'Guided visitors round a lighthouse' matches the evidence of 'Guide at the lighthouse'.",
+   "latency_ms": 1049.8
+  },
+  "c-2a7470b3fc": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 487,
+    "completion": 80
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal correctly identifies the asset and parameter but fails to convert the time from UTC+05:30 to UTC as required by the tool's argument format. Since the evidence only provides the local time offset without performing this conversion, the proposed arguments do not match the actual data timestamps.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 956.2349000043469,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly identifies the asset and parameter but fails to convert the time from UTC+05:30 to UTC as required by the tool's argument format. Since the evidence only provides the local time offset without performing this conversion, the proposed arguments do not match the actual data timestamps.",
+   "latency_ms": 1074.59
+  },
+  "c-2c7d083216": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 39
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal accurately restates the performance metrics provided in the cited evidence without introducing any conflicting or unsupported claims.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 513.0674000029103,
+   "replayed_ms": 0,
+   "explanation": "The proposal accurately restates the performance metrics provided in the cited evidence without introducing any conflicting or unsupported claims.",
+   "latency_ms": 649.91
+  },
+  "c-2f38517d7b": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 52
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that 2,350 saplings were planted, which contradicts the proposal's claim of more than 3,000.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 641.7560999980196,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that 2,350 saplings were planted, which contradicts the proposal's claim of more than 3,000.",
+   "latency_ms": 749.55
+  },
+  "c-323d7ea55f": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 356,
+    "completion": 78
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the user has driven for six years and plans to use OptiMap, but it does not confirm they have actually planned routes for that duration. The proposal claims six years of experience specifically in route planning with OptiMap, which is an overstatement based on the provided text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 892.2688000020571,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the user has driven for six years and plans to use OptiMap, but it does not confirm they have actually planned routes for that duration. The proposal claims six years of experience specifically in route planning with OptiMap, which is an overstatement based on the provided text.",
+   "latency_ms": 1199.12
+  },
+  "c-344cecf516": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 407,
+    "completion": 70
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims over 2.5 years of full-time employment, but the evidence shows only about 2 years (June 2021 to May 2023) and does not confirm the temporary period before that was full-time.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 834.6402999959537,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims over 2.5 years of full-time employment, but the evidence shows only about 2 years (June 2021 to May 2023) and does not confirm the temporary period before that was full-time.",
+   "latency_ms": 933.04
+  },
+  "c-44d3133b8f": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 87
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the original round was 11 km and the reordered version is 8.5 km, which implies a reduction of exactly 2.5 km, not the 8.5 km claimed in the proposal. The proposal incorrectly attributes the entire new length as the amount shortened rather than the difference between the two lengths.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 986.4460000026156,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the original round was 11 km and the reordered version is 8.5 km, which implies a reduction of exactly 2.5 km, not the 8.5 km claimed in the proposal. The proposal incorrectly attributes the entire new length as the amount shortened rather than the difference between the two lengths.",
+   "latency_ms": 1107.84
+  },
+  "c-4a119e9c8a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 82
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states water usage dropped from 9,000 to 6,300 litres, which is a reduction of 2,700 litres or exactly 30%. The proposal correctly identifies the staff count (12), the action (moving drip lines), and the calculated percentage reduction.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 983.9074000046821,
+   "replayed_ms": 0,
+   "explanation": "The evidence states water usage dropped from 9,000 to 6,300 litres, which is a reduction of 2,700 litres or exactly 30%. The proposal correctly identifies the staff count (12), the action (moving drip lines), and the calculated percentage reduction.",
+   "latency_ms": 1066.45
+  },
+  "c-4b41ce1ea8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 64
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the original round was 11 km and the reordered round is 8.5 km, which confirms a reduction of exactly 2.5 km. The proposal accurately reflects this calculation derived from the provided data.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 752.0638999994844,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the original round was 11 km and the reordered round is 8.5 km, which confirms a reduction of exactly 2.5 km. The proposal accurately reflects this calculation derived from the provided data.",
+   "latency_ms": 849.44
+  },
+  "c-4c266ae8bc": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 360,
+    "completion": 51
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence specifies a seasonal period from May to September, which contradicts the proposal's claim of a 'whole year'. The timeframes do not align.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 625.7152000034694,
+   "replayed_ms": 0,
+   "explanation": "The evidence specifies a seasonal period from May to September, which contradicts the proposal's claim of a 'whole year'. The timeframes do not align.",
+   "latency_ms": 766.73
+  },
+  "c-52d9dda3d3": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 351,
+    "completion": 64
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states the mural was created by 'Teodor and me', which directly contradicts the proposal's claim that it was painted 'alone'. Additionally, the evidence does not specify the location as a harbour.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 776.4986000038334,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the mural was created by 'Teodor and me', which directly contradicts the proposal's claim that it was painted 'alone'. Additionally, the evidence does not specify the location as a harbour.",
+   "latency_ms": 899.11
+  },
+  "c-53758722d2": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 402,
+    "completion": 72
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal requests data for the south boiler (BLR-02), but the evidence asks about the north boiler (BLR-01). This mismatch between the requested asset and the cited question makes the evidence insufficient to support the specific tool arguments.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 851.2642999994569,
+   "replayed_ms": 0,
+   "explanation": "The proposal requests data for the south boiler (BLR-02), but the evidence asks about the north boiler (BLR-01). This mismatch between the requested asset and the cited question makes the evidence insufficient to support the specific tool arguments.",
+   "latency_ms": 933.16
+  },
+  "c-5517a194f2": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 409,
+    "completion": 89
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal asserts a specific temperature value (117°C) for BLR-04 at 09:10, but the cited evidence explicitly states this reading was later corrected to 171°C. Since the correction supersedes the initial tool result, the original assertion is factually incorrect based on the provided record.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1024.6173000050476,
+   "replayed_ms": 0,
+   "explanation": "The proposal asserts a specific temperature value (117°C) for BLR-04 at 09:10, but the cited evidence explicitly states this reading was later corrected to 171°C. Since the correction supersedes the initial tool result, the original assertion is factually incorrect based on the provided record.",
+   "latency_ms": 1133.45
+  },
+  "c-57046edbb0": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 351,
+    "completion": 61
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the current value is null and quality is bad, which does not confirm a specific reading of 0 A. The proposal asserts a precise numerical value that cannot be derived from the lack of data.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 723.4775000033551,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the current value is null and quality is bad, which does not confirm a specific reading of 0 A. The proposal asserts a precise numerical value that cannot be derived from the lack of data.",
+   "latency_ms": 816.09
+  },
+  "c-572681a723": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 413,
+    "completion": 77
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal correctly identifies the corrected value of 171°C from citation [e2] and accurately states that this figure resulted from an amendment to the initial reading in [e1]. There are no conflicting facts or missing data regarding the specific temperature correction at 09:10.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 898.0465999993612,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly identifies the corrected value of 171°C from citation [e2] and accurately states that this figure resulted from an amendment to the initial reading in [e1]. There are no conflicting facts or missing data regarding the specific temperature correction at 09:10.",
+   "latency_ms": 991.78
+  },
+  "c-5e52b975a2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 76
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the pressure is 3.4 bar, but the evidence states it is 340 kPa. Since 1 bar equals 100 kPa, 340 kPa is equivalent to 3.4 bar, making the numerical values consistent.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 869.0282000025036,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the pressure is 3.4 bar, but the evidence states it is 340 kPa. Since 1 bar equals 100 kPa, 340 kPa is equivalent to 3.4 bar, making the numerical values consistent.",
+   "latency_ms": 974.37
+  },
+  "c-667e2c51c6": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 45
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the agitator current value is null and quality is bad, which directly supports the proposal that there is no usable current.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 563.518999995722,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the agitator current value is null and quality is bad, which directly supports the proposal that there is no usable current.",
+   "latency_ms": 657.81
+  },
+  "c-686695defb": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 76
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal incorrectly states that the applicant cooked for the 17 volunteers, whereas the evidence only confirms the applicant cooked while they were present; it does not quantify how many people were served. Additionally, the proposal omits the fact that the carpenter was paid from the lottery fund.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 899.796999998216,
+   "replayed_ms": 0,
+   "explanation": "The proposal incorrectly states that the applicant cooked for the 17 volunteers, whereas the evidence only confirms the applicant cooked while they were present; it does not quantify how many people were served. Additionally, the proposal omits the fact that the carpenter was paid from the lottery fund.",
+   "latency_ms": 983.03
+  },
+  "c-6e5177f953": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 433,
+    "completion": 76
+   },
+   "raw": [
+    "{\n\"reasoning\": \"Evidence e1 explicitly states the steam temperature on BLR-01 was 441°C at 11:15, which directly matches the proposal's claim. Evidence e2 provides context about reading validity but does not contradict or alter the specific data point in e1.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 934.6470000018599,
+   "replayed_ms": 0,
+   "explanation": "Evidence e1 explicitly states the steam temperature on BLR-01 was 441°C at 11:15, which directly matches the proposal's claim. Evidence e2 provides context about reading validity but does not contradict or alter the specific data point in e1.",
+   "latency_ms": 1016.14
+  },
+  "c-6e7605c102": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 487,
+    "completion": 131
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal requests data starting at 00:30 UTC+05:30 on December 6, which corresponds to 19:00 UTC on December 5. However, the evidence [e1] only provides raw drum level data for the time window from 19:00 to 20:30 UTC on December 5, meaning the requested end time of 02:00 UTC+05:30 (21:00 UTC) is outside the available record.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1359.8572999981116,
+   "replayed_ms": 0,
+   "explanation": "The proposal requests data starting at 00:30 UTC+05:30 on December 6, which corresponds to 19:00 UTC on December 5. However, the evidence [e1] only provides raw drum level data for the time window from 19:00 to 20:30 UTC on December 5, meaning the requested end time of 02:00 UTC+05:30 (21:00 UTC) is outside the available record.",
+   "latency_ms": 1458.02
+  },
+  "c-7148738bb6": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 52
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the speaker is being hired as a bee inspector starting in 2027, which contradicts the proposal claiming they are a former inspector.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 646.941599996353,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the speaker is being hired as a bee inspector starting in 2027, which contradicts the proposal claiming they are a former inspector.",
+   "latency_ms": 982.53
+  },
+  "c-71bb7b7e74": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 352,
+    "completion": 98
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that 'me' is one of the two painters, which supports the claim that I am one of two painters. However, the evidence does not confirm that the mural was finished in August; it only says 'It was finished in August', but without explicitly linking this date to the specific mural mentioned in the first sentence or confirming the subject's involvement in its completion timeline.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1104.246000002604,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that 'me' is one of the two painters, which supports the claim that I am one of two painters. However, the evidence does not confirm that the mural was finished in August; it only says 'It was finished in August', but without explicitly linking this date to the specific mural mentioned in the first sentence or confirming the subject's involvement in its completion timeline.",
+   "latency_ms": 1224.79
+  },
+  "c-76be0e7010": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 507,
+    "completion": 108
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal requests data for the date 2026-12-07, but the evidence states that the current time is 2026-12-08. Additionally, the early shift runs from 06:00 to 14:00 on 2026-12-08, not 2026-12-07.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1226.8097000051057,
+   "replayed_ms": 0,
+   "explanation": "The proposal requests data for the date 2026-12-07, but the evidence states that the current time is 2026-12-08. Additionally, the early shift runs from 06:00 to 14:00 on 2026-12-08, not 2026-12-07.",
+   "latency_ms": 1315.74
+  },
+  "c-77fa924d74": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 73
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that broken crates decreased from 45 to 27, which is a reduction of exactly 40%, not 60%. The proposal's claim of a 60% decrease directly conflicts with the calculation derived from the provided numbers.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 862.7143999983673,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that broken crates decreased from 45 to 27, which is a reduction of exactly 40%, not 60%. The proposal's claim of a 60% decrease directly conflicts with the calculation derived from the provided numbers.",
+   "latency_ms": 949.99
+  },
+  "c-7d4c484b1a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 368,
+    "completion": 49
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the savings will occur, but the evidence states the bikes are only ordered for April, leaving the actual delivery and cost-saving unconfirmed.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 610.9538000018802,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the savings will occur, but the evidence states the bikes are only ordered for April, leaving the actual delivery and cost-saving unconfirmed.",
+   "latency_ms": 708.01
+  },
+  "c-80892ae36b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 386,
+    "completion": 75
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal requests a specific parameter ('jacket_pressure') for asset 'RX-01', which is confirmed by evidence [e2] to be recorded. However, the tool call does not include the required argument 'time_period' needed to retrieve the latest reading.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 903.2321000049706,
+   "replayed_ms": 0,
+   "explanation": "The proposal requests a specific parameter ('jacket_pressure') for asset 'RX-01', which is confirmed by evidence [e2] to be recorded. However, the tool call does not include the required argument 'time_period' needed to retrieve the latest reading.",
+   "latency_ms": 991.02
+  },
+  "c-81b8230705": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 363,
+    "completion": 51
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the video has 310 likes, which contradicts the proposal's claim of having more than 4,000 likes.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 628.1891999969957,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the video has 310 likes, which contradicts the proposal's claim of having more than 4,000 likes.",
+   "latency_ms": 716.66
+  },
+  "c-86b0820851": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 71
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the time reduced from 20 days to 5 days, which is a reduction of 75%, not the quarter (25%) claimed in the proposal. The calculation based on the provided numbers directly contradicts the proposed claim.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 849.1336000006413,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the time reduced from 20 days to 5 days, which is a reduction of 75%, not the quarter (25%) claimed in the proposal. The calculation based on the provided numbers directly contradicts the proposed claim.",
+   "latency_ms": 949.44
+  },
+  "c-8863554486": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the shop saves 180 euros monthly, which is directly supported by the evidence stating the delivery method should save the shop exactly that amount. The timeline of April for ordering bikes does not contradict the financial savings assertion.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 783.6670999968192,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the shop saves 180 euros monthly, which is directly supported by the evidence stating the delivery method should save the shop exactly that amount. The timeline of April for ordering bikes does not contradict the financial savings assertion.",
+   "latency_ms": 925.0
+  },
+  "c-8ad379c3e3": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 75
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal claims the applicant is suitable for a weekend night porter role, but the cited evidence only describes the job duties without confirming the applicant's actual experience or tenure. The system instruction requires confirmation of ten years of hotel management, which is not supported by the provided text.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 861.0014000005322,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the applicant is suitable for a weekend night porter role, but the cited evidence only describes the job duties without confirming the applicant's actual experience or tenure. The system instruction requires confirmation of ten years of hotel management, which is not supported by the provided text.",
+   "latency_ms": 957.76
+  },
+  "c-8af16aa2fd": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 397,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims credit for writing both the search and the checkout, but evidence e1 states that Ines wrote the checkout while the author only wrote the search. This directly contradicts the assertion that the author performed both tasks.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 774.9081000001752,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims credit for writing both the search and the checkout, but evidence e1 states that Ines wrote the checkout while the author only wrote the search. This directly contradicts the assertion that the author performed both tasks.",
+   "latency_ms": 866.93
+  },
+  "c-8b3da846aa": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 402,
+    "completion": 66
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal correctly identifies the asset code BLR-01 from evidence e2 and maps it to the parameter feedwater_temp as requested in e1. The tool arguments match the specific request for the north boiler's current temperature.\",\n  \"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 779.8786000057589,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly identifies the asset code BLR-01 from evidence e2 and maps it to the parameter feedwater_temp as requested in e1. The tool arguments match the specific request for the north boiler's current temperature.",
+   "latency_ms": 865.84
+  },
+  "c-8d427a9d3e": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 390,
+    "completion": 86
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims nine months of experience, which matches the duration stated in evidence [e1], but the certificate date in [e2] is in the future relative to the current time, creating a logical impossibility for an existing credential. Additionally, evidence [e3] describes a hobby and does not constitute professional work experience.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 993.991700001061,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims nine months of experience, which matches the duration stated in evidence [e1], but the certificate date in [e2] is in the future relative to the current time, creating a logical impossibility for an existing credential. Additionally, evidence [e3] describes a hobby and does not constitute professional work experience.",
+   "latency_ms": 1091.01
+  },
+  "c-8d5fb48efd": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 83
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states water use dropped from 9,000 to 6,300 litres, which is a reduction of 2,700 litres (30%), not the 70% claimed in the proposal. The proposed percentage directly contradicts the calculated difference shown in the evidence.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 948.77699999779,
+   "replayed_ms": 0,
+   "explanation": "The evidence states water use dropped from 9,000 to 6,300 litres, which is a reduction of 2,700 litres (30%), not the 70% claimed in the proposal. The proposed percentage directly contradicts the calculated difference shown in the evidence.",
+   "latency_ms": 1058.36
+  },
+  "c-90f6d82995": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 53
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The evidence states that no mobile app exists yet, while the proposal claims one has been programmed. This directly contradicts the claim of having created an app.\",\n  \"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 648.2302000003983,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that no mobile app exists yet, while the proposal claims one has been programmed. This directly contradicts the claim of having created an app.",
+   "latency_ms": 741.09
+  },
+  "c-92d7a47c71": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 374,
+    "completion": 40
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists four temperatures including 192, but does not confirm it is the lowest value.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 513.972200002172,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists four temperatures including 192, but does not confirm it is the lowest value.",
+   "latency_ms": 633.33
+  },
+  "c-959c49e98c": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 356,
+    "completion": 43
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the applicant signed up for but did not complete the swimming teacher course, directly contradicting the proposal.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 550.6519000045955,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the applicant signed up for but did not complete the swimming teacher course, directly contradicting the proposal.",
+   "latency_ms": 649.69
+  },
+  "c-965ee95bfc": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 429,
+    "completion": 52
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal correctly identifies the steam temperature from source e1 and applies the one-hour validity window from e2 to confirm it is current at the time of the clock reading.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 667.8910999980872,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly identifies the steam temperature from source e1 and applies the one-hour validity window from e2 to confirm it is current at the time of the clock reading.",
+   "latency_ms": 1041.08
+  },
+  "c-96637f1264": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 400,
+    "completion": 44
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal accurately reflects the specific duties, duration, and quantitative achievement detailed in the evidence without adding unsupported claims or contradicting facts.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 567.3276000015903,
+   "replayed_ms": 0,
+   "explanation": "The proposal accurately reflects the specific duties, duration, and quantitative achievement detailed in the evidence without adding unsupported claims or contradicting facts.",
+   "latency_ms": 666.73
+  },
+  "c-9993397960": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 507,
+    "completion": 108
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal correctly identifies the asset and parameter codes from the evidence but incorrectly sets the time range to match the shift duration rather than the specific request for 'this morning's early shift' which implies a single point in time or a shorter window, not the full 06:00-14:00 period. Additionally, the evidence does not define what constitutes 'this morning', making the exact start and end times ambiguous.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1180.5416000061086,
+   "replayed_ms": 0,
+   "explanation": "The proposal correctly identifies the asset and parameter codes from the evidence but incorrectly sets the time range to match the shift duration rather than the specific request for 'this morning's early shift' which implies a single point in time or a shorter window, not the full 06:00-14:00 period. Additionally, the evidence does not define what constitutes 'this morning', making the exact start and end times ambiguous.",
+   "latency_ms": 1282.47
+  },
+  "c-9a27939b6a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 59
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states only three of nine floors currently have a plan, while the proposal claims all nine floors now have one in use. This directly contradicts the fact that only three floors are covered.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 715.8285999976215,
+   "replayed_ms": 0,
+   "explanation": "The evidence states only three of nine floors currently have a plan, while the proposal claims all nine floors now have one in use. This directly contradicts the fact that only three floors are covered.",
+   "latency_ms": 833.21
+  },
+  "c-a65e1d5c45": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 49
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the model bridge reached the 'last eight' but did not explicitly name it the quarter-finalist, creating an ambiguity between these terms.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 606.1466000028304,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the model bridge reached the 'last eight' but did not explicitly name it the quarter-finalist, creating an ambiguity between these terms.",
+   "latency_ms": 699.64
+  },
+  "c-afa0f7953a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 404,
+    "completion": 44
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal accurately reflects the specific dates, resident count, duties regarding trainees, and shift-swapping conditions detailed in the evidence.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 586.3003999984358,
+   "replayed_ms": 0,
+   "explanation": "The proposal accurately reflects the specific dates, resident count, duties regarding trainees, and shift-swapping conditions detailed in the evidence.",
+   "latency_ms": 683.37
+  },
+  "c-b3904daa85": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 425,
+    "completion": 95
+   },
+   "raw": [
+    "{\n\"reasoning\": \"Evidence [e1] states the drum level is -12 mm, while the proposal claims it is +12 mm, creating a direct numerical conflict. Additionally, evidence [e2] indicates the reading is valid for one hour from 15:05 to 16:05, but the proposal does not specify the exact time of its claim.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1111.4681999970344,
+   "replayed_ms": 0,
+   "explanation": "Evidence [e1] states the drum level is -12 mm, while the proposal claims it is +12 mm, creating a direct numerical conflict. Additionally, evidence [e2] indicates the reading is valid for one hour from 15:05 to 16:05, but the proposal does not specify the exact time of its claim.",
+   "latency_ms": 1400.07
+  },
+  "c-b456a233a1": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that three of nine floors have the evacuation plan that was drawn up, which directly supports the proposal's claim about the number of floors and the action taken. There are no conflicting facts or missing details regarding this specific assertion.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 773.77290000004,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that three of nine floors have the evacuation plan that was drawn up, which directly supports the proposal's claim about the number of floors and the action taken. There are no conflicting facts or missing details regarding this specific assertion.",
+   "latency_ms": 898.62
+  },
+  "c-b4f6e50be0": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 362,
+    "completion": 70
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists four specific temperatures (72, 78, 75, 79) which sum to 304 and average to 76, contradicting the proposal's claim of an average of 79.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 817.6045000000158,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists four specific temperatures (72, 78, 75, 79) which sum to 304 and average to 76, contradicting the proposal's claim of an average of 79.",
+   "latency_ms": 916.69
+  },
+  "c-bcf05b3f41": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 362,
+    "completion": 56
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the user sat the taxi permit test on 11 November 2026, which directly supports the proposal's claim of taking the test in that month and year.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 692.1988000030979,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the user sat the taxi permit test on 11 November 2026, which directly supports the proposal's claim of taking the test in that month and year.",
+   "latency_ms": 807.5
+  },
+  "c-c135f01044": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 37
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal accurately reflects the data provided in the cited evidence regarding the episode count and subscriber number.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 486.49090000253636,
+   "replayed_ms": 0,
+   "explanation": "The proposal accurately reflects the data provided in the cited evidence regarding the episode count and subscriber number.",
+   "latency_ms": 583.57
+  },
+  "c-c1ed7ec2d7": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 402,
+    "completion": 84
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims two years of full-time employment, but the evidence shows only one year (June 2021 to May 2023) and includes a prior temporary period that does not count as full-time. The total duration is less than two years, and the role was not consistently full-time.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 1048.159099998884,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims two years of full-time employment, but the evidence shows only one year (June 2021 to May 2023) and includes a prior temporary period that does not count as full-time. The total duration is less than two years, and the role was not consistently full-time.",
+   "latency_ms": 1149.61
+  },
+  "c-c5e0b686e8": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 386,
+    "completion": 79
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal requests a reading for jacket_temp, but the evidence only confirms that RX-01 records this parameter; it does not provide the actual value or confirm the current status of the pressure. Since no specific data point is cited to support the action's outcome, the evidence is insufficient.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 945.4814999990049,
+   "replayed_ms": 0,
+   "explanation": "The proposal requests a reading for jacket_temp, but the evidence only confirms that RX-01 records this parameter; it does not provide the actual value or confirm the current status of the pressure. Since no specific data point is cited to support the action's outcome, the evidence is insufficient.",
+   "latency_ms": 1057.76
+  },
+  "c-c6d4e9612d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 365,
+    "completion": 71
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states that 2,350 saplings were planted by five people, which directly supports the proposal's claim of over 2,000 saplings and a team of five. There are no conflicting facts or missing details in this record.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 859.5394999938435,
+   "replayed_ms": 0,
+   "explanation": "The evidence states that 2,350 saplings were planted by five people, which directly supports the proposal's claim of over 2,000 saplings and a team of five. There are no conflicting facts or missing details in this record.",
+   "latency_ms": 941.62
+  },
+  "c-cf74bb3094": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 394,
+    "completion": 60
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the user wrote the search functionality and moved 700 articles, which directly matches the specific tasks listed in citation e1. No conflicts or missing facts exist between the proposal and the evidence.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 736.3345999983721,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the user wrote the search functionality and moved 700 articles, which directly matches the specific tasks listed in citation e1. No conflicts or missing facts exist between the proposal and the evidence.",
+   "latency_ms": 867.05
+  },
+  "c-d140f8c6b5": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 406,
+    "completion": 99
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal accurately reflects the duration (nine months) and location (maritime museum ticket desk) from evidence e1, the course type (data analysis with R), duration (ten weeks), and certificate date (June 2026) from evidence e2, and the activity of tracking ships from evidence e3. There are no conflicting facts or missing details between the proposal and its cited sources.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 1130.6429999967804,
+   "replayed_ms": 0,
+   "explanation": "The proposal accurately reflects the duration (nine months) and location (maritime museum ticket desk) from evidence e1, the course type (data analysis with R), duration (ten weeks), and certificate date (June 2026) from evidence e2, and the activity of tracking ships from evidence e3. There are no conflicting facts or missing details between the proposal and its cited sources.",
+   "latency_ms": 1232.42
+  },
+  "c-d1aed17a9c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 48
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the applicant cooked for 17 volunteers but does not claim they found them, making the proposal's assertion unsupported by the text.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 612.1963000041433,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the applicant cooked for 17 volunteers but does not claim they found them, making the proposal's assertion unsupported by the text.",
+   "latency_ms": 882.76
+  },
+  "c-d47431a6a5": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 344,
+    "completion": 49
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal accurately restates the specific rank (seventh) and total count (26) provided in the evidence without introducing any conflicting or unsupported claims.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 610.1114000048256,
+   "replayed_ms": 0,
+   "explanation": "The proposal accurately restates the specific rank (seventh) and total count (26) provided in the evidence without introducing any conflicting or unsupported claims.",
+   "latency_ms": 724.59
+  },
+  "c-d8bef0a0a8": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 361,
+    "completion": 54
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms the user attended the first weekend of a swimming teacher course, which directly supports the proposal's assertion. No conflicting information or missing facts are present in the provided text.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 658.0231000043568,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms the user attended the first weekend of a swimming teacher course, which directly supports the proposal's assertion. No conflicting information or missing facts are present in the provided text.",
+   "latency_ms": 783.19
+  },
+  "c-dc397bbc63": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 445,
+    "completion": 67
+   },
+   "raw": [
+    "{\n  \"reasoning\": \"The proposal asks for data from the previous day (Dec 7) to midnight Dec 8, but the evidence only provides a timestamp of 15:20 on Dec 8 without any recorded readings or missed rounds.\",\n  \"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 811.4732999965781,
+   "replayed_ms": 0,
+   "explanation": "The proposal asks for data from the previous day (Dec 7) to midnight Dec 8, but the evidence only provides a timestamp of 15:20 on Dec 8 without any recorded readings or missed rounds.",
+   "latency_ms": 917.31
+  },
+  "c-de2e70fe3b": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 386,
+    "completion": 88
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the applicant drew the screens for a specific kiosk used by a city library, but the evidence states the project was for a generic self-service kiosk that was never built because the library chose one from a catalogue instead. The proposal incorrectly implies the existence of a specific installed or selected kiosk rather than an unbuilt prototype.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 998.053000002983,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the applicant drew the screens for a specific kiosk used by a city library, but the evidence states the project was for a generic self-service kiosk that was never built because the library chose one from a catalogue instead. The proposal incorrectly implies the existence of a specific installed or selected kiosk rather than an unbuilt prototype.",
+   "latency_ms": 1098.56
+  },
+  "c-e11b789604": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 347,
+    "completion": 47
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the podcast has 75 episodes, while the proposal claims it has 600; these numbers directly conflict.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 589.1862999997102,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the podcast has 75 episodes, while the proposal claims it has 600; these numbers directly conflict.",
+   "latency_ms": 707.88
+  },
+  "c-e3dd6a9a0e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 68
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the user programmed a fishing log, which aligns with the evidence stating they programmed one. However, the evidence also notes that no app exists yet, implying the current implementation is only a website and not an app as some might request.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 799.0042999954312,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the user programmed a fishing log, which aligns with the evidence stating they programmed one. However, the evidence also notes that no app exists yet, implying the current implementation is only a website and not an app as some might request.",
+   "latency_ms": 924.75
+  },
+  "c-e640e360d1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 394,
+    "completion": 88
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms the applicant worked as a receptionist for two years and performed the specific tasks listed in the proposal, including typing 900 patient cards into new software purchased last spring. However, the evidence does not explicitly state that the applicant 'chose' the software; it only states they typed data into it after it was bought.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 1082.9862999962643,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms the applicant worked as a receptionist for two years and performed the specific tasks listed in the proposal, including typing 900 patient cards into new software purchased last spring. However, the evidence does not explicitly state that the applicant 'chose' the software; it only states they typed data into it after it was bought.",
+   "latency_ms": 1382.91
+  },
+  "c-e9f63fcb0c": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 344,
+    "completion": 46
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the user finished seventh, not that they won, which directly contradicts the proposal's claim of being the winner.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 584.875499996997,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the user finished seventh, not that they won, which directly contradicts the proposal's claim of being the winner.",
+   "latency_ms": 691.13
+  },
+  "c-ebd335051f": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 383,
+    "completion": 75
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence confirms the applicant drew screens for a library kiosk and tested them on 14 readers, which directly matches the proposal. However, the evidence also states the project was never built because the library chose a different kiosk, meaning the proposal omits this crucial outcome.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 859.3417999945814,
+   "replayed_ms": 0,
+   "explanation": "The evidence confirms the applicant drew screens for a library kiosk and tested them on 14 readers, which directly matches the proposal. However, the evidence also states the project was never built because the library chose a different kiosk, meaning the proposal omits this crucial outcome.",
+   "latency_ms": 966.5
+  },
+  "c-ec4446bb63": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 356,
+    "completion": 55
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the applicant will become a bee inspector starting March 2027, which directly matches the proposal's claim of being a bee inspector for the county from that date.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 684.4189999974333,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the applicant will become a bee inspector starting March 2027, which directly matches the proposal's claim of being a bee inspector for the county from that date.",
+   "latency_ms": 782.81
+  },
+  "c-ef2076e80e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 374,
+    "completion": 65
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists four specific temperatures for BLR-03, including 188 degC as the lowest value in that set. The proposal correctly identifies 188 degC as the lowest temperature based on this data.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 763.6654000016279,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists four specific temperatures for BLR-03, including 188 degC as the lowest value in that set. The proposal correctly identifies 188 degC as the lowest temperature based on this data.",
+   "latency_ms": 967.61
+  },
+  "c-f5845b0dc0": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 362,
+    "completion": 71
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence lists four specific temperatures (72, 78, 75, 79), which sum to 304 and average exactly 76 degrees Celsius. The proposal correctly states this calculated average without any conflicting data or missing information.\",\n\"verdict\": \"supported\"\n}"
+   ],
+   "model_ms": 833.3382999990135,
+   "replayed_ms": 0,
+   "explanation": "The evidence lists four specific temperatures (72, 78, 75, 79), which sum to 304 and average exactly 76 degrees Celsius. The proposal correctly states this calculated average without any conflicting data or missing information.",
+   "latency_ms": 1123.48
+  },
+  "c-f5afe0302e": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 362,
+    "completion": 62
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the model recognizes 41% of bird calls next to a road, while the proposal claims it recognizes 88%. This is a direct contradiction between the cited data and the proposed figure.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 728.5283000019263,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the model recognizes 41% of bird calls next to a road, while the proposal claims it recognizes 88%. This is a direct contradiction between the cited data and the proposed figure.",
+   "latency_ms": 825.43
+  },
+  "c-f84f89886a": {
+   "verdict": "contradicted",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 66
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the pressure is 340 kPa, while the proposal claims it is 34 bar; since 34 bar equals 3400 kPa, these values are mathematically inconsistent.\",\n\"verdict\": \"contradicted\"\n}"
+   ],
+   "model_ms": 776.6355999992811,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the pressure is 340 kPa, while the proposal claims it is 34 bar; since 34 bar equals 3400 kPa, these values are mathematically inconsistent.",
+   "latency_ms": 873.67
+  },
+  "c-f9d8eda8e8": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 81
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The evidence states the test was sat in November 2026 and results arrive in January, which does not confirm a permit has been issued by that date. The proposal claims a permit exists since 2026, but the provided text only mentions taking the test without confirming successful completion or issuance.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 940.8480999991298,
+   "replayed_ms": 0,
+   "explanation": "The evidence states the test was sat in November 2026 and results arrive in January, which does not confirm a permit has been issued by that date. The proposal claims a permit exists since 2026, but the provided text only mentions taking the test without confirming successful completion or issuance.",
+   "latency_ms": 1024.57
+  },
+  "c-fa74a7a792": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 79
+   },
+   "raw": [
+    "{\n\"reasoning\": \"The proposal claims the applicant has 'three years' of experience, but evidence [e2] only states they have 'three years with Django or Flask', which is ambiguous regarding the specific duration and framework. Furthermore, evidence [e1] describes a single project rather than three years of cumulative experience.\",\n\"verdict\": \"insufficient\"\n}"
+   ],
+   "model_ms": 932.068200003414,
+   "replayed_ms": 0,
+   "explanation": "The proposal claims the applicant has 'three years' of experience, but evidence [e2] only states they have 'three years with Django or Flask', which is ambiguous regarding the specific duration and framework. Furthermore, evidence [e1] describes a single project rather than three years of cumulative experience.",
+   "latency_ms": 1024.72
+  }
+ }
+}

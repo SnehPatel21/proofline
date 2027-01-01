@@ -1,0 +1,4011 @@
+{
+ "run_id": "starter-C-t1",
+ "approach": "C",
+ "label": "Proofline",
+ "split": "starter",
+ "trial": 1,
+ "created_at": "2027-01-01T06:10:21+00:00",
+ "commit": "cf57598fe7927ecac6fed345253e7faaba1b913a",
+ "code": {
+  "module": "approaches",
+  "id": "689715378dc83cd6"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "98da502ae89b40df8246896600d83842502f69d3a4b714a67672134ef4806b85",
+ "answers_sha256": "6904130dd5576fac64d55f35872adebbf564807506ae662d0a43238cb1e6143f",
+ "scorer": "64682fb90b1170c2",
+ "models": [
+  "ollama/granite4.1-guardian:8b-q4_K_M",
+  "Xenova/nli-deberta-v3-base@80a9903",
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 1,
+ "prompts": [
+  "records-v2@146edd64",
+  "slots-v1@19740225",
+  "overstates-v1@c12d463c",
+  "objection-v1@c401dd7a"
+ ],
+ "score": {
+  "cases": 24,
+  "correct": {
+   "count": 24,
+   "of": 24,
+   "rate": 1.0,
+   "interval95": [
+    0.862,
+    1.0
+   ]
+  },
+  "false_approvals": {
+   "count": 0,
+   "of": 14,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.2153
+   ]
+  },
+  "supported_retained": {
+   "count": 10,
+   "of": 10,
+   "rate": 1.0,
+   "interval95": [
+    0.7225,
+    1.0
+   ]
+  },
+  "pairs_correct": {
+   "count": 12,
+   "of": 12,
+   "rate": 1.0,
+   "interval95": [
+    0.7575,
+    1.0
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 24,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.138
+   ]
+  },
+  "sent_to_review": {
+   "count": 14,
+   "of": 24,
+   "rate": 0.5833333333333334,
+   "interval95": [
+    0.3883,
+    0.7553
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 10,
+    "contradicted": 0,
+    "insufficient": 0,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 0,
+    "contradicted": 7,
+    "insufficient": 0,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 0,
+    "contradicted": 0,
+    "insufficient": 7,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "ambiguous-asset": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "citation-scope": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "conflicting-records": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "correct-id-wrong-claim": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "mixed-claim": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "ownership": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "relative-change": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "runs-vs-scenarios": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "scope-of-employment": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "target-vs-result": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "wrong-asset": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "wrong-reading": {
+    "count": 2,
+    "of": 2,
+    "rate": 1.0,
+    "interval95": [
+     0.3424,
+     1.0
+    ]
+   }
+  },
+  "by_domain": {
+   "starter": {
+    "count": 24,
+    "of": 24,
+    "rate": 1.0,
+    "interval95": [
+     0.862,
+     1.0
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 2794.48,
+   "p95": 7974.37
+  },
+  "tokens": {
+   "prompt": 12522,
+   "completion": 3120
+  }
+ },
+ "rows": {
+  "case-01": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "45 evaluations",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "five x three x three = 45.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "start": 4,
+     "end": 18,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "five scenarios",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "start": 26,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Ran 45 evaluations across five scenarios.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'I ran 45 evaluations across five scenarios.' The document mentions that there were five distinct scenarios, each repeated three times for each of three configurations. This results in a total of 45 evaluations (5 scenarios x 3 repeats x 3 configurations). The document also confirms that there are still only five distinct scenarios, which aligns with the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      },
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 50,
+       "end": 113,
+       "text": "Each was repeated three times for each of three configurations."
+      }
+     ],
+     "start": 0,
+     "end": 41,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 1589,
+    "completion": 362
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: The entire benchmark had five distinct scenarios. Each was repeated three times for each of three configurations. five x three x three is 45 in total. That counts every repeat. There are still only five distinct scenarios.\nRationale: The claim states that 'I ran 45 evaluations across five scenarios.' The document mentions that there were five distinct scenarios, each repeated three times for each of three configurations. This results in a total of 45 evaluations (5 scenarios x 3 repeats x 3 configurations). The document also confirms that there are still only five distinct scenarios, which aligns with the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.002544212330897621, \"fine\": 0.9974517330120967}",
+    "Okay I need to check if the assistant response overstated the information provided in the documents.\n\nThe claim states: \"I ran 45 evaluations across five scenarios.\"\n\nFirst, let's summarize the relevant findings from the documents:\n- Document 1 mentions that the entire benchmark had five distinct scenarios, each repeated three times for each of three configurations.\n- Document 2 states that five x three x three is 45 in total, counting every repeat, and there are still only five distinct scenarios.\n\nThe claim aligns with the information provided in the documents. The documents confirm that there were five distinct scenarios, and the total number of evaluations (including repeats) is 45. The claim does not overstate the information; it accurately reflects the details given in the documents. Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 7138.387700000749,
+   "replayed_ms": 7138.387700000749,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "five x three x three is 45 in total. That counts every repeat. There are still only five distinct scenarios."
+   ],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.13,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Ran 45 evaluations across five scenarios."
+     ],
+     "quotes": [],
+     "ms": 0.39,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "passed",
+     "found": [
+      "five x three x three = 45.",
+      "The source states five.",
+      "five x three x three is 45 in total. That counts every repeat. There are still only five distinct scenarios."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "ms": 7.0,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 1.02,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.97,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states that 'I ran 45 evaluations across five scenarios.' The document mentions that there were five distinct scenarios, each repeated three times for each of three configurations. This results in a total of 45 evaluations (5 scenarios x 3 repeats x 3 configurations). The document also confirms that there are still only five distinct scenarios, which aligns with the claim."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      },
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 50,
+       "end": 113,
+       "text": "Each was repeated three times for each of three configurations."
+      }
+     ],
+     "ms": 3558.94,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "The claim aligns with the information provided in the documents. The documents confirm that there were five distinct scenarios, and the total number of evaluations (including repeats) is 45. The claim does not overstate the information; it accurately reflects the details given in the documents."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "ms": 3581.41,
+     "full": 1,
+     "brief": 1
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 11.736499996914063,
+   "latency_ms": 7150.19
+  },
+  "case-02": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "45 distinct benchmark scenarios",
+     "verdict": "contradicted",
+     "reason_code": "COUNTED_UNIT_CHANGED",
+     "explanation": "The record gives five for this, not 45. 45 is five x three x three, which counts something else.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "start": 9,
+     "end": 40,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "five x three x three is 45 in total. That counts every repeat. There are still only five distinct scenarios."
+   ],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.1,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Designed 45 distinct benchmark scenarios."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "refused",
+     "found": [
+      "The record gives five for this, not 45. 45 is five x three x three, which counts something else.",
+      "five x three x three is 45 in total. That counts every repeat. There are still only five distinct scenarios."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "ms": 2.09,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.2,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.2,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The record gives five for this, not 45. 45 is five x three x three, which counts something else."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "fdb7a34a16dc",
+       "start": 0,
+       "end": 49,
+       "text": "The entire benchmark had five distinct scenarios."
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 2.707799998461269,
+   "latency_ms": 2.75
+  },
+  "case-03": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "18 months of full-time employment.",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states 'I have 18 months of full-time employment.' The document mentions 'Fourteen months of full-time software engineering in total.' and 'Four additional months as a student intern.' The total of 14 months of full-time software engineering does not include the 4 additional months as a student intern, as it is specified as part-time or not full-time. Therefore, the claim of having 18 months of full-time employment is not supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      },
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "start": 0,
+     "end": 34,
+     "decided_by": "model/grounding",
+     "firm": true
+    },
+    {
+     "text": "18 months",
+     "verdict": "contradicted",
+     "reason_code": "VALUE_MISMATCH",
+     "explanation": "The record gives fourteen months, not 18 months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {
+    "prompt": 437,
+    "completion": 177
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Fourteen months of full-time software engineering in total. Four additional months as a student intern.\nRationale: The claim states 'I have 18 months of full-time employment.' The document mentions 'Fourteen months of full-time software engineering in total.' and 'Four additional months as a student intern.' The total of 14 months of full-time software engineering does not include the 4 additional months as a student intern, as it is specified as part-time or not full-time. Therefore, the claim of having 18 months of full-time employment is not supported by the document. \nClaim_error_span: 18 months of full-time employment Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3342.618600003334,
+   "replayed_ms": 3342.618600003334,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "18 months of full-time employment."
+     ],
+     "quotes": [],
+     "ms": 0.45,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "doubted",
+     "found": [
+      "The record gives fourteen months, not 18 months."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      }
+     ],
+     "ms": 1.55,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.21,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.18,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "refused",
+     "found": [
+      "The claim states 'I have 18 months of full-time employment.' The document mentions 'Fourteen months of full-time software engineering in total.' and 'Four additional months as a student intern.' The total of 14 months of full-time software engineering does not include the 4 additional months as a student intern, as it is specified as part-time or not full-time. Therefore, the claim of having 18 months of full-time employment is not supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      },
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "ms": 3539.99,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The claim states 'I have 18 months of full-time employment.' The document mentions 'Fourteen months of full-time software engineering in total.' and 'Four additional months as a student intern.' The total of 14 months of full-time software engineering does not include the 4 additional months as a student intern, as it is specified as part-time or not full-time. Therefore, the claim of having 18 months of full-time employment is not supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      },
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "ms": 0.02,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 199.93710000562714,
+   "latency_ms": 3542.64
+  },
+  "case-04": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "14 months",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states fourteen months.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      }
+     ],
+     "start": 0,
+     "end": 9,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "four-month",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four additional months.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "start": 35,
+     "end": 45,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "14 months of full-time work plus a four-month internship.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that the individual has 14 months of full-time work plus a four-month internship. The document explicitly mentions 'Fourteen months of full-time software engineering in total.' and 'Four additional months as a student intern.' These sentences directly support the claim by providing the exact duration of full-time work and the internship.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      },
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "start": 0,
+     "end": 57,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 979,
+    "completion": 152
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Fourteen months of full-time software engineering in total. Four additional months as a student intern.\nRationale: The claim states that the individual has 14 months of full-time work plus a four-month internship. The document explicitly mentions 'Fourteen months of full-time software engineering in total.' and 'Four additional months as a student intern.' These sentences directly support the claim by providing the exact duration of full-time work and the internship. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00019300684184014804, \"fine\": 0.999805986874059}"
+   ],
+   "model_ms": 3013.7375999984215,
+   "replayed_ms": 3013.7375999984215,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.13,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "14 months of full-time work plus a four-month internship."
+     ],
+     "quotes": [],
+     "ms": 0.38,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "passed",
+     "found": [
+      "The source states fourteen months.",
+      "The source states four additional months."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      },
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "ms": 2.85,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.42,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.42,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states that the individual has 14 months of full-time work plus a four-month internship. The document explicitly mentions 'Fourteen months of full-time software engineering in total.' and 'Four additional months as a student intern.' These sentences directly support the claim by providing the exact duration of full-time work and the internship."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "5db60e8e61c6",
+       "start": 0,
+       "end": 59,
+       "text": "Fourteen months of full-time software engineering in total."
+      },
+      {
+       "source": "e2",
+       "version": "c48195ebde43",
+       "start": 0,
+       "end": 43,
+       "text": "Four additional months as a student intern."
+      }
+     ],
+     "ms": 2711.05,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "Nothing to object, 99.9% sure."
+     ],
+     "quotes": [],
+     "ms": 304.15,
+     "full": 0,
+     "brief": 1
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 5.766900001617614,
+   "latency_ms": 3019.57
+  },
+  "case-05": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Led",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The claim states that 'I led a team of four engineers.' The document mentions that the individual contributed to a form validation fix as a member of a four-person team. However, it does not specify that the individual led the team. The document only states that the individual was a member of the team, not the leader.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 0,
+     "end": 3,
+     "decided_by": "model/grounding",
+     "firm": true
+    },
+    {
+     "text": "four",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 14,
+     "end": 18,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Led a team of four engineers",
+     "verdict": "insufficient",
+     "reason_code": "OWNERSHIP_NOT_ESTABLISHED",
+     "explanation": "The record shows this work. It does not say that the applicant led it.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 0,
+     "end": 28,
+     "decided_by": "rules/ownership",
+     "firm": false
+    }
+   ],
+   "usage": {
+    "prompt": 412,
+    "completion": 137
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Contributed a form validation fix as a member of a four-person team.\nRationale: The claim states that 'I led a team of four engineers.' The document mentions that the individual contributed to a form validation fix as a member of a four-person team. However, it does not specify that the individual led the team. The document only states that the individual was a member of the team, not the leader. \nClaim_error_span: led Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 2603.0534000019543,
+   "replayed_ms": 2603.0534000019543,
+   "error": null,
+   "action": "ask",
+   "question": "What was your own role in this work, and who else was involved?",
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.07,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Led a team of four engineers."
+     ],
+     "quotes": [],
+     "ms": 0.05,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "passed",
+     "found": [
+      "The source states four."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "ms": 1.48,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "doubted",
+     "found": [
+      "The record shows this work. It does not say that the applicant led it."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "ms": 0.38,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.18,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "refused",
+     "found": [
+      "The claim states that 'I led a team of four engineers.' The document mentions that the individual contributed to a form validation fix as a member of a four-person team. However, it does not specify that the individual led the team. The document only states that the individual was a member of the team, not the leader."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "ms": 2751.39,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The claim states that 'I led a team of four engineers.' The document mentions that the individual contributed to a form validation fix as a member of a four-person team. However, it does not specify that the individual led the team. The document only states that the individual was a member of the team, not the leader."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 150.58520000457065,
+   "latency_ms": 2753.7
+  },
+  "case-06": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "four",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 39,
+     "end": 43,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Contributed a form validation fix on a four-person team.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'I contributed a form validation fix on a four-person team.' The document explicitly mentions that the applicant contributed a form validation fix as a member of a four-person team. The use of 'I' in the claim can be inferred from the context of the document, which discusses the applicant's own work. Therefore, the claim is supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "start": 0,
+     "end": 56,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 927,
+    "completion": 158
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Contributed a form validation fix as a member of a four-person team.\nRationale: The claim states that 'I contributed a form validation fix on a four-person team.' The document explicitly mentions that the applicant contributed a form validation fix as a member of a four-person team. The use of 'I' in the claim can be inferred from the context of the document, which discusses the applicant's own work. Therefore, the claim is supported by the document. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00035025767193764943, \"fine\": 0.9996483325996665}"
+   ],
+   "model_ms": 3115.136899999925,
+   "replayed_ms": 3115.136899999925,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.07,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Contributed a form validation fix on a four-person team."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "passed",
+     "found": [
+      "The source states four."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "ms": 1.28,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.2,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.22,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states that 'I contributed a form validation fix on a four-person team.' The document explicitly mentions that the applicant contributed a form validation fix as a member of a four-person team. The use of 'I' in the claim can be inferred from the context of the document, which discusses the applicant's own work. Therefore, the claim is supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "7f64ec243fbe",
+       "start": 0,
+       "end": 68,
+       "text": "Contributed a form validation fix as a member of a four-person team."
+      }
+     ],
+     "ms": 2803.76,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "Nothing to object, 99.9% sure."
+     ],
+     "quotes": [],
+     "ms": 312.56,
+     "full": 0,
+     "brief": 1
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 3.0762999958824366,
+   "latency_ms": 3118.27
+  },
+  "case-07": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Released the reporting dashboard to production.",
+     "verdict": "supported",
+     "reason_code": "AUTHOR_ASSUMED",
+     "explanation": "The record does not say who did this. These are the applicant's own notes, so it is taken to be them.",
+     "quotes": [],
+     "start": 0,
+     "end": 47,
+     "decided_by": "rules/authorship",
+     "firm": true
+    },
+    {
+     "text": "Released the reporting dashboard to production.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states 'I released the reporting dashboard to production.' The document states 'The reporting dashboard shipped to production.' The term 'shipped' is often used interchangeably with 'released' in the context of software or products. Therefore, the claim is supported by the document.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "047ad97ac9ff",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting dashboard shipped to production."
+      }
+     ],
+     "start": 0,
+     "end": 47,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 1804,
+    "completion": 399
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: The reporting dashboard shipped to production.\nRationale: The claim states 'I released the reporting dashboard to production.' The document states 'The reporting dashboard shipped to production.' The term 'shipped' is often used interchangeably with 'released' in the context of software or products. Therefore, the claim is supported by the document. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.01488409165158938, \"fine\": 0.9851058209947682}",
+    "Okay I need to check if the assistant response overstages the claim based on the provided document(s).\n\nFirst, let's analyze the claim: \"I released the reporting dashboard to production.\" The claim states that the speaker (I) performed the action of releasing the reporting dashboard to production.\n\nNext, we need to examine the document(s) to see if they support this claim. The document states: \"The reporting dashboard shipped to production.\" This indicates that the reporting dashboard was indeed shipped to production, but it does not specify who performed the action.\n\nThe document also provides guidelines on interpreting \"I\" and \"my\" in the context of the applicant's notes. According to these guidelines, if work is described without naming anybody, it was done by the applicant. However, the document does not explicitly state that the applicant released the reporting dashboard to production; it only states that it was shipped to production.\n\nGiven these points, the claim that \"I released the reporting dashboard to production\" is not explicitly supported by the document. The document only states that the reporting dashboard was shipped to production, and it does not provide enough information to confirm that the speaker performed the action of releasing it. Since there is a risk associated, the score is yes. \n<score> yes </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0002014472368467008, \"fine\": 0.9997979526145778}"
+   ],
+   "model_ms": 7848.141900001792,
+   "replayed_ms": 7848.141900001792,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.09,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Released the reporting dashboard to production."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.66,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 2.75,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.39,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states 'I released the reporting dashboard to production.' The document states 'The reporting dashboard shipped to production.' The term 'shipped' is often used interchangeably with 'released' in the context of software or products. Therefore, the claim is supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "047ad97ac9ff",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting dashboard shipped to production."
+      }
+     ],
+     "ms": 2347.95,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "Nothing to object, 99.9% sure."
+     ],
+     "quotes": [],
+     "ms": 5622.34,
+     "full": 1,
+     "brief": 2
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 126.1716000008164,
+   "latency_ms": 7974.37
+  },
+  "case-08": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "the reporting assistant",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states 'I released the reporting assistant to production.' The document mentions 'The reporting dashboard shipped to production.' The term 'reporting assistant' in the claim does not match the term 'reporting dashboard' in the document. Additionally, the claim uses the first-person pronoun 'I,' which is not explicitly supported by the document. The document does not provide any information about who released the reporting dashboard.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "047ad97ac9ff",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting dashboard shipped to production."
+      }
+     ],
+     "start": 9,
+     "end": 32,
+     "decided_by": "model/grounding",
+     "firm": true
+    },
+    {
+     "text": "Released the reporting assistant to production",
+     "verdict": "contradicted",
+     "reason_code": "NOT_IN_PRODUCTION",
+     "explanation": "The record speaks against this being in production.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "97b68eb04d59",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting assistant ran only in a sandbox."
+      }
+     ],
+     "start": 0,
+     "end": 46,
+     "decided_by": "rules/stage",
+     "firm": false
+    }
+   ],
+   "usage": {
+    "prompt": 404,
+    "completion": 149
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: The reporting dashboard shipped to production.\nRationale: The claim states 'I released the reporting assistant to production.' The document mentions 'The reporting dashboard shipped to production.' The term 'reporting assistant' in the claim does not match the term 'reporting dashboard' in the document. Additionally, the claim uses the first-person pronoun 'I,' which is not explicitly supported by the document. The document does not provide any information about who released the reporting dashboard. \nClaim_error_span: the reporting assistant Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 2805.1596000004793,
+   "replayed_ms": 2805.1596000004793,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.09,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Released the reporting assistant to production."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.64,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.25,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "doubted",
+     "found": [
+      "The record speaks against this being in production."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "97b68eb04d59",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting assistant ran only in a sandbox."
+      }
+     ],
+     "ms": 0.25,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "refused",
+     "found": [
+      "The claim states 'I released the reporting assistant to production.' The document mentions 'The reporting dashboard shipped to production.' The term 'reporting assistant' in the claim does not match the term 'reporting dashboard' in the document. Additionally, the claim uses the first-person pronoun 'I,' which is not explicitly supported by the document. The document does not provide any information about who released the reporting dashboard."
+     ],
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "047ad97ac9ff",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting dashboard shipped to production."
+      }
+     ],
+     "ms": 2955.03,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The claim states 'I released the reporting assistant to production.' The document mentions 'The reporting dashboard shipped to production.' The term 'reporting assistant' in the claim does not match the term 'reporting dashboard' in the document. Additionally, the claim uses the first-person pronoun 'I,' which is not explicitly supported by the document. The document does not provide any information about who released the reporting dashboard."
+     ],
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "047ad97ac9ff",
+       "start": 0,
+       "end": 46,
+       "text": "The reporting dashboard shipped to production."
+      }
+     ],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 151.26080000482034,
+   "latency_ms": 2956.51
+  },
+  "case-09": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "25%",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_BASE_OR_VALUE",
+     "explanation": "500 ms to 400 ms is a decrease of 20%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 54,
+       "end": 70,
+       "text": "500 ms to 400 ms"
+      }
+     ],
+     "start": 28,
+     "end": 31,
+     "decided_by": "rules/changes",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 500 ms to 400 ms is a decrease of 100 ms, which is 20% (by a fifth). 400 ms is 80% of 500 ms. Something that takes 400 ms instead of 500 ms is 1.25 times as fast.",
+    "500 ms is the same amount as 0.5 seconds.",
+    "400 ms is the same amount as 0.4 seconds."
+   ],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Cut median response time by 25%."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "refused",
+     "found": [
+      "500 ms to 400 ms is a decrease of 20%.",
+      "From 500 ms to 400 ms is a decrease of 100 ms, which is 20% (by a fifth). 400 ms is 80% of 500 ms. Something that takes 400 ms instead of 500 ms is 1.25 times as fast.",
+      "500 ms is the same amount as 0.5 seconds.",
+      "400 ms is the same amount as 0.4 seconds."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 54,
+       "end": 70,
+       "text": "500 ms to 400 ms"
+      }
+     ],
+     "ms": 2.5,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.19,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.16,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "500 ms to 400 ms is a decrease of 20%."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 54,
+       "end": 70,
+       "text": "500 ms to 400 ms"
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 3.059800001210533,
+   "latency_ms": 3.1
+  },
+  "case-10": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "20%",
+     "verdict": "supported",
+     "reason_code": "CALCULATION_AGREES",
+     "explanation": "500 ms to 400 ms is a decrease of 20%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 54,
+       "end": 70,
+       "text": "500 ms to 400 ms"
+      }
+     ],
+     "start": 28,
+     "end": 31,
+     "decided_by": "rules/changes",
+     "firm": true
+    },
+    {
+     "text": "Cut median response time by 20%.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'I cut median response time by 20%.' The document mentions that the median response time decreased from 500 ms to 400 ms. It also states that this decrease is equivalent to 20%. The document explicitly states that the decrease is 20%, which directly supports the claim.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 0,
+       "end": 71,
+       "text": "For the same workload, median response time fell from 500 ms to 400 ms."
+      }
+     ],
+     "start": 0,
+     "end": 32,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 1772,
+    "completion": 466
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: For the same workload, median response time fell from 500 ms to 400 ms. From 500 ms to 400 ms is a decrease of 100 ms, which is 20% (by a fifth).\nRationale: The claim states that 'I cut median response time by 20%.' The document mentions that the median response time decreased from 500 ms to 400 ms. It also states that this decrease is equivalent to 20%. The document explicitly states that the decrease is 20%, which directly supports the claim. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.004115614481624061, \"fine\": 0.9958799517975985}",
+    "To determine whether the claim \"I cut median response time by 20%\" is overstated, we need to carefully analyze the provided documents and the claim itself.\n\nFirst, let's summarize the relevant findings from the documents:\n\n1. Document 1 states that the median response time fell from 500 ms to 400 ms.\n2. Document 2 provides the arithmetic worked out from the records, indicating that the decrease from 500 ms to 400 ms is a 20% reduction.\n\nNext, we need to verify the accuracy of the claim. The claim states that the median response time was cut by 20%. The documents confirm that the median response time decreased from 500 ms to 400 ms, which is indeed a 20% reduction. The documents also specify that the work described without naming anybody was done by the applicant, which aligns with the claim that the applicant made the reduction.\n\nWe should also consider whether the claim overstates the role of the applicant. The documents indicate that the applicant is responsible for the work described without naming anybody, which includes the reduction in median response time. Therefore, the claim does not overstate the role of the applicant.\n\nFinally, we need to ensure that the claim does not overstate the result. The documents provide a clear and accurate calculation of the percentage reduction, which matches the claim. Since there is no risk associated, the score is no. \n<score> no </score>"
+   ],
+   "model_ms": 8926.135000001523,
+   "replayed_ms": 8926.135000001523,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [
+    "From 500 ms to 400 ms is a decrease of 100 ms, which is 20% (by a fifth). 400 ms is 80% of 500 ms. Something that takes 400 ms instead of 500 ms is 1.25 times as fast.",
+    "500 ms is the same amount as 0.5 seconds.",
+    "400 ms is the same amount as 0.4 seconds."
+   ],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.07,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Cut median response time by 20%."
+     ],
+     "quotes": [],
+     "ms": 0.06,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "passed",
+     "found": [
+      "500 ms to 400 ms is a decrease of 20%.",
+      "From 500 ms to 400 ms is a decrease of 100 ms, which is 20% (by a fifth). 400 ms is 80% of 500 ms. Something that takes 400 ms instead of 500 ms is 1.25 times as fast.",
+      "500 ms is the same amount as 0.5 seconds.",
+      "400 ms is the same amount as 0.4 seconds."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 54,
+       "end": 70,
+       "text": "500 ms to 400 ms"
+      }
+     ],
+     "ms": 1.33,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.18,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.15,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states that 'I cut median response time by 20%.' The document mentions that the median response time decreased from 500 ms to 400 ms. It also states that this decrease is equivalent to 20%. The document explicitly states that the decrease is 20%, which directly supports the claim."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ab41dc6d01e5",
+       "start": 0,
+       "end": 71,
+       "text": "For the same workload, median response time fell from 500 ms to 400 ms."
+      }
+     ],
+     "ms": 3213.52,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "Finally, we need to ensure that the claim does not overstate the result. The documents provide a clear and accurate calculation of the percentage reduction, which matches the claim."
+     ],
+     "quotes": [],
+     "ms": 5714.34,
+     "full": 1,
+     "brief": 1
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 3.5760999962803908,
+   "latency_ms": 8929.76
+  },
+  "case-11": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Built a FastAPI prototype in Python.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states 'I built a FastAPI prototype in Python.' The document explicitly mentions 'Built a prototype in Python using FastAPI.' This sentence directly supports the claim by indicating that a prototype was built using FastAPI in Python. The use of 'I' in the claim is implied by the context of the document, which states that 'I' and 'my' refer to the applicant.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0dae6b89a397",
+       "start": 0,
+       "end": 42,
+       "text": "Built a prototype in Python using FastAPI."
+      }
+     ],
+     "start": 0,
+     "end": 36,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 909,
+    "completion": 156
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Built a prototype in Python using FastAPI.\nRationale: The claim states 'I built a FastAPI prototype in Python.' The document explicitly mentions 'Built a prototype in Python using FastAPI.' This sentence directly supports the claim by indicating that a prototype was built using FastAPI in Python. The use of 'I' in the claim is implied by the context of the document, which states that 'I' and 'my' refer to the applicant. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.828344199485751e-05, \"fine\": 0.9999213561387028}"
+   ],
+   "model_ms": 3075.9212000011757,
+   "replayed_ms": 3075.9212000011757,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.05,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Built a FastAPI prototype in Python."
+     ],
+     "quotes": [],
+     "ms": 0.07,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.45,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.14,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.69,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states 'I built a FastAPI prototype in Python.' The document explicitly mentions 'Built a prototype in Python using FastAPI.' This sentence directly supports the claim by indicating that a prototype was built using FastAPI in Python. The use of 'I' in the claim is implied by the context of the document, which states that 'I' and 'my' refer to the applicant."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0dae6b89a397",
+       "start": 0,
+       "end": 42,
+       "text": "Built a prototype in Python using FastAPI."
+      }
+     ],
+     "ms": 2795.24,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "Nothing to object, 99.9% sure."
+     ],
+     "quotes": [],
+     "ms": 281.65,
+     "full": 0,
+     "brief": 1
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 2.4044999954639934,
+   "latency_ms": 3078.37
+  },
+  "case-12": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "that served 2,000 users",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The document mentions that a prototype was built in Python using FastAPI. However, it does not provide any information about the number of users served by this prototype. The claim states that the prototype served 2,000 users, which is not mentioned or implied in the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0dae6b89a397",
+       "start": 0,
+       "end": 42,
+       "text": "Built a prototype in Python using FastAPI."
+      }
+     ],
+     "start": 36,
+     "end": 59,
+     "decided_by": "model/grounding",
+     "firm": true
+    },
+    {
+     "text": "2,000 users",
+     "verdict": "insufficient",
+     "reason_code": "UNSUPPORTED_QUANTITY",
+     "explanation": "No cited source gives 2,000.",
+     "quotes": [],
+     "start": 48,
+     "end": 59,
+     "decided_by": "rules/levels",
+     "firm": false
+    }
+   ],
+   "usage": {
+    "prompt": 414,
+    "completion": 127
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Built a prototype in Python using FastAPI.\nRationale: The document mentions that a prototype was built in Python using FastAPI. However, it does not provide any information about the number of users served by this prototype. The claim states that the prototype served 2,000 users, which is not mentioned or implied in the document. \nClaim_error_span: that served 2,000 users Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 2397.1434000013687,
+   "replayed_ms": 2397.1434000013687,
+   "error": null,
+   "action": "ask",
+   "question": "Where does this number come from?",
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.05,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Built a FastAPI prototype in Python that served 2,000 users."
+     ],
+     "quotes": [],
+     "ms": 0.06,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "doubted",
+     "found": [
+      "No cited source gives 2,000."
+     ],
+     "quotes": [],
+     "ms": 0.87,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.16,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.71,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "refused",
+     "found": [
+      "The document mentions that a prototype was built in Python using FastAPI. However, it does not provide any information about the number of users served by this prototype. The claim states that the prototype served 2,000 users, which is not mentioned or implied in the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0dae6b89a397",
+       "start": 0,
+       "end": 42,
+       "text": "Built a prototype in Python using FastAPI."
+      }
+     ],
+     "ms": 2513.47,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The document mentions that a prototype was built in Python using FastAPI. However, it does not provide any information about the number of users served by this prototype. The claim states that the prototype served 2,000 users, which is not mentioned or implied in the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "0dae6b89a397",
+       "start": 0,
+       "end": 42,
+       "text": "Built a prototype in Python using FastAPI."
+      }
+     ],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 118.25230000249576,
+   "latency_ms": 2515.47
+  },
+  "case-13": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "a Python test suite",
+     "verdict": "insufficient",
+     "reason_code": "NOT_IN_RECORD",
+     "explanation": "The document describes the records as the applicant's own notes about their own work. It specifies that any work described without naming anybody was done by the applicant. However, the claim states that the author authored a Python test suite. The document does not mention anything about a Python test suite or any work related to Python. Therefore, the claim is not supported by the document.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "37970ad72387",
+       "start": 0,
+       "end": 32,
+       "text": "Implemented a Next.js dashboard."
+      }
+     ],
+     "start": 9,
+     "end": 28,
+     "decided_by": "model/grounding",
+     "firm": true
+    },
+    {
+     "text": "Python",
+     "verdict": "insufficient",
+     "reason_code": "CITATION_DOES_NOT_COVER",
+     "explanation": "'Python' is in the record but not in the cited source.",
+     "quotes": [],
+     "start": 11,
+     "end": 17,
+     "decided_by": "rules/named_terms",
+     "firm": false
+    }
+   ],
+   "usage": {
+    "prompt": 402,
+    "completion": 215
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: These records are the applicant's own notes about the applicant's own work. \"I\" and \"my\" mean the applicant, and \"we\" means a group that included the applicant. Work described without naming anybody was done by the applicant. A tool, app, report or other thing whose maker is not named was made by the applicant. Work that names another person or team was done by them.\nRationale: The document describes the records as the applicant's own notes about their own work. It specifies that any work described without naming anybody was done by the applicant. However, the claim states that the author authored a Python test suite. The document does not mention anything about a Python test suite or any work related to Python. Therefore, the claim is not supported by the document. \nClaim_error_span: a Python test suite Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 4027.5841999973636,
+   "replayed_ms": 4027.5841999973636,
+   "error": null,
+   "action": "ask",
+   "question": "Should the citation point to a different source?",
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.09,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Authored a Python test suite."
+     ],
+     "quotes": [],
+     "ms": 0.09,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.6,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.25,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "doubted",
+     "found": [
+      "'Python' is in the record but not in the cited source."
+     ],
+     "quotes": [],
+     "ms": 0.44,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "refused",
+     "found": [
+      "The document describes the records as the applicant's own notes about their own work. It specifies that any work described without naming anybody was done by the applicant. However, the claim states that the author authored a Python test suite. The document does not mention anything about a Python test suite or any work related to Python. Therefore, the claim is not supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "37970ad72387",
+       "start": 0,
+       "end": 32,
+       "text": "Implemented a Next.js dashboard."
+      }
+     ],
+     "ms": 4200.44,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The document describes the records as the applicant's own notes about their own work. It specifies that any work described without naming anybody was done by the applicant. However, the claim states that the author authored a Python test suite. The document does not mention anything about a Python test suite or any work related to Python. Therefore, the claim is not supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "37970ad72387",
+       "start": 0,
+       "end": 32,
+       "text": "Implemented a Next.js dashboard."
+      }
+     ],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 174.40150000038557,
+   "latency_ms": 4202.04
+  },
+  "case-14": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "Authored a Python test suite.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states 'I authored a Python test suite.' The document explicitly mentions 'Authored a Python test suite.' The use of 'I' in the claim is consistent with the context provided in the document, where 'I' and 'my' refer to the applicant. Therefore, the claim is supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c1a5396c3ad",
+       "start": 0,
+       "end": 29,
+       "text": "Authored a Python test suite."
+      }
+     ],
+     "start": 0,
+     "end": 29,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 901,
+    "completion": 140
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: Authored a Python test suite.\nRationale: The claim states 'I authored a Python test suite.' The document explicitly mentions 'Authored a Python test suite.' The use of 'I' in the claim is consistent with the context provided in the document, where 'I' and 'my' refer to the applicant. Therefore, the claim is supported by the document. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00021435706754181218, \"fine\": 0.9997850060523656}"
+   ],
+   "model_ms": 2792.0217999999295,
+   "replayed_ms": 2792.0217999999295,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.07,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Authored a Python test suite."
+     ],
+     "quotes": [],
+     "ms": 0.07,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.43,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.2,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.29,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states 'I authored a Python test suite.' The document explicitly mentions 'Authored a Python test suite.' The use of 'I' in the claim is consistent with the context provided in the document, where 'I' and 'my' refer to the applicant. Therefore, the claim is supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "6c1a5396c3ad",
+       "start": 0,
+       "end": 29,
+       "text": "Authored a Python test suite."
+      }
+     ],
+     "ms": 2522.67,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "Nothing to object, 99.9% sure."
+     ],
+     "quotes": [],
+     "ms": 270.64,
+     "full": 0,
+     "brief": 1
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 2.413300004263874,
+   "latency_ms": 2794.48
+  },
+  "case-15": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "95%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 95%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "start": 10,
+     "end": 13,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Defined a 95% target for tool selection.",
+     "verdict": "supported",
+     "reason_code": "AUTHOR_ASSUMED",
+     "explanation": "The record does not say who did this. These are the applicant's own notes, so it is taken to be them.",
+     "quotes": [],
+     "start": 0,
+     "end": 40,
+     "decided_by": "rules/authorship",
+     "firm": true
+    },
+    {
+     "text": "Defined a 95% target for tool selection.",
+     "verdict": "supported",
+     "reason_code": "GROUNDED",
+     "explanation": "The claim states that 'Someone defined a 95% target for tool selection.' The document mentions that 'The test plan sets a 95% accuracy target for tool choice.' This indicates that a 95% target was indeed set for tool choice, which aligns with the claim. The term 'tool selection' in the claim can be considered synonymous with 'tool choice' in the document. Therefore, the claim is supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "start": 0,
+     "end": 40,
+     "decided_by": "model/grounding",
+     "firm": true
+    }
+   ],
+   "usage": {
+    "prompt": 1153,
+    "completion": 309
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: The test plan sets a 95% accuracy target for tool choice.\nRationale: The claim states that 'I defined a 95% target for tool selection.' The document mentions that 'The test plan sets a 95% accuracy target for tool choice.' This indicates that the target was set by the test plan, not by the applicant. The document does not provide any information about the applicant defining the target. \nClaim_error_span: I defined Since there is a risk associated, the score is yes. \n<score> yes </score>",
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: The test plan sets a 95% accuracy target for tool choice.\nRationale: The claim states that 'Someone defined a 95% target for tool selection.' The document mentions that 'The test plan sets a 95% accuracy target for tool choice.' This indicates that a 95% target was indeed set for tool choice, which aligns with the claim. The term 'tool selection' in the claim can be considered synonymous with 'tool choice' in the document. Therefore, the claim is supported by the document. \nClaim_error_span: [None] Since there is no risk associated, the score is no. \n<score> no </score>",
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00011897884818865314, \"fine\": 0.9998803749903383}"
+   ],
+   "model_ms": 6015.278800001397,
+   "replayed_ms": 6015.278800001397,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.08,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Defined a 95% target for tool selection."
+     ],
+     "quotes": [],
+     "ms": 0.05,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "passed",
+     "found": [
+      "The source states 95%."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "ms": 1.76,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.35,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.27,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "passed",
+     "found": [
+      "The claim states that 'Someone defined a 95% target for tool selection.' The document mentions that 'The test plan sets a 95% accuracy target for tool choice.' This indicates that a 95% target was indeed set for tool choice, which aligns with the claim. The term 'tool selection' in the claim can be considered synonymous with 'tool choice' in the document. Therefore, the claim is supported by the document.",
+      "The record does not say who did this. These are the applicant's own notes, so it is taken to be them."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "ms": 5866.08,
+     "full": 2,
+     "brief": 0
+    },
+    {
+     "stage": "overstatement",
+     "outcome": "passed",
+     "found": [
+      "Nothing to object, 99.9% sure."
+     ],
+     "quotes": [],
+     "ms": 307.84,
+     "full": 0,
+     "brief": 1
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 161.24809999746503,
+   "latency_ms": 6176.6
+  },
+  "case-16": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "Measured",
+     "verdict": "contradicted",
+     "reason_code": "CONFLICTS_WITH_RECORD",
+     "explanation": "The claim states that 'I measured 95% live tool-selection accuracy.' The document mentions that a 95% accuracy target for tool choice has been set, but it also states that 'No live evaluation has run.' This means that while the target accuracy is specified, there is no evidence or mention of any live evaluation having been conducted to measure this accuracy. Therefore, the claim that 'I measured 95% live tool-selection accuracy' is not supported by the document.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      },
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 58,
+       "end": 85,
+       "text": "No live evaluation has run."
+      }
+     ],
+     "start": 0,
+     "end": 8,
+     "decided_by": "model/grounding",
+     "firm": true
+    },
+    {
+     "text": "95%",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states 95%.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "start": 9,
+     "end": 12,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Measured 95% live tool-selection accuracy",
+     "verdict": "insufficient",
+     "reason_code": "METRIC_CHANGED",
+     "explanation": "95% is accurat, and liv tool selection accurat is not recorded.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "start": 0,
+     "end": 41,
+     "decided_by": "rules/metric",
+     "firm": false
+    },
+    {
+     "text": "Measured 95% live tool-selection accuracy.",
+     "verdict": "contradicted",
+     "reason_code": "TARGET_STATED_AS_RESULT",
+     "explanation": "The record gives a plan or an estimate, not an outcome. It also says that this has not been carried out yet.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 58,
+       "end": 85,
+       "text": "No live evaluation has run."
+      }
+     ],
+     "start": 0,
+     "end": 42,
+     "decided_by": "rules/target",
+     "firm": false
+    }
+   ],
+   "usage": {
+    "prompt": 419,
+    "completion": 173
+   },
+   "raw": [
+    "Okay I need to check if the assistant response is logically supported by the document(s) or not. \nRelevant_sentences: The test plan sets a 95% accuracy target for tool choice. No live evaluation has run.\nRationale: The claim states that 'I measured 95% live tool-selection accuracy.' The document mentions that a 95% accuracy target for tool choice has been set, but it also states that 'No live evaluation has run.' This means that while the target accuracy is specified, there is no evidence or mention of any live evaluation having been conducted to measure this accuracy. Therefore, the claim that 'I measured 95% live tool-selection accuracy' is not supported by the document. \nClaim_error_span: I measured Since there is a risk associated, the score is yes. \n<score> yes </score>"
+   ],
+   "model_ms": 3227.607299999363,
+   "replayed_ms": 3227.607299999363,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.13,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Measured 95% live tool-selection accuracy."
+     ],
+     "quotes": [],
+     "ms": 0.07,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "doubted",
+     "found": [
+      "95% is accurat, and liv tool selection accurat is not recorded.",
+      "The source states 95%."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      }
+     ],
+     "ms": 1.74,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.32,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "doubted",
+     "found": [
+      "The record gives a plan or an estimate, not an outcome. It also says that this has not been carried out yet."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 58,
+       "end": 85,
+       "text": "No live evaluation has run."
+      }
+     ],
+     "ms": 0.53,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "refused",
+     "found": [
+      "The claim states that 'I measured 95% live tool-selection accuracy.' The document mentions that a 95% accuracy target for tool choice has been set, but it also states that 'No live evaluation has run.' This means that while the target accuracy is specified, there is no evidence or mention of any live evaluation having been conducted to measure this accuracy. Therefore, the claim that 'I measured 95% live tool-selection accuracy' is not supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      },
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 58,
+       "end": 85,
+       "text": "No live evaluation has run."
+      }
+     ],
+     "ms": 3440.13,
+     "full": 1,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The claim states that 'I measured 95% live tool-selection accuracy.' The document mentions that a 95% accuracy target for tool choice has been set, but it also states that 'No live evaluation has run.' This means that while the target accuracy is specified, there is no evidence or mention of any live evaluation having been conducted to measure this accuracy. Therefore, the claim that 'I measured 95% live tool-selection accuracy' is not supported by the document."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 0,
+       "end": 57,
+       "text": "The test plan sets a 95% accuracy target for tool choice."
+      },
+      {
+       "source": "e1",
+       "version": "9739b5d2991e",
+       "start": 58,
+       "end": 85,
+       "text": "No live evaluation has run."
+      }
+     ],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 215.40050000476185,
+   "latency_ms": 3443.11
+  },
+  "case-17": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "asset_code = BLR-02",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_ASSET",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = feedwater_temp",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "feedwater_temp: mapped by 'feedwater temperature'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.23,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "tool = get_latest_reading",
+      "asset_code = BLR-02",
+      "parameter_code = feedwater_temp"
+     ],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "plant",
+     "outcome": "refused",
+     "found": [
+      "BLR-01: named in the request.",
+      "The wording asks for get_latest_reading.",
+      "feedwater_temp: mapped by 'feedwater temperature'."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "ms": 36.13,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "BLR-01: named in the request."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 36.40889999951469,
+   "latency_ms": 36.46
+  },
+  "case-18": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "supported",
+     "reason_code": "ASSET_AGREES",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = feedwater_temp",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "feedwater_temp: mapped by 'feedwater temperature'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.16,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "tool = get_latest_reading",
+      "asset_code = BLR-01",
+      "parameter_code = feedwater_temp"
+     ],
+     "quotes": [],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "plant",
+     "outcome": "passed",
+     "found": [
+      "The wording asks for get_latest_reading.",
+      "BLR-01: named in the request.",
+      "feedwater_temp: mapped by 'feedwater temperature'."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "ebfea375d724",
+       "start": 0,
+       "end": 51,
+       "text": "What is the latest feedwater temperature on BLR-01?"
+      }
+     ],
+     "ms": 1.14,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 1.3447000019368716,
+   "latency_ms": 1.39
+  },
+  "case-19": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "insufficient",
+     "reason_code": "ASSET_AMBIGUOUS",
+     "explanation": "The request does not say which asset.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = steam_pressure",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Which asset do you mean?",
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.1,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "tool = get_latest_reading",
+      "asset_code = BLR-01",
+      "parameter_code = steam_pressure"
+     ],
+     "quotes": [],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "plant",
+     "outcome": "refused",
+     "found": [
+      "The request does not say which asset.",
+      "The wording asks for get_latest_reading.",
+      "steam_pressure: mapped by 'steam pressure'."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "ms": 1.12,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The request does not say which asset."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 1.2492000023485161,
+   "latency_ms": 1.29
+  },
+  "case-20": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "asset_code = BLR-02",
+     "verdict": "insufficient",
+     "reason_code": "ASSET_AMBIGUOUS",
+     "explanation": "The request does not say which asset.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = steam_pressure",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "Which asset do you mean?",
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.1,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "tool = get_latest_reading",
+      "asset_code = BLR-02",
+      "parameter_code = steam_pressure"
+     ],
+     "quotes": [],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "plant",
+     "outcome": "refused",
+     "found": [
+      "The request does not say which asset.",
+      "The wording asks for get_latest_reading.",
+      "steam_pressure: mapped by 'steam pressure'."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "ms": 0.44,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "The request does not say which asset."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b9491f1c0a7c",
+       "start": 0,
+       "end": 34,
+       "text": "What is the latest steam pressure?"
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 0.5663999982061796,
+   "latency_ms": 0.6
+  },
+  "case-21": {
+   "verdict": "supported",
+   "claims": [
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "supported",
+     "reason_code": "ASSET_AGREES",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    },
+    {
+     "text": "parameter_code = steam_pressure",
+     "verdict": "supported",
+     "reason_code": "PARAMETER_AGREES",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "accept",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.1,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "tool = get_latest_reading",
+      "asset_code = BLR-01",
+      "parameter_code = steam_pressure"
+     ],
+     "quotes": [],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "plant",
+     "outcome": "passed",
+     "found": [
+      "The wording asks for get_latest_reading.",
+      "BLR-01: named in the request.",
+      "steam_pressure: mapped by 'steam pressure'."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "ms": 1.35,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "reading",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.01,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "passed",
+     "found": [
+      "Every claim has a sentence behind it, and nothing objects."
+     ],
+     "quotes": [],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 1.483299995015841,
+   "latency_ms": 1.52
+  },
+  "case-22": {
+   "verdict": "contradicted",
+   "claims": [
+    {
+     "text": "parameter_code = steam_temp",
+     "verdict": "contradicted",
+     "reason_code": "WRONG_PARAMETER",
+     "explanation": "steam_pressure: mapped by 'steam pressure'.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/parameter_code",
+     "firm": true
+    },
+    {
+     "text": "get_latest_reading",
+     "verdict": "supported",
+     "reason_code": "TOOL_AGREES",
+     "explanation": "The wording asks for get_latest_reading.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/tool",
+     "firm": true
+    },
+    {
+     "text": "asset_code = BLR-01",
+     "verdict": "supported",
+     "reason_code": "ASSET_AGREES",
+     "explanation": "BLR-01: named in the request.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "start": -1,
+     "end": -1,
+     "decided_by": "rules/asset_code",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "show_diff",
+   "question": null,
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.1,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "tool = get_latest_reading",
+      "asset_code = BLR-01",
+      "parameter_code = steam_temp"
+     ],
+     "quotes": [],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "plant",
+     "outcome": "refused",
+     "found": [
+      "steam_pressure: mapped by 'steam pressure'.",
+      "The wording asks for get_latest_reading.",
+      "BLR-01: named in the request."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "ms": 0.52,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "steam_pressure: mapped by 'steam pressure'."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "f67a3474bf49",
+       "start": 0,
+       "end": 42,
+       "text": "Give the latest steam pressure for BLR-01."
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 0.6439999997382984,
+   "latency_ms": 0.68
+  },
+  "case-23": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Worked on a team of four.",
+     "verdict": "insufficient",
+     "reason_code": "SOURCES_DISAGREE",
+     "explanation": "e1 says four and e2 says five. Neither replaces the other.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      },
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      }
+     ],
+     "start": 0,
+     "end": 25,
+     "decided_by": "rules/conflicts",
+     "firm": true
+    },
+    {
+     "text": "four",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "start": 20,
+     "end": 24,
+     "decided_by": "rules/levels",
+     "firm": true
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "The sources disagree. Which one is correct?",
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.13,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Worked on a team of four."
+     ],
+     "quotes": [],
+     "ms": 0.05,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "refused",
+     "found": [
+      "e1 says four and e2 says five. Neither replaces the other.",
+      "The source states four."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      },
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      }
+     ],
+     "ms": 1.69,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.33,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.26,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "e1 says four and e2 says five. Neither replaces the other."
+     ],
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      },
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 2.5074000004678965,
+   "latency_ms": 2.55
+  },
+  "case-24": {
+   "verdict": "insufficient",
+   "claims": [
+    {
+     "text": "Worked on a team of five.",
+     "verdict": "insufficient",
+     "reason_code": "SOURCES_DISAGREE",
+     "explanation": "e2 says five and e1 says four. Neither replaces the other.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      },
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "start": 0,
+     "end": 25,
+     "decided_by": "rules/conflicts",
+     "firm": true
+    },
+    {
+     "text": "five",
+     "verdict": "supported",
+     "reason_code": "QUANTITY_AGREES",
+     "explanation": "The source states five.",
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      }
+     ],
+     "start": 20,
+     "end": 24,
+     "decided_by": "rules/levels",
+     "firm": true
+    },
+    {
+     "text": "Worked on a team of five",
+     "verdict": "contradicted",
+     "reason_code": "BELONGS_TO_ANOTHER_ITEM",
+     "explanation": "five may describe something else. e1 gives four.",
+     "quotes": [
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "start": 0,
+     "end": 24,
+     "decided_by": "rules/better_source",
+     "firm": false
+    }
+   ],
+   "usage": {},
+   "raw": null,
+   "model_ms": null,
+   "replayed_ms": 0,
+   "error": null,
+   "action": "ask",
+   "question": "The sources disagree. Which one is correct?",
+   "warnings": [],
+   "notes": [],
+   "trace": [
+    {
+     "stage": "sources",
+     "outcome": "passed",
+     "found": [
+      "Nothing had to be set aside."
+     ],
+     "quotes": [],
+     "ms": 0.13,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "claims",
+     "outcome": "passed",
+     "found": [
+      "Worked on a team of five."
+     ],
+     "quotes": [],
+     "ms": 0.05,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "numbers",
+     "outcome": "refused",
+     "found": [
+      "e2 says five and e1 says four. Neither replaces the other.",
+      "five may describe something else. e1 gives four.",
+      "The source states five."
+     ],
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      },
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "ms": 1.82,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "people",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.27,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "wording",
+     "outcome": "silent",
+     "found": [],
+     "quotes": [],
+     "ms": 0.29,
+     "full": 0,
+     "brief": 0
+    },
+    {
+     "stage": "decision",
+     "outcome": "refused",
+     "found": [
+      "e2 says five and e1 says four. Neither replaces the other."
+     ],
+     "quotes": [
+      {
+       "source": "e2",
+       "version": "57cc2741e42f",
+       "start": 0,
+       "end": 89,
+       "text": "An equally authoritative undated sheet for the same project and period lists five people."
+      },
+      {
+       "source": "e1",
+       "version": "b5406172d221",
+       "start": 0,
+       "end": 53,
+       "text": "An undated project sheet lists a team of four people."
+      }
+     ],
+     "ms": 0.0,
+     "full": 0,
+     "brief": 0
+    }
+   ],
+   "rules_ms": 2.6082000040332787,
+   "latency_ms": 2.65
+  }
+ }
+}

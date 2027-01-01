@@ -1,0 +1,2945 @@
+{
+ "run_id": "vitaminc3-C-brief-reader-t1",
+ "approach": "C-brief-reader",
+ "label": "Grounding model alone, asked for its score without reasons",
+ "split": "vitaminc3",
+ "trial": 1,
+ "created_at": "2026-12-31T18:01:00+00:00",
+ "commit": "cf57598fe7927ecac6fed345253e7faaba1b913a",
+ "code": {
+  "module": "approaches",
+  "id": "689715378dc83cd6"
+ },
+ "uncommitted": [],
+ "dataset_sha256": "c69ff996910a49450f37e616c52ca8abb34b2fd39920efb5a6c0637544e02047",
+ "answers_sha256": "2814289e85ed889c64fe6966c2e168adff60a5f113539b5874cf050f6f88dd54",
+ "scorer": "64682fb90b1170c2",
+ "models": [
+  "ollama/granite4.1-guardian:8b-q4_K_M",
+  "Xenova/nli-deberta-v3-base@80a9903",
+  "ollama/qwen3.5:4b"
+ ],
+ "seed": 1,
+ "prompts": [
+  "records-v2@146edd64",
+  "slots-v1@19740225"
+ ],
+ "score": {
+  "cases": 200,
+  "correct": {
+   "count": 121,
+   "of": 200,
+   "rate": 0.605,
+   "interval95": [
+    0.5359,
+    0.6702
+   ]
+  },
+  "false_approvals": {
+   "count": 7,
+   "of": 100,
+   "rate": 0.07,
+   "interval95": [
+    0.0343,
+    0.1375
+   ]
+  },
+  "supported_retained": {
+   "count": 79,
+   "of": 100,
+   "rate": 0.79,
+   "interval95": [
+    0.7002,
+    0.8583
+   ]
+  },
+  "pairs_correct": {
+   "count": 38,
+   "of": 100,
+   "rate": 0.38,
+   "interval95": [
+    0.291,
+    0.4779
+   ]
+  },
+  "invalid_responses": {
+   "count": 0,
+   "of": 200,
+   "rate": 0.0,
+   "interval95": [
+    0.0,
+    0.0188
+   ]
+  },
+  "sent_to_review": {
+   "count": 114,
+   "of": 200,
+   "rate": 0.57,
+   "interval95": [
+    0.5007,
+    0.6367
+   ]
+  },
+  "confusion": {
+   "supported": {
+    "supported": 79,
+    "contradicted": 0,
+    "insufficient": 21,
+    "invalid": 0
+   },
+   "contradicted": {
+    "supported": 6,
+    "contradicted": 0,
+    "insufficient": 51,
+    "invalid": 0
+   },
+   "insufficient": {
+    "supported": 1,
+    "contradicted": 0,
+    "insufficient": 42,
+    "invalid": 0
+   }
+  },
+  "by_phenomenon": {
+   "the edit changed a figure": {
+    "count": 59,
+    "of": 112,
+    "rate": 0.5267857142857143,
+    "interval95": [
+     0.435,
+     0.6168
+    ]
+   },
+   "the edit changed words": {
+    "count": 62,
+    "of": 88,
+    "rate": 0.7045454545454546,
+    "interval95": [
+     0.6023,
+     0.7897
+    ]
+   }
+  },
+  "by_domain": {
+   "general": {
+    "count": 121,
+    "of": 200,
+    "rate": 0.605,
+    "interval95": [
+     0.5359,
+     0.6702
+    ]
+   }
+  },
+  "latency_ms": {
+   "p50": 374.57,
+   "p95": 611.62
+  },
+  "tokens": {
+   "prompt": 70798,
+   "completion": 1800
+  }
+ },
+ "rows": {
+  "v-034c931176": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.7975237481458901, \"fine\": 0.20243345962668124}"
+   ],
+   "model_ms": 618.7777999984974,
+   "replayed_ms": 0,
+   "latency_ms": 710.7
+  },
+  "v-0758eb14f4": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999825699954241, \"fine\": 1.7458537030460274e-05}"
+   ],
+   "model_ms": 271.25599999999395,
+   "replayed_ms": 0,
+   "latency_ms": 357.86
+  },
+  "v-0775fe4d52": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.005609416355124549, \"fine\": 0.9943849914508959}"
+   ],
+   "model_ms": 270.33010000013746,
+   "replayed_ms": 0,
+   "latency_ms": 358.01
+  },
+  "v-0a0bec93b7": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 332,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0001464334589416219, \"fine\": 0.9998534009874703}"
+   ],
+   "model_ms": 269.6836000013718,
+   "replayed_ms": 0,
+   "latency_ms": 358.79
+  },
+  "v-0a77d3eb4d": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999790500703882, \"fine\": 2.0830231552336877e-05}"
+   ],
+   "model_ms": 229.84220000034838,
+   "replayed_ms": 0,
+   "latency_ms": 507.52
+  },
+  "v-0b000cc210": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 407,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999769907817743, \"fine\": 2.286148157805343e-05}"
+   ],
+   "model_ms": 229.4426000007661,
+   "replayed_ms": 0,
+   "latency_ms": 317.02
+  },
+  "v-101dc80e0a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.3938528541444007e-05, \"fine\": 0.999975705337219}"
+   ],
+   "model_ms": 227.8556999990542,
+   "replayed_ms": 0,
+   "latency_ms": 324.61
+  },
+  "v-108cecc425": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.2845712246158865e-06, \"fine\": 0.9999976316069398}"
+   ],
+   "model_ms": 281.8578999995225,
+   "replayed_ms": 0,
+   "latency_ms": 375.23
+  },
+  "v-1317ca61af": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 352,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.5761947703039307, \"fine\": 0.42376706463446845}"
+   ],
+   "model_ms": 227.68509999878006,
+   "replayed_ms": 0,
+   "latency_ms": 316.85
+  },
+  "v-14ccec2867": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 325,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00018537864691314739, \"fine\": 0.9998142610330373}"
+   ],
+   "model_ms": 257.38949999868055,
+   "replayed_ms": 0,
+   "latency_ms": 366.1
+  },
+  "v-15f2490d0e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 327,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999942061631762, \"fine\": 5.696167530387728e-06}"
+   ],
+   "model_ms": 269.11329999893496,
+   "replayed_ms": 0,
+   "latency_ms": 366.88
+  },
+  "v-16e8be5d06": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 413,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.981765996035197e-06, \"fine\": 0.9999916774532506}"
+   ],
+   "model_ms": 303.6455000001297,
+   "replayed_ms": 0,
+   "latency_ms": 409.29
+  },
+  "v-190f676fee": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 352,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999338037503284, \"fine\": 6.60350927264734e-05}"
+   ],
+   "model_ms": 228.1583000003593,
+   "replayed_ms": 0,
+   "latency_ms": 332.44
+  },
+  "v-1a430ad249": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 337,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999609961628037, \"fine\": 3.9001077957612094e-05}"
+   ],
+   "model_ms": 270.0626999994711,
+   "replayed_ms": 0,
+   "latency_ms": 391.41
+  },
+  "v-1a6a5c681f": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 331,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9996689021879982, \"fine\": 0.000330580342219553}"
+   ],
+   "model_ms": 280.41380000104255,
+   "replayed_ms": 0,
+   "latency_ms": 357.78
+  },
+  "v-1c5cdd33ad": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0004648249928537938, \"fine\": 0.9995343173742566}"
+   ],
+   "model_ms": 283.63829999943846,
+   "replayed_ms": 0,
+   "latency_ms": 382.77
+  },
+  "v-1de235d31b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 354,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999941518346427, \"fine\": 5.8424230626569574e-05}"
+   ],
+   "model_ms": 244.4736000015837,
+   "replayed_ms": 0,
+   "latency_ms": 333.01
+  },
+  "v-1e3fe6d672": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 333,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999923141418772, \"fine\": 7.674057001877046e-06}"
+   ],
+   "model_ms": 247.72160000065924,
+   "replayed_ms": 0,
+   "latency_ms": 333.59
+  },
+  "v-1e941da2ef": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.004132382597191594, \"fine\": 0.9958645074880489}"
+   ],
+   "model_ms": 226.05490000023565,
+   "replayed_ms": 0,
+   "latency_ms": 508.0
+  },
+  "v-1f2d775421": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999132160114765, \"fine\": 8.64751245520781e-05}"
+   ],
+   "model_ms": 287.7794999985781,
+   "replayed_ms": 0,
+   "latency_ms": 383.5
+  },
+  "v-2064fa8f74": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999993794546677, \"fine\": 5.489296197172907e-07}"
+   ],
+   "model_ms": 269.86370000122406,
+   "replayed_ms": 0,
+   "latency_ms": 374.97
+  },
+  "v-2130573ee2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 333,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.782800771308834e-05, \"fine\": 0.9999619911887531}"
+   ],
+   "model_ms": 227.9569000002084,
+   "replayed_ms": 0,
+   "latency_ms": 332.87
+  },
+  "v-224ae672cd": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999686733275234, \"fine\": 3.1130212923924574e-05}"
+   ],
+   "model_ms": 286.46930000104476,
+   "replayed_ms": 0,
+   "latency_ms": 383.72
+  },
+  "v-237ab9fac5": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 5.023277722404824e-05, \"fine\": 0.9999478332032967}"
+   ],
+   "model_ms": 274.8228999989806,
+   "replayed_ms": 0,
+   "latency_ms": 383.01
+  },
+  "v-238c1543ff": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 479,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.4467404320128085e-05, \"fine\": 0.9999648332594905}"
+   ],
+   "model_ms": 330.79820000057225,
+   "replayed_ms": 0,
+   "latency_ms": 433.45
+  },
+  "v-296415aae0": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.01717328678986277, \"fine\": 0.9828139954552453}"
+   ],
+   "model_ms": 271.62029999999504,
+   "replayed_ms": 0,
+   "latency_ms": 366.48
+  },
+  "v-2aea232854": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9092618669263818, \"fine\": 0.09071563038114391}"
+   ],
+   "model_ms": 227.0656999990024,
+   "replayed_ms": 0,
+   "latency_ms": 324.29
+  },
+  "v-2c50fe370a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 368,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999875447344959, \"fine\": 1.2459633817059689e-05}"
+   ],
+   "model_ms": 283.3766999992804,
+   "replayed_ms": 0,
+   "latency_ms": 392.57
+  },
+  "v-2cf8272f38": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999970441086538, \"fine\": 2.9128740575224087e-06}"
+   ],
+   "model_ms": 270.1132999991387,
+   "replayed_ms": 0,
+   "latency_ms": 357.04
+  },
+  "v-2daee33bc1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 352,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999842681541721, \"fine\": 1.55027013399689e-05}"
+   ],
+   "model_ms": 229.85589999916556,
+   "replayed_ms": 0,
+   "latency_ms": 333.12
+  },
+  "v-2f6f4db4e8": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9988359857906637, \"fine\": 0.0011630254106152536}"
+   ],
+   "model_ms": 225.8484000012686,
+   "replayed_ms": 0,
+   "latency_ms": 316.83
+  },
+  "v-2f7e297d10": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 328,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999736159940997, \"fine\": 2.6452063393624385e-05}"
+   ],
+   "model_ms": 268.1410999994114,
+   "replayed_ms": 0,
+   "latency_ms": 550.81
+  },
+  "v-33460ee14c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9931601222042094, \"fine\": 0.006835450525984472}"
+   ],
+   "model_ms": 250.5608999999822,
+   "replayed_ms": 0,
+   "latency_ms": 357.12
+  },
+  "v-340f5c3c12": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.876957802965724e-06, \"fine\": 0.9999917900417088}"
+   ],
+   "model_ms": 270.9091000015178,
+   "replayed_ms": 0,
+   "latency_ms": 375.2
+  },
+  "v-357964c4ea": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 363,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9909572555957389, \"fine\": 0.009038296857829621}"
+   ],
+   "model_ms": 229.46259999844187,
+   "replayed_ms": 0,
+   "latency_ms": 334.23
+  },
+  "v-3634238381": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 333,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.6691410646720185e-05, \"fine\": 0.999962950337221}"
+   ],
+   "model_ms": 268.639500000063,
+   "replayed_ms": 0,
+   "latency_ms": 374.13
+  },
+  "v-38d7281745": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999986642468677, \"fine\": 1.3580425842383841e-06}"
+   ],
+   "model_ms": 272.0783000004303,
+   "replayed_ms": 0,
+   "latency_ms": 366.62
+  },
+  "v-3a71db3bc2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.005724049411757799, \"fine\": 0.9942732178310303}"
+   ],
+   "model_ms": 230.35329999947862,
+   "replayed_ms": 0,
+   "latency_ms": 323.66
+  },
+  "v-3bab6fbdb9": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 355,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999961872896137, \"fine\": 3.6773363841073464e-06}"
+   ],
+   "model_ms": 277.07659999941825,
+   "replayed_ms": 0,
+   "latency_ms": 1779.15
+  },
+  "v-3c9f857efd": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9965102145099787, \"fine\": 0.003487669076748599}"
+   ],
+   "model_ms": 249.8768999994354,
+   "replayed_ms": 0,
+   "latency_ms": 2666.51
+  },
+  "v-3cfe5777da": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 382,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0006186756335264267, \"fine\": 0.999380755556127}"
+   ],
+   "model_ms": 505.19750000057684,
+   "replayed_ms": 0,
+   "latency_ms": 611.62
+  },
+  "v-3e5f791484": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 323,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.2482816819956815e-06, \"fine\": 0.999996676814074}"
+   ],
+   "model_ms": 262.88300000123854,
+   "replayed_ms": 0,
+   "latency_ms": 366.56
+  },
+  "v-42c5ad2205": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 334,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999945489321042, \"fine\": 5.48739901282959e-06}"
+   ],
+   "model_ms": 274.0099000002374,
+   "replayed_ms": 0,
+   "latency_ms": 366.35
+  },
+  "v-4513c1598d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.748236500394686e-06, \"fine\": 0.9999971528518304}"
+   ],
+   "model_ms": 230.05910000028962,
+   "replayed_ms": 0,
+   "latency_ms": 334.61
+  },
+  "v-4701db9919": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 384,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.023864534971746374, \"fine\": 0.9761232656437344}"
+   ],
+   "model_ms": 233.1280999987939,
+   "replayed_ms": 0,
+   "latency_ms": 331.91
+  },
+  "v-477fba4607": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0014578448688454288, \"fine\": 0.9985403551991408}"
+   ],
+   "model_ms": 232.18719999931636,
+   "replayed_ms": 0,
+   "latency_ms": 332.56
+  },
+  "v-4a571470a7": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 345,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999236100859068, \"fine\": 7.618699098346199e-05}"
+   ],
+   "model_ms": 273.12369999890507,
+   "replayed_ms": 0,
+   "latency_ms": 433.0
+  },
+  "v-4c21dd51aa": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 354,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999953649475903, \"fine\": 4.6257629680770736e-05}"
+   ],
+   "model_ms": 228.75380000004952,
+   "replayed_ms": 0,
+   "latency_ms": 320.07
+  },
+  "v-4ce3757a1f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 334,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.3777439706803912e-05, \"fine\": 0.9999760561256075}"
+   ],
+   "model_ms": 274.7777999993559,
+   "replayed_ms": 0,
+   "latency_ms": 362.93
+  },
+  "v-4deed144d4": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.2998815588472404e-05, \"fine\": 0.9999863145193882}"
+   ],
+   "model_ms": 230.86289999992005,
+   "replayed_ms": 0,
+   "latency_ms": 316.97
+  },
+  "v-4e93eea45b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 382,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999474325406508, \"fine\": 5.243811095965852e-05}"
+   ],
+   "model_ms": 286.95999999945343,
+   "replayed_ms": 0,
+   "latency_ms": 374.75
+  },
+  "v-524dbc5192": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 354,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.997775784219122, \"fine\": 0.0022227847352195985}"
+   ],
+   "model_ms": 232.0239999990008,
+   "replayed_ms": 0,
+   "latency_ms": 533.17
+  },
+  "v-52855d71f3": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 330,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999136457842633, \"fine\": 8.610899677311951e-05}"
+   ],
+   "model_ms": 272.3539999988134,
+   "replayed_ms": 0,
+   "latency_ms": 383.58
+  },
+  "v-55c2d19497": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9997913509327273, \"fine\": 0.0002083968029037711}"
+   ],
+   "model_ms": 274.04680000108783,
+   "replayed_ms": 0,
+   "latency_ms": 374.66
+  },
+  "v-58d548a4cc": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 335,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.1455343971107803e-05, \"fine\": 0.9999883324109639}"
+   ],
+   "model_ms": 273.68399999977555,
+   "replayed_ms": 0,
+   "latency_ms": 383.59
+  },
+  "v-5e7c93b010": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999960030683019, \"fine\": 4.069516543227197e-06}"
+   ],
+   "model_ms": 231.33140000027197,
+   "replayed_ms": 0,
+   "latency_ms": 383.17
+  },
+  "v-5fa1ea2e34": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 353,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999754657757182, \"fine\": 2.4445268753127318e-05}"
+   ],
+   "model_ms": 289.12990000026184,
+   "replayed_ms": 0,
+   "latency_ms": 400.49
+  },
+  "v-5faccf2260": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 434,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.853521039626776, \"fine\": 0.1464234360000305}"
+   ],
+   "model_ms": 306.844299999284,
+   "replayed_ms": 0,
+   "latency_ms": 406.9
+  },
+  "v-602d6ead03": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 325,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999356781103055, \"fine\": 6.430859137176992e-05}"
+   ],
+   "model_ms": 233.55549999905634,
+   "replayed_ms": 0,
+   "latency_ms": 324.7
+  },
+  "v-60eb3f5531": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 390,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.008485962547578284, \"fine\": 0.99150766502446}"
+   ],
+   "model_ms": 290.0238999991416,
+   "replayed_ms": 0,
+   "latency_ms": 391.96
+  },
+  "v-612f3435c5": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 324,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.9219433621377598e-05, \"fine\": 0.9999805811286039}"
+   ],
+   "model_ms": 263.6603999999352,
+   "replayed_ms": 0,
+   "latency_ms": 366.36
+  },
+  "v-623a4dc621": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 379,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.012221907021618635, \"fine\": 0.9877705445989104}"
+   ],
+   "model_ms": 230.71469999922556,
+   "replayed_ms": 0,
+   "latency_ms": 325.23
+  },
+  "v-624c1b9993": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.002151370496066714, \"fine\": 0.9978460518612676}"
+   ],
+   "model_ms": 272.82110000123794,
+   "replayed_ms": 0,
+   "latency_ms": 366.46
+  },
+  "v-629736732b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 8.742140196670401e-05, \"fine\": 0.9999121427570172}"
+   ],
+   "model_ms": 230.13929999979155,
+   "replayed_ms": 0,
+   "latency_ms": 424.69
+  },
+  "v-6584d1ac8d": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 328,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999934144524333, \"fine\": 6.693788959528568e-06}"
+   ],
+   "model_ms": 294.58659999909287,
+   "replayed_ms": 0,
+   "latency_ms": 716.65
+  },
+  "v-67769cd379": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 328,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9510102270199778, \"fine\": 0.04897660731656341}"
+   ],
+   "model_ms": 270.94799999940733,
+   "replayed_ms": 0,
+   "latency_ms": 459.65
+  },
+  "v-6a105c2a6d": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9439495697986424, \"fine\": 0.05603812999992772}"
+   ],
+   "model_ms": 230.13770000034128,
+   "replayed_ms": 0,
+   "latency_ms": 455.68
+  },
+  "v-6afb2d22ac": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 384,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.029150204794121705, \"fine\": 0.9708362469397361}"
+   ],
+   "model_ms": 230.2758999994694,
+   "replayed_ms": 0,
+   "latency_ms": 415.58
+  },
+  "v-6c0f3bffcf": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999609182600983, \"fine\": 3.89571761858708e-05}"
+   ],
+   "model_ms": 231.51289999987057,
+   "replayed_ms": 0,
+   "latency_ms": 418.64
+  },
+  "v-6f15fa0a80": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 377,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0023347817423164316, \"fine\": 0.9976634174359351}"
+   ],
+   "model_ms": 288.36520000004384,
+   "replayed_ms": 0,
+   "latency_ms": 483.31
+  },
+  "v-6fc760dd69": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9761490657633617, \"fine\": 0.02384378210809557}"
+   ],
+   "model_ms": 238.92650000016147,
+   "replayed_ms": 0,
+   "latency_ms": 468.46
+  },
+  "v-6ff055256a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999561294806713, \"fine\": 4.357985789679126e-05}"
+   ],
+   "model_ms": 272.793999998612,
+   "replayed_ms": 0,
+   "latency_ms": 481.3
+  },
+  "v-70cbb9880d": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 343,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0006375135974777956, \"fine\": 0.9993610601949365}"
+   ],
+   "model_ms": 273.15529999941646,
+   "replayed_ms": 0,
+   "latency_ms": 486.68
+  },
+  "v-7123036e82": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 329,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00029313474955661704, \"fine\": 0.9997062518489923}"
+   ],
+   "model_ms": 283.26930000002903,
+   "replayed_ms": 0,
+   "latency_ms": 478.52
+  },
+  "v-717237c42c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 373,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9621501815477671, \"fine\": 0.03784052262562326}"
+   ],
+   "model_ms": 232.72259999976086,
+   "replayed_ms": 0,
+   "latency_ms": 407.97
+  },
+  "v-730706304a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 324,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998457689280654, \"fine\": 0.00015394936704354588}"
+   ],
+   "model_ms": 261.226099999476,
+   "replayed_ms": 0,
+   "latency_ms": 435.07
+  },
+  "v-7345bf1fd5": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999258446758775, \"fine\": 7.406540949733737e-05}"
+   ],
+   "model_ms": 273.1295000012324,
+   "replayed_ms": 0,
+   "latency_ms": 706.2
+  },
+  "v-734bf1d15c": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 333,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 8.359711302570298e-05, \"fine\": 0.9999158661891765}"
+   ],
+   "model_ms": 262.0943999991141,
+   "replayed_ms": 0,
+   "latency_ms": 366.66
+  },
+  "v-73bdba6a0e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 320,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 4.571465728031516e-05, \"fine\": 0.9999541278741971}"
+   ],
+   "model_ms": 258.471200000713,
+   "replayed_ms": 0,
+   "latency_ms": 358.06
+  },
+  "v-7443c2d02b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 329,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 4.498799982760641e-06, \"fine\": 0.9999953691497607}"
+   ],
+   "model_ms": 273.9738000000216,
+   "replayed_ms": 0,
+   "latency_ms": 383.51
+  },
+  "v-7504c16d10": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999971650392349, \"fine\": 2.8544452734501886e-06}"
+   ],
+   "model_ms": 232.44309999972756,
+   "replayed_ms": 0,
+   "latency_ms": 308.12
+  },
+  "v-776972098e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00219245344033135, \"fine\": 0.9978033900289672}"
+   ],
+   "model_ms": 261.40230000055453,
+   "replayed_ms": 0,
+   "latency_ms": 341.58
+  },
+  "v-79056159b1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 379,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999160873675438, \"fine\": 8.371750378096916e-05}"
+   ],
+   "model_ms": 232.07999999976892,
+   "replayed_ms": 0,
+   "latency_ms": 332.85
+  },
+  "v-7922040ea2": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 346,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.9162916227856557e-05, \"fine\": 0.999970602360761}"
+   ],
+   "model_ms": 230.92189999988477,
+   "replayed_ms": 0,
+   "latency_ms": 333.62
+  },
+  "v-7a03fcca93": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 385,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998669437437017, \"fine\": 0.00013287601864044737}"
+   ],
+   "model_ms": 229.39430000042194,
+   "replayed_ms": 0,
+   "latency_ms": 324.68
+  },
+  "v-7a18ce72a7": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999974198857471, \"fine\": 2.6751533073409582e-06}"
+   ],
+   "model_ms": 273.29289999943285,
+   "replayed_ms": 0,
+   "latency_ms": 357.92
+  },
+  "v-7a558cefe3": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 4.780107227117585e-05, \"fine\": 0.9999515086100793}"
+   ],
+   "model_ms": 273.1182000006811,
+   "replayed_ms": 0,
+   "latency_ms": 358.58
+  },
+  "v-7b61a1ad1c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 318,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999998380311652, \"fine\": 1.6945011332400938e-06}"
+   ],
+   "model_ms": 257.7521999992314,
+   "replayed_ms": 0,
+   "latency_ms": 374.76
+  },
+  "v-7c2654c0bc": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 342,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.005547531539249992, \"fine\": 0.9944503938042574}"
+   ],
+   "model_ms": 272.7279999999155,
+   "replayed_ms": 0,
+   "latency_ms": 374.57
+  },
+  "v-7c74d26714": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 330,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999928709985881, \"fine\": 7.173850789159207e-06}"
+   ],
+   "model_ms": 271.6717000002973,
+   "replayed_ms": 0,
+   "latency_ms": 358.13
+  },
+  "v-7cd8233381": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 356,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998893964606842, \"fine\": 0.00011031946598399812}"
+   ],
+   "model_ms": 272.17080000082206,
+   "replayed_ms": 0,
+   "latency_ms": 641.8
+  },
+  "v-7ec293c3cf": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 409,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999464348077678, \"fine\": 5.323235582145671e-05}"
+   ],
+   "model_ms": 231.98860000047716,
+   "replayed_ms": 0,
+   "latency_ms": 342.06
+  },
+  "v-7ece97cd2b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 331,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999960683792507, \"fine\": 3.93828921922745e-06}"
+   ],
+   "model_ms": 275.2727999995841,
+   "replayed_ms": 0,
+   "latency_ms": 365.95
+  },
+  "v-7f06d54beb": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 390,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 8.683431768699795e-06, \"fine\": 0.9999910758099827}"
+   ],
+   "model_ms": 279.8365999988164,
+   "replayed_ms": 0,
+   "latency_ms": 471.87
+  },
+  "v-800e423abf": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 348,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998006487748288, \"fine\": 0.0001987120066784422}"
+   ],
+   "model_ms": 228.84370000065246,
+   "replayed_ms": 0,
+   "latency_ms": 319.31
+  },
+  "v-8027f85ac7": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 320,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998477544460709, \"fine\": 0.00015190685760697325}"
+   ],
+   "model_ms": 259.1160000010859,
+   "replayed_ms": 0,
+   "latency_ms": 341.39
+  },
+  "v-80658c5219": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 327,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 5.503449264518901e-05, \"fine\": 0.9999442100517524}"
+   ],
+   "model_ms": 271.35940000152914,
+   "replayed_ms": 0,
+   "latency_ms": 366.92
+  },
+  "v-80befe8b49": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 329,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9898336465581274, \"fine\": 0.010154222151110608}"
+   ],
+   "model_ms": 270.57309999872814,
+   "replayed_ms": 0,
+   "latency_ms": 374.57
+  },
+  "v-81ca727280": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.002034430545377288, \"fine\": 0.997964166835437}"
+   ],
+   "model_ms": 231.11859999880835,
+   "replayed_ms": 0,
+   "latency_ms": 316.33
+  },
+  "v-83c3c3538e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 330,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 8.520885503929108e-05, \"fine\": 0.9999144378726399}"
+   ],
+   "model_ms": 232.02169999967737,
+   "replayed_ms": 0,
+   "latency_ms": 325.15
+  },
+  "v-83d117567e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 356,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999456861697715, \"fine\": 5.4110312080381044e-05}"
+   ],
+   "model_ms": 263.12160000088625,
+   "replayed_ms": 0,
+   "latency_ms": 341.72
+  },
+  "v-83fa57c886": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 375,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.530889881576862e-06, \"fine\": 0.9999923862658213}"
+   ],
+   "model_ms": 288.13809999883233,
+   "replayed_ms": 0,
+   "latency_ms": 391.87
+  },
+  "v-863f3ece9e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0009197533605482219, \"fine\": 0.9990780310433025}"
+   ],
+   "model_ms": 262.57149999946705,
+   "replayed_ms": 0,
+   "latency_ms": 349.26
+  },
+  "v-8728d9679b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 346,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999858678929582, \"fine\": 1.4034216363721083e-05}"
+   ],
+   "model_ms": 271.8064000000595,
+   "replayed_ms": 0,
+   "latency_ms": 366.4
+  },
+  "v-895080e482": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 328,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.000867570943211474, \"fine\": 0.9991317126411479}"
+   ],
+   "model_ms": 264.45720000083384,
+   "replayed_ms": 0,
+   "latency_ms": 358.74
+  },
+  "v-8dd4cf69c1": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 344,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.23971281993103485, \"fine\": 0.7602379385335866}"
+   ],
+   "model_ms": 273.7835999996605,
+   "replayed_ms": 0,
+   "latency_ms": 666.42
+  },
+  "v-9047930e39": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 391,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9894335341229059, \"fine\": 0.010559959007592157}"
+   ],
+   "model_ms": 291.79280000062136,
+   "replayed_ms": 0,
+   "latency_ms": 390.8
+  },
+  "v-905f0c856b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 318,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9957597869855852, \"fine\": 0.004236847281303105}"
+   ],
+   "model_ms": 261.82410000001255,
+   "replayed_ms": 0,
+   "latency_ms": 358.52
+  },
+  "v-92c67489a4": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 326,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999478677876713, \"fine\": 5.183277393046295e-05}"
+   ],
+   "model_ms": 229.5449000012013,
+   "replayed_ms": 0,
+   "latency_ms": 316.36
+  },
+  "v-92ecc61ef3": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 416,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999616551060689, \"fine\": 3.774462081912272e-05}"
+   ],
+   "model_ms": 305.5681000005279,
+   "replayed_ms": 0,
+   "latency_ms": 408.79
+  },
+  "v-930666ce9b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 343,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.4752794572036626e-06, \"fine\": 0.9999963182355525}"
+   ],
+   "model_ms": 267.46170000114944,
+   "replayed_ms": 0,
+   "latency_ms": 366.93
+  },
+  "v-93720efafe": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 379,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.331066914127936e-05, \"fine\": 0.9999231100103877}"
+   ],
+   "model_ms": 288.6136999986775,
+   "replayed_ms": 0,
+   "latency_ms": 408.0
+  },
+  "v-94216de3a7": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0007326171273024897, \"fine\": 0.9992660880108629}"
+   ],
+   "model_ms": 272.6117999991402,
+   "replayed_ms": 0,
+   "latency_ms": 366.11
+  },
+  "v-94b15abeac": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 337,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999928340273583, \"fine\": 7.164060423146171e-06}"
+   ],
+   "model_ms": 271.8069000002288,
+   "replayed_ms": 0,
+   "latency_ms": 374.86
+  },
+  "v-95597b55c9": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 374,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.001170121669140402, \"fine\": 0.9988269650867954}"
+   ],
+   "model_ms": 287.01580000051763,
+   "replayed_ms": 0,
+   "latency_ms": 391.81
+  },
+  "v-95eb52d74c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 361,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999292691026883, \"fine\": 7.042436506029055e-05}"
+   ],
+   "model_ms": 289.5814999992581,
+   "replayed_ms": 0,
+   "latency_ms": 407.9
+  },
+  "v-9690cceb32": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 336,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.7683961026757187e-06, \"fine\": 0.9999958467421495}"
+   ],
+   "model_ms": 267.01170000160346,
+   "replayed_ms": 0,
+   "latency_ms": 366.19
+  },
+  "v-97203e9814": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 352,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.006759146888604245, \"fine\": 0.9932352801318152}"
+   ],
+   "model_ms": 229.82480000064243,
+   "replayed_ms": 0,
+   "latency_ms": 336.29
+  },
+  "v-9a06f9cc1e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 475,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999925679242128, \"fine\": 7.4532956963206705e-06}"
+   ],
+   "model_ms": 332.0115000005899,
+   "replayed_ms": 0,
+   "latency_ms": 447.13
+  },
+  "v-9a37509cd0": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 334,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 5.985391243568135e-06, \"fine\": 0.9999938301023231}"
+   ],
+   "model_ms": 268.3487000012974,
+   "replayed_ms": 0,
+   "latency_ms": 636.13
+  },
+  "v-9b476dd61d": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 333,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999682285134461, \"fine\": 3.168343986215192e-05}"
+   ],
+   "model_ms": 292.1388000013394,
+   "replayed_ms": 0,
+   "latency_ms": 379.88
+  },
+  "v-9bc8872a85": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999845930735115, \"fine\": 1.5383319987507667e-05}"
+   ],
+   "model_ms": 279.48880000076315,
+   "replayed_ms": 0,
+   "latency_ms": 391.18
+  },
+  "v-9f6c640a17": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 315,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999982712739632, \"fine\": 1.6527337316459e-06}"
+   ],
+   "model_ms": 257.3532999995223,
+   "replayed_ms": 0,
+   "latency_ms": 358.64
+  },
+  "v-a0a3bdf59b": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999879054567911, \"fine\": 1.208932376807052e-05}"
+   ],
+   "model_ms": 285.12790000058885,
+   "replayed_ms": 0,
+   "latency_ms": 416.44
+  },
+  "v-a19b4d2726": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 5.00500848807331e-06, \"fine\": 0.9999947694670122}"
+   ],
+   "model_ms": 231.40020000028017,
+   "replayed_ms": 0,
+   "latency_ms": 375.41
+  },
+  "v-a1bbdc3e68": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9309825028046519, \"fine\": 0.0689859975912136}"
+   ],
+   "model_ms": 261.9633000012982,
+   "replayed_ms": 0,
+   "latency_ms": 374.79
+  },
+  "v-a2e3385e70": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9926965084096957, \"fine\": 0.007299370448121498}"
+   ],
+   "model_ms": 231.69159999997646,
+   "replayed_ms": 0,
+   "latency_ms": 333.05
+  },
+  "v-a5d0e59391": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 362,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9947877359275797, \"fine\": 0.005208698261743583}"
+   ],
+   "model_ms": 233.2323999999062,
+   "replayed_ms": 0,
+   "latency_ms": 351.13
+  },
+  "v-a5eda466c0": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 321,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.004164106201122124, \"fine\": 0.9958310473268872}"
+   ],
+   "model_ms": 260.3811000008136,
+   "replayed_ms": 0,
+   "latency_ms": 381.61
+  },
+  "v-a6cd674e80": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.6886878118022752, \"fine\": 0.3112318162368996}"
+   ],
+   "model_ms": 273.9763000008679,
+   "replayed_ms": 0,
+   "latency_ms": 366.29
+  },
+  "v-a6fbe9b9e7": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 322,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.99999848903235, \"fine\": 1.4991102249822802e-06}"
+   ],
+   "model_ms": 257.5375000014901,
+   "replayed_ms": 0,
+   "latency_ms": 374.52
+  },
+  "v-a893068629": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 331,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9996396852650838, \"fine\": 0.0003591366798900043}"
+   ],
+   "model_ms": 271.862699999474,
+   "replayed_ms": 0,
+   "latency_ms": 375.69
+  },
+  "v-a8c16e5879": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 656,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9995831173059995, \"fine\": 0.0004159307652753918}"
+   ],
+   "model_ms": 239.93669999981648,
+   "replayed_ms": 0,
+   "latency_ms": 324.36
+  },
+  "v-a8e4cd0a1a": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9967606606849723, \"fine\": 0.003237877682203808}"
+   ],
+   "model_ms": 251.2752000002365,
+   "replayed_ms": 0,
+   "latency_ms": 374.97
+  },
+  "v-a91d985aee": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 325,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.00027719873025273516, \"fine\": 0.9997224500411569}"
+   ],
+   "model_ms": 258.9144000012311,
+   "replayed_ms": 0,
+   "latency_ms": 542.11
+  },
+  "v-aa6ebd85d7": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 334,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0017743163316456315, \"fine\": 0.998223125877127}"
+   ],
+   "model_ms": 292.7395999995497,
+   "replayed_ms": 0,
+   "latency_ms": 390.36
+  },
+  "v-aa84031a91": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999995195731679, \"fine\": 4.644029195671317e-06}"
+   ],
+   "model_ms": 229.878699999972,
+   "replayed_ms": 0,
+   "latency_ms": 316.99
+  },
+  "v-aba82005f8": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 363,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999971130810495, \"fine\": 2.919362190740296e-06}"
+   ],
+   "model_ms": 234.4984999999724,
+   "replayed_ms": 0,
+   "latency_ms": 358.74
+  },
+  "v-abf09f0282": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 320,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999976517309473, \"fine\": 2.314216260762578e-06}"
+   ],
+   "model_ms": 257.8741000015725,
+   "replayed_ms": 0,
+   "latency_ms": 358.12
+  },
+  "v-acf6381ef0": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 342,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999922902359201, \"fine\": 7.477808820149093e-06}"
+   ],
+   "model_ms": 273.2051999992109,
+   "replayed_ms": 0,
+   "latency_ms": 383.25
+  },
+  "v-acfd2da362": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 389,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.013569585191912446, \"fine\": 0.986423464731781}"
+   ],
+   "model_ms": 230.31279999850085,
+   "replayed_ms": 0,
+   "latency_ms": 340.61
+  },
+  "v-ae6a035353": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 352,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999998646592312, \"fine\": 1.1960933976038967e-06}"
+   ],
+   "model_ms": 274.23779999844555,
+   "replayed_ms": 0,
+   "latency_ms": 383.83
+  },
+  "v-aee1eabfd3": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 9.27278274838275e-05, \"fine\": 0.999905386528755}"
+   ],
+   "model_ms": 230.61719999896013,
+   "replayed_ms": 0,
+   "latency_ms": 324.82
+  },
+  "v-af6616cb93": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 407,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999816301338805, \"fine\": 1.8297174929008258e-05}"
+   ],
+   "model_ms": 231.51620000135154,
+   "replayed_ms": 0,
+   "latency_ms": 341.9
+  },
+  "v-b08e4886fe": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 332,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.056402044977400485, \"fine\": 0.9435703151800051}"
+   ],
+   "model_ms": 261.56300000002375,
+   "replayed_ms": 0,
+   "latency_ms": 374.56
+  },
+  "v-b1089b7053": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.013672185340669342, \"fine\": 0.9863192526298211}"
+   ],
+   "model_ms": 270.98259999911534,
+   "replayed_ms": 0,
+   "latency_ms": 382.84
+  },
+  "v-b366e54b69": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 392,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999810302429937, \"fine\": 1.867480576194454e-05}"
+   ],
+   "model_ms": 289.93420000006154,
+   "replayed_ms": 0,
+   "latency_ms": 383.44
+  },
+  "v-b44fc691c4": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 339,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999968267178656, \"fine\": 3.1196263669244106e-06}"
+   ],
+   "model_ms": 274.1345000013098,
+   "replayed_ms": 0,
+   "latency_ms": 633.25
+  },
+  "v-b4563c6fc0": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 653,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998426293572692, \"fine\": 0.00015686018703751963}"
+   ],
+   "model_ms": 239.06499999975495,
+   "replayed_ms": 0,
+   "latency_ms": 365.86
+  },
+  "v-b5973cde2f": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 385,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999830029652996, \"fine\": 1.6865361072315342e-05}"
+   ],
+   "model_ms": 235.97909999989497,
+   "replayed_ms": 0,
+   "latency_ms": 359.34
+  },
+  "v-b628513e4c": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 325,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.3424340956719532e-05, \"fine\": 0.9999864241395647}"
+   ],
+   "model_ms": 233.42550000052142,
+   "replayed_ms": 0,
+   "latency_ms": 357.35
+  },
+  "v-b6315b5f6f": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 359,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 7.8394719970797e-06, \"fine\": 0.9999909576414369}"
+   ],
+   "model_ms": 283.9850000000297,
+   "replayed_ms": 0,
+   "latency_ms": 392.06
+  },
+  "v-b7c7c432c4": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 360,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9651097423378426, \"fine\": 0.03487867096864789}"
+   ],
+   "model_ms": 228.3183999988978,
+   "replayed_ms": 0,
+   "latency_ms": 340.86
+  },
+  "v-b7f55b2106": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 333,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999951201281841, \"fine\": 4.930943347347116e-06}"
+   ],
+   "model_ms": 271.29539999987173,
+   "replayed_ms": 0,
+   "latency_ms": 366.29
+  },
+  "v-ba8ff0ba39": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 323,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.241047200213808e-05, \"fine\": 0.9999768893480291}"
+   ],
+   "model_ms": 261.03969999894616,
+   "replayed_ms": 0,
+   "latency_ms": 358.01
+  },
+  "v-bc27eefdb6": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 331,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999492802262647, \"fine\": 5.059080088196999e-05}"
+   ],
+   "model_ms": 260.7423999997991,
+   "replayed_ms": 0,
+   "latency_ms": 358.77
+  },
+  "v-bde7564c84": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 319,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.005195179665382513, \"fine\": 0.9947959781569048}"
+   ],
+   "model_ms": 260.8743999990111,
+   "replayed_ms": 0,
+   "latency_ms": 366.96
+  },
+  "v-be0f0b9a61": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 336,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 3.366033148401226e-05, \"fine\": 0.9999653345613717}"
+   ],
+   "model_ms": 271.44439999938186,
+   "replayed_ms": 0,
+   "latency_ms": 374.6
+  },
+  "v-bf177042a9": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 329,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.8625977570464398e-05, \"fine\": 0.9999706991130062}"
+   ],
+   "model_ms": 270.9522000004654,
+   "replayed_ms": 0,
+   "latency_ms": 391.13
+  },
+  "v-c1268641f1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 381,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9764293962243171, \"fine\": 0.023557595365984042}"
+   ],
+   "model_ms": 288.0260999991151,
+   "replayed_ms": 0,
+   "latency_ms": 366.56
+  },
+  "v-c576c0ca85": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 361,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999902041852659, \"fine\": 9.895024449725618e-06}"
+   ],
+   "model_ms": 289.1402000004746,
+   "replayed_ms": 0,
+   "latency_ms": 399.83
+  },
+  "v-c614c10356": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0028018569715393725, \"fine\": 0.9971957173883574}"
+   ],
+   "model_ms": 239.28449999948498,
+   "replayed_ms": 0,
+   "latency_ms": 472.57
+  },
+  "v-c6ff3ee5e3": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 329,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999981173426458, \"fine\": 1.8806713202109963e-06}"
+   ],
+   "model_ms": 280.9185999994952,
+   "replayed_ms": 0,
+   "latency_ms": 669.44
+  },
+  "v-c92454112e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 337,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.004432177635256874, \"fine\": 0.9955647586058634}"
+   ],
+   "model_ms": 262.7702000008867,
+   "replayed_ms": 0,
+   "latency_ms": 398.82
+  },
+  "v-ca6edadbae": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 387,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9993006069419517, \"fine\": 0.0006989034950842665}"
+   ],
+   "model_ms": 230.65839999981108,
+   "replayed_ms": 0,
+   "latency_ms": 334.69
+  },
+  "v-cb71ef281c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 329,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999963340401488, \"fine\": 3.7403791094562854e-06}"
+   ],
+   "model_ms": 262.9365000011603,
+   "replayed_ms": 0,
+   "latency_ms": 356.99
+  },
+  "v-cb9370b29b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 379,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.1329713894268163, \"fine\": 0.8669720936487765}"
+   ],
+   "model_ms": 287.89060000053723,
+   "replayed_ms": 0,
+   "latency_ms": 391.56
+  },
+  "v-cbe7843703": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9244003056583169, \"fine\": 0.07557839191052632}"
+   ],
+   "model_ms": 234.51509999904374,
+   "replayed_ms": 0,
+   "latency_ms": 341.97
+  },
+  "v-cefae54723": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 351,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 4.380872914067587e-06, \"fine\": 0.9999944083692394}"
+   ],
+   "model_ms": 273.3235000014247,
+   "replayed_ms": 0,
+   "latency_ms": 383.21
+  },
+  "v-d31e861c42": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 370,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999998588996201, \"fine\": 1.308008639659218e-06}"
+   ],
+   "model_ms": 274.3977000009181,
+   "replayed_ms": 0,
+   "latency_ms": 375.18
+  },
+  "v-d89a3d4fc0": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 346,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0019273747198890092, \"fine\": 0.9980697952313218}"
+   ],
+   "model_ms": 276.33140000034473,
+   "replayed_ms": 0,
+   "latency_ms": 373.4
+  },
+  "v-db68b2c6de": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 377,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0019652931909597813, \"fine\": 0.9980328789860056}"
+   ],
+   "model_ms": 289.9443999995128,
+   "replayed_ms": 0,
+   "latency_ms": 499.79
+  },
+  "v-dbe93eb7ab": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 355,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 1.1513676767896533e-05, \"fine\": 0.9999882191761412}"
+   ],
+   "model_ms": 265.9315000000788,
+   "replayed_ms": 0,
+   "latency_ms": 392.25
+  },
+  "v-df44e9465c": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0035359779253939564, \"fine\": 0.996461093519709}"
+   ],
+   "model_ms": 271.69340000000375,
+   "replayed_ms": 0,
+   "latency_ms": 374.74
+  },
+  "v-e1e229e76e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 329,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 8.58064630923028e-06, \"fine\": 0.9999913168491779}"
+   ],
+   "model_ms": 272.476000000097,
+   "replayed_ms": 0,
+   "latency_ms": 375.31
+  },
+  "v-e1efe3e53e": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 321,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 2.6974824583572096e-06, \"fine\": 0.9999970331581681}"
+   ],
+   "model_ms": 260.77319999967585,
+   "replayed_ms": 0,
+   "latency_ms": 376.11
+  },
+  "v-e30ebe2859": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 350,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 8.837356734584408e-05, \"fine\": 0.9999115957895844}"
+   ],
+   "model_ms": 228.78259999924921,
+   "replayed_ms": 0,
+   "latency_ms": 522.83
+  },
+  "v-e46ccad81b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 345,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.002790676729807933, \"fine\": 0.997206908467141}"
+   ],
+   "model_ms": 259.46549999935087,
+   "replayed_ms": 0,
+   "latency_ms": 350.14
+  },
+  "v-e51a41de3c": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999917670306547, \"fine\": 8.25472898259221e-06}"
+   ],
+   "model_ms": 273.9775999998528,
+   "replayed_ms": 0,
+   "latency_ms": 408.26
+  },
+  "v-e602282375": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 358,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 4.369938467785882e-05, \"fine\": 0.9999555735050907}"
+   ],
+   "model_ms": 274.06560000054014,
+   "replayed_ms": 0,
+   "latency_ms": 374.66
+  },
+  "v-e862ab7555": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 325,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999946911256306, \"fine\": 5.177519176883275e-06}"
+   ],
+   "model_ms": 275.61340000102064,
+   "replayed_ms": 0,
+   "latency_ms": 366.52
+  },
+  "v-e88b5ddcca": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 363,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999920144584614, \"fine\": 7.984369726412716e-06}"
+   ],
+   "model_ms": 288.12939999988885,
+   "replayed_ms": 0,
+   "latency_ms": 408.18
+  },
+  "v-ea99b236dd": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 344,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999897440705472, \"fine\": 1.0135263450785557e-05}"
+   ],
+   "model_ms": 275.92530000038096,
+   "replayed_ms": 0,
+   "latency_ms": 374.74
+  },
+  "v-ebda7b88f4": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 334,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 4.3182446138449345e-05, \"fine\": 0.9999566279823537}"
+   ],
+   "model_ms": 271.8671999991784,
+   "replayed_ms": 0,
+   "latency_ms": 366.4
+  },
+  "v-ef930b21d1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 360,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.99995579349835, \"fine\": 4.396021187026591e-05}"
+   ],
+   "model_ms": 230.5491000006441,
+   "replayed_ms": 0,
+   "latency_ms": 316.9
+  },
+  "v-f10090a6bb": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 324,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999805032273166, \"fine\": 1.9475736813361466e-05}"
+   ],
+   "model_ms": 254.5890999990661,
+   "replayed_ms": 0,
+   "latency_ms": 341.28
+  },
+  "v-f118ad9602": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 342,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.996316568743048, \"fine\": 0.0036819530662761143}"
+   ],
+   "model_ms": 272.95540000159235,
+   "replayed_ms": 0,
+   "latency_ms": 400.64
+  },
+  "v-f2c43425dc": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 341,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9812029397763051, \"fine\": 0.018789998205387654}"
+   ],
+   "model_ms": 238.20229999910225,
+   "replayed_ms": 0,
+   "latency_ms": 331.93
+  },
+  "v-f39bbb69e4": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 337,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999984653901837, \"fine\": 1.540040613745286e-05}"
+   ],
+   "model_ms": 263.4405999997398,
+   "replayed_ms": 0,
+   "latency_ms": 375.1
+  },
+  "v-f6cbe721ef": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 366,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0019787200545270116, \"fine\": 0.9980190699376802}"
+   ],
+   "model_ms": 262.7660999987711,
+   "replayed_ms": 0,
+   "latency_ms": 358.31
+  },
+  "v-f730b5e8c9": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 349,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.5186003731710448, \"fine\": 0.481328473815251}"
+   ],
+   "model_ms": 229.45089999848278,
+   "replayed_ms": 0,
+   "latency_ms": 317.2
+  },
+  "v-f7d4e6c4f1": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9998280556773564, \"fine\": 0.00017174718802039893}"
+   ],
+   "model_ms": 237.75169999862555,
+   "replayed_ms": 0,
+   "latency_ms": 533.33
+  },
+  "v-f905cff6f6": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 381,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9249949327373117, \"fine\": 0.07497035731285936}"
+   ],
+   "model_ms": 286.651599999459,
+   "replayed_ms": 0,
+   "latency_ms": 391.15
+  },
+  "v-fb6084a09b": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 340,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.35244049048985876, \"fine\": 0.6475039635078002}"
+   ],
+   "model_ms": 230.8604000008927,
+   "replayed_ms": 0,
+   "latency_ms": 316.17
+  },
+  "v-fbed1180b3": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 409,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.0005998034162369349, \"fine\": 0.9993981123037237}"
+   ],
+   "model_ms": 228.41729999890958,
+   "replayed_ms": 0,
+   "latency_ms": 316.77
+  },
+  "v-fbf82e3474": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 342,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999975961858801, \"fine\": 2.5049194235974833e-06}"
+   ],
+   "model_ms": 258.414999998422,
+   "replayed_ms": 0,
+   "latency_ms": 366.5
+  },
+  "v-fc71682273": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 331,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.999994902955166, \"fine\": 5.154826159830404e-06}"
+   ],
+   "model_ms": 272.24349999960396,
+   "replayed_ms": 0,
+   "latency_ms": 408.02
+  },
+  "v-fdab518e7a": {
+   "verdict": "supported",
+   "claims": [],
+   "usage": {
+    "prompt": 338,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> no </score>\", \"risk\": 0.1476905193504504, \"fine\": 0.8522508677030891}"
+   ],
+   "model_ms": 273.0938000004244,
+   "replayed_ms": 0,
+   "latency_ms": 383.59
+  },
+  "v-fe61625260": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 325,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9999668101830411, \"fine\": 3.28630666439411e-05}"
+   ],
+   "model_ms": 260.6801000001724,
+   "replayed_ms": 0,
+   "latency_ms": 349.11
+  },
+  "v-fe939d570e": {
+   "verdict": "insufficient",
+   "claims": [],
+   "usage": {
+    "prompt": 357,
+    "completion": 9
+   },
+   "raw": [
+    "{\"text\": \"\\n<score> yes </score>\", \"risk\": 0.9890144235416246, \"fine\": 0.010981813817463347}"
+   ],
+   "model_ms": 232.64049999852432,
+   "replayed_ms": 0,
+   "latency_ms": 391.52
+  }
+ }
+}
