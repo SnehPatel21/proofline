@@ -6,49 +6,59 @@ Proofline checks a sentence or a tool call against its sources before anybody re
 *contradicted* or *not enough evidence*, and points at the words that decide it. It works on three things an assistant
 does: rewriting a résumé line, filling in a web form, and calling the tools of a plant logbook.
 
-![A claim, its verdict, and a line to the words in the source that decide it](docs/screenshot.png)
+![The first page of the site: a question about the north boiler, a tool call that read the south boiler, and the two checks that caught it](docs/screenshot.png)
 
 ## The hardest mistake
 
-Version 0.1 got 43 of 48 verdicts right on its locked test. On 80 new cases, written after it was frozen, it got 46 to
-48 right, and **one careful prompt to a small model beat it** with 54 to 61.
+Version 0.3 approved none of the 41 false claims in its fresh test. Then a reviewer read the code and broke it with one
+line. The record said "at least 40 support tickets per week", the claim said "exactly 30", and the number check answered
+*Number checks out*.
 
-The rules had been fitted to the way their author writes. Where no rule objected, matching words passed for proof, so
-"Built a dashboard in React and its backend in Go" was approved from "I built the dashboard in React. Omar wrote its
-backend in Go."
+It got worse. The scorers gave full marks to a sentence with the right number and the wrong boiler, and the release gate
+skipped a run that was missing. No test had shown any of this, because the tests and the code have the same author.
 
-Since version 0.2 nothing approves by matching words. Checks can object, a model trained to compare a text with its
-documents has to read the whole claim, and it has to copy the sentence that proves it. Version 0.3 also takes long lines
-apart and reads from the sentence who did something. Version 0.2 had approved "Baked the cake." from "The landlady baked
-the cake.", because its list of jobs had no landlady.
+So version 0.4 is mostly about the tests:
 
-Every version is frozen before its test exists. These are two sets that no version had seen. Other people wrote and
-labelled the second:
+- **A limit is a set of values.** 10,920 generated pairs of limits come out right. Version 0.3 got 9,232 of them.
+- **The scorers are tested too.** 1,197 mistakes were planted in right answers. The old scorers let 404 pass, the new
+  ones none.
+- **A release is held to a list that is written first.** What is missing, changed or incomplete blocks it.
+
+It was the second lesson of this kind. Version 0.1 got 43 of 48 verdicts right on its locked test, and on new cases one
+careful prompt to a small model beat it. Since then every version is frozen before its test exists.
+
+## How well does it work?
+
+None of these claims existed here before version 0.4 was frozen. The first set is our own. Other people wrote or marked
+the other two: claims about Wikipedia, and sentences by language models.
 
 <!-- results: written by `proofline report` -->
-|  | Fresh pairs, third set: right verdict | false approved | true kept | Claims by other people, second sample: right verdict | false approved | true kept |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proofline v0.3** | 70/80 | 0/41 | 34/39 | 165/200 | 12/100 | 88/100 |
-| Grounding model alone (8B) | 66/80 | 1/41 | 32/39 | 158/200 | 12/100 | 86/100 |
-| Proofline v0.2 | 70/80 | 0/41 | 35/39 | 165/200 | 12/100 | 88/100 |
-| Proofline v0.1 | 45/80 | 12/41 | 25/39 | N/A | N/A | N/A |
-| One careful prompt (4B model) | 55/80 | 5/41 | 27/39 | 147/200 | 11/100 | 70/100 |
-| Citation exists | 39/80 | 41/41 | 39/39 | 100/200 | 100/100 | 100/100 |
+|  | Fresh pairs, fourth set: right verdict | false approved | Claims by other people, third sample: right verdict | false approved | Sentences by AI, marked by people: right verdict | false approved | 95% are done in |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proofline v0.4** | 63/80 | 1/41 | 172/200 | 5/100 | 106/139 | 15/67 | 8.8 s |
+| Proofline v0.3 | 63/80 | 1/41 | 172/200 | 5/100 | 102/139 | 14/67 | 8.7 s |
+| Grounding model alone (8B) | 66/80 | 4/41 | 162/200 | 5/100 | 106/139 | 15/67 | 6.4 s |
+| One careful prompt (4B model) | 60/80 | 1/41 | 152/200 | 5/100 | 85/139 | 10/67 | 1.6 s |
+| Citation exists | 39/80 | 41/41 | 100/200 | 100/100 | 72/139 | 67/67 | < 0.1 s |
 <!-- /results -->
 
-- **It approved none of the 41 false claims in the fresh pairs**, in three runs. With so few claims, the true rate can
-  still be as high as 9%.
-- **It clearly beats the single prompt** on the pairs, with 70 to 71 right against 49 to 55. The prompt approved 5 false
-  claims in every run.
-- **Version 0.3 is no better than version 0.2 on new lines.** It fixed the examples it was built with, and the gain did
-  not carry over. The two are level on both sets above. A further set held only the kinds of line that v0.3 was changed
-  for, and there v0.2 got 51 of 60 right and v0.3 got 50.
-- **Nearly all of the work is done by the grounding model.** On 116 new résumé lines the model alone does as well as the
-  whole system. A rule written down before the test says that the checks for résumé lines then have to go, and
-  [decision 15](DECISIONS.md) says how. On the claims by other people the whole system got 165 right and the model alone
-  158, which can still be chance. For plant tools the checks decide the result.
-- **It misses its targets for the pairs**: both halves right in 85% of them (it got 78%) and 90% of true claims kept
-  (87%).
+- **Version 0.4 reads no better than version 0.3.** On the first two sets the two give the same verdict every time. On
+  the sentences by AI it got 106 right instead of 102, which can be luck.
+- **It still approves false claims**: 1 of 41, 5 of 100 and 15 of 67. More than one in five false sentences by language
+  models got past it.
+- **One careful prompt is still a rival.** It asks a smaller model once, answers three to five times as fast, and
+  approved fewer false claims: 16 of 208 against 21. It pays with the true ones. It kept 141 of 211, and Proofline 192.
+- **It missed its target for speed.** The slowest twentieth of the checks should have become 40% faster. On the fresh
+  pairs it is 27%, and over all three sets nothing, because only second questions got cheaper.
+- **The checks are worth having, mostly for what they were built for.** On four fresh sets of résumé and plant claims,
+  4 of 153 false claims were approved with them and 12 by the grounding model alone. On claims about Wikipedia they stop
+  no more false ones, 25 of 300 against 24. There they help with the true ones: in the newest sample 172 verdicts are
+  right with them and 162 without.
+- **On plant tools the checks decide the result**: 40 of 40 calls right with them, 16 without. These questions have the
+  same author as the checks.
+- **On forms by strangers it is careful, and it misses who is meant.** On 25 pages it had never seen, it entered 77 of 91
+  known answers, none of them wrongly, sent nothing and ticked no consent box. But it also put the applicant's own details
+  into 7 fields that it should have left open. 6 of them ask about somebody else, such as the parents.
 
 The [benchmark report](docs/REPORT.md) starts with one page. Behind it are the intervals, the repeats, the timings and
 what each part contributes. The mistakes, and the ones that are still open, are in the
@@ -77,10 +87,15 @@ and a claim nobody can settle becomes a question to the person.
 
 ## Try it
 
-**In the browser.** [The site](https://snehpatel21.github.io/proofline/) needs no key and no account. Judge a claim
-before the verdict is shown, follow a wrong verdict to the step where it started, replay a form in Chromium and Firefox,
-or try to fool the checks on *Break my AI*. The checks run in the page. Verdicts that need a language model are saved
-runs and say so.
+**In the browser.** [The site](https://snehpatel21.github.io/proofline/) needs no key and no account. It opens with a
+tool call that reports the wrong boiler, and you can follow every verdict from step to step. On *Break my AI* you can try
+to fool the checks with lines of your own. The checks run live in the page. A language model does not, so verdicts that
+need one are recorded runs and are marked as such.
+
+**With a line of your own, complete.** Open an issue with
+[this form](https://github.com/SnehPatel21/proofline/issues/new?template=break-it.yml). When the maintainer lets it run,
+the whole system reads your claim on GitHub's own machine and answers below the issue. Issues are public, so please use
+invented examples only.
 
 **On your computer.** Python 3.11 or newer. The checks need nothing else:
 
@@ -105,10 +120,19 @@ Or with Docker, where the models stay in Ollama on your computer: the two comman
 **Repeat the measurements.** `--fresh` ignores stored answers, and `--max-calls` is a spending limit.
 
 ```sh
-proofline run --split probe3 --approach A,B,C --trials 3 --fresh --out runs/mine
-proofline diff runs/v0.3/probe3-C-t1.json runs/mine/probe3-C-t1.json
+proofline run --split probe4 --approach A,B,C --trials 3 --fresh --out runs/mine
+proofline diff runs/v0.4/probe4-C-t1.json runs/mine/probe4-C-t1.json
+proofline boundaries && proofline planted      # the generated tests, a few seconds without a model
 proofline report && proofline gate
 ```
+
+## Break it again
+
+The best test of Proofline is one that its author has never seen. Write some claims, keep them to yourself, and send only
+their fingerprint: `proofline seal claims.jsonl --name my-set` prints it. Once it is committed here, you send the file. It
+is run a single time, and the result is published however it turns out.
+[This form](https://github.com/SnehPatel21/proofline/issues/new?template=sealed-set.yml) takes you through it. Nobody has
+sent a set yet.
 
 ## What is where
 
@@ -124,20 +148,24 @@ proofline report && proofline gate
 ## What it does not do
 
 - **It cannot find out whether the notes are true.** It compares a claim with the evidence it is given.
-- **The labels have one author.** An AI assistant drafted the cases and labelled them, and no second person has checked
-  them. Blind sheets for that are in [review](review). Only the VitaminC claims were labelled by other people.
-- **It still approves false claims**, 12 of the 100 by other people in the table above. Read the sentence it points to
-  before you rely on a claim.
+- **The labels of our own cases have one author.** An AI assistant drafted the cases and labelled them, and no second
+  person has checked them. Blind sheets for that are in [review](review). Only VitaminC and RAGTruth were labelled by
+  other people, and they hold no résumé lines.
+- **It still approves false claims**, as the table above shows. Read the sentence it points to before you rely on a claim.
+- **A sum can stop the model and never correct it.** The model refused "fewer than 41" for 40 deaths, and that refusal
+  stands.
 - **It reads English only.**
 - **A refusal is more reliable than its kind.** Whether a record contradicts a claim or is only silent is often a matter
   of opinion, and the model behind that choice is small.
-- The résumés, forms and plant data are invented. Nothing here has met a real applicant or a real plant.
+- The résumés and plant data are invented, and the forms are our own or practice pages by strangers. Nothing here has met
+  a real applicant or a real plant.
 
 ## Who did what
 
 Sneh Patel set the task and owns the project, and Keel, the plant logbook, is their earlier work. An AI coding
 assistant wrote most of the code, the cases and this text under their direction. The 24 starter cases and the first form
-came with the assignment. VitaminC's claims are the work of its authors.
+came with the assignment. VitaminC and RAGTruth are the work of their authors, and version 0.4 answers a review by a
+reader from outside.
 
 ## Licence
 
@@ -147,6 +175,8 @@ belongs to others:
 - [starter](starter) came with the assignment, which states no licence.
 - The samples of VitaminC (Schuster, Fisch and Barzilay, NAACL 2021) in [benchmark](benchmark) and the runs on them are
   under CC BY-SA 3.0.
+- RAGTruth (Niu and others, ACL 2024) is under the MIT licence, but the news, web pages and reviews it quotes belong to
+  others. This repository holds labels and fingerprints of its sample and none of the texts.
 - The site is built with React and Next.js (MIT) and shows IBM Plex (SIL Open Font License). Its checks run in
   [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0).
 - Granite Guardian, Qwen and the DeBERTa inference model are under Apache 2.0. None of their weights are in this

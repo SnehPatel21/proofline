@@ -4,13 +4,13 @@ Open [the site](https://snehpatel21.github.io/proofline/) on the first page. Eac
 
 | Time | Click | Say |
 | --- | --- | --- |
-| 0:00 | Nothing yet. The first page shows a claim and its record. | "AI tools sound sure of themselves. This one has to show its evidence. Does this record back this line?" |
-| 0:10 | Let the visitor choose a verdict. | "You said this, Proofline said that, and here is the sentence that decides it." |
-| 0:25 | Scroll to **How well does it work?** | "This was the hardest lesson. The first version got 43 of 48 on its own test. On new cases, one careful prompt beat it. The current one approved none of 41 false claims on new pairs. But it is no better than the version before it, and the page says so." |
-| 0:40 | **Failures**, first entry | "Every word of the claim is in the record, so it was approved. But Omar wrote the backend. Matching words are no proof, and nothing is approved that way any more." |
-| 0:55 | **Break my AI**. Change a number in the claim. | "The checks run in this browser tab. A wrong sum is refuted at once. If it finds nothing, it doesn't approve either. It says it can't prove it." |
-| 1:10 | **Replay**, first form, then **Play** | "The page throws the form away after four seconds. The plain script hands over empty fields. The assistant reads everything back, and it never ticks a consent box." |
-| 1:25 | Back to the first page | "What it can't do yet is written next to the results. Try to break it." |
+| 0:00 | Nothing yet. The first page shows a tool call and an answer. | "The AI got the number right. It reported the wrong boiler. The sentence sounds fine, and nobody would notice." |
+| 0:15 | **Ask the right boiler**. Then change a digit in the sentence. | "Now both are backed by the site list and the tool. One wrong digit, and it is refuted. These checks run in this browser tab." |
+| 0:30 | **Browser assistant** | "This page throws its form away after four seconds. The script hands over an empty form. Proofline reads every value back, and it never ticks a consent box." |
+| 0:45 | Scroll to **Would you have caught it?** and let the visitor choose. | "You said this, Proofline said that, and here are the words that decide it." |
+| 1:00 | **How well does it work?** | "A reviewer broke version 0.3 with one line, *exactly 30* where the record says *at least 40*. No test had shown it. Version 0.4 fixes that, but on new claims it reads no better. It still approved 21 of 208 false ones, and the page says so." |
+| 1:15 | **Break my AI**. Let the visitor type a line. | "If the checks find nothing, that is no approval. It says it can't prove it. The complete system needs a graphics card, and an issue on GitHub asks it." |
+| 1:25 | Back to the first page | "The best test is one I have never seen. Write some claims, send me only their fingerprint, and I publish whatever comes out." |
 
 If there is time for one question, the best one is "Who labelled the test?" The honest answer is in
 [benchmark/README.md](../benchmark/README.md).

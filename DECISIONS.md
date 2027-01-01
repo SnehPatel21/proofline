@@ -212,3 +212,139 @@ stay as their authors set them.
 - For plant tools the checks stay. There they decide the result: 40 of 40 calls right with them and 17 without.
 
 *This would change if* a set written by somebody else showed that the checks catch what the model lets through.
+
+## 16. A limit is a set of values
+
+A reviewer from outside broke v0.3 with one line. The record says "at least 40 support tickets per week", the line says
+"exactly 30", and the number check answered *Number checks out*. It had compared the two numbers and never asked which
+one was a limit. No fresh set had shown it, because its author had not thought of it either.
+
+Now an amount is the set of values it allows ([bounds.py](src/proofline/bounds.py)). "At least 40" is [40, ∞) and "more
+than 40" is (40, ∞). There are three answers and no exceptions:
+
+- the record's set lies inside the claim's: supported
+- the two have no value in common: contradicted
+- anything else: not enough evidence
+
+`proofline boundaries` writes every wording of a limit against every other, on both sides of the point where the answer
+changes. The expected answers come from counting and not from the code. All 10,920 pairs are right. v0.3 got 9,232, and
+744 of its mistakes called something supported that is not.
+
+What language does to numbers needed three conventions. They stand in the tests:
+
+- A plain number may be told with fewer digits: 199 may become 200, and never the other way round. "Exactly" ends this.
+- Things that come whole are counted whole: more than 40 people are at least 41.
+- "About 40" is a range, and leaving out the "about" is no lie.
+
+The pairs are written with digits. An amount in words can still lose its limit: "under a minute" for 48 seconds is
+refuted as in v0.3. It stood in the failure log when v0.4 was frozen, and it was overlooked.
+
+## 17. The scorer has to be tested like the system
+
+The same reviewer read the code that gives the marks for the plant questions, and found it too kind in two places. A
+request that is unclear counted as well handled whenever no call was made, even if the assistant asked for the wrong
+thing or asked nothing. And a sentence with the right number passed for true when it named the wrong boiler.
+
+Now the question has to be about what is missing, and a sentence has to have the right equipment, measurement, unit, time
+and nothing else in it. `proofline planted` takes right answers, plants one mistake in each and shows them to the
+scorers. Of 1,197 planted mistakes the old scorers let 404 pass and the new ones none. 70 sentences are left to a person,
+because nobody can score "the pressure is normal" with a rule.
+
+With the new marks, v0.3's published figure for the language model alone falls from 17 of 40 calls to 16.
+
+## 18. A release is held to a list that was written first
+
+The gate compared the runs it found. A run that was missing was skipped, and a changed label changed no fingerprint. So
+the list comes first now. `proofline manifest` writes down every set with a fingerprint of its cases and one of its
+answers, every run and how often it is repeated, the code, the scorer, the models and the prompts
+([releases](releases)). It is committed before anything is measured. The gate then works out every score again from the
+answers. What is missing, changed, incomplete or made too early blocks the release, and so does a result that nobody
+announced.
+
+## 19. Ask for reasons only when they are needed
+
+v0.3 took 23 seconds for the slowest twentieth of its cases, against 13 for v0.2, and got no more of them right. Most of
+that time went into follow-up questions about lines that were fine.
+
+The model can answer with one word and say how sure it is, or explain itself, which takes several times as long. The
+first reading is always explained, because it has to copy the proof. The follow-ups now get the short answer first. Only
+if it is not sure enough does the model explain itself, and a short answer alone never refuses a line. The bars, 99% and
+99.9%, come from 1,247 used cases: above them the full answer had never objected, in 0 of 174 single claims, 0 of 17
+doubts and 0 of 222 questions about overstatement. On 1,325 used cases the verdicts were the same as with full answers
+every time.
+
+The short answer was also tried as a second opinion on the first reading. It is worth nothing there. Of 23 false
+approvals on claims by other people it was at least 99.9% sure of 12.
+
+## 20. No complete system on the public site, and a way to ask it all the same
+
+Whoever tests Proofline with a line of their own wants the complete answer. A hosted model costs money and needs an
+account. A model that is small enough for a browser would have been the way out, so four of them were tried on 612 used
+cases together with the checks. The best got 81% right and approved about one false claim in five. A demo that approves
+so easily would show another program, so it was left out.
+
+What there is instead:
+
+- The site says at every answer where it comes from: *live deterministic checks*, *live model verification* or *recorded
+  run*.
+- An issue on GitHub can hold a claim and its evidence. When the maintainer lets it run, the complete system reads it on
+  GitHub's own machine and answers below it. Without a graphics card that takes minutes.
+- The Docker image and `proofline serve` run everything on one's own computer.
+
+*This would change if* a small model did as well on fresh data, or if there were a budget for a hosted one with a limit
+for each visitor.
+
+## 21. Marks by strangers, without their texts
+
+VitaminC has claims that people wrote. [RAGTruth](https://github.com/ParticleMedia/RAGTruth) has what matters more here:
+sentences that language models wrote, in which annotators marked what the source does not carry. The corpus is free, and
+the news, web pages and reviews in it belong to others. So this repository holds the place of each sentence, its label
+and a fingerprint of the case. The texts stay in a folder that git ignores, and the runs are stored without a word of
+them. Whoever builds the sample again can see that it is the same.
+
+## 22. v0.4 is tested better, and it reads no better
+
+v0.4 was frozen, and then three sets were made or drawn that it had never seen:
+
+| Set | v0.3: right | v0.3: false approved | v0.4: right | v0.4: false approved |
+| --- | ---: | ---: | ---: | ---: |
+| Fourth fresh set | 63/80 | 1/41 | 63/80 | 1/41 |
+| Claims by other people, third sample | 172/200 | 5/100 | 172/200 | 5/100 |
+| Sentences by AI, marked by people | 102/139 | 14/67 | 106/139 | 15/67 |
+
+On the first two sets the versions agree about every single claim. The bugs that the reviewer found are real, and they are
+fixed, but lines like theirs are rare in these sets. Only the generated tests of decision 16 show the difference. On the
+third set v0.4 can point at a passage in structured data, where v0.3 found no sentence to copy. That kept four more true
+sentences and approved two more false ones, which v0.3 had refused for the wrong reason.
+
+**The target for speed was missed.** The 95th percentile was to fall by 40%. On the fourth fresh set it fell by 27%, and
+over all three sets it did not fall. The saving from decision 19 applies to second questions, and 28 of the 80 claims in
+our own set needed one, against 4 of 200 and 2 of 139 in the others. The old sets had promised more, because they are
+full of lines that raise doubts.
+
+**The rule from decision 15 was not followed.** It said that v0.4 should start from the grounding model alone for résumé
+lines. The review came first, and it was about the checks, so v0.4 kept them and repaired them. That leaves the question
+open that decision 14 asked, and there are now four sets of our own that were fresh when they were run:
+
+| All four together | Right | False approved | True ones kept |
+| --- | ---: | ---: | ---: |
+| The whole system | 249/300 | 4/153 | 126/147 |
+| The grounding model alone | 245/300 | 12/153 | 122/147 |
+
+Nine false claims were stopped by the checks alone, and one was approved because of them. Chance would do that about one
+time in fifty. It is weaker than it sounds, because nobody announced this count before the sets were run. No single set
+shows it.
+
+On claims about Wikipedia the checks do something else. Over the three samples 25 of 300 false ones were approved with
+the checks and 24 without, so they protect nobody there. But 497 of 600 verdicts are right with them and 483 without. Most
+of that comes from the newest sample, 172 against 162, where the model alone refuses more true claims. The model gets the
+sums worked out before it answers, and without these notes it is 168.
+
+- The checks stay. For résumé lines and plant tools the reason is that only a third as many false claims get through with
+  them.
+- The question about overstatement is the first part to go when time or money is short. On the fourth fresh set the
+  verdicts are the same without it, and the 95th percentile falls from 10.2 to 5.2 seconds. That is one run each, and the
+  repeats of the whole system differ by two seconds. On the two sets before, it had stopped two false claims.
+- v0.5 needs a set of résumé lines by another author before it needs another check.
+
+*This would change if* a sealed set by somebody else showed no gain from the checks.
