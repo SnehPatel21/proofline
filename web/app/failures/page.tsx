@@ -32,7 +32,7 @@ export default function FailuresPage() {
           Open one to follow it through the pipeline to the step where it went wrong.
         </p>
         <ul className="row note" style={{ gap: "4px 24px" }}>
-          {STAGES.map((s) => [s, wrong.filter((w) => w.fault === s).length] as const).filter(([, n]) => n).map(([s, n]) => <li key={s}>{s}: {n}</li>)}
+          {Object.entries(STAGES).map(([key, s]) => [s.name, wrong.filter((w) => w.fault === key).length] as const).filter(([, n]) => n).map(([name, n]) => <li key={name}>{name}: {n}</li>)}
         </ul>
         <div className="cases">
           {wrong.map(({ item, row, fault, set }) => (
@@ -44,7 +44,7 @@ export default function FailuresPage() {
               <div className="stack failure-body">
                 <div>{Object.entries(item.evidence).map(([source, text]) => <p key={source}><span className="mono note">{source}</span> <span className="doc">{text}</span></p>)}</div>
                 <p className="note">Why the label says so: {item.reason}</p>
-                <Trace row={row} fault={fault} />
+                <Trace steps={row.trace} fault={fault} />
                 <p className="note"><Link href={`/evidence/${item.id}/`}>Open this case</Link></p>
               </div>
             </details>

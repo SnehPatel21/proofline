@@ -11,7 +11,7 @@ const HELP: Record<Kind, string> = { supported: "The record backs every part of 
 export const ALWAYS_SHOW = "proofline.show-verdicts";
 
 /** The verdict stays covered until the visitor has made their own call, or asks to see it. */
-export function CaseReveal({ item, row, pair, compact = false, onNext }: { item: Case; row: Row; pair?: Case; compact?: boolean; onNext?: () => void }) {
+export function CaseReveal({ item, row, pair, compact = false, onNext, children }: { item: Case; row: Row; pair?: Case; compact?: boolean; onNext?: () => void; children?: React.ReactNode }) {
   const [guess, setGuess] = useState<Kind | "skipped" | null>(null);
   useEffect(() => { if (!compact && localStorage.getItem(ALWAYS_SHOW) === "1") setGuess("skipped"); }, [compact]);
   const open = guess !== null;
@@ -47,6 +47,7 @@ export function CaseReveal({ item, row, pair, compact = false, onNext }: { item:
           ) : null}
         </div>
       )}
+      {open ? children : null}
       {onNext && open ? <div><button type="button" className="button" onClick={onNext}>Next one</button></div> : null}
     </div>
   );

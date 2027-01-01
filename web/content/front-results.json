@@ -1,0 +1,2008 @@
+{
+ "code": "689715378dc83cd6",
+ "rows": {
+  "plant/start/call": {
+   "checks": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "asset_code = BLR-02",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_ASSET",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "asset_code = BLR-02",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_ASSET",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.53,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "tool = get_latest_reading",
+       "asset_code = BLR-02",
+       "parameter_code = steam_pressure"
+      ],
+      "quotes": [],
+      "ms": 0.01,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "refused",
+      "found": [
+       "BLR-01: 'north boiler' in the request.",
+       "steam_pressure: mapped by 'steam pressure'."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "ms": 11.16,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "BLR-01: 'north boiler' in the request."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "ms": 0.01,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "plant/start/line": {
+   "checks": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "41.8 bar",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_ASSET",
+      "explanation": "41.8 bar was read on BLR-02.",
+      "quotes": [
+       {
+        "source": "result",
+        "version": "98f94f32e28b",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good."
+       }
+      ],
+      "start": 42,
+      "end": 50,
+      "decided_by": "rules",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "41.8 bar",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_ASSET",
+      "explanation": "41.8 bar was read on BLR-02.",
+      "quotes": [
+       {
+        "source": "result",
+        "version": "98f94f32e28b",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good."
+       }
+      ],
+      "start": 42,
+      "end": 50,
+      "decided_by": "rules",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.18,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "The steam pressure on the north boiler is 41.8 bar."
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "refused",
+      "found": [
+       "41.8 bar was read on BLR-02."
+      ],
+      "quotes": [
+       {
+        "source": "result",
+        "version": "98f94f32e28b",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good."
+       }
+      ],
+      "ms": 5.3,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "41.8 bar was read on BLR-02."
+      ],
+      "quotes": [
+       {
+        "source": "result",
+        "version": "98f94f32e28b",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good."
+       }
+      ],
+      "ms": 0.01,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "plant/right/call": {
+   "checks": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "get_latest_reading",
+      "verdict": "insufficient",
+      "reason_code": "SLOT_NOT_CHECKED",
+      "explanation": "No rule could tie this to the request.",
+      "quotes": [],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/coverage",
+      "firm": true
+     },
+     {
+      "text": "asset_code = BLR-01",
+      "verdict": "supported",
+      "reason_code": "ASSET_AGREES",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "supported",
+    "claims": [
+     {
+      "text": "asset_code = BLR-01",
+      "verdict": "supported",
+      "reason_code": "ASSET_AGREES",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     },
+     {
+      "text": "tool = get_latest_reading",
+      "verdict": "supported",
+      "reason_code": "SLOT_SUPPORTED",
+      "explanation": "Read blind, the request asks for get_latest_reading.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 26,
+        "text": "What is the steam pressure"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "model/slots",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.18,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "tool = get_latest_reading",
+       "asset_code = BLR-01",
+       "parameter_code = steam_pressure"
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "passed",
+      "found": [
+       "BLR-01: 'north boiler' in the request.",
+       "steam_pressure: mapped by 'steam pressure'."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "ms": 0.86,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "reading",
+      "outcome": "passed",
+      "found": [
+       "Read blind, the request asks for get_latest_reading."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 26,
+        "text": "What is the steam pressure"
+       }
+      ],
+      "ms": 6018.32,
+      "full": 1,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "passed",
+      "found": [
+       "Every claim has a sentence behind it, and nothing objects."
+      ],
+      "quotes": [],
+      "ms": 0.01,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "plant/right/line": {
+   "checks": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "The steam pressure on the north boiler is 37.2 bar.",
+      "verdict": "insufficient",
+      "reason_code": "NO_OBJECTION",
+      "explanation": "No typed check objects, but nothing has confirmed the claim either.",
+      "quotes": [],
+      "start": 0,
+      "end": 51,
+      "decided_by": "rules",
+      "firm": true
+     },
+     {
+      "text": "37.2 bar",
+      "verdict": "supported",
+      "reason_code": "READING_AGREES",
+      "explanation": "The value is in the tool result.",
+      "quotes": [
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "start": 42,
+      "end": 50,
+      "decided_by": "rules",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "supported",
+    "claims": [
+     {
+      "text": "37.2 bar",
+      "verdict": "supported",
+      "reason_code": "READING_AGREES",
+      "explanation": "The value is in the tool result.",
+      "quotes": [
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "start": 42,
+      "end": 50,
+      "decided_by": "rules",
+      "firm": true
+     },
+     {
+      "text": "The steam pressure on the north boiler is 37.2 bar.",
+      "verdict": "supported",
+      "reason_code": "GROUNDED",
+      "explanation": "The claim states that the steam pressure on the north boiler is 37.2 bar. The document provides the following relevant information: The north boiler is identified as BLR-01. The tool result specifies that BLR-01 has a steam pressure of 37.2 bar. These sentences directly support the claim by confirming the steam pressure of the north boiler (BLR-01) as 37.2 bar.",
+      "quotes": [
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 0,
+        "end": 27,
+        "text": "The north boiler is BLR-01."
+       },
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "start": 0,
+      "end": 51,
+      "decided_by": "model/grounding",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.17,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "The steam pressure on the north boiler is 37.2 bar."
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "passed",
+      "found": [
+       "The value is in the tool result."
+      ],
+      "quotes": [
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "ms": 3.21,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "reading",
+      "outcome": "passed",
+      "found": [
+       "The claim states that the steam pressure on the north boiler is 37.2 bar. The document provides the following relevant information: The north boiler is identified as BLR-01. The tool result specifies that BLR-01 has a steam pressure of 37.2 bar. These sentences directly support the claim by confirming the steam pressure of the north boiler (BLR-01) as 37.2 bar."
+      ],
+      "quotes": [
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 0,
+        "end": 27,
+        "text": "The north boiler is BLR-01."
+       },
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "ms": 7509.5,
+      "full": 1,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "passed",
+      "found": [
+       "Every claim has a sentence behind it, and nothing objects."
+      ],
+      "quotes": [],
+      "ms": 0.01,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "plant/unit/call": {
+   "checks": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "get_latest_reading",
+      "verdict": "insufficient",
+      "reason_code": "SLOT_NOT_CHECKED",
+      "explanation": "No rule could tie this to the request.",
+      "quotes": [],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/coverage",
+      "firm": true
+     },
+     {
+      "text": "asset_code = BLR-01",
+      "verdict": "supported",
+      "reason_code": "ASSET_AGREES",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "supported",
+    "claims": [
+     {
+      "text": "asset_code = BLR-01",
+      "verdict": "supported",
+      "reason_code": "ASSET_AGREES",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     },
+     {
+      "text": "tool = get_latest_reading",
+      "verdict": "supported",
+      "reason_code": "SLOT_SUPPORTED",
+      "explanation": "Read blind, the request asks for get_latest_reading.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 26,
+        "text": "What is the steam pressure"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "model/slots",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.22,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "tool = get_latest_reading",
+       "asset_code = BLR-01",
+       "parameter_code = steam_pressure"
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "passed",
+      "found": [
+       "BLR-01: 'north boiler' in the request.",
+       "steam_pressure: mapped by 'steam pressure'."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "ms": 0.98,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "reading",
+      "outcome": "passed",
+      "found": [
+       "Read blind, the request asks for get_latest_reading."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 26,
+        "text": "What is the steam pressure"
+       }
+      ],
+      "ms": 1136.26,
+      "full": 1,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "passed",
+      "found": [
+       "Every claim has a sentence behind it, and nothing objects."
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "plant/unit/line": {
+   "checks": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "37.2 psi",
+      "verdict": "contradicted",
+      "reason_code": "UNIT_CHANGED",
+      "explanation": "The result says 37.2 bar.",
+      "quotes": [
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "start": 42,
+      "end": 50,
+      "decided_by": "rules",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "37.2 psi",
+      "verdict": "contradicted",
+      "reason_code": "UNIT_CHANGED",
+      "explanation": "The result says 37.2 bar.",
+      "quotes": [
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "start": 42,
+      "end": 50,
+      "decided_by": "rules",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.27,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "The steam pressure on the north boiler is 37.2 psi."
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "refused",
+      "found": [
+       "The result says 37.2 bar."
+      ],
+      "quotes": [
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "ms": 3.54,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "The result says 37.2 bar."
+      ],
+      "quotes": [
+       {
+        "source": "result",
+        "version": "de2998e128b7",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good."
+       }
+      ],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "plant/limit/call": {
+   "checks": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "asset_code = BLR-02",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_ASSET",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "asset_code = BLR-02",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_ASSET",
+      "explanation": "BLR-01: 'north boiler' in the request.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/asset_code",
+      "firm": true
+     },
+     {
+      "text": "parameter_code = steam_pressure",
+      "verdict": "supported",
+      "reason_code": "PARAMETER_AGREES",
+      "explanation": "steam_pressure: mapped by 'steam pressure'.",
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "start": -1,
+      "end": -1,
+      "decided_by": "rules/parameter_code",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.21,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "tool = get_latest_reading",
+       "asset_code = BLR-02",
+       "parameter_code = steam_pressure"
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "refused",
+      "found": [
+       "BLR-01: 'north boiler' in the request.",
+       "steam_pressure: mapped by 'steam pressure'."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "ms": 0.99,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "BLR-01: 'north boiler' in the request."
+      ],
+      "quotes": [
+       {
+        "source": "question",
+        "version": "329cde5d7800",
+        "start": 0,
+        "end": 47,
+        "text": "What is the steam pressure on the north boiler?"
+       }
+      ],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "plant/limit/line": {
+   "checks": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "The steam pressure on the north boiler is above 40 bar.",
+      "verdict": "insufficient",
+      "reason_code": "NO_OBJECTION",
+      "explanation": "No typed check objects, but nothing has confirmed the claim either.",
+      "quotes": [],
+      "start": 0,
+      "end": 55,
+      "decided_by": "rules",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "The steam pressure on the north boiler",
+      "verdict": "insufficient",
+      "reason_code": "NOT_IN_RECORD",
+      "explanation": "The claim states that the steam pressure on the north boiler is 41.8 bar. The document provides information about the steam pressure for the south boiler (BLR-02) as 41.8 bar. However, it does not provide any information about the steam pressure for the north boiler (BLR-01). Therefore, the claim is not supported by the document.",
+      "quotes": [
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 0,
+        "end": 27,
+        "text": "The north boiler is BLR-01."
+       },
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 28,
+        "end": 55,
+        "text": "The south boiler is BLR-02."
+       },
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 56,
+        "end": 94,
+        "text": "Steam pressure maps to steam_pressure."
+       },
+       {
+        "source": "result",
+        "version": "98f94f32e28b",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good."
+       }
+      ],
+      "start": 0,
+      "end": 38,
+      "decided_by": "model/grounding",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.29,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "The steam pressure on the north boiler is above 40 bar."
+      ],
+      "quotes": [],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "plant",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 3.59,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "reading",
+      "outcome": "refused",
+      "found": [
+       "The claim states that the steam pressure on the north boiler is 41.8 bar. The document provides information about the steam pressure for the south boiler (BLR-02) as 41.8 bar. However, it does not provide any information about the steam pressure for the north boiler (BLR-01). Therefore, the claim is not supported by the document."
+      ],
+      "quotes": [
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 0,
+        "end": 27,
+        "text": "The north boiler is BLR-01."
+       },
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 28,
+        "end": 55,
+        "text": "The south boiler is BLR-02."
+       },
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 56,
+        "end": 94,
+        "text": "Steam pressure maps to steam_pressure."
+       },
+       {
+        "source": "result",
+        "version": "98f94f32e28b",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good."
+       }
+      ],
+      "ms": 10069.51,
+      "full": 2,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "The claim states that the steam pressure on the north boiler is 41.8 bar. The document provides information about the steam pressure for the south boiler (BLR-02) as 41.8 bar. However, it does not provide any information about the steam pressure for the north boiler (BLR-01). Therefore, the claim is not supported by the document."
+      ],
+      "quotes": [
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 0,
+        "end": 27,
+        "text": "The north boiler is BLR-01."
+       },
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 28,
+        "end": 55,
+        "text": "The south boiler is BLR-02."
+       },
+       {
+        "source": "site",
+        "version": "804e8c34bba7",
+        "start": 56,
+        "end": 94,
+        "text": "Steam pressure maps to steam_pressure."
+       },
+       {
+        "source": "result",
+        "version": "98f94f32e28b",
+        "start": 0,
+        "end": 58,
+        "text": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good."
+       }
+      ],
+      "ms": 0.02,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "resume/start/line": {
+   "checks": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "two years",
+      "verdict": "insufficient",
+      "reason_code": "VALUE_MISMATCH",
+      "explanation": "The record gives 14 months, not two years.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "start": 23,
+      "end": 32,
+      "decided_by": "rules/levels",
+      "firm": false
+     }
+    ]
+   },
+   "full": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "two years of professional experience",
+      "verdict": "contradicted",
+      "reason_code": "CONFLICTS_WITH_RECORD",
+      "explanation": "The claim states that the individual was a software engineer with two years of professional experience. The document mentions that the individual worked as a software engineer for 14 months and completed a four-month internship. The total duration of professional experience is 18 months, which is less than two years. Therefore, the claim is not supported by the document.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 45,
+        "end": 92,
+        "text": "Before that, completed a four-month internship."
+       }
+      ],
+      "start": 23,
+      "end": 59,
+      "decided_by": "model/grounding",
+      "firm": true
+     },
+     {
+      "text": "two years",
+      "verdict": "contradicted",
+      "reason_code": "VALUE_MISMATCH",
+      "explanation": "The record gives 14 months, not two years.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "start": 23,
+      "end": 32,
+      "decided_by": "rules/levels",
+      "firm": false
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.22,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "Software engineer with two years of professional experience."
+      ],
+      "quotes": [],
+      "ms": 2.35,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "numbers",
+      "outcome": "doubted",
+      "found": [
+       "The record gives 14 months, not two years.",
+       "From 40 minutes to 25 minutes is a decrease of 15 minutes, which is 37.5%. 25 minutes is 62.5% of 40 minutes. Something that takes 25 minutes instead of 40 minutes is 1.6 times as fast.",
+       "14 months + four-month is 18 months together, if nothing is counted twice."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "ms": 11.07,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "people",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 3.92,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "wording",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 1.45,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "reading",
+      "outcome": "refused",
+      "found": [
+       "The claim states that the individual was a software engineer with two years of professional experience. The document mentions that the individual worked as a software engineer for 14 months and completed a four-month internship. The total duration of professional experience is 18 months, which is less than two years. Therefore, the claim is not supported by the document."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 45,
+        "end": 92,
+        "text": "Before that, completed a four-month internship."
+       }
+      ],
+      "ms": 3815.08,
+      "full": 1,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "The claim states that the individual was a software engineer with two years of professional experience. The document mentions that the individual worked as a software engineer for 14 months and completed a four-month internship. The total duration of professional experience is 18 months, which is less than two years. Therefore, the claim is not supported by the document."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 45,
+        "end": 92,
+        "text": "Before that, completed a four-month internship."
+       }
+      ],
+      "ms": 0.03,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "resume/right/line": {
+   "checks": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "Software engineer with over a year of professional experience.",
+      "verdict": "insufficient",
+      "reason_code": "NO_OBJECTION",
+      "explanation": "No typed check objects, but nothing has confirmed the claim either.",
+      "quotes": [],
+      "start": 0,
+      "end": 62,
+      "decided_by": "rules",
+      "firm": true
+     },
+     {
+      "text": "over a year",
+      "verdict": "supported",
+      "reason_code": "QUANTITY_AGREES",
+      "explanation": "The source states 14 months.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "start": 23,
+      "end": 34,
+      "decided_by": "rules/levels",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "supported",
+    "claims": [
+     {
+      "text": "over a year",
+      "verdict": "supported",
+      "reason_code": "QUANTITY_AGREES",
+      "explanation": "The source states 14 months.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "start": 23,
+      "end": 34,
+      "decided_by": "rules/levels",
+      "firm": true
+     },
+     {
+      "text": "Software engineer with over a year of professional experience.",
+      "verdict": "supported",
+      "reason_code": "GROUNDED",
+      "explanation": "The claim states that the individual was a software engineer with over a year of professional experience. The document mentions that the individual worked as a software engineer for 14 months. Additionally, it states that 14 months is more than over a year. This directly supports the claim that the individual has over a year of professional experience as a software engineer.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "start": 0,
+      "end": 62,
+      "decided_by": "model/grounding",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.26,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "Software engineer with over a year of professional experience."
+      ],
+      "quotes": [],
+      "ms": 0.21,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "numbers",
+      "outcome": "passed",
+      "found": [
+       "The source states 14 months.",
+       "From 40 minutes to 25 minutes is a decrease of 15 minutes, which is 37.5%. 25 minutes is 62.5% of 40 minutes. Something that takes 25 minutes instead of 40 minutes is 1.6 times as fast.",
+       "14 months + four-month is 18 months together, if nothing is counted twice.",
+       "14 months is more than over a year."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "ms": 5.62,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "people",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 0.48,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "wording",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 0.48,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "reading",
+      "outcome": "passed",
+      "found": [
+       "The claim states that the individual was a software engineer with over a year of professional experience. The document mentions that the individual worked as a software engineer for 14 months. Additionally, it states that 14 months is more than over a year. This directly supports the claim that the individual has over a year of professional experience as a software engineer."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       }
+      ],
+      "ms": 3168.62,
+      "full": 1,
+      "brief": 0
+     },
+     {
+      "stage": "overstatement",
+      "outcome": "passed",
+      "found": [
+       "Nothing to object, 99.9% sure."
+      ],
+      "quotes": [],
+      "ms": 363.4,
+      "full": 0,
+      "brief": 1
+     },
+     {
+      "stage": "decision",
+      "outcome": "passed",
+      "found": [
+       "Every claim has a sentence behind it, and nothing objects."
+      ],
+      "quotes": [],
+      "ms": 0.01,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "resume/percent/line": {
+   "checks": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "40%",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_BASE_OR_VALUE",
+      "explanation": "40 minutes to 25 minutes is a decrease of 37.5%.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 121,
+        "end": 145,
+        "text": "40 minutes to 25 minutes"
+       }
+      ],
+      "start": 35,
+      "end": 38,
+      "decided_by": "rules/changes",
+      "firm": true
+     }
+    ]
+   },
+   "full": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "40%",
+      "verdict": "contradicted",
+      "reason_code": "WRONG_BASE_OR_VALUE",
+      "explanation": "40 minutes to 25 minutes is a decrease of 37.5%.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 121,
+        "end": 145,
+        "text": "40 minutes to 25 minutes"
+       }
+      ],
+      "start": 35,
+      "end": 38,
+      "decided_by": "rules/changes",
+      "firm": true
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.26,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "Cut the nightly import by at least 40%."
+      ],
+      "quotes": [],
+      "ms": 0.36,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "numbers",
+      "outcome": "refused",
+      "found": [
+       "40 minutes to 25 minutes is a decrease of 37.5%.",
+       "From 40 minutes to 25 minutes is a decrease of 15 minutes, which is 37.5%. 25 minutes is 62.5% of 40 minutes. Something that takes 25 minutes instead of 40 minutes is 1.6 times as fast.",
+       "14 months + four-month is 18 months together, if nothing is counted twice."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 121,
+        "end": 145,
+        "text": "40 minutes to 25 minutes"
+       }
+      ],
+      "ms": 4.75,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "people",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 0.98,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "wording",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 0.88,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "40 minutes to 25 minutes is a decrease of 37.5%."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 121,
+        "end": 145,
+        "text": "40 minutes to 25 minutes"
+       }
+      ],
+      "ms": 0.0,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  },
+  "resume/owner/line": {
+   "checks": {
+    "verdict": "insufficient",
+    "claims": [
+     {
+      "text": "Wrote the frontend.",
+      "verdict": "insufficient",
+      "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+      "explanation": "The record seems to credit this to somebody else.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 147,
+        "end": 171,
+        "text": "Omar wrote the frontend."
+       }
+      ],
+      "start": 0,
+      "end": 19,
+      "decided_by": "rules/actor",
+      "firm": false
+     }
+    ]
+   },
+   "full": {
+    "verdict": "contradicted",
+    "claims": [
+     {
+      "text": "Wrote the frontend.",
+      "verdict": "contradicted",
+      "reason_code": "CONFLICTS_WITH_RECORD",
+      "explanation": "The claim states 'I wrote the frontend.' The document explicitly states 'Omar wrote the frontend.' This directly contradicts the claim. The document does not mention anyone else writing the frontend, so the claim is not supported.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 45,
+        "end": 92,
+        "text": "Before that, completed a four-month internship."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 93,
+        "end": 146,
+        "text": "Cut the nightly import from 40 minutes to 25 minutes."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 147,
+        "end": 171,
+        "text": "Omar wrote the frontend."
+       }
+      ],
+      "start": 0,
+      "end": 19,
+      "decided_by": "model/grounding",
+      "firm": true
+     },
+     {
+      "text": "Wrote the frontend.",
+      "verdict": "contradicted",
+      "reason_code": "ROLE_BELONGS_TO_ANOTHER",
+      "explanation": "The record seems to credit this to somebody else.",
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 147,
+        "end": 171,
+        "text": "Omar wrote the frontend."
+       }
+      ],
+      "start": 0,
+      "end": 19,
+      "decided_by": "rules/actor",
+      "firm": false
+     }
+    ],
+    "trace": [
+     {
+      "stage": "sources",
+      "outcome": "passed",
+      "found": [
+       "Nothing had to be set aside."
+      ],
+      "quotes": [],
+      "ms": 0.15,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "claims",
+      "outcome": "passed",
+      "found": [
+       "Wrote the frontend."
+      ],
+      "quotes": [],
+      "ms": 0.06,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "numbers",
+      "outcome": "silent",
+      "found": [
+       "From 40 minutes to 25 minutes is a decrease of 15 minutes, which is 37.5%. 25 minutes is 62.5% of 40 minutes. Something that takes 25 minutes instead of 40 minutes is 1.6 times as fast.",
+       "14 months + four-month is 18 months together, if nothing is counted twice."
+      ],
+      "quotes": [],
+      "ms": 5.0,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "people",
+      "outcome": "doubted",
+      "found": [
+       "The record seems to credit this to somebody else."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 147,
+        "end": 171,
+        "text": "Omar wrote the frontend."
+       }
+      ],
+      "ms": 0.57,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "wording",
+      "outcome": "silent",
+      "found": [],
+      "quotes": [],
+      "ms": 0.27,
+      "full": 0,
+      "brief": 0
+     },
+     {
+      "stage": "reading",
+      "outcome": "refused",
+      "found": [
+       "The claim states 'I wrote the frontend.' The document explicitly states 'Omar wrote the frontend.' This directly contradicts the claim. The document does not mention anyone else writing the frontend, so the claim is not supported."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 45,
+        "end": 92,
+        "text": "Before that, completed a four-month internship."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 93,
+        "end": 146,
+        "text": "Cut the nightly import from 40 minutes to 25 minutes."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 147,
+        "end": 171,
+        "text": "Omar wrote the frontend."
+       }
+      ],
+      "ms": 3134.94,
+      "full": 1,
+      "brief": 0
+     },
+     {
+      "stage": "decision",
+      "outcome": "refused",
+      "found": [
+       "The claim states 'I wrote the frontend.' The document explicitly states 'Omar wrote the frontend.' This directly contradicts the claim. The document does not mention anyone else writing the frontend, so the claim is not supported."
+      ],
+      "quotes": [
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 0,
+        "end": 44,
+        "text": "Worked as a software engineer for 14 months."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 45,
+        "end": 92,
+        "text": "Before that, completed a four-month internship."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 93,
+        "end": 146,
+        "text": "Cut the nightly import from 40 minutes to 25 minutes."
+       },
+       {
+        "source": "notes",
+        "version": "77b1490fbe55",
+        "start": 147,
+        "end": 171,
+        "text": "Omar wrote the frontend."
+       }
+      ],
+      "ms": 0.02,
+      "full": 0,
+      "brief": 0
+     }
+    ]
+   }
+  }
+ }
+}

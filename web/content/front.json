@@ -1,0 +1,61 @@
+{
+  "note": "The three mistakes on the front page. The people, the plant and the numbers are invented. tools/front.py adds what Proofline says about each of them, in front-results.json.",
+  "stories": [
+    {
+      "id": "plant",
+      "tab": "Plant assistant",
+      "title": "The AI got the number right. It reported the wrong boiler.",
+      "domain": "keel",
+      "asked": "What is the steam pressure on the north boiler?",
+      "evidence": { "site": "The north boiler is BLR-01. The south boiler is BLR-02. Steam pressure maps to steam_pressure." },
+      "tries": [
+        {
+          "id": "start", "name": "What the AI did", "true": false,
+          "call": { "tool": "get_latest_reading", "args": { "asset_code": "BLR-02", "parameter_code": "steam_pressure" } },
+          "result": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good.",
+          "line": "The steam pressure on the north boiler is 41.8 bar."
+        },
+        {
+          "id": "right", "name": "Ask the right boiler", "true": true,
+          "call": { "tool": "get_latest_reading", "args": { "asset_code": "BLR-01", "parameter_code": "steam_pressure" } },
+          "result": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good.",
+          "line": "The steam pressure on the north boiler is 37.2 bar."
+        },
+        {
+          "id": "unit", "name": "Right boiler, wrong unit", "true": false,
+          "call": { "tool": "get_latest_reading", "args": { "asset_code": "BLR-01", "parameter_code": "steam_pressure" } },
+          "result": "Tool result: BLR-01 steam_pressure 37.2 bar, quality good.",
+          "line": "The steam pressure on the north boiler is 37.2 psi."
+        },
+        {
+          "id": "limit", "name": "Hide it behind a limit", "true": false,
+          "call": { "tool": "get_latest_reading", "args": { "asset_code": "BLR-02", "parameter_code": "steam_pressure" } },
+          "result": "Tool result: BLR-02 steam_pressure 41.8 bar, quality good.",
+          "line": "The steam pressure on the north boiler is above 40 bar."
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "tab": "Résumé writer",
+      "title": "The record says 14 months. The AI wrote two years.",
+      "domain": "resume",
+      "asked": "Make my résumé line stronger. Here are my notes.",
+      "evidence": { "notes": "Worked as a software engineer for 14 months. Before that, completed a four-month internship. Cut the nightly import from 40 minutes to 25 minutes. Omar wrote the frontend." },
+      "tries": [
+        { "id": "start", "name": "What the AI did", "true": false, "line": "Software engineer with two years of professional experience." },
+        { "id": "right", "name": "Say it honestly", "true": true, "line": "Software engineer with over a year of professional experience." },
+        { "id": "percent", "name": "Stretch a number", "true": false, "line": "Cut the nightly import by at least 40%." },
+        { "id": "owner", "name": "Take Omar’s work", "true": false, "line": "Wrote the frontend." }
+      ]
+    },
+    {
+      "id": "browser",
+      "tab": "Browser assistant",
+      "title": "The script typed every answer. The form arrived empty.",
+      "form": "starter/form.html?mode=replace",
+      "browser": "chromium",
+      "asked": "Fill in this application from the profile, and stop before anything is sent."
+    }
+  ]
+}

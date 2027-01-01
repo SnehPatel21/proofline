@@ -119,6 +119,26 @@ textarea { width: 100%; font-family: var(--serif); font-size: 16px; line-height:
 .verdict.insufficient { color: var(--warn-ink); }
 .verdict.invalid, .verdict.none { color: var(--ink-3); }
 
+/* where an answer comes from: live checks, a live model, or a recording */
+.badge { display: inline-flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; font-size: 13px; color: var(--ink-2); }
+.badge > span:first-child::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--accent); }
+.badge.model > span:first-child::before { border-radius: 2px; }
+.badge.recorded > span:first-child::before { background: transparent; border-color: var(--ink-3); }
+.badge .more { color: var(--ink-3); }
+
+/* the first screen: what was asked, what the AI did, what Proofline found */
+.versus { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 5fr); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.versus > section { padding: 20px 24px 24px; align-content: start; }
+.versus > section + section { border-left: 1px solid var(--line); }
+.versus h2 { font-size: 16px; }
+.versus .said { font-size: 20px; line-height: 1.4; }
+.versus .found { background: var(--sunken); }
+.versus .found .note { color: var(--ink-2); }
+.finding-card + .finding-card { border-top: 1px solid var(--line-strong); padding-top: 16px; }
+.versus .badge { color: var(--ink-2); }
+.film { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: 50% 74%; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; }
+@media (max-width: 900px) { .versus { grid-template-columns: minmax(0, 1fr); } .versus > section + section { border-left: 0; border-top: 1px solid var(--line); } }
+
 /* the proof line: a claim, its sources, and a line between them */
 .proof { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 72px; }
 .proof .claim-text { font-family: var(--serif); font-size: clamp(20px, 2.3vw, 26px); line-height: 1.45; }
@@ -206,14 +226,26 @@ details > summary { cursor: pointer; color: var(--accent-ink); font-size: 14px; 
 .reasons dt { color: var(--ink-3); font-size: 14px; padding-top: 1px; }
 @media (max-width: 640px) { .reasons { grid-template-columns: minmax(0, 1fr); gap: 2px; } .reasons dd { margin-bottom: 12px; } }
 
-/* pipeline trace */
-.trace { display: grid; gap: 0; counter-reset: step; }
-.trace li { position: relative; padding: 0 0 20px 32px; }
-.trace li::before { content: ""; position: absolute; left: 5px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
-.trace li::after { content: ""; position: absolute; left: 10px; top: 22px; bottom: -4px; width: 2px; background: var(--line); }
-.trace li:last-child::after { display: none; }
-.trace li.fault::before { background: var(--bad); border-color: var(--bad); }
-.trace li.did::before { background: var(--ink-3); border-color: var(--ink-3); }
+/* execution trace */
+.trace { display: grid; }
+.trace > li { position: relative; padding-left: 28px; }
+.trace > li::before { content: ""; position: absolute; z-index: 1; left: 3px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
+.trace > li::after { content: ""; position: absolute; left: 8px; top: 24px; bottom: -20px; width: 2px; background: var(--line); }
+.trace > li:last-child::after { display: none; }
+.trace > li.passed::before { background: var(--good); border-color: var(--good); }
+.trace > li.doubted::before { background: var(--warn); border-color: var(--warn); }
+.trace > li.refused::before { background: var(--bad); border-color: var(--bad); }
+.trace summary { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 7.5rem; gap: 2px 20px; align-items: center; padding: 11px 0; color: inherit; font-size: 15px; list-style: none; border-bottom: 1px solid var(--line); }
+.trace summary::-webkit-details-marker { display: none; }
+.trace summary:hover .stage { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.trace .stage { font-weight: 600; }
+.trace .outcome { color: var(--ink-2); }
+.trace .took { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; text-align: right; }
+.trace .took i { display: block; justify-self: end; height: 4px; min-width: 2px; background: var(--quiet-bar); border-radius: 2px 0 0 2px; }
+.trace .inside { padding: 12px 0 20px; display: grid; gap: 8px; max-width: 76ch; color: var(--ink-2); font-size: 15px; }
+.trace .inside li { overflow-wrap: anywhere; }
+.trace .inside ul { display: grid; gap: 6px; }
+@media (max-width: 640px) { .trace summary { grid-template-columns: minmax(0, 1fr) 5rem; } .trace .outcome { grid-column: 1; grid-row: 2; } .trace .took { grid-column: 2; grid-row: 1 / span 2; } }
 
 /* before and after */
 ins { text-decoration: none; background: var(--good-wash); border-bottom: 2px solid var(--good); }
@@ -240,7 +272,6 @@ del { color: var(--ink-3); text-decoration-color: var(--bad); }
   .proof svg.line path { animation: draw 0.45s ease-out; stroke-dasharray: 1; }
   @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
-.trace li .plain::before, .trace li .plain::after { display: none; }
 
 /* tool calls */
 .calls th[scope="row"] { font-size: 14px; color: var(--ink-2); white-space: nowrap; }

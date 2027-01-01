@@ -1,43 +1,43 @@
-import { Verdict } from "./Verdict";
-import type { Claim, Row, Verdict as Kind } from "@/lib/types";
-import { reason } from "@/lib/words";
+import { STAGES } from "@/lib/fault";
+import type { Quote, Stage } from "@/lib/types";
 
-type Step = { name: string; what: React.ReactNode; state?: "did" | "fault" };
+const OUTCOME: Record<Stage["outcome"], string> = { passed: "Nothing against it", doubted: "A doubt", refused: "Refused", silent: "Nothing to say" };
 
-/** What each stage did with one case. `fault` names the stage where a wrong verdict started. */
-export function Trace({ row, fault }: { row: Row; fault?: string }) {
-  const rules = row.claims.filter((c) => c.decided_by.startsWith("rules"));
-  const model = row.claims.filter((c) => c.decided_by.startsWith("model"));
-  const refuted = rules.some((c) => c.verdict !== "supported" && c.firm !== false);
-  const steps: Step[] = [
-    { name: "Set untrusted text aside", what: row.warnings?.length ? <Plain lines={row.warnings} /> : "Nothing to set aside." },
-    { name: "Typed checks", what: rules.length ? <Findings claims={rules} /> : "No check had anything to say. That is not an approval." },
-    { name: "Work out the arithmetic", what: row.notes?.length ? <Plain lines={row.notes} /> : "The sources hold nothing to calculate." },
-    { name: "Grounding model reads the claim", what: model.length ? <Findings claims={model} /> : refuted ? "Not asked. A refutation with a fact behind it ends the matter." : "Not needed." },
-    { name: "Combine", what: <>The strictest finding wins. <Verdict value={row.error ? "invalid" : (row.verdict as Kind)} /></> },
-  ];
+/** Taking a line apart judges nothing, so that stage says how many claims it found. */
+function outcome(s: Stage): string {
+  return s.stage === "claims" && s.outcome === "passed" ? `${s.found.length} ${s.found.length === 1 ? "claim" : "claims"}` : OUTCOME[s.outcome];
+}
+
+function time(ms: number): string {
+  return ms < 1 ? "under 1 ms" : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
+}
+
+/** What each stage did with one case, in the order it happened. Every stage opens to show what it found, on which words, and how long it took. */
+export function Trace({ steps, fault }: { steps?: Stage[]; fault?: string }) {
+  if (!steps?.length) return <p className="note">This run is older than the record of the stages.</p>;
+  const longest = Math.max(...steps.map((s) => s.ms), 1);
   return (
     <ol className="trace">
-      {steps.map((s) => (
-        <li key={s.name} className={fault === s.name ? "fault" : "did"}>
-          <h3>{s.name}{fault === s.name ? " (this is where it went wrong)" : ""}</h3>
-          <div style={{ color: "var(--ink-2)", fontSize: 15 }}>{s.what}</div>
-        </li>
-      ))}
+      {steps.map((s, i) => {
+        const { name, what } = STAGES[s.stage] ?? { name: s.stage, what: "" }, asked = s.full + s.brief;
+        return (
+          <li key={i} className={s.outcome}>
+            <details open={fault === s.stage}>
+              <summary>
+                <span className="stage">{name}</span>
+                <span className="outcome">{outcome(s)}{fault === s.stage ? ". This is where it went wrong" : ""}</span>
+                <span className="took">{time(s.ms)}<i style={{ width: `${(100 * s.ms) / longest}%` }} /></span>
+              </summary>
+              <div className="inside">
+                <p className="note">{what}</p>
+                {s.found.length ? <ul>{s.found.map((line, n) => <li key={n}>{line}</li>)}</ul> : null}
+                {s.quotes.map((q: Quote, n) => <p key={n}><span className="mono note">{q.source}</span> <span className="doc">“{q.text}”</span></p>)}
+                {asked ? <p className="note">{[s.full ? `${s.full} full ${s.full === 1 ? "answer" : "answers"}` : "", s.brief ? `${s.brief} short ${s.brief === 1 ? "answer" : "answers"}` : ""].filter(Boolean).join(" and ")} from the language model.</p> : null}
+              </div>
+            </details>
+          </li>
+        );
+      })}
     </ol>
-  );
-}
-
-function Plain({ lines }: { lines: string[] }) {
-  return <ul>{lines.map((l, i) => <li key={i} style={{ padding: 0 }} className="plain">{l}</li>)}</ul>;
-}
-
-function Findings({ claims }: { claims: Claim[] }) {
-  return (
-    <div className="stack" style={{ gap: 6 }}>
-      {claims.map((c, i) => (
-        <div key={i}><Verdict value={c.verdict} label={reason(c.reason_code)} />{c.firm === false ? <span className="note"> (a doubt)</span> : null} {c.explanation}</div>
-      ))}
-    </div>
   );
 }

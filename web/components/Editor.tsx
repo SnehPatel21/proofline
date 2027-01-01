@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Badge } from "./Badge";
 import { ClaimView } from "./ClaimView";
 import { Verdict } from "./Verdict";
 import { hasApi, post } from "@/lib/api";
@@ -68,9 +69,10 @@ function LiveCheck({ text, evidence }: { text: string; evidence: Record<string, 
   return (
     <div className="stack" style={{ gap: 8 }} aria-live="polite">
       {found.length ? found.map((c, i) => <p key={i}><Verdict value={c.verdict} label={reason(c.reason_code)} /> {c.explanation}</p>)
-        : <p>No typed check objects. That isn’t an approval: {hasApi ? "ask the full system for one." : "the grounding model has to read it too, and that needs the full version on your own computer."}</p>}
-      {hasApi ? <div className="row"><button type="button" className="button small" disabled={full === "asking"} onClick={askFull}>{full === "asking" ? "Reading …" : "Ask the full system"}</button>
-        {full && full !== "asking" ? typeof full === "string" ? <span className="note">{full}</span> : <Verdict value={full.error ? "invalid" : full.verdict} /> : null}</div> : null}
+        : <p>No typed check objects. That isn’t an approval: {hasApi ? "ask the complete system for one." : "the language model has to read it too, and that needs the complete system."}</p>}
+      <p><Badge kind="checks" /></p>
+      {hasApi ? <div className="row"><button type="button" className="button small" disabled={full === "asking"} onClick={askFull}>{full === "asking" ? "Reading …" : "Ask the complete system"}</button>
+        {full && full !== "asking" ? typeof full === "string" ? <span className="note">{full}</span> : <><Verdict value={full.error ? "invalid" : full.verdict} /><Badge kind="model" /></> : null}</div> : null}
     </div>
   );
 }
@@ -80,7 +82,7 @@ function Original({ item, evidence, stale }: { item: Item; evidence: Record<stri
   const { verdict, claims, warnings, error } = item.original_decision;
   return (
     <section className="stack">
-      <div className="row"><h2>What the notes say about it</h2>{stale ? null : <Verdict value={error ? "invalid" : verdict} />}</div>
+      <div className="row"><h2>What the notes say about it</h2>{stale ? null : <><Verdict value={error ? "invalid" : verdict} /><Badge kind="recorded" /></>}</div>
       {stale ? (
         <div className="panel stack"><p><strong>The notes changed, {EXPIRED}</strong></p><LiveCheck text={item.original} evidence={evidence} /></div>
       ) : verdict === "supported" ? <p>Your notes back this line. It is only weak.</p> : (
@@ -158,7 +160,7 @@ export function Editor({ items }: { items: Item[] }) {
             <div className="row">{stale ? <button type="button" className="button small" onClick={() => setEvidence(item.evidence)}>Undo my changes to the notes</button> : <p className="note">Change a number in the notes and watch the verdicts expire.</p>}</div>
           </div>
           <div className="stack">
-            <h2>Stronger versions</h2>
+            <div className="row"><h2>Stronger versions</h2><Badge kind={item.id.startsWith("own-") ? "model" : "recorded"} /></div>
             <div className="chosen">
               <p className="note">{line === null ? "Your line now" : "Your line now. The original stays here in case you want it back."}</p>
               <p className="doc version-text">{line ?? item.original}</p>

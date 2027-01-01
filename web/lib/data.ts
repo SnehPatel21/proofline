@@ -24,12 +24,15 @@ export const VERSIONS = fs.readdirSync(at("runs")).filter((name) => /^v\d/.test(
 export const CURRENT = VERSIONS[0]!;
 
 export const SPLITS = [
-  { key: "probe3", name: "Fresh pairs, third set", note: "Written and labelled after v0.3 was frozen, before any system saw them." },
-  { key: "vitaminc2", name: "Claims by other people, second sample", note: "A random sample of VitaminC, drawn after v0.3 was frozen. Its claims about Wikipedia passages were written and labelled by people who have nothing to do with this project." },
+  { key: "probe4", name: "Fresh pairs, fourth set", note: "Written and labelled after v0.4 was frozen, before any system saw them." },
+  { key: "vitaminc3", name: "Claims by other people, third sample", note: "A random sample of VitaminC, drawn after v0.4 was frozen. Its claims about Wikipedia passages were written and labelled by people who have nothing to do with this project." },
+  { key: "ragtruth", name: "Answers of language models, marked by other people", note: "Sentences that language models wrote about a text. The makers of RAGTruth paid people to mark what the text does not back. Drawn after v0.4 was frozen. The texts belong to others, so only the results are here." },
+  { key: "probe3", name: "Fresh pairs, third set", note: "Fresh for v0.3. Its failures shaped v0.4, so for v0.4 it is development data." },
+  { key: "vitaminc2", name: "Claims by other people, second sample", note: "Drawn from VitaminC after v0.3 was frozen. v0.4 was tried on it before it was finished, so for v0.4 it is no longer fresh." },
   { key: "probe2", name: "Fresh pairs, second set", note: "Fresh for v0.2. Its failures shaped v0.3, so for v0.3 it is development data." },
   { key: "vitaminc", name: "Claims by other people, first sample", note: "Drawn from VitaminC after v0.2 was frozen. Two of its mistakes led to a change in v0.3, so for v0.3 it is no longer fresh." },
   { key: "probe", name: "Fresh pairs, first set", note: "Fresh for v0.1. Its failures shaped v0.2." },
-  { key: "aimed", name: "Aimed at what v0.3 changed", note: "Only joined facts, long lines, who did it, limits, and products with their kind. Written after v0.3 was frozen, to see whether its changes work on new lines. It cannot say how often such lines come up." },
+  { key: "aimed", name: "Aimed at what v0.3 changed", note: "Only joined facts, long lines, who did it, limits, and products with their kind. Fresh for v0.3, development data for v0.4. It cannot say how often such lines come up." },
   { key: "test", name: "Locked test", note: "Opened once for each version, so only the first look was fresh." },
   { key: "long", name: "Long lines", note: "Several claims in one line, one of them wrong. v0.3 was built with it." },
   { key: "brief", name: "Joined facts", note: "The examples from the task and more like them. Does a product establish its kind, and do two facts belong together? v0.3 was built with it." },

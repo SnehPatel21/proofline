@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Badge } from "./Badge";
 import { Scroll } from "./Scroll";
 import { Verdict } from "./Verdict";
 import type { ToolCall } from "@/lib/types";
@@ -54,6 +55,7 @@ export function ToolCalls({ questions }: { questions: Question[] }) {
         </div>
       </div>
       <p className="doc" style={{ fontSize: 21, lineHeight: 1.4 }}>“{q.question}”</p>
+      <p><Badge kind="recorded" /></p>
       <Scroll label="The call, part by part" live>
         <table className="calls">
           <thead><tr><th scope="col">Part</th><th scope="col">Language model alone</th><th scope="col">With Proofline</th><th scope="col">Expected</th></tr></thead>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Badge } from "@/components/Badge";
 import { CaseReveal } from "@/components/CaseReveal";
 import { Trace } from "@/components/Trace";
 import { allCases, currentRow, SPLITS } from "@/lib/data";
@@ -29,12 +30,13 @@ export default async function CasePage({ params }: Props) {
       <div className="stack">
         <h1 className="unseen">Does the record back this {typeof item.proposal === "string" ? "claim" : "call"}?</h1>
         <p className="note"><Link href="/evidence/">All cases</Link></p>
-        <CaseReveal item={item} row={row} pair={item.pair ? allCases().get(item.pair) : undefined} />
+        <CaseReveal item={item} row={row} pair={item.pair ? allCases().get(item.pair) : undefined}>
+          <section className="panel stack">
+            <div className="row"><h2>How this verdict was reached</h2><Badge kind="recorded">{run.version}, {run.created_at.slice(0, 10)}</Badge></div>
+            <Trace steps={row.trace} fault={faultOf(row, item.verdict)} />
+          </section>
+        </CaseReveal>
       </div>
-      <details className="panel">
-        <summary>How this verdict was reached</summary>
-        <div style={{ marginTop: 20 }}><Trace row={row} fault={faultOf(row, item.verdict)} /></div>
-      </details>
       <p className="note">
         {phenomenon(item.phenomenon)}. {split.name}: {split.note} Case <span className="mono">{item.id}</span>, {run.version} run{" "}
         <span className="mono">{run.run_id}</span> at commit <span className="mono">{run.commit.slice(0, 7)}</span>.

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { GuessFirst } from "@/components/GuessFirst";
+import { Mistakes, type Answers, type Story } from "@/components/Mistakes";
 import { Results, type Board, type Line } from "@/components/Results";
 import { Scroll } from "@/components/Scroll";
-import { allCases, allRuns, CURRENT, currentRow, newest, run, SPLITS, VERSIONS } from "@/lib/data";
+import { allCases, allRuns, CURRENT, currentRow, newest, readJson, run, SPLITS, VERSIONS } from "@/lib/data";
 import type { Run } from "@/lib/types";
 import { phenomenon } from "@/lib/words";
 
@@ -35,6 +36,20 @@ function line(first: Run, name: string, main?: boolean): Line {
   };
 }
 
+type Told = { id: string; tab: string; title: string; asked: string; form?: string; browser?: string };
+type Filled = { form: string; browser: string; approach: "assistant" | "naive"; steps: { frame?: string }[]; score: { correct: number; answerable: number }; outcomes: Record<string, { title: string; status: string; value: string }> };
+
+/** The three stories of the first screen. The one about the browser is a recording, so its pictures and counts come from the run file. */
+function stories(): Story[] {
+  const { results } = readJson<{ results: Filled[] }>("runs", "forms.json");
+  return readJson<{ stories: Told[] }>("web", "content", "front.json").stories.map(({ form, browser, ...story }) => {
+    if (!form) return story as Story;
+    const [script, proofline] = (["naive", "assistant"] as const).map((who) => results.find((r) => r.form === form && r.browser === browser && r.approach === who));
+    const film = (r: Filled) => ({ frame: r.steps.findLast((s) => s.frame)!.frame!, right: r.score.correct, of: r.score.answerable });
+    return { ...story, script: film(script!), proofline: film(proofline!), read_back: Object.values(proofline!.outcomes).filter((f) => f.status === "filled").map(({ title, value }) => ({ title, value })) };
+  });
+}
+
 export default function Home() {
   const boards: Board[] = SPLITS.map(({ key, name, note }) => ({
     key, name, note,
@@ -52,14 +67,15 @@ export default function Home() {
   const kinds = Object.entries(current.score.by_phenomenon).sort((a, b) => (a[1].rate ?? 0) - (b[1].rate ?? 0) || b[1].of - a[1].of);
   return (
     <div className="stack-lg">
+      <Mistakes stories={stories()} answers={readJson<{ rows: Answers }>("web", "content", "front-results.json").rows} />
       <section className="stack">
-        <h1>Can an AI prove that everything it says is supported by the evidence?</h1>
-        <p className="lede">Proofline checks each claim and each tool call against its sources. It approves only what it can point to. Try it yourself before you see what it said.</p>
+        <h2>Would you have caught it?</h2>
+        <p className="prose">Decide for yourself before you see what Proofline said. You also see where it was wrong.</p>
+        <div className="panel" role="group" aria-label="Guess before the machine does"><GuessFirst items={guesses} /></div>
       </section>
-      <section className="panel" aria-label="Guess before the machine does"><GuessFirst items={guesses} /></section>
       <section className="stack">
         <h2>How well does it work?</h2>
-        <p className="prose">Not well enough to work alone. It approved none of the 41 false claims in the newest pairs, and it refused 5 of the 39 true ones. Version 0.3 fixed the examples it was built with, but on new lines it is no better than version 0.2. On new résumé lines the grounding model alone does as well as the whole system. For plant tools the checks around it decide the result.</p>
+        <p className="prose">Not well enough to work alone. On 419 claims that were new to it, version 0.4 approved 21 of the 208 false ones and kept 192 of the 211 true ones. It fixes what a reviewer had broken, but on new lines it reads no better than version 0.3. The checks help where they know the subject: of 153 false claims about résumés and a plant, 4 got through with them and 12 with the grounding model alone. On claims about Wikipedia they stop no more false ones.</p>
         <Results boards={boards} />
         <p className="note">Everything runs on one desktop graphics card with open models, so 100 checks cost nothing in fees. <Link href="/compare/">Compare any two runs case by case</Link>, or read <Link href="/failures/">what went wrong and why</Link>.</p>
       </section>

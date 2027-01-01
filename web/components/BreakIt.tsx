@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Badge } from "./Badge";
 import { ClaimView } from "./ClaimView";
+import { Trace } from "./Trace";
 import { Verdict } from "./Verdict";
 import { hasApi, post } from "@/lib/api";
 import { ask, useEngine, type Decision } from "@/lib/engine";
@@ -10,7 +12,7 @@ import type { Domain, Row } from "@/lib/types";
 
 type Twist = { id: string; name: string; claim: string; true: boolean; evidence?: Record<string, string> };
 export type Preset = Twist & { domain: Domain; evidence: Record<string, string>; twists: Twist[] };
-export type Saved = Record<string, Pick<Row, "verdict" | "claims" | "latency_ms" | "warnings">>;
+export type Saved = Record<string, Pick<Row, "verdict" | "claims" | "latency_ms" | "warnings" | "trace">>;
 type Attempt = { claim: string; evidence: Record<string, string>; domain: Domain };
 const DOMAINS: readonly string[] = ["resume", "keel", "general"] satisfies Domain[];
 
@@ -27,10 +29,10 @@ function unpack(hash: string): Attempt | null {
   } catch { return null; }
 }
 
-function issue(a: Attempt, decision: Decision | null): string {
-  const record = Object.entries(a.evidence).map(([k, v]) => `- **${k}** ${v}`).join("\n");
-  const body = `**Record**\n${record}\n\n**Claim**\n${a.claim}\n\n**What the typed checks said**\n${decision ? `${decision.verdict}: ${decision.claims.map((c) => c.reason_code).join(", ")}` : "not run"}\n\n**What the right verdict is, and why**\n`;
-  return `${REPOSITORY}/issues/new?labels=broken-by-a-visitor&title=${encodeURIComponent(`Break my AI: ${a.claim.slice(0, 70)}`)}&body=${encodeURIComponent(body)}`;
+/** The issue form that the complete system answers, with this attempt already in it. */
+function issue(a: Attempt): string {
+  const fields = { template: "break-it.yml", title: `Break it: ${a.claim.slice(0, 70)}`, claim: a.claim, evidence: Object.values(a.evidence).filter((v) => v.trim()).join("\n\n"), about: a.domain === "resume" ? "A résumé" : "Something else" };
+  return `${REPOSITORY}/issues/new?${new URLSearchParams(fields)}`;
 }
 
 export function BreakIt({ presets, saved, record }: { presets: Preset[]; saved: Saved; record: { passed: number; false: number; caught: number; set: string } | null }) {
@@ -120,16 +122,26 @@ export function BreakIt({ presets, saved, record }: { presets: Preset[]; saved: 
           : !decision || !checked ? <p className="note">Loading the checks. This is about 5 MB, once.</p> : (
             <>
               <Outcome clean={clean} decision={decision} known={known} record={record} />
+              <p className="row" style={{ gap: "4px 20px" }}>
+                {known ? <Badge kind="recorded">complete system{known.latency_ms ? `, ${(known.latency_ms / 1000).toFixed(1)} s` : ""}</Badge> : null}
+                {full?.state === "done" ? <Badge kind="model" /> : null}
+                <Badge kind="checks">{ms < 1 ? "under 1" : Math.round(ms)} ms in this browser</Badge>
+              </p>
               <ClaimView key={JSON.stringify(checked)} proposal={checked.claim} evidence={checked.evidence} citations={Object.keys(checked.evidence)} warnings={decision.warnings}
                 claims={known ? known.claims : full?.state === "done" ? full.decision.claims : decision.claims.filter((c) => c.reason_code !== "NO_OBJECTION")} />
+              {full?.state === "done" ? <p>The complete system says: <Verdict value={full.decision.error ? "invalid" : full.decision.verdict} /></p> : null}
+              {full?.state === "failed" ? <p className="note">The complete system could not answer: {full.why}</p> : null}
+              <details key={known ? "saved" : full?.state === "done" ? "full" : "checks"}>
+                <summary>See what each stage did</summary>
+                <div style={{ marginTop: 8 }}><Trace steps={known ? known.trace : full?.state === "done" ? full.decision.trace : decision.trace} /></div>
+              </details>
               <div className="row">
-                {hasApi ? <button type="button" className="button primary" disabled={full?.state === "asking"} onClick={askFull}>{full?.state === "asking" ? "Reading …" : "Ask the full system"}</button> : null}
+                {hasApi ? <button type="button" className="button primary" disabled={full?.state === "asking"} onClick={askFull}>{full?.state === "asking" ? "Reading …" : "Ask the complete system"}</button>
+                  : <a className="button primary" href={issue(attempt)} target="_blank" rel="noreferrer">Ask the complete system on GitHub</a>}
                 <button type="button" className="button" onClick={share}>{copied ? "Link copied" : "Copy a link to this"}</button>
-                <a className="button" href={issue(attempt, decision)} target="_blank" rel="noreferrer">Report a wrong verdict</a>
-                <span className="note">Checked in this browser in {ms < 1 ? "under 1" : Math.round(ms)} ms. Nothing you type leaves this page until you share it{hasApi ? " or ask the full system" : ""}.</span>
+                {hasApi ? <a className="button" href={issue(attempt)} target="_blank" rel="noreferrer">Report a wrong verdict</a> : null}
               </div>
-              {full?.state === "failed" ? <p className="note">The full system could not answer: {full.why}</p> : null}
-              {full?.state === "done" ? <p>The full system says: <Verdict value={full.decision.error ? "invalid" : full.decision.verdict} /></p> : null}
+              <p className="note">{hasApi ? "Nothing you type leaves this computer until you share it." : "Nothing you type leaves this page until you share it. The button opens a public issue with your example in it, so use an invented one. Once the maintainer lets it run, the complete system reads it on GitHub’s own computers and answers below the issue. Without a graphics card that takes a few minutes. The same system also runs on your own computer, where nothing is sent anywhere."}</p>
             </>
           )}
       </section>
@@ -141,13 +153,13 @@ function Outcome({ clean, decision, known, record }: { clean: boolean; decision:
   if (known) {
     const refused = known.verdict !== "supported";
     const alone = !clean ? "The typed checks caught it on their own." : refused ? "The typed checks let it through. The grounding model caught it." : "No check objects, and the grounding model found the sentence that proves it.";
-    return <div className="stack" style={{ gap: 6 }}><h2><Verdict value={known.verdict} /></h2><p className="lede">{alone} <span className="note">Saved run of the full system{known.latency_ms ? `, ${(known.latency_ms / 1000).toFixed(1)} s` : ""}.</span></p></div>;
+    return <div className="stack" style={{ gap: 6 }}><h2><Verdict value={known.verdict} /></h2><p className="lede">{alone}</p></div>;
   }
   if (!clean) return <div className="stack" style={{ gap: 6 }}><h2><Verdict value={decision.verdict} /></h2><p className="lede">Caught by the typed checks. Rephrase it and see if it holds.</p></div>;
   return (
     <div className="stack" style={{ gap: 6 }}>
       <h2>No objection, and no approval either</h2>
-      <p className="lede">Your claim got past the typed checks. The full system would now ask its grounding model, which is too large for a browser.
+      <p className="lede">Your claim got past the typed checks. The complete system would now ask its language model, which is too large for a browser.
         {record ? ` On the ${record.set}, ${record.passed} of ${record.false} false claims got this far, and the model stopped ${record.caught} of them.` : ""} If your claim is false, you found something worth reporting.</p>
     </div>
   );

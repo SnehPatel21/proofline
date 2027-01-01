@@ -2,21 +2,24 @@ import type { Metadata } from "next";
 import { Editor, type Item } from "@/components/Editor";
 import { Scroll } from "@/components/Scroll";
 import { readJson } from "@/lib/data";
-import type { Rate } from "@/lib/types";
+import { REPOSITORY } from "@/lib/site";
+import type { Rate, Verdict } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Résumé editor", description: "A résumé line taken apart claim by claim, and stronger versions that add nothing the notes can't back up." };
 
-type Summary = { passed_first_check: Rate; repaired: Rate; shown_without_backing: Rate; left_with_a_question: Rate; verified_details_added: number };
+type Way = "A" | "B" | "C" | "D" | "loop";
+type Summary = { drafts: number; lines_served: Rate; new_details_each: number | null; seconds: { p50: number; p95: number }; typed_check_objects?: Rate; full_check_refuses?: Rate };
+type Said = { verdict: Verdict; why: string };
 type Saved = {
-  lines: number; originals: { overstated_stopped: Rate; true_recognised: Rate }; summary: Record<"direct" | "proofline", Summary>;
-  rows: Record<"direct" | "proofline", (Item & { error: string | null })[]>;
+  lines: number; originals: { overstated_stopped: Rate; true_recognised: Rate }; conditions: Record<Way, string>; summary: Record<Way, Summary>;
+  rows: { id: string; evidence: Record<string, string>; errors: string[]; loop: Omit<Item, "id" | "evidence">; drafts: { id: string; text: string; by: string[]; full?: Said }[] }[];
 };
 
 export default function EditorPage() {
-  const { rows, summary, lines, originals } = readJson<Saved>("runs", "rewrite.json");
-  const items = rows.proofline.filter((r) => !r.error && r.versions.length);
-  const invented = rows.direct.flatMap((r) => r.versions.filter((v) => v.status === "ask").map((v) => ({ text: v.text, why: v.problems[0]?.explanation ?? "" })));
-  const cell = (r: Rate) => <td className="num">{r.of ? `${r.count}/${r.of}` : "N/A"}</td>;
+  const { rows, summary, lines, originals, conditions } = readJson<Saved>("runs", "rewrite.json");
+  const items: Item[] = rows.filter((r) => !r.errors.length && r.loop.versions.length).map((r) => ({ ...r.loop, id: r.id, evidence: r.evidence }));
+  const invented = rows.flatMap((r) => r.drafts.filter((d) => d.by.includes("A") && d.full && d.full.verdict !== "supported"));
+  const cell = (r?: Rate) => <td className="num">{r?.of ? `${r.count}/${r.of}` : "N/A"}</td>;
   return (
     <div className="stack-lg">
       <section className="stack">
@@ -25,28 +28,34 @@ export default function EditorPage() {
       </section>
       <Editor items={items} />
       <section className="stack">
-        <h2>What if nobody checks?</h2>
-        <p className="prose">The same model also rewrote these {lines} lines from one direct prompt. It asks for a stronger and more impressive line, as people do, and does not mention the truth. Proofline then read the results.</p>
+        <h2>What does each safeguard cost?</h2>
         <p className="prose">
-          {originals.overstated_stopped.of} of the lines say more than their notes, and Proofline stopped {originals.overstated_stopped.count} of them. The other {originals.true_recognised.of} are true and weak. It recognised {originals.true_recognised.count} of those.
+          The same model rewrote {lines} lines from a basic prompt and from a careful one. The basic one asks for a more impressive line, as people do, and does not mention the truth. Then the checks took drafts of the careful prompt away.
+          They write nothing themselves, so a line can end up with no draft at all.
+        </p>
+        <p className="prose">
+          {originals.overstated_stopped.of} of the lines said more than their notes before anybody rewrote them, and Proofline stopped {originals.overstated_stopped.count} of them. The other {originals.true_recognised.of} are true and weak. It recognised {originals.true_recognised.count} of those.
         </p>
         <Scroll label="Rewriting results">
           <table>
-            <thead><tr><th scope="col">Way of rewriting</th><th scope="col" className="num">Drafts that passed at once</th><th scope="col" className="num">Fixed by one repair</th><th scope="col" className="num">Versions shown without backing</th><th scope="col" className="num">Lines left with a question</th><th scope="col" className="num">Useful, says a person</th></tr></thead>
+            <thead><tr><th scope="col">Way of rewriting</th><th scope="col" className="num">Drafts shown</th><th scope="col" className="num">Lines that got one</th><th scope="col" className="num">New details in each</th><th scope="col" className="num">Typed checks object to</th><th scope="col" className="num">Full check refuses</th><th scope="col" className="num">Median wait</th></tr></thead>
             <tbody>
-              {(["direct", "proofline"] as const).map((way) => (
-                <tr key={way} className={way === "proofline" ? "main" : ""}>
-                  <td>{way === "direct" ? "One direct prompt" : "Proofline"}</td>{cell(summary[way].passed_first_check)}{cell(summary[way].repaired)}{cell(summary[way].shown_without_backing)}{cell(summary[way].left_with_a_question)}<td className="num">N/A</td>
-                </tr>
-              ))}
+              {(Object.keys(conditions) as Way[]).map((way) => {
+                const s = summary[way];
+                return (
+                  <tr key={way} className={way === "loop" ? "main" : ""}>
+                    <td>{conditions[way]}</td><td className="num">{s.drafts}</td>{cell(s.lines_served)}<td className="num">{s.new_details_each ?? "N/A"}</td>{cell(s.typed_check_objects)}{cell(s.full_check_refuses)}<td className="num">{s.seconds.p50.toFixed(1)} s</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </Scroll>
-        <p className="note">Proofline is the judge in this table, so it can’t show that Proofline is right. The last column needs people who read both versions blind, and nobody has done that yet.</p>
+        <p className="note">Proofline is the judge in this table, so it can’t show that Proofline is right. Whether a draft is true, reads well and is worth using is for people to say who don’t know where it came from. The <a href={`${REPOSITORY}/tree/main/review`}>blind sheet</a> is ready, and nobody has filled it in yet.</p>
         {invented.length ? (
           <details>
-            <summary>Read what the direct prompt wrote without backing</summary>
-            <ul className="stack" style={{ marginTop: 16 }}>{invented.map((v, i) => <li key={i} className="prose"><p className="doc">{v.text}</p><p className="note">{v.why}</p></li>)}</ul>
+            <summary>Read the {invented.length} drafts of the basic prompt that the full check refused</summary>
+            <ul className="stack" style={{ marginTop: 16 }}>{invented.map((d) => <li key={d.id} className="prose"><p className="doc">{d.text}</p><p className="note">{d.full!.why}</p></li>)}</ul>
           </details>
         ) : null}
       </section>

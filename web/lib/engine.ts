@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { BASE } from "./site";
-import type { Case, Claim, Quote, Verdict } from "./types";
+import type { Case, Claim, Quote, Stage, Verdict } from "./types";
 
-export type Decision = { verdict: Verdict; claims: Claim[]; action: string; question: string | null; warnings: string[]; notes: string[]; error: string | null };
+export type Decision = { verdict: Verdict; claims: Claim[]; action: string; question: string | null; warnings: string[]; notes: string[]; error: string | null; trace?: Stage[] };
 export type Addition = { start: number; end: number; text: string; quote: Quote | null };
 type Ask = { kind: "verify"; case: Pick<Case, "proposal" | "evidence" | "citations" | "domain"> } | { kind: "additions"; original: string; text: string; evidence: Record<string, string> } | { kind: "versions"; evidence: Record<string, string> };
 type Status = "loading" | "ready" | "failed";

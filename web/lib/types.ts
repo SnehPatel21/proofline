@@ -4,6 +4,10 @@ export type Claim = {
   text: string; verdict: Verdict; reason_code: string; explanation: string; quotes: Quote[];
   start: number; end: number; decided_by: string; firm?: boolean;
 };
+/** What the checks say when none of them objects. It is no finding against the claim. */
+export const nothingAgainst = (c: Claim) => c.reason_code === "NO_OBJECTION" || c.reason_code === "SLOT_NOT_CHECKED";
+/** One stage of a run: what it found, the passages it used, how long it took and how many answers of a model it needed. */
+export type Stage = { stage: string; outcome: "passed" | "doubted" | "refused" | "silent"; found: string[]; quotes: Quote[]; ms: number; full: number; brief: number };
 export type Domain = "resume" | "keel" | "general";
 export type ToolCall = { tool: string; args: Record<string, unknown> };
 export type Case = {
@@ -13,7 +17,7 @@ export type Case = {
 };
 export type Row = {
   verdict: Verdict; claims: Claim[]; error?: string | null; explanation?: string; question?: string | null;
-  warnings?: string[]; notes?: string[]; latency_ms?: number; model_ms?: number | null;
+  warnings?: string[]; notes?: string[]; latency_ms?: number; model_ms?: number | null; trace?: Stage[];
 };
 export type Rate = { count: number; of: number; rate: number | null; interval95: [number, number] | null };
 export type Score = {

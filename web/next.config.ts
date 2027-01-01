@@ -7,6 +7,7 @@ const config: NextConfig = {
   images: { unoptimized: true },
   // The repository root holds the data files, and it has no package.json of its own.
   turbopack: { root: import.meta.dirname },
+  agentRules: false,        // the development server would write a file into this folder
 };
 
 export default config;

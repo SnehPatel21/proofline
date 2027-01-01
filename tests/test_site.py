@@ -5,6 +5,7 @@ import json
 import os
 import re
 import threading
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -80,6 +81,45 @@ def test_every_link_inside_the_site_leads_somewhere():
             if not (target.is_file() or (target / "index.html").is_file()):
                 missing.add(link)
     assert not missing
+
+
+def test_the_first_screen_shows_a_mistake_and_lets_a_visitor_change_it(visit):
+    page = visit("/")
+    expect(page.locator("h1")).to_have_text("The AI got the number right. It reported the wrong boiler.")
+    found = page.get_by_label("What Proofline found")
+    expect(found.get_by_text("41.8 bar was read on BLR-02.")).to_be_visible()
+    expect(page.get_by_text(re.compile(r"^Checked in this browser in"))).to_be_visible(timeout=60_000)
+    page.get_by_role("textbox").first.fill("The steam pressure on the south boiler is 41.8 kPa.")
+    expect(found.get_by_text("The result says 41.8 bar.")).to_be_visible()
+    page.get_by_role("textbox").first.fill("The steam pressure on the south boiler is 41.8 bar.")
+    expect(found.get_by_text("nothing is approved without the language model")).to_be_visible()      # a sentence of the visitor has no recorded answer
+    expect(found.get_by_text("Recorded run")).to_have_count(0)
+    page.get_by_role("button", name="Ask the right boiler").click()
+    expect(found.get_by_text("Recorded run").first).to_be_visible()                                  # the model is not in the browser, so its yes is not called live
+
+
+def test_each_mistake_brings_its_own_heading(visit):
+    page = visit("/")
+    seen = set()
+    for button in page.get_by_role("group", name="Three mistakes").get_by_role("button").all():
+        button.click()
+        seen.add(page.locator("h1").inner_text())
+    assert len(seen) == 3
+    expect(page.locator(".film")).to_have_count(2)
+    assert page.locator(".film").evaluate_all("all => Promise.all(all.map(i => i.decode().then(() => i.naturalWidth > 0)))") == [True, True]
+
+
+def test_every_stage_of_a_verdict_opens_and_says_how_long_it_took(visit, a_case):
+    page = visit(a_case)
+    expect(page.locator(".trace")).to_have_count(0)
+    page.get_by_role("button", name="Just show me").click()
+    stages = page.locator(".trace > li")
+    assert stages.count() >= 3
+    for stage in stages.all():
+        expect(stage.locator(".took")).to_have_text(re.compile(r"^(under )?[\d.]+ m?s$"))
+        if not stage.locator("details").evaluate("d => d.open"):
+            stage.locator("summary").click()
+        expect(stage.locator(".inside")).to_be_visible()
 
 
 def test_a_visitor_decides_before_the_verdict_is_shown(visit):
@@ -199,6 +239,8 @@ def test_a_twisted_number_is_refuted_inside_the_browser_and_tied_to_its_source(a
 def test_getting_past_the_checks_is_not_called_an_approval(attempt):
     page, result = attempt("Cut load time from 5 seconds to 3 seconds.", "Cut load time by 40%.")
     expect(result.get_by_role("heading", level=2)).to_have_text("No objection, and no approval either", timeout=60_000)
+    asked = parse_qs(urlsplit(result.get_by_role("link", name="Ask the complete system on GitHub").get_attribute("href")).query)
+    assert asked["claim"] == ["Cut load time by 40%."] and asked["evidence"][0].startswith("Cut load time from 5 seconds to 3 seconds.")
 
 
 def test_an_instruction_in_the_record_is_struck_out(attempt):

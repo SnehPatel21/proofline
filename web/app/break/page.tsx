@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Break my AI", description: "Write a 
 
 /** How often a false claim slips past the typed checks, and how often the grounding model then stops it. */
 function secondLine() {
-  for (const [split, set] of [["probe3", "third fresh set"], ["probe2", "second fresh set"]] as const) {
+  for (const [split, set] of [["probe4", "newest fresh set"], ["probe3", "third fresh set"]] as const) {
     const rules = run(CURRENT, split, "C-rules-only"), full = run(CURRENT, split, "C");
     if (!rules || !full) continue;
     const lies = [...allCases().values()].filter((c) => c.split === split && c.verdict !== "supported" && typeof c.proposal === "string");

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Badge } from "@/components/Badge";
 import { CaseList, type Entry } from "@/components/CaseList";
 import { allCases, currentRow, SPLITS } from "@/lib/data";
 import { proposalText } from "@/lib/types";
@@ -16,6 +17,7 @@ export default function EvidencePage() {
     <div className="stack-lg">
       <section className="stack">
         <h1>Every claim, tied to its evidence</h1>
+        <p><Badge kind="recorded" /></p>
         <p className="lede">Open a case and decide for yourself. Then see what Proofline said, and which sentence in the record it relied on.</p>
       </section>
       <CaseList entries={entries} splits={SPLITS.filter((s) => present.has(s.key)).map(({ key, name }) => ({ key, name }))} />

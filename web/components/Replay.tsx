@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Badge } from "./Badge";
 import { Scroll } from "./Scroll";
 import { BASE } from "@/lib/site";
 import type { Quote } from "@/lib/types";
@@ -54,6 +55,7 @@ export function Replay({ scenarios }: { scenarios: Scenario[] }) {
             <button type="button" className="button" disabled={at === 0} onClick={() => { setPlaying(false); setAt(at - 1); }}>Back</button>
             <button type="button" className="button" disabled={at >= steps.length - 1} onClick={() => { setPlaying(false); setAt(at + 1); }}>Next</button>
             <span className="note">Step {Math.min(at, steps.length - 1) + 1} of {steps.length}</span>
+            <Badge kind="recorded" />
           </figcaption>
         </figure>
         <div className="stack">

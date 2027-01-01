@@ -38,7 +38,7 @@ const short = (text, limit = 260) => (text && text.length > limit ? `${text.slic
 const RANK = { contradicted: 0, insufficient: 1, supported: 2 };
 const index = [];
 const versions = fs.readdirSync(path.join(root, "runs")).filter((name) => /^v\d/.test(name)).sort().reverse();       // newest first
-for (const split of ["probe3", "vitaminc2", "probe2", "vitaminc", "probe", "test", "long", "brief", "stress", "validation", "development"]) {
+for (const split of ["probe4", "vitaminc3", "probe3", "vitaminc2", "probe2", "vitaminc", "probe", "aimed", "test", "long", "brief", "stress", "validation", "development"]) {
   const caseFile = path.join(root, "benchmark", `cases.${split}.jsonl`);
   if (!fs.existsSync(caseFile)) continue;
   const answers = new Map(lines(path.join(root, "benchmark", `answers.${split}.jsonl`)).map((a) => [a.id, a]));
