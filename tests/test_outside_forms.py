@@ -144,6 +144,7 @@ def key_for(folder, name, text):
     return {"commit": "0" * 40, "page": "page.html", "files": {"page.html": hashlib.sha256(text.encode()).hexdigest()}}
 
 
+@pytest.mark.browser
 def test_a_page_that_changed_or_is_gone_is_not_used(tmp_path, monkeypatch):
     key = {"forms": {"somebody/form": {"commit": "1" * 40, "page": "a b.html", "files": {"a b.html": hashlib.sha256(b"right").hexdigest()}}}}
     asked = []

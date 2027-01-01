@@ -42,6 +42,8 @@ jobs:
           /tmp/ollama/bin/ollama pull granite4.1-guardian:8b-q4_K_M
       - run: python tools/try_it.py "$GITHUB_EVENT_PATH" answer.md
       - run: cat answer.md >> "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name == 'workflow_dispatch'       # only then the text in it comes from a maintainer, so it may stand in the log
+        run: cat answer.md
       - if: github.event_name == 'issues'
         run: gh issue comment "$ISSUE" --body-file answer.md
         env:
